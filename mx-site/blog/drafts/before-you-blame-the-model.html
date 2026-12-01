@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="mx:cog" content="v1 spec=https://mx.allabout.network/cog.html runtime=https://mx.allabout.network/cog-runtime.html">
+  <!-- MX-SOURCE-FRONTMATTER:START -->
+<!--
+---
+"@context": https://mx.allabout.network/canon/context.json
+title: "Before You Blame the Model"
+description: "AI incident post-mortems start with the model, but many end in older failures: units nobody declared, a deployment nobody checked, an identifier a tool rewrote, a capability nobody measured. James Reason called these latent conditions. Declared metadata is how a machine gets to see them before they line up."
+author: Tom Cranstoun
+created: "2026-12-01"
+modified: 2026-12-01
+version: "0.1"
+type: blog-post
+tags: [ai-incidents, post-mortems, james-reason, swiss-cheese-model, latent-conditions, reliability, mx, metadata, provenance, corroboration]
+mx:
+  generate:
+    script: "scripts/bin/mx.pdf.sh"
+    format: "pdf"
+    output: "mx-outputs/pdf/before-you-blame-the-model.pdf"
+  mxSpecVersion: "0.9"
+  x-mx-contentState: draft
+  audience: [humans, machines]
+  inLanguage: en-GB
+  stability: draft
+  purpose: "Argue, for engineering leaders, platform teams and anyone writing AI incident reviews, that most AI incidents are latent conditions in the data and the operation around the model, and that declaring those conditions in metadata lets a machine find them before an incident does."
+  contextProvides:
+    - "A reply to a Substack post (December 2026, read from a screenshot only, not named) that says AI incident post-mortems begin with the model but often end in four familiar failures: undeclared units, unchecked deployments, identifiers rewritten by a tool, and capabilities claimed but never measured."
+    - "James Reason's distinction between active failures and latent conditions (Reason, 2000, BMJ), the basis of the Swiss cheese model, applied to AI incidents: the model's wrong answer is the active failure; the four failures are latent conditions."
+    - "Each latent condition maps to a declaration: units with the field, live state read before acting, identifiers fixed in every carrier, capability claims corroborated with dated evidence."
+    - "MX is not a safety certification; it makes the conditions visible, and the reliability still comes from the checks people run against them."
+  corroboratedBy:
+    - https://doi.org/10.1136/bmj.320.7237.768
+  canonicalUri: https://mx.allabout.network/blog/drafts/before-you-blame-the-model.html
+  runbook: "Unpublished markdown source for the mx-site blog post. The post it answers is described, not named, linked or quoted beyond a few words: only a screenshot was held, with no author or URL. Add the name and link only once the operator supplies the URL. The Reason citation is Reason J. (2000) Human error: models and management, BMJ 320(7237):768-770, doi 10.1136/bmj.320.7237.768, checked against PubMed on 2026-12-01. x-mx-contentState stays draft until the operator publishes from the Cockpit; run /humanizer before promote."
+  servedAt: https://mx.allabout.network/blog/drafts/before-you-blame-the-model.html
+
+---
+-->
+<!-- MX-SOURCE-FRONTMATTER:END -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Tom Cranstoun">
+  <meta name="description" content="AI incident post-mortems start with the model, but many end in older failures: units nobody declared, a deployment nobody checked, an identifier a tool rewrote, a capability nobody measured. James Reason called these latent conditions. Declared metadata is how a machine gets to see them before they line up.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://mx.allabout.network/blog/drafts/before-you-blame-the-model.html">
+  <link rel="alternate" type="text/markdown" href="before-you-blame-the-model.md">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mx.allabout.network/blog/drafts/before-you-blame-the-model.html">
+  <meta property="og:title" content="Before You Blame the Model | CogNovaMX">
+  <meta property="og:description" content="AI incident post-mortems start with the model, but many end in older failures: units nobody declared, a deployment nobody checked, an identifier a tool rewrote, a capability nobody measured. James Reason called these latent conditions. Declared metadata is how a machine gets to see them before they line up.">
+  <meta property="og:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta property="og:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="CogNovaMX">
+  <meta property="og:locale" content="en_GB">
+  <meta property="article:published_time" content="2026-12-01">
+  <meta property="article:author" content="Tom Cranstoun">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Before You Blame the Model | CogNovaMX">
+  <meta name="twitter:description" content="AI incident post-mortems start with the model, but many end in older failures: units nobody declared, a deployment nobody checked, an identifier a tool rewrote, a capability nobody measured. James Reason called these latent conditions. Declared metadata is how a machine gets to see them before they line up.">
+  <meta name="twitter:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta name="twitter:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta name="twitter:site" content="@ddttomtom">
+
+  <!-- Discovery -->
+  <link rel="llms-txt" href="/llms.txt">
+  <link rel="ai-usage" type="application/json" href="/AI-USAGE.json" title="MX AI Usage Declaration">
+
+  <!-- MX Carrier -->
+  <meta name="mx:status" content="draft">
+  <meta name="mx:contentType" content="blog-post">
+  <meta name="mx:audience" content="humans, machines">
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
+       never emitted here; a served page says what the document is, not how this
+       estate is organised. Stewardship lives in the markdown source. -->
+  <meta name="mx:name" content="Before You Blame the Model">
+  <meta name="mx:type" content="blog-post">
+  <meta name="mx:version" content="0.1">
+  <meta name="mx:author" content="Tom Cranstoun">
+  <link rel="mx" href="https://mx.allabout.network/blog/drafts/before-you-blame-the-model.html">
+  <!-- WICG AI Content Disclosure (https://github.com/WICG/proposals/issues/261) - derived from /AI-USAGE.json per the MX AI Usage Declaration draft §4.7 -->
+  <meta name="ai-disclosure" content="ai-assisted">
+
+  <title>Before You Blame the Model | CogNovaMX</title>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "name": "Before You Blame the Model",
+      "headline": "Before You Blame the Model",
+      "description": "AI incident post-mortems start with the model, but many end in older failures: units nobody declared, a deployment nobody checked, an identifier a tool rewrote, a capability nobody measured. James Reason called these latent conditions. Declared metadata is how a machine gets to see them before they line up.",
+      "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "author": {
+        "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mx.allabout.network/blog/drafts/before-you-blame-the-model.html"
+      },
+      "articleSection": "Machine Experience",
+      "keywords": [
+        "machine-experience",
+        "ai-agents"
+      ],
+      "wordCount": 795,
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mx.allabout.network/blog/drafts/before-you-blame-the-model.html",
+      "name": "Before You Blame the Model",
+      "url": "https://mx.allabout.network/blog/drafts/before-you-blame-the-model.html",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "33 Merchant Way",
+        "addressLocality": "York",
+        "postalCode": "YO23 3TS",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person",
+      "name": "Tom Cranstoun",
+      "url": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html",
+      "worksFor": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/tom-cranstoun/",
+        "https://twitter.com/ddttomtom",
+        "https://allabout.network",
+        "https://github.com/ddttom",
+        "https://orcid.org/0009-0008-7527-6286"
+      ],
+      "email": "tom@digitaldomaintechnologies.com",
+      "image": "https://mx.allabout.network/images/avatars/tom-avatar.png"
+    }
+  ]
+}
+  </script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../../css/mx-unified.css">
+  <link rel="stylesheet" href="../../css/mx-blog.css">
+</head>
+<body>
+  <!-- Skip to Content Link (WCAG Accessibility) -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="CogNovaMX home">
+        <img src="../../images/logo.webp" srcset="../../images/logo.webp 1x, ../../images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager">
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+      <nav class="header-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+        <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+        <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+        <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+        <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first." aria-current="page">Blog</a>
+        <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+        <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="blog-page" aria-label="Article">
+
+      <!-- Blog Introduction -->
+      <aside class="blog-introduction" aria-label="Blog introduction" data-component="blog-header">
+        <div class="introduction-content" role="presentation">
+          <a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html" aria-label="View Tom Cranstoun's profile">
+            <img src="../../images/avatars/tom-avatar.png"
+                 alt="Tom Cranstoun profile picture"
+                 class="author-image" width="80" height="80" loading="lazy">
+          </a>
+          <div class="introduction-text" role="presentation">
+            <p class="introduction-message">Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.</p>
+            <address class="author-name">Author: <strong>Tom Cranstoun</strong></address>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Collapsible Index (TOC) - Pre-collapsed -->
+      <details id="index" class="table-of-contents" data-state="initially-collapsed">
+        <summary data-tour-id="post-contents" data-tour-description="The article's index: jump to any section of this post.">Index</summary>
+        <nav aria-label="Table of contents">
+          <ul>
+        <li><a href="#reasons-distinction">Reason's distinction</a></li>
+        <li><a href="#why-machines-cant-see-the-holes">Why machines can't see the holes</a></li>
+        <li><a href="#each-hole-has-a-declaration">Each hole has a declaration</a></li>
+        <li><a href="#what-this-does-not-do">What this does not do</a></li>
+        <li><a href="#start-the-review-somewhere-else">Start the review somewhere else</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <!-- Article -->
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="795">
+        <header class="article-header">
+          <h1>Before You Blame the Model</h1>
+          <div class="article-meta"
+               data-published="2026-12-01"
+               data-modified="2026-12-01"
+               data-reading-time="4 min">
+            <time datetime="2026-12-01">1 December 2026</time>
+            <span>·</span>
+            <span>Tom Cranstoun</span>
+            <span>·</span>
+            <span>4 min read</span>
+          </div>
+        </header>
+
+
+<p>I read a Substack post in December 2026 that opens with a point I wish more incident reviews took to heart. When an AI system gets something wrong, the post-mortem starts with the model. That's understandable. The model is the newest part of the stack, the least transparent, and the one everyone already suspects.</p>
+<p>Yet when the author traces incidents back through the logs and tickets, many end somewhere far more familiar. A field whose units were assumed rather than declared. A deployment that went out without anyone checking what was already running. An identifier that some intermediate tool decided to tidy up. A capability that appeared in a sales deck and was never measured in production.</p>
+<p>None of those is a model problem. Take the model out of the loop and they still cause trouble. The model just made it louder.</p>
+<h2 id="reasons-distinction" tabindex="-1">Reason's distinction</h2>
+<p>The post then reaches for James Reason, whose studies of accidents in complex systems still shape safety practice in aviation and medicine. My screenshot cut off there, but Reason's core distinction is well known (<a href="https://doi.org/10.1136/bmj.320.7237.768">Reason, 2000</a>).</p>
+<p><strong>Active failures</strong> are the unsafe acts at the sharp end: the slip, the misread dial, the bad answer. Their effects are immediate and visible, so that's where blame lands.</p>
+<p><strong>Latent conditions</strong> are the weaknesses built into a system long before, by design decisions and by how the work is managed. They lie dormant. On their own they do nothing. An accident happens when they line up with an active failure, like the holes in his slices of Swiss cheese.</p>
+<p>Put AI incidents through that lens and the picture changes. The model's confident wrong answer is the active failure. The undeclared unit, the unchecked deployment, the rewritten identifier and the unmeasured claim are the latent conditions. Fix the model and you've patched one slice. The holes are still there for the next component.</p>
+<h2 id="why-machines-cant-see-the-holes" tabindex="-1">Why machines can't see the holes</h2>
+<p>A person who has worked with a dataset for years carries its latent conditions in their head. They know the revenue column is in thousands. They know the staging service is still live. They know the product code with the leading zero must not be cast to a number.</p>
+<p>A machine has none of that. It reads what's in front of it and takes it at face value. It has no stake in its own errors and no memory of last quarter's incident. If a condition isn't written down where the machine reads, it doesn't exist.</p>
+<p>So the question isn't only &quot;how do we make the model better?&quot; It's also &quot;what does our content tell a machine about itself?&quot;</p>
+<h2 id="each-hole-has-a-declaration" tabindex="-1">Each hole has a declaration</h2>
+<p>This is the work I do with MX, and the four failures in the post map onto it closely:</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Latent condition</th>
+<th>The declaration that exposes it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Units assumed, not declared</td>
+<td>The field carries its unit, scale and meaning with it, so every reader gets the same answer.</td>
+</tr>
+<tr>
+<td>Deployment without checking what was running</td>
+<td>The current state is recorded and read before anything acts on it: what is live, since when, and who changed it.</td>
+</tr>
+<tr>
+<td>Identifier tidied by a tool</td>
+<td>The identifier is fixed in every format it travels in, and a mechanical check fails any step that changes it.</td>
+</tr>
+<tr>
+<td>Capability in a deck, never measured</td>
+<td>The claim carries its evidence and the date it was measured. Without them, it reads as unverified.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>None of these needs a new model or a new platform. They need the file to say what a careful reader would want to know before trusting it, written for the next machine, not the last person.</p>
+<h2 id="what-this-does-not-do" tabindex="-1">What this does not do</h2>
+<p>Declaring a latent condition doesn't remove it. A unit written in metadata can still be wrong. A recorded deployment state can go stale. MX isn't a safety certification, and I'd distrust anyone who sold it as one.</p>
+<p>What it changes is visibility. A condition that's written down can be checked, by a script, by a gate, or by the agent reading it. A condition kept in someone's head can only be discovered in the post-mortem. Reason's point was never that people stop making mistakes. It was that you design the system so mistakes find fewer holes to pass through.</p>
+<h2 id="start-the-review-somewhere-else" tabindex="-1">Start the review somewhere else</h2>
+<p>Next time an AI incident lands on your desk, try reversing the order. Before you examine the model, look at what it was given. Which fields had undeclared units? What did the deployment assume was running? Which identifiers changed between source and prompt? Which capabilities were claimed but never measured?</p>
+<p>My guess, and the post's, is that you'll find the cause there more often than you'd expect. And if you find it there, you can fix it there, once, for every model you run next.</p>
+
+
+        <footer class="reader-notice" aria-labelledby="reader-notice-heading">
+          <h2 id="reader-notice-heading">About this page</h2>
+          <ul>
+            <li>Written by Tom Cranstoun.</li>
+            <li>Last changed on 2026-12-01.</li>
+            <li>Outside sources that make the same claims: <a href="https://doi.org/10.1136/bmj.320.7237.768" rel="noopener">doi.org/10.1136/bmj.320.7237.768</a>.</li>
+          </ul>
+        </footer>
+
+      </article>
+
+
+      <!-- Post Conclusion: author + CTA + onward links -->
+      <aside class="post-conclusion" aria-label="About the author and next steps" data-tour-id="post-next-steps" data-tour-description="About the author, and where to go next from this article.">
+        <div class="post-conclusion-author">
+          <img src="../../images/avatars/tom-avatar.png" alt="" class="post-conclusion-avatar" width="72" height="72" loading="lazy">
+          <div class="post-conclusion-author-text">
+            <p class="post-conclusion-eyebrow">About the author</p>
+            <p class="post-conclusion-author-name"><a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html">Tom Cranstoun</a></p>
+            <p class="post-conclusion-author-bio">Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.</p>
+          </div>
+        </div>
+        <div class="post-conclusion-cta">
+          <p class="post-conclusion-eyebrow">Continue the conversation</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
+          <ul class="post-conclusion-links">
+            <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
+            <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>
+            <li><a class="post-conclusion-link" href="https://tg.community" rel="noopener">Join The Gathering</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="../../images/logo.webp" alt="CogNovaMX, Machine Experience" width="160" height="29" loading="lazy">
+        <p>Making the web, and everything you publish beyond it, work for everyone and everything that uses it.</p>
+      </div>
+      <nav class="footer-links" aria-label="Site links">
+        <p class="footer-heading"><strong>Explore</strong></p>
+        <ul>
+          <li><a href="https://mx.allabout.network/books/">Books</a></li>
+          <li><a href="/learn/">Learn MX</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="https://tityra.com">Audit</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/reginald/">REGINALD</a></li>
+          <li><a href="/the-gathering/">The Gathering</a></li>
+          <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
+        </ul>
+      </nav>
+      <address class="footer-contact">
+        <p class="footer-heading"><strong>Contact</strong></p>
+        <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>
+        <p>Published by Digital Domain Technologies Ltd, trading as CogNovaMX</p>
+      </address>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Digital Domain Technologies Ltd, trading as CogNovaMX. All rights reserved.</span>
+      <span>Designed with Machine Experience in mind.</span>
+    </div>
+  </footer>
+
+  <script src="../../js/app.js"></script>
+  <script src="../../js/vendor/webmcp-tour/webmcp-tour.js"></script>
+  <script type="module" src="../../js/mx-provenance-demo.js"></script>
+</body>
+</html>
