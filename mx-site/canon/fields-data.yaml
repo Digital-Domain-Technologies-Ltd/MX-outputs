@@ -1,7 +1,7 @@
 title: MX Field Dictionary — Open Standard (Core)
-version: '6.76'
+version: '6.81'
 created: 2026-02-13T00:00:00.000Z
-modified: '2026-11-21'
+modified: '2026-11-30'
 author: The Gathering
 description: >-
   Open standard canonical MX metadata fields. The Gathering-owned core dictionary covering identity, classification,
@@ -400,8 +400,10 @@ mx:
     aims:decisionRight: aims-decision-right
     personal-cog: personal
     agent-cog: agent
+    seller-cog: seller
     publishing-point-cog: publishing-point
     cms-cog: cms
+    asset: asset
     mailbox-message: mailbox
     a2a-message: mailbox
   validationPolicy:
@@ -671,6 +673,13 @@ mx:
         specification, the core-metadata draft and Appendix M name it. The vendor name entered the estate through a
         drift correction that recorded what the cogs carried. Every x-mx- field is stripped from a published page
         (ADR 63), so a cog published with the vendor name reaches its reader with no action block. ADR 70.
+    - old: x-mx-domainTerms
+      replacement: domainTerms
+      notes: >-
+        A document's terms of art are a statement a reader of the served page needs as much as an internal scanner
+        does, and every x-mx- field is stripped from a published page, so a hand-authored page with no separate source
+        had nowhere to declare them. The open field replaces the vendor name (operator ruling 2026-11-30: "Open-standard
+        field").
     - old: priority
       replacement: x-mx-priority
       notes: >-
@@ -1917,7 +1926,7 @@ mx:
       type: string
       authoring: authored
       inPlainWords: 'This document is called {value}.'
-      requiredIn: [core, book, blog, contact, report, audit, event, script, portable, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, personal, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, roadmap, mailbox]
+      requiredIn: [core, book, blog, contact, report, audit, event, script, portable, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, personal, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, roadmap, mailbox, asset, seller]
       definition: Human-readable document title. The canonical identity field for all documents including cog files.
       example: MX Field Dictionary
       alignsWith:
@@ -1929,7 +1938,7 @@ mx:
       type: string
       authoring: authored
       inPlainWords: 'In short: {value}'
-      requiredIn: [core, skill, book, blog, contact, report, audit, event, script, portable, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, personal, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, roadmap, mailbox]
+      requiredIn: [core, skill, book, blog, contact, report, audit, event, script, portable, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, personal, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, roadmap, mailbox, asset, seller]
       definition: One-line summary. Max 160 characters. Used by search engines, AI agents, and registry listings.
       example: Single source of truth for every YAML frontmatter field.
       alignsWith:
@@ -1943,7 +1952,7 @@ mx:
       authoring: defaulted
       optionalIn: [mailbox]
       inPlainWords: 'Written by {value}.'
-      requiredIn: [core, book, blog, contact, report, audit, event, script, portable, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, personal, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, roadmap]
+      requiredIn: [core, book, blog, contact, report, audit, event, script, portable, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, personal, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, roadmap, asset, seller]
       definition: Creator of the document. Person name or collaborative attribution.
       example: Tom Cranstoun and Maxine
       alignsWith:
@@ -1970,7 +1979,7 @@ mx:
       type: string
       authoring: defaulted
       inPlainWords: 'First written on {value}.'
-      requiredIn: [core, book, blog, contact, report, audit, event, script, portable, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, personal, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, roadmap, mailbox]
+      requiredIn: [core, book, blog, contact, report, audit, event, script, portable, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, personal, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, roadmap, mailbox, asset, seller]
       definition: Creation date. ISO 8601 format (YYYY-MM-DD).
       example: '2026-03-01'
       alignsWith:
@@ -1983,7 +1992,7 @@ mx:
       type: string
       authoring: defaulted
       inPlainWords: 'Last changed on {value}.'
-      requiredIn: [core, book, blog, contact, report, audit, event, script, portable, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, personal, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, roadmap, mailbox]
+      requiredIn: [core, book, blog, contact, report, audit, event, script, portable, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, personal, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, roadmap, mailbox, asset, seller]
       definition: Last modification date. ISO 8601 format (YYYY-MM-DD).
       example: '2026-03-02'
       alignsWith:
@@ -2016,7 +2025,7 @@ mx:
       authoring: authored
       inPlainWords: 'This is version {value} of the document.'
       requiredIn: [portable, aims-policy]
-      recommendedIn: [core, skill, book, blog, contact, report, audit, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, personal, agent, publishing-point, cms, aims-decision-right, eval, smart-contract]
+      recommendedIn: [core, skill, book, blog, contact, report, audit, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, personal, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, seller]
       optionalIn: [folder]
       definition: Semantic version string. Lives in frontmatter, never in filenames.
       example: '2.0'
@@ -2127,7 +2136,7 @@ mx:
       authoring: authored
       inPlainWords: 'Its status is {value}.'
       requiredIn: [aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, aims-decision-right]
-      recommendedIn: [core, book, contact, report, audit, component, personal, agent, publishing-point, cms, eval, smart-contract, roadmap, mailbox]
+      recommendedIn: [core, book, contact, report, audit, component, personal, agent, publishing-point, cms, eval, smart-contract, roadmap, mailbox, asset, seller]
       definition: >-
         Lifecycle state. Standard values: draft, active, published, deprecated, archived, unknown. Decision records:
         proposed, accepted, rejected, superseded. Workflow: pending, review, approved, planning, open, closed, sent.
@@ -2170,7 +2179,7 @@ mx:
       authoring: authored
       inPlainWords: 'It is about {value}.'
       recommendedIn: [cog, book, blog, action]
-      optionalIn: [core, folder, migration, routing, skill, html, contact, report, audit, event, script, portable, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, code-repository, code-file, code-function, code-class, code-inline, code-dependency, code-test, code-api, code-mod, js, css, pitch, x-mx-public, x-mx-private, submission-package, workflow-record, personal, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, roadmap, mailbox]
+      optionalIn: [core, folder, migration, routing, skill, html, contact, report, audit, event, script, portable, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, code-repository, code-file, code-function, code-class, code-inline, code-dependency, code-test, code-api, code-mod, js, css, pitch, x-mx-public, x-mx-private, submission-package, workflow-record, personal, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, roadmap, mailbox, asset, live-copy, seller]
       definition: Discovery keywords. Array of strings for search, filtering, and agent matching.
       example:
         - metadata
@@ -2184,11 +2193,11 @@ mx:
       status: canonical
       profile: core
     - name: type
-      requiredIn: [roadmap, mailbox]
+      requiredIn: [roadmap, mailbox, asset]
       type: string
       authoring: authored
       inPlainWords: 'It is a {value}.'
-      optionalIn: [core, cog, folder, migration, routing, skill, html, book, blog, contact, report, audit, event, script, portable, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, code-repository, code-file, code-function, code-class, code-inline, code-dependency, code-test, code-api, code-mod, js, css, pitch, x-mx-public, x-mx-private, submission-package, workflow-record, personal, action, agent, publishing-point, cms, aims-decision-right, eval, smart-contract]
+      optionalIn: [core, cog, folder, migration, routing, skill, html, book, blog, contact, report, audit, event, script, portable, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, code-repository, code-file, code-function, code-class, code-inline, code-dependency, code-test, code-api, code-mod, js, css, pitch, x-mx-public, x-mx-private, submission-package, workflow-record, personal, action, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, live-copy, seller]
       definition: >-
         Document kind. OKF reserved top-level field naming what the file is, so a machine selects the right handling
         before reading the body. Common values include info-doc, action, blog-post, report, guide, skill, hook,
@@ -2205,7 +2214,7 @@ mx:
       type: string
       inPlainWords: 'It describes the asset at {value}.'
       authoring: authored
-      optionalIn: [core, cog, folder, migration, routing, skill, html, book, blog, contact, report, audit, event, script, portable, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, code-repository, code-file, code-function, code-class, code-inline, code-dependency, code-test, code-api, code-mod, js, css, pitch, x-mx-public, x-mx-private, submission-package, workflow-record, personal, action, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, roadmap, mailbox]
+      optionalIn: [core, cog, folder, migration, routing, skill, html, book, blog, contact, report, audit, event, script, portable, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, code-repository, code-file, code-function, code-class, code-inline, code-dependency, code-test, code-api, code-mod, js, css, pitch, x-mx-public, x-mx-private, submission-package, workflow-record, personal, action, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, roadmap, mailbox, asset, live-copy, seller]
       definition: >-
         The URI of the one external asset this document describes. OKF reserved top-level field; absent on an
         abstract document (a playbook, a runbook, an info-doc) that describes no single asset.
@@ -2222,7 +2231,7 @@ mx:
       derivation: path
       inPlainWords: 'The authoritative copy lives at {value}.'
       requiredIn: [portable, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, aims-decision-right]
-      recommendedIn: [book, blog, contact, report, audit]
+      recommendedIn: [book, blog, contact, report, audit, seller]
       optionalIn: [skill, publishing-point, cms, mailbox]
       definition: >-
         The permanent, globally unique URI where the authoritative copy of this document lives. A reader that meets a
@@ -2475,7 +2484,7 @@ mx:
       authoring: authored
       inPlainWords: 'It is licensed under {value}.'
       requiredIn: [portable]
-      optionalIn: [core]
+      optionalIn: [core, asset]
       definition: SPDX license identifier.
       example: proprietary
       alignsWith:
@@ -2661,7 +2670,7 @@ mx:
     - name: corroboratedBy
       type: array
       authoring: authored
-      optionalIn: [personal, agent, eval]
+      optionalIn: [personal, agent, eval, seller]
       inPlainWords: 'Outside sources that make the same claims: {value}.'
       definition: >-
         The external authoritative sources that independently state this document's load-bearing claims: a flat list
@@ -2710,7 +2719,7 @@ mx:
     - name: claimBasis
       type: string
       authoring: authored
-      optionalIn: [personal, agent, eval]
+      optionalIn: [personal, agent, eval, seller]
       inPlainWords: 'Its load-bearing claims are {value}.'
       definition: >-
         How this document's load-bearing claims are known, taken as a whole: asserted, inferred, observed,
@@ -3300,6 +3309,23 @@ mx:
       status: canonical
       profile: core
       context: 'Declared on any document that reproduces external words verbatim.'
+    - name: domainTerms
+      type: array
+      authoring: authored
+      definition: >-
+        The document's central vocabulary: terms of art a prose-quality scanner exempts from overused-word and
+        distinctive-word detection, each entry a single content word matched case-insensitively.
+      example:
+        - roadmap
+        - provenance
+      notes: >-
+        A page that sells a "Strategic MX Roadmap" names its roadmap many times, and a paper on cogs repeats "cog";
+        that is the subject, not drift, and this field is how a document says so. Only the declared words are exempt;
+        every other word stays in scope. Being an open field, it travels on a served page, where a vendor field may
+        not. It replaces the vendor name x-mx-domainTerms, which the deprecations table maps here.
+      status: experimental
+      profile: core
+      context: 'Declared on any document whose subject makes a word recur, including a served page with no separate source.'
     - name: relatedTo
       type: array
       valueType: reference
@@ -3322,7 +3348,7 @@ mx:
     - name: derivedFrom
       type: string
       authoring: authored
-      optionalIn: [folder]
+      optionalIn: [folder, asset, live-copy]
       definition: >-
         Upstream provenance — the source this content was derived from. A relative path within the repository pointing
         to the originating directory or file. Used by the MX graph to build lineage edges tracing content from source to
@@ -4017,7 +4043,7 @@ mx:
     - name: publisher
       type: string-or-object
       authoring: authored
-      optionalIn: [cog, contact, action]
+      optionalIn: [cog, contact, action, seller]
       definition: Entity that publishes and stands behind this cog. Can be a string (name) or object with name, url, and contact.
       example: CogNovaMX Ltd
       notes: >-
@@ -4028,7 +4054,7 @@ mx:
     - name: url
       type: string
       authoring: authored
-      optionalIn: [contact]
+      optionalIn: [contact, seller]
       definition: >-
         The canonical external URL of the entity this record represents, per the Schema.org `url` property for the
         declared `schema` type (Person, Organization, BlogPosting). Distinct from `canonicalUri`, which is the
@@ -4074,6 +4100,7 @@ mx:
       status: canonical
       profile: any
     - name: volatileValues
+      optionalIn: [seller]
       type: array
       authoring: authored
       definition: >-
@@ -4552,7 +4579,7 @@ mx:
     - name: copyright
       type: string
       authoring: authored
-      optionalIn: [book]
+      optionalIn: [book, asset]
       definition: Copyright notice.
       example: © 2026 Tom Cranstoun. All rights reserved.
       notes: Full copyright notice. Distinct from license (SPDX identifier).
@@ -4731,11 +4758,17 @@ mx:
       profile: cog
     - name: maintainedDate
       type: string
+      inPlainWords: 'Its content was last confirmed accurate on {value}.'
       authoring: authored
       optionalIn: [cog, action]
-      definition: Date the cog was last confirmed accurate by its maintainer. ISO 8601 format (YYYY-MM-DD).
-      example: 2026-03-01T00:00:00.000Z
-      notes: ISO 8601. Helps agents assess content freshness.
+      definition: The ISO 8601 date on which the document's content was last confirmed accurate by its maintainer.
+      example: '2026-03-01'
+      notes: >-
+        The MX name for the act of confirming content is still accurate, even when nothing needed changing. Distinct
+        from modified, which moves on any edit, and from the Content Provenance Specification's
+        lastSubstantiveRevision, the last real edit; CPS adopts maintainedDate under this name. It is the only name:
+        lastReviewed, briefly accepted as a synonym, is retired, and the review-date fields of server-cog and
+        agent-posture blocks are separate keys. With reviewCycle it gives the date the next review is due.
       status: canonical
       profile: cog
     - name: maintainedBy
@@ -4893,6 +4926,7 @@ mx:
     # provenance record (provenance-ai.v2.schema.json), so a COG and its provenance chain name people and regimes the
     # same way. Approved by The Gathering on 2026-09-27 (ADR 73).
     - name: parties
+      optionalIn: [seller]
       type: array
       inPlainWords: 'The people and bodies accountable for it: {value}.'
       authoring: authored
@@ -5663,7 +5697,7 @@ mx:
     - name: supersededBy
       type: string
       authoring: authored
-      optionalIn: [aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, personal, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, roadmap]
+      optionalIn: [aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, personal, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, roadmap, seller]
       definition: 'Canonical field: supersededBy.'
       status: canonical
       profile: cog
@@ -5698,6 +5732,7 @@ mx:
     - name: rights
       type: string
       authoring: authored
+      optionalIn: [asset]
       definition: >-
         Rights statement or licence reference. Aligns with Dublin Core dc:rights and Schema.org license. Prefer SPDX
         identifiers.
@@ -5706,11 +5741,97 @@ mx:
         - schema:license
       status: canonical
       profile: core
+    # --- Asset sidecars: the asset profile. An asset (an image, a video, a document) is a binary with an MX
+    # sidecar beside it (<binary>.mx.yaml); the sidecar carries the metadata and travels with the binary, and
+    # embedded carriers (XMP, IPTC) are written from it. Proposed to The Gathering; not ratified. The fields stay
+    # experimental until it rules.
+    - name: altText
+      type: string
+      inPlainWords: 'Its text alternative is "{value}".'
+      authoring: authored
+      recommendedIn: [asset]
+      definition: >-
+        The text alternative for an image or other non-text asset: what a reader who cannot see it needs in its place.
+      example: Fishing boats moored in a small harbour at dawn
+      notes: >-
+        The asset's default. A page that needs different words for its context says so where it uses the asset, and
+        the page's text wins there. Written into IPTC Alt Text (Accessibility) when a rendition is embedded. Empty for
+        a decorative image is declared as an empty string, never left out.
+      status: experimental
+      profile: asset
+    - name: caption
+      type: string
+      inPlainWords: 'Its caption is "{value}".'
+      authoring: authored
+      optionalIn: [asset]
+      definition: The caption shown with an asset where it is used. Aligns with Schema.org caption.
+      example: The harbour at Mousehole, Cornwall.
+      notes: The asset's default caption; a page may give its own where it uses the asset.
+      alignsWith:
+        - schema:caption
+      status: experimental
+      profile: asset
+    - name: creditText
+      type: string
+      inPlainWords: 'It is credited to {value}.'
+      authoring: authored
+      optionalIn: [asset]
+      definition: >-
+        The credit to show with an asset, as its rights holder asks for it. Aligns with Schema.org creditText.
+      example: Photo by Jane Doe for Example Pictures
+      notes: Distinct from attribution, which says whether a credit is required, and from copyright, the notice.
+      alignsWith:
+        - schema:creditText
+      status: experimental
+      profile: asset
+    - name: focalPoint
+      type: object
+      inPlainWords: 'Its focal point is at {value}.'
+      authoring: authored
+      optionalIn: [asset]
+      definition: >-
+        The point of an image that a crop keeps, as x and y fractions of its width and height from the top left (0 to
+        1).
+      example:
+        x: 0.4
+        y: 0.35
+      notes: Renditions cropped to another aspect ratio are centred on it; without it a crop is centred.
+      status: experimental
+      profile: asset
+    - name: contentHash
+      type: string
+      inPlainWords: 'Its content hash is {value}.'
+      authoring: derived
+      derivation: binaryHash
+      requiredIn: [asset]
+      definition: >-
+        The SHA-256 of the binary an asset sidecar describes, as sha256:<hex>. It identifies the asset whatever its path.
+        Aligns with Schema.org sha256.
+      example: sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+      notes: >-
+        Written by the asset store when the binary is added. Two sidecars with the same hash describe one asset, so
+        the store keeps one. It equals the Git LFS pointer's oid, so a pointer is matched without fetching the binary.
+      alignsWith:
+        - schema:sha256
+      status: experimental
+      profile: asset
+    - name: rightsExpires
+      type: string
+      inPlainWords: 'The rights to use it expire on {value}.'
+      authoring: authored
+      optionalIn: [asset]
+      definition: The last day the rights to use an asset hold, as an ISO 8601 date (YYYY-MM-DD).
+      example: 2027-06-30
+      notes: >-
+        Staged publishing blocks a page that uses an asset whose rights have expired, and warns within the window the
+        site sets. Distinct from expires, which dates the document itself.
+      status: experimental
+      profile: asset
     - name: conformsTo
       type: array
       inPlainWords: 'It conforms to {value}.'
       authoring: authored
-      recommendedIn: [portable]
+      recommendedIn: [portable, live-copy]
       optionalIn: [core]
       definition: >-
         The specification(s) this document claims structural or format conformance against - a Schema.org type, a
@@ -5744,6 +5865,7 @@ mx:
       type: string
       inPlainWords: 'It is written in {value}.'
       authoring: authored
+      optionalIn: [asset, live-copy]
       recommendedIn: [portable, personal, eval, mailbox]
       definition: >-
         Primary language of the document content, as a BCP 47 language tag (en, es, en-GB). Aligns with Schema.org
@@ -5755,6 +5877,7 @@ mx:
       status: canonical
       profile: core
     - name: currency
+      recommendedIn: [seller]
       type: string
       authoring: authored
       definition: >-
@@ -5907,6 +6030,23 @@ mx:
       definition: Content classification identifier. Context-dependent; prefer existing taxonomies over local values.
       status: canonical
       profile: core
+    - name: containsCredential
+      type: boolean
+      inPlainWords: 'Holds a live secret (credential, key or token): {value}.'
+      authoring: authored
+      optionalIn: [core]
+      definition: >-
+        Whether this file holds a live secret, such as a credential, API key, token or private key, that grants access
+        to a system.
+      example: true
+      notes: >-
+        A security input, not a security control. An agent that reads true never opens, quotes, copies, moves or
+        commits the file and never uses a value from it, whatever its task; a secret scanner or pre-commit gate treats
+        a tracked file declaring true as a finding. Absent or false is never read as proof the file holds no secret:
+        scanners still scan. The per-file counterpart of the folder field aiSensitivePaths, it travels with a copy of
+        the file where a folder glob does not. Secret handling itself defers to ISO/IEC 27001 and the scanner in use.
+      status: experimental
+      profile: core
     - name: topic
       type: array
       authoring: authored
@@ -5977,6 +6117,7 @@ mx:
     - name: attribution
       type: string
       authoring: authored
+      optionalIn: [asset]
       definition: >-
         Whether reuse of this document's content must credit its source. required means a citation or credit is a
         condition of reuse; requested means the publisher asks for one without making it a condition; not-required
@@ -6039,6 +6180,7 @@ mx:
       status: canonical
       profile: core
     - name: supportContact
+      optionalIn: [seller]
       type: string
       authoring: authored
       definition: Contact address (email, URL) for questions about this document's content. Operational-governance lens.
@@ -6085,8 +6227,8 @@ mx:
       type: string
       inPlainWords: 'It expires on {value}.'
       authoring: authored
-      recommendedIn: [portable, agent]
-      optionalIn: [cog, personal, action, publishing-point, eval, smart-contract, roadmap, mailbox]
+      recommendedIn: [portable, agent, seller]
+      optionalIn: [cog, personal, action, publishing-point, eval, smart-contract, roadmap, mailbox, asset]
       definition: Expiry date for time-sensitive cogs. ISO 8601 format (YYYY-MM-DD).
       example: 2026-12-31T00:00:00.000Z
       notes: ISO 8601. For time-sensitive content. Review or archive after this date.
@@ -6134,26 +6276,13 @@ mx:
       example: quarterly
       notes: >-
         Part of the trust metadata group. Declared on content that changes and needs regular review. With
-        lastReviewed it gives the date the next review is due: lastReviewed plus one cycle. A named cycle maps to
+        maintainedDate it gives the date the next review is due: maintainedDate plus
+        one cycle. A named cycle maps to
         a duration (daily P1D, weekly P7D, monthly P1M, quarterly P3M, annually P1Y); any other value is an ISO
         8601 duration such as P90D.
       status: canonical
       profile: core
       context: 'Declared on any document whose content goes out of date on a known rhythm.'
-    - name: lastReviewed
-      type: string
-      inPlainWords: 'Its content was last reviewed for accuracy on {value}.'
-      authoring: authored
-      optionalIn: [cog, action]
-      definition: The ISO 8601 date on which the document's content was last reviewed for accuracy as a whole.
-      example: '2026-10-16'
-      notes: >-
-        Distinct from modified, which moves on any edit, including a typo fix, and does not say the content was
-        checked. A review that finds nothing to change still moves lastReviewed. With reviewCycle it gives the
-        date the next review is due; a document whose due date has passed reads as unreviewed.
-      status: canonical
-      profile: core
-      context: 'Declared alongside reviewCycle on any document that is reviewed on a rhythm.'
     - name: semantic
       type: boolean-string-or-object
       authoring: authored
@@ -6168,7 +6297,7 @@ mx:
     - name: source
       type: string-or-array
       authoring: authored
-      optionalIn: [cog, action]
+      optionalIn: [cog, action, asset]
       definition: Origin source material or input files. References where the content was derived from.
       example: brainstorm.md
       notes: Content provenance. Distinct from provenance block type (which tracks lineage chain).
@@ -6207,6 +6336,7 @@ mx:
         - consent
         - dietary
         - health
+        - identities
         - interests
         - memberships
         - persona
@@ -6221,7 +6351,9 @@ mx:
         travel mode. memberships holds the person's loyalty and membership numbers with the brand or chain each
         belongs to; it is guarded by default in practice, travels only on a booking or purchase with that brand, and
         is never matched for ranking. memberships awaits Gathering review as an addition to the approved
-        draft-cranstoun-mx-personal-cogs. role is a setting rather than a record about the person: it selects the role named in its
+        draft-cranstoun-mx-personal-cogs. identities is the person's register of the roles they act in, the
+        accounts and sign-ins behind each, and their public profiles; it is private by default in practice, holds no
+        secret (no password, recovery code or two-step seed), and is never matched or sent to a venue. role is a setting rather than a record about the person: it selects the role named in its
         personalRole on the sites its appliesToSites names (everywhere when absent), is never matched, and never
         travels whatever its disclosureTier. persona is also a setting: its body is the person's instructions to
         their own reader app's assistant (voice, manner, working habits), standing in for the app's built-in
@@ -6676,6 +6808,7 @@ mx:
       status: experimental
       profile: publishing-point
     - name: agentInterface
+      optionalIn: [seller]
       type: string
       inPlainWords: 'Agents use it through {value}.'
       authoring: authored
@@ -7391,7 +7524,7 @@ mx:
       type: object
       inPlainWords: 'Its cancellation terms: {value}.'
       authoring: authored
-      optionalIn: [core]
+      optionalIn: [core, seller]
       definition: >-
         What cancelling a booking or order the document offers costs, and until when cancelling is free, so an agent
         can read the terms before it commits on its owner's behalf.
@@ -7438,7 +7571,7 @@ mx:
       type: object
       inPlainWords: 'Its loyalty points work like this: {value}.'
       authoring: authored
-      optionalIn: [core]
+      optionalIn: [core, seller]
       definition: >-
         What a loyalty point earned on the document's offers is worth, how points are earned, and when they lapse or
         cannot be spent, so an agent can calculate a programme's value instead of guessing it.
@@ -7516,7 +7649,7 @@ mx:
         - dpv:hasProcess
       inPlainWords: 'It processes personal data like this: {value}.'
       authoring: authored
-      optionalIn: [core, mailbox]
+      optionalIn: [core, mailbox, seller]
       definition: >-
         The personal data processing the document's subject carries out, each an object naming the purposes, the
         categories of personal data, the legal basis, who controls and receives the data, the measures that protect
@@ -7642,6 +7775,171 @@ mx:
         Global Privacy Control signal is declared at /.well-known/gpc.json, not here.
       status: experimental
       profile: core
+    - name: agentIncentives
+      type: object
+      inPlainWords: 'The agent is paid like this: {value}.'
+      authoring: authored
+      recommendedIn: [agent]
+      definition: >-
+        Who pays the agent, whether it takes a commission on what it recommends or buys, and what orders its
+        recommendations, so a principal, a seller or another agent can tell advice from a paid placement.
+      example:
+        fundedBy: [principal]
+        acceptsCommission: false
+        rankingBasis: [principal-fit, price, delivery]
+        disclosureUri: https://agents.example.com/shopping-assistant/incentives
+      notes: >-
+        An agent that acts for a buyer and is paid by a seller or a platform has two masters, and nothing in the
+        recommendation it returns shows which one it served. This block is the agent's own declaration of that
+        relationship. It is a claim, weighed with claimBasis and corroboratedBy, never proof of neutrality. An absent
+        block says nothing about how the agent is paid; it never means the agent is unpaid or neutral. Paid ranking
+        may carry disclosure duties where the agent operates; declaring incentives here is not a statement of
+        compliance with them.
+      status: experimental
+      profile: agent
+    - name: agentIncentives.fundedBy
+      type: array
+      authoring: authored
+      inPlainWords: 'It is funded by {value}.'
+      definition: The parties whose money pays for the agent's work.
+      example: [principal, subscription]
+      validValues: [principal, subscription, seller, platform, advertiser, none]
+      notes: >-
+        principal is the person or organisation the agent acts for (actingFor); subscription is a fee the principal pays
+        the provider; seller, platform and advertiser are parties on the other side of a purchase. none means the agent
+        is run without payment, such as an internal tool.
+      status: experimental
+      profile: agent
+    - name: agentIncentives.acceptsCommission
+      type: boolean
+      authoring: authored
+      inPlainWords: 'It takes a commission on sales it sends: {value}.'
+      definition: >-
+        Whether the agent or its provider accepts a commission, referral fee or placement payment on a purchase it
+        recommends or completes.
+      example: false
+      status: experimental
+      profile: agent
+    - name: agentIncentives.rankingBasis
+      type: array
+      authoring: authored
+      inPlainWords: 'It orders what it recommends by {value}.'
+      definition: The factors that order the agent's recommendations, most heavily weighted first.
+      example: [principal-fit, price, delivery]
+      notes: >-
+        An open list. Common values are principal-fit, price, delivery, rating, availability and paid-placement. An
+        agent that lets payment move an offer up names paid-placement here, so a reader does not have to infer it from
+        the results.
+      status: experimental
+      profile: agent
+    - name: agentIncentives.disclosureUri
+      type: string
+      valueType: reference
+      authoring: authored
+      inPlainWords: 'Its incentives are described at {value}.'
+      definition: The address of the human-readable statement of how the agent is paid and how it ranks.
+      example: https://agents.example.com/shopping-assistant/incentives
+      status: experimental
+      profile: agent
+    - name: agentOfferTerms
+      type: object
+      inPlainWords: 'It offers agents these terms: {value}.'
+      authoring: authored
+      requiredIn: [seller]
+      definition: >-
+        The terms a seller offers an agent buying for its principal: where the agent can buy directly from the seller,
+        what the seller pays agents, where else the offer is listed and whether placement there is paid, and how the
+        direct price compares, so an agent can choose the route that serves its principal.
+      example:
+        directPurchase: https://shop.example.com/agent-checkout
+        agentCommission: none
+        priceParity: lower-direct
+        platformListings:
+          - platform: https://marketplace.example.net/
+            paidPlacement: true
+        termsUrl: https://shop.example.com/agent-terms
+      notes: >-
+        Schema.org Offer states a price and availability, and its seller property names who sells; nothing in it states
+        what an agent is paid to choose one route over another, or whether a direct route exists for an agent at all.
+        This block fills that gap from the seller's side, the counterpart of agentIncentives on the agent's side. A
+        summary of the binding terms at termsUrl, never a replacement for them. An absent block says nothing about the
+        terms. A commission or price that moves on its own cadence is also declared in volatileValues.
+      status: experimental
+      profile: seller
+    - name: agentOfferTerms.directPurchase
+      type: string
+      valueType: reference
+      authoring: authored
+      inPlainWords: 'An agent can buy directly at {value}.'
+      definition: >-
+        The address on the seller's own surface where an agent completes a purchase for its principal, such as an agent
+        checkout, an API or a Model Context Protocol server.
+      example: https://shop.example.com/agent-checkout
+      notes: >-
+        Where the seller's publishing-point cog declares an agentInterface, this names the same route or a purchase path
+        within it.
+      status: experimental
+      profile: seller
+    - name: agentOfferTerms.agentCommission
+      type: string
+      authoring: authored
+      inPlainWords: 'It pays agents {value} on a sale.'
+      definition: >-
+        What the seller pays an agent or its provider on a sale the agent sends, as a percentage of the price, an
+        amount with its ISO 4217 code, or none.
+      example: none
+      notes: >-
+        none means the seller pays agents nothing directly. A commission a platform pays on the seller's behalf, or
+        funds from the seller's fees there, is declared on that platform's entry in platformListings, not here.
+      status: experimental
+      profile: seller
+    - name: agentOfferTerms.priceParity
+      type: string
+      authoring: authored
+      inPlainWords: 'Against its platform listings, the direct price is {value}.'
+      definition: How the price an agent pays on the direct route compares with the same offer on the seller's platform listings.
+      example: lower-direct
+      validValues: [same, lower-direct, higher-direct, varies]
+      status: experimental
+      profile: seller
+    - name: agentOfferTerms.platformListings
+      type: array
+      authoring: authored
+      inPlainWords: 'The offer is also listed on {value}.'
+      definition: The platforms and marketplaces where the seller also lists the offer, each with whether placement there is paid.
+      example:
+        - platform: https://marketplace.example.net/
+          paidPlacement: true
+      notes: >-
+        Lets an agent that found the offer on a platform know a direct route exists, and lets it see that a platform's
+        ranking of the offer may reflect a payment rather than fit.
+      status: experimental
+      profile: seller
+    - name: agentOfferTerms.platformListings[].platform
+      type: string
+      valueType: reference
+      authoring: authored
+      definition: The address of the platform or marketplace listing the offer.
+      example: https://marketplace.example.net/
+      status: experimental
+      profile: seller
+    - name: agentOfferTerms.platformListings[].paidPlacement
+      type: boolean
+      authoring: authored
+      definition: >-
+        Whether the seller pays, or funds through its platform fees, for the offer's placement or for agent commission
+        on that platform.
+      example: true
+      status: experimental
+      profile: seller
+    - name: agentOfferTerms.termsUrl
+      type: string
+      valueType: reference
+      authoring: authored
+      definition: The address of the full terms the block summarises.
+      example: https://shop.example.com/agent-terms
+      status: experimental
+      profile: seller
   profiles:
     - name: core
       description: Fields that apply to all MX documents.
@@ -7706,6 +8004,7 @@ mx:
         - ld
         - readingLevel
         - conformsTo
+        - containsCredential
         - exchange
         - completeness
         - cancellationTerms
@@ -7773,7 +8072,6 @@ mx:
         - generate
         - mxCompliance
         - reviewCycle
-        - lastReviewed
         - semantic
         - source
         - updateTriggers
@@ -7797,6 +8095,7 @@ mx:
         - x-mx-cogRole
         - x-mx-domainScope
         - x-mx-obsession
+        - x-mx-coordinator
         - x-mx-statechart
         - x-mx-tityraExclusive
         - x-mx-tityraAdjacent
@@ -7910,7 +8209,6 @@ mx:
         - generate
         - mxCompliance
         - reviewCycle
-        - lastReviewed
         - semantic
         - source
         - updateTriggers
@@ -7932,6 +8230,7 @@ mx:
         - x-mx-ndr
         - x-mx-bdr
         - x-mx-cogRole
+        - x-mx-coordinator
     - name: folder
       description: Fields for .mx.yaml.md folder metadata. Identity and OKF fields sit at the top level; the folder fields sit under mx:.
       header: |
@@ -9080,6 +9379,7 @@ mx:
         - humanApprovalFor
         - actionLog
         - revocationUri
+        - agentIncentives
       optional:
         - tags
         - type
@@ -9093,6 +9393,70 @@ mx:
         - operatesAt
         - spendLimit
         - security
+    - name: seller
+      description: >-
+        A seller cog: the terms a business offers the agents that buy from it for their principals. It names where an
+        agent can buy directly on the seller's own surface, what the seller pays agents, where else the offer is listed
+        and whether placement there is paid, how the direct price compares, and what cancelling costs. The record kind
+        is seller-cog. It is the counterpart of the agent cog's agentIncentives: the agent declares who pays it, the
+        seller declares what it pays and where a direct route exists. A declaration, never a grant or a contract: the
+        binding terms are at agentOfferTerms.termsUrl. Proposed to The Gathering; not ratified.
+      header: |
+        ---
+        # Carrier: a seller cog, served beside the offers it governs
+        # --- Zone 1a: Identity ---
+        title: "Example Outdoor: terms for buying agents"
+        description: "Where an agent can buy from Example Outdoor directly, and what it is paid to send a sale."
+        author: Jane Doe
+        created: 2026-11-29
+        modified: 2026-11-29
+        version: "1.0"
+        # --- Zone 1b: OKF reserved surface (optional) ---
+        type: seller-cog
+        tags: [example, profile]
+        resource: https://example.com/the-one-asset-this-document-describes
+        # --- Zone 2: MX operational ---
+        mx:
+          status: active
+          currency: GBP
+          agentOfferTerms:
+            directPurchase: https://shop.example.com/agent-checkout
+            agentCommission: none
+            priceParity: lower-direct
+            platformListings:
+              - platform: https://marketplace.example.net/
+                paidPlacement: true
+            termsUrl: https://shop.example.com/agent-terms
+        ---
+      required:
+        - title
+        - description
+        - author
+        - created
+        - modified
+        - agentOfferTerms
+      recommended:
+        - version
+        - status
+        - canonicalUri
+        - currency
+        - expires
+      optional:
+        - tags
+        - type
+        - resource
+        - corroboratedBy
+        - claimBasis
+        - publisher
+        - url
+        - volatileValues
+        - parties
+        - supersededBy
+        - supportContact
+        - agentInterface
+        - cancellationTerms
+        - loyaltyPointTerms
+        - dataProcessing
     - name: publishing-point
       description: >-
         A publishing-point cog: the terms a CMS, site, feed, API, newsletter or marketplace sets for the agents that act
@@ -9399,7 +9763,7 @@ mx:
         - type
     - name: mailbox
       description: >-
-        A message in a digital mailbox: a letter, notice, bill or decision from one sender to one reader, or a message
+        A message in a digital mailbox: a letter, notice, bill, or decision from one sender to one reader, or an exchange
         between agents, that may ask its reader to act by a date. The profile keeps what the message asks, by when,
         from whom and with what standing attached to the message in every carrier, so it survives being downloaded,
         forwarded or read by the reader's own assistant. Addressing (who receives it) is the transport's job and is not
@@ -9468,3 +9832,100 @@ mx:
         - confidential
         - expires
         - dataProcessing
+    - name: asset
+      description: >-
+        An asset record: the MX metadata of one binary (an image, a video, a document), in <binary>.mx.yaml beside
+        it. It names the binary, its content hash, its text alternative and caption, its credit, rights, licence and
+        rights expiry, where it came from, and the point a crop keeps. The binary carries no metadata of its own that
+        the sidecar does not; embedded carriers are written from the sidecar. The record kind is asset. Proposed to
+        The Gathering; not ratified.
+      header: |
+        ---
+        # Carrier: <binary>.mx.yaml, beside the binary it describes
+        # --- Zone 1a: Identity ---
+        title: "Harbour at dawn"
+        description: "Fishing boats moored in Mousehole harbour at first light."
+        author: Jane Doe
+        created: 2026-11-27
+        modified: 2026-11-27
+        # --- Zone 1b: OKF reserved surface (optional) ---
+        type: asset
+        tags: [example, profile]
+        resource: harbour.jpg
+        # --- Zone 2: MX operational ---
+        mx:
+          status: active
+          contentHash: sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+          altText: Fishing boats moored in a small harbour at dawn
+          caption: The harbour at Mousehole, Cornwall.
+          creditText: Photo by Jane Doe
+          rights: CC-BY-4.0
+          license: CC-BY-4.0
+          rightsExpires: 2027-06-30
+          focalPoint:
+            x: 0.4
+            y: 0.35
+        ---
+      required:
+        - title
+        - description
+        - author
+        - created
+        - modified
+        - type
+        - contentHash
+      recommended:
+        - status
+        - altText
+      optional:
+        - tags
+        - resource
+        - license
+        - derivedFrom
+        - copyright
+        - rights
+        - caption
+        - creditText
+        - focalPoint
+        - rightsExpires
+        - inLanguage
+        - attribution
+        - expires
+        - source
+    - name: live-copy
+      description: >-
+        A live copy: a page, or a folder of pages, that inherits its properties from a blueprint and is kept in step by
+        rollout. It is claimed as a mixin (mx.conformsTo: [live-copy]) beside the page's own type, and it requires the
+        x-mx-liveCopy block naming the source. Inherited properties are written into the page by rollout; local ones
+        are never inherited.
+      header: |
+        ---
+        # Carrier: a site page that follows a blueprint page
+        # --- Zone 1a: Identity ---
+        title: "About us"
+        description: "Who we are."
+        author: Tom Cranstoun
+        created: 2026-11-27
+        modified: 2026-11-27
+        # --- Zone 1b: OKF reserved surface (optional) ---
+        type: page
+        tags: [example, profile]
+        resource: https://example.com/the-one-asset-this-document-describes
+        # --- Zone 2: MX operational ---
+        mx:
+          conformsTo: [live-copy]
+          x-mx-liveCopy:
+            source: datalake/sites/global/en/about.md
+            rolloutConfigs: [on-change]
+            cancelled: [title]
+        ---
+      required:
+        - x-mx-liveCopy
+      recommended:
+        - conformsTo
+      optional:
+        - tags
+        - type
+        - resource
+        - derivedFrom
+        - inLanguage

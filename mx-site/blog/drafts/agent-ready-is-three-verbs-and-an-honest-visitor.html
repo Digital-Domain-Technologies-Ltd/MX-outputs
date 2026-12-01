@@ -10,7 +10,7 @@ title: "Agent Ready Is Three Verbs, and an Honest Visitor"
 description: "eBay appears to be turning away shopping agents, and two of them have started signing their requests. A site owner needs to know which agents it lets read, query and act, and an audit needs to tell a refused impersonator from a refused honest agent. Here's how to check your own site."
 author: Tom Cranstoun
 created: 2026-11-01
-modified: 2026-11-11
+modified: 2026-11-23
 version: "1.1"
 category: mx-content
 type: blog-post
@@ -18,12 +18,13 @@ tags: [agents, agent-ready, ax-audit, web-bot-auth, machine-experience]
 mx:
   mxSpecVersion: "0.9"
   x-mx-contentState: draft
+  domainTerms: [journey]
   servedAt: https://mx.allabout.network/blog/drafts/agent-ready-is-three-verbs-and-an-honest-visitor.html
   stability: stable
   audience:
     - humans
     - machines
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/datalake/draft-site/blog/agent-ready-is-three-verbs-and-an-honest-visitor.md
+  canonicalUri: https://mx.allabout.network/blog/drafts/agent-ready-is-three-verbs-and-an-honest-visitor.html
   purpose: "Agree with Elementor's three-verb definition of agent ready and its point about honest bot identity, and state what an audit owes a site owner once both are accepted: a verdict per verb, a finding a machine can check, and a visitor that never impersonates a vendor bot."
   contextProvides:
     - "Agent ready as read, query, act, and why reading is mostly accessibility work"
@@ -32,7 +33,6 @@ mx:
     - "What an AX audit adds: evidence on every finding, declared preferences read not graded, never a certificate"
   runbook: "Markdown source for the mx-site blog post. Edit here; the static HTML under mx-site/blog is generated from this file by the Intent CMS generator."
   aiInvolvement: ai-assisted
-  aiDisclosure: ai-assisted
   refersToExternal:
     - "Schwab, M. (2026a, October 21). How the web is changing for agents, and what agent ready means. Elementor Blog. https://elementor.com/blog/what-agent-ready-means/"
     - "Schwab, M. (2026b, October 29). The agent-ready approaches that are catching on, and what AI agents actually use. Elementor Blog. https://elementor.com/blog/what-agents-actually-use/"
@@ -80,10 +80,12 @@ mx:
 <!-- MX-SOURCE-FRONTMATTER:END -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun">
   <meta name="description" content="eBay appears to be turning away shopping agents, and two of them have started signing their requests. A site owner needs to know which agents it lets read, query and act, and an audit needs to tell a refused impersonator from a refused honest agent. Here's how to check your own site.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://mx.allabout.network/blog/drafts/agent-ready-is-three-verbs-and-an-honest-visitor.html">
+  <link rel="alternate" type="text/markdown" href="agent-ready-is-three-verbs-and-an-honest-visitor.md">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
@@ -184,7 +186,19 @@ mx:
       "name": "CogNovaMX",
       "legalName": "Digital Domain Technologies Ltd",
       "url": "https://mx.allabout.network/",
-      "logo": "https://mx.allabout.network/images/logo.webp"
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
     },
     {
       "@type": "WebSite",
@@ -192,6 +206,11 @@ mx:
       "name": "CogNovaMX - Machine Experience",
       "url": "https://mx.allabout.network/",
       "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
       "publisher": {
         "@id": "https://mx.allabout.network/#organization"
       }
@@ -304,8 +323,8 @@ mx:
 <p>Acting is where the web is furthest behind. An agent that finds a form field by its position breaks when the design changes. A labelled field helps. A named action with a description and typed inputs keeps working however the page looks, and WebMCP exists to provide exactly that.</p>
 <p>An AX audit reviews the reading and querying side page by page: what an agent receives, how it's structured, and what context comes with it. Whether an agent can finish a task, such as getting through checkout, needs separate testing, which is a different Tityra service, the AX Journey Audit. What the three verbs give me is a cleaner way to report it: the first page should say which of the three an agent can do on this site, and which it can't, with the evidence behind each.</p>
 <h2 id="the-visitor-has-to-be-honest-too" tabindex="-1">The visitor has to be honest too</h2>
-<p>A bot introduces itself with a user-agent string, a line of text it writes about itself. Nothing stops a script calling itself GPTBot. So when a readiness scanner tested Schwab's site while pretending to be GPTBot, her bot defence noticed the request didn't come from OpenAI and refused it. The scanner then reported that her site blocks AI agents. The site did the right thing; the scanner published a false positive.</p>
-<p>I take that as a rule for anyone who audits sites, us included. An auditor that impersonates a vendor's crawler isn't measuring if a site is open to agents. It's testing the bot defence, and then mislabelling the answer. There's a fair question underneath, what a site's rules do with a given name, but the verdict has to say what a refusal means. A vendor-named request from the wrong address, refused, is &quot;blocks impersonators&quot;. It becomes &quot;blocks agents&quot; only when an honest request, one that names its operator and links to a page about itself, is refused as well. The next step, which Schwab also names, is Web Bot Auth: the agent signs each request and the site checks the signature against a published key. An auditor should sign its own requests as soon as it can, and say so.</p>
+<p>A bot introduces itself with a user-agent string, a line of text it writes about itself. Nothing stops a script calling itself GPTBot. So when a readiness scanner tested Schwab's site while pretending to be GPTBot, her bot protection noticed the request didn't come from OpenAI and refused it. The scanner then reported that her site blocks AI agents. The site did the right thing; the scanner published a false positive.</p>
+<p>I take that as a rule for anyone who audits sites, us included. An auditor that impersonates a vendor's crawler isn't measuring if a site is open to agents. It's testing the bot protection, and then mislabelling the answer. There's a fair question underneath, what a site's rules do with a given name, but the verdict has to say what a refusal means. A vendor-named request from the wrong address, refused, is &quot;blocks impersonators&quot;. It becomes &quot;blocks agents&quot; only when an honest request, one that names its operator and links to a page about itself, is refused as well. The next step, which Schwab also names, is Web Bot Auth: the agent signs each request and the site checks the signature against a published key. An auditor should sign its own requests as soon as it can, and say so.</p>
 <p>That step has stopped being theoretical. Once ChatGPT Agent and Muse sign their requests, a site can tell them apart from a script that just borrows their names. Defaults matter here too. Engadget <a href="https://www.engadget.com/2300357/websites-blocking-ai-agents-from-web/">reports</a> that since 15 September, new domains on Cloudflare allow search crawlers but block AI training bots and agents on pages that carry ads, unless the owner changes the rules. So a site can be turning away shoppers' agents without anyone there having decided to. Read your logs for the Signature-Agent header and check what your bot settings do with it, then decide on purpose.</p>
 <h2 id="no-cloaking" tabindex="-1">No cloaking</h2>
 <p>Schwab's second rule is the one SEO taught everyone the hard way: showing a bot a different page from the one people see got sites penalised. Her line is that &quot;agent files and markdown versions of pages need to match what people see.&quot;</p>
@@ -321,7 +340,7 @@ mx:
           <h2 id="reader-notice-heading">About this page</h2>
           <ul>
             <li>Written by Tom Cranstoun.</li>
-            <li>Last changed on 2026-11-11.</li>
+            <li>Last changed on 2026-11-23.</li>
             <li>Outside sources that make the same claims: <a href="https://elementor.com/blog/what-agent-ready-means/" rel="noopener">elementor.com/blog/what-agent-ready-means</a>, <a href="https://elementor.com/blog/what-agents-actually-use/" rel="noopener">elementor.com/blog/what-agents-actually-use</a>, <a href="https://www.theverge.com/tech/1030838/ebay-ai-agents-meta-muse-agentic-shopping" rel="noopener">www.theverge.com/tech/1030838/ebay-ai-agents-meta-muse-agentic-shopping</a>, <a href="https://product-updates.oncrawl.com/163184-ai-agents-now-visible" rel="noopener">product-updates.oncrawl.com/163184-ai-agents-now-visible</a> and <a href="https://www.engadget.com/2300357/websites-blocking-ai-agents-from-web/" rel="noopener">www.engadget.com/2300357/websites-blocking-ai-agents-from-web</a>.</li>
             <li>It cites Schwab, M. (2026a, October 21). How the web is changing for agents, and what agent ready means. Elementor Blog. https://elementor.com/blog/what-agent-ready-means/, Schwab, M. (2026b, October 29). The agent-ready approaches that are catching on, and what AI agents actually use. Elementor Blog. https://elementor.com/blog/what-agents-actually-use/, Sato, M. (2026, November 10). eBay appears to have shut the door on third-party AI agents. The Verge. https://www.theverge.com/tech/1030838/ebay-ai-agents-meta-muse-agentic-shopping, Oncrawl. (2026, November 10). AI agents, now visible. Oncrawl Product Updates. https://product-updates.oncrawl.com/163184-ai-agents-now-visible and Parvez, H. (2026, November 2). Why some websites are blocking AI agents from accessing the web. Engadget. https://www.engadget.com/2300357/websites-blocking-ai-agents-from-web/.</li>
           </ul>
@@ -342,7 +361,7 @@ mx:
         </div>
         <div class="post-conclusion-cta">
           <p class="post-conclusion-eyebrow">Continue the conversation</p>
-          <p class="post-conclusion-prompt">Want to talk through where your organisation sits on the agent-readiness curve?</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
           <ul class="post-conclusion-links">
             <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
             <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>

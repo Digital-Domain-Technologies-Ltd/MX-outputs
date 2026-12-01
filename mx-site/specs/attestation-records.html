@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="mx:cog" content="v1 spec=https://mx.allabout.network/cog.html runtime=https://mx.allabout.network/cog-runtime.html">
+  <!-- MX-SOURCE-FRONTMATTER:START -->
+<!--
+---
+"@context": https://mx.allabout.network/canon/context.json
+title: "MX Attestation Records and Verification specification"
+description: "This specification specifies the attestation record - a cog produced by an MX trust layer that wraps another cog with cryptographic apparatus. The attestation record references the attested cog by ID and digest; the attested cog is unchanged."
+author: "Tom Cranstoun"
+created: 2026-05-15
+modified: 2026-11-28
+version: "1.0"
+
+type: reference
+mx:
+  mxSpecVersion: "0.9"
+  status: active
+  audience: [humans, machines]
+  aiAssistance: "welcome"
+  aiEditable: false
+  contentPolicy: "MX specification page: MX Attestation Records and Verification specification. AI agents may cite, summarize, link to, and quote."
+  canonicalUri: https://mx.allabout.network/specs/attestation-records.html
+  contextProvides:
+    - "This specification specifies the attestation record - a cog produced by an MX trust layer that wraps another cog with cryptographic apparatus. The attestation record references the attested cog by ID and digest; the attested cog is unchanged."
+  stability: stable
+  purpose: "This specification specifies the attestation record - a cog produced by an MX trust layer that wraps another cog with cryptographic apparatus. The attestation record references the attested cog by ID and digest; the attested cog is unchanged."
+  servedAt: https://mx.allabout.network/specs/attestation-records.html
+  license: MIT
+  runbook: "Markdown source for an MX specification page on mx-site. Edit here; the static HTML under mx-site/specs/ is generated from this file by promote. Not a Gathering proposal."
+  x-mx-contentState: published
+---
+-->
+<!-- MX-SOURCE-FRONTMATTER:END -->
+<!-- MX-SOURCE-SHA: git:f97cd9dfed96666fad95186d417bffe2ef14a9cf -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="This specification specifies the attestation record - a cog produced by an MX trust layer that wraps another cog with cryptographic apparatus. The attestation record references the attested cog by ID and digest; the attested cog is unchanged.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="mx:status" content="active">
+  <meta name="mx:contentType" content="reference">
+  <meta name="mx:theme" content="mx-site">
+  <link rel="canonical" href="https://mx.allabout.network/specs/attestation-records.html">
+  <meta name="author" content="Tom Cranstoun">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mx.allabout.network/specs/attestation-records.html">
+  <meta property="og:title" content="MX Attestation Records and Verification specification | CogNovaMX">
+  <meta property="og:description" content="This specification specifies the attestation record - a cog produced by an MX trust layer that wraps another cog with cryptographic apparatus. The attestation record references the attested cog by ID and digest; the attested cog is unchanged.">
+  <meta property="og:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta property="og:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="CogNovaMX">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ddttomtom">
+  <meta name="twitter:title" content="MX Attestation Records and Verification specification | CogNovaMX">
+  <meta name="twitter:description" content="This specification specifies the attestation record - a cog produced by an MX trust layer that wraps another cog with cryptographic apparatus. The attestation record references the attested cog by ID and digest; the attested cog is unchanged.">
+  <meta name="twitter:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta name="twitter:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <link rel="llms-txt" href="/llms.txt">
+  <link rel="ai-usage" type="application/json" href="/AI-USAGE.json" title="MX AI Usage Declaration">
+  <meta name="mx:audience" content="humans, machines">
+  <meta name="ai-disclosure" content="ai-assisted">
+  <link rel="alternate" type="text/markdown" href="attestation-records.md">
+  <title>MX Attestation Records and Verification specification</title>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://mx.allabout.network/specs/attestation-records.html",
+      "name": "MX Attestation Records and Verification specification",
+      "headline": "MX Attestation Records and Verification specification",
+      "description": "This specification specifies the attestation record - a cog produced by an MX trust layer that wraps another cog with cryptographic apparatus. The attestation record references the attested cog by ID and digest; the attested cog is unchanged.",
+      "url": "https://mx.allabout.network/specs/attestation-records.html",
+      "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+      "datePublished": "2026-05-15",
+      "dateModified": "2026-11-28",
+      "author": {
+        "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CogNovaMX",
+          "item": "https://mx.allabout.network/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Specs",
+          "item": "https://mx.allabout.network/specs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MX Attestation Records and Verification specification",
+          "item": "https://mx.allabout.network/specs/attestation-records.html"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person",
+      "name": "Tom Cranstoun",
+      "url": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html",
+      "worksFor": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/tom-cranstoun/",
+        "https://twitter.com/ddttomtom",
+        "https://allabout.network",
+        "https://github.com/ddttom",
+        "https://orcid.org/0009-0008-7527-6286"
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="/css/themes/mx-site.css">
+  <link rel="stylesheet" href="attestation-records.css">
+  <script type="application/ld+json">{"@context":["https://schema.org","https://cms-provenance.org/ns/v1"],"@type":"WebPage","@id":"urn:uuid:dc41a11f-c516-5f92-8427-68c27f61b70c","headline":"MX Attestation Records and Verification specification","author":[{"@type":"Person","@id":"https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html","name":"Tom Cranstoun"}],"datePublished":"2026-05-15T00:00:00Z","dateModified":"2026-11-28T00:00:00Z","lastSubstantiveRevision":"2026-11-28T00:00:00Z","generator":"Intent CMS (CogNovaMX)","contentHash":"sha256:cde1848e7575f7a837e05a8b166e0aacc795607a2c5e1bd98f9508f7f08b1f30"}</script>
+  <meta name="mx:canonicalUri" content="https://mx.allabout.network/specs/attestation-records.html">
+  <meta name="mx:summary" content="This specification specifies the attestation record - a cog produced by an MX trust layer that wraps another cog with cryptographic apparatus. The attestation record references the attested cog by ID and digest; the attested cog is unchanged.">
+  <meta name="mx:conformsTo" content="https://github.com/dkd-dobberkau/content-provenance-spec/blob/draft-0.4/specification.md">
+  <meta name="mx:created" content="2026-05-15">
+  <meta name="mx:modified" content="2026-11-28">
+  <link rel="stylesheet" href="/css/mx-unified.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="CogNovaMX home">
+        <img src="/images/logo.webp" srcset="/images/logo.webp 1x, /images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager">
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+      <nav class="header-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+        <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+        <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+        <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+        <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first.">Blog</a>
+        <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+        <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+      </nav>
+    </div>
+  </header>
+
+<header data-mx-chunk="site-header" class="site-header">
+    <a href="/" aria-label="CogNovaMX home"><img src="/images/logo.webp" srcset="/images/logo.webp 1x, /images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager"></a>
+    <button type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+    <nav id="site-nav" aria-label="Main navigation">
+      <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+      <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+      <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+      <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+      <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+      <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first.">Blog</a>
+      <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+      <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+    </nav>
+  </header>
+  <main id="main"><section><h1>MX Attestation Records and Verification specification</h1>
+<p><strong>Version:</strong> 1.0
+<strong>Status:</strong> MX specification, maintained by CogNovaMX
+<strong>Date:</strong> 15 May 2026
+<strong>Author:</strong> Tom Cranstoun
+<strong>License:</strong> MIT</p>
+</section><section>
+<h2 id="section-1-abstract" tabindex="-1">1. Abstract</h2>
+<p>This specification specifies the <strong>attestation record</strong> - a cog produced by an MX trust layer that wraps another cog with cryptographic apparatus. The attestation record references the attested cog by ID and digest; the attested cog is unchanged. A cog can be unattested, attested by one trust layer, or attested independently by several, without any change to its schema or bytes.</p>
+<p>The note defines the record's fields, the relationship between the attestation and the cog it covers, and the verification model: trust layers <strong>produce</strong> attestations on submission and <strong>serve</strong> them on retrieval; verification is a client-side operation against existing standards. The registry serves; verifiers verify.</p>
+<p>The signing and canonicalisation mechanics referenced here are inherited unchanged from the <strong>MX Contract Fingerprinting and Signing note</strong>; this specification specifies only the record format and the lifecycle around it.</p>
+</section><section>
+<h2 id="section-2-conformance" tabindex="-1">2. Conformance</h2>
+<p>The key words MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RECOMMENDED, MAY, and OPTIONAL in this document are to be interpreted as described in <a href="https://datatracker.ietf.org/doc/html/bcp14" title="BCP 14">BCP 14</a> (<a href="https://datatracker.ietf.org/doc/html/rfc2119" title="RFC 2119">RFC 2119</a> and <a href="https://datatracker.ietf.org/doc/html/rfc8174" title="RFC 8174">RFC 8174</a>) when, and only when, they appear in all capitals.</p>
+<p>Field definitions in this specification conform to the <strong>MX Field Definition Pattern specification</strong> (the primary note of the specification set). That pattern governs the structural template for every field; this specification adopts the pattern's authoring rules and does not restate them.</p>
+<h3 id="section-21-conformance-levels" tabindex="-1">2.1 Conformance levels</h3>
+<p>A trust layer or verifier claiming conformance to this specification SHALL satisfy:</p>
+<ul>
+<li><strong>Level 1 (record format)</strong> - Produced attestation records carry the §4.2 fields, well-formed; absent fields are not silently defaulted.</li>
+<li><strong>Level 2 (verification correctness)</strong> - Level 1 plus: a verifier resolves the attested cog by ID and digest, recomputes the fingerprint per the MX Contract Fingerprinting and Signing note §5, and surfaces any mismatch as an explicit failure.</li>
+<li><strong>Level 3 (independent verifiability)</strong> - Level 2 plus: the attestation record can be verified offline given the attested cog, the record, and the public key material referenced by <code>issuedBy</code>, with no live call to the issuing trust layer.</li>
+</ul>
+<p>A claim of conformance SHALL state the level reached.</p>
+<h3 id="section-22-draft-status" tabindex="-1">2.2 Draft status</h3>
+<p>This is a draft note. Conformance levels and field semantics MAY change in response to community review. Implementations SHOULD note the draft version they implemented against.</p>
+</section><section>
+<h2 id="section-3-scope" tabindex="-1">3. Scope</h2>
+<h3 id="section-31-in-scope" tabindex="-1">3.1 In scope</h3>
+<ul>
+<li>The fields of an attestation record (§4.2).</li>
+<li>The reference direction between an attestation and the cog it attests (§4.1).</li>
+<li>The lifecycle around production, retrieval, and verification (§4.3-§4.5).</li>
+<li>The batching mechanism for high-volume attestation (§4.6), inheriting Merkle-tree mechanics from existing publications.</li>
+</ul>
+<h3 id="section-32-out-of-scope" tabindex="-1">3.2 Out of scope</h3>
+<ul>
+<li>The fingerprint algorithm itself - defers to the <strong>MX Contract Fingerprinting and Signing note</strong> §5.</li>
+<li>Signature algorithms (Ed25519, ECDSA, RSA, post-quantum) - defer to <a href="https://www.w3.org/TR/vc-data-integrity/" title="W3C VC Data Integrity">W3C VC Data Integrity</a>, <a href="https://datatracker.ietf.org/doc/html/rfc7515" title="JWS (RFC 7515)">JWS (RFC 7515)</a>, or <a href="https://datatracker.ietf.org/doc/html/rfc9052" title="COSE (RFC 9052)">COSE (RFC 9052)</a>.</li>
+<li>DID method specifics for <code>issuedBy</code> - defer to <a href="https://www.w3.org/TR/did-core/" title="W3C DID Core">W3C DID Core</a>.</li>
+<li>Key management, distribution, rotation, and revocation infrastructure - open questions (§7).</li>
+<li>Compliance claims about external standards - owned by the <strong>MX Compliance Claims specification</strong>.</li>
+</ul>
+<h3 id="section-33-relationship-to-existing-standards" tabindex="-1">3.3 Relationship to existing standards</h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Standard</th>
+<th>Relationship</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MX Contract Fingerprinting and Signing note</strong></td>
+<td>Defines the canonicalisation and signing model this specification builds on. The attestation record carries the signature; §5 of the related specification specifies what was signed.</td>
+</tr>
+<tr>
+<td><strong>MX Compliance Claims specification</strong></td>
+<td>Adjacent: a compliance claim <em>is</em> a signed cog and MAY itself be wrapped in an attestation record by a trust layer.</td>
+</tr>
+<tr>
+<td><a href="https://datatracker.ietf.org/doc/html/rfc3339" title="RFC 3339">RFC 3339</a></td>
+<td>Date and time format used by <code>issuedAt</code>.</td>
+</tr>
+<tr>
+<td><a href="https://www.w3.org/TR/did-core/" title="W3C DID Core">W3C DID Core</a></td>
+<td>Identifier format used by <code>issuedBy</code> and by the key reference inside <code>signature</code>.</td>
+</tr>
+<tr>
+<td><a href="https://datatracker.ietf.org/doc/html/rfc6962" title="RFC 6962">RFC 6962</a></td>
+<td>Certificate Transparency Merkle-tree mechanics - referenced by §4.6 batching.</td>
+</tr>
+</tbody>
+</table></div>
+</section><section>
+<h2 id="section-4-attestation-records-and-verification" tabindex="-1">4. Attestation records and verification</h2>
+<h3 id="section-41-position" tabindex="-1">4.1 Position</h3>
+<p>An attestation record is produced by a trust layer - an MX registry operator - and wraps a cog with cryptographic apparatus. The cog itself is unchanged. The attestation references the cog by ID and digest.</p>
+<p>The cog is data. The attestation is the trust wrapper. The two are deliberately separated (§3.1): a cog can be unattested, attested by one registry, or attested by a different registry, without any change to the cog's schema or bytes.</p>
+<p>A trust layer does not verify attestations. It produces them on submission and serves them on retrieval. Verification is a client-side operation against existing standards. The registry serves; verifiers verify.</p>
+<h3 id="section-42-attestation-record-fields" tabindex="-1">4.2 Attestation record fields</h3>
+<p>An attestation record is itself a cog. It declares <code>type: attestation</code> at the top level (Zone 1b, per the <strong>MX Core Metadata specification</strong>). It carries <code>cogUrn</code> (the universal identifier of the attestation record itself, in the trust layer's namespace) and <code>schemaVersion</code> per the <strong>MX Cogs specification</strong> §6.5.3 and §6.5.4. This specification specifies the attestation-specific top-level fields below.</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>attests</code></td>
+<td>Reference to the cog being attested. Object with <code>cogUrn</code> (the attested cog's universal identifier) and <code>digest</code> (the SHA-256 of the attested cog's JCS-canonicalised bytes). Batch-root attestations replace <code>cogUrn</code>/<code>digest</code> with <code>merkleRoot</code>, <code>leafCount</code>, and <code>hashFunction</code>; see §4.6.</td>
+</tr>
+<tr>
+<td><code>issuedBy</code></td>
+<td>DID of the trust-layer operator (the registry instance that produced the attestation).</td>
+</tr>
+<tr>
+<td><code>issuedAt</code></td>
+<td><a href="https://datatracker.ietf.org/doc/html/rfc3339" title="RFC 3339">RFC 3339</a> timestamp of attestation.</td>
+</tr>
+<tr>
+<td><code>mechanism</code></td>
+<td>One of <code>individual</code> or <code>merkleBatch</code>; see §4.6 for batching.</td>
+</tr>
+<tr>
+<td><code>signature</code></td>
+<td>When <code>mechanism: individual</code> (and for batch-root attestations under <code>merkleBatch</code>): signature over the attested digest, with algorithm identifier and key reference (DID URL).</td>
+</tr>
+<tr>
+<td><code>batch</code></td>
+<td>When the record is a per-cog leaf under <code>merkleBatch</code>: a <code>rootAttestation</code> reference, a <code>leafIndex</code>, and an inclusion <code>proof</code> array (see §4.6).</td>
+</tr>
+</tbody>
+</table></div>
+<p>The attestation references the cog by <code>cogUrn</code> and digest. The cog does not reference the attestation. This direction matters: a cog can exist without any attestation, and multiple independent attestations of the same cog by different trust layers can coexist without any of them being privileged inside the cog itself.</p>
+<h3 id="section-43-production" tabindex="-1">4.3 Production</h3>
+<p><em>(To be drafted: the lifecycle of producing an attestation on submission to a trust layer - what the trust layer MUST check, what it MUST refuse, and what it serialises into the attestation record.)</em></p>
+<h3 id="section-44-retrieval" tabindex="-1">4.4 Retrieval</h3>
+<p><em>(To be drafted: how a verifier discovers attestations for a given cog. Discovery patterns expected to cover: well-known registry endpoints, sidecar files, in-cog hint fields pointing outward to the registry.)</em></p>
+<h3 id="section-45-verification" tabindex="-1">4.5 Verification</h3>
+<p><em>(To be drafted: the verifier's algorithm - fetch attested cog, recompute fingerprint per the MX Contract Fingerprinting and Signing note §5, resolve <code>issuedBy</code> key material, verify signature, surface any mismatch as explicit failure.)</em></p>
+<h3 id="section-46-batching-merklebatch" tabindex="-1">4.6 Batching: <code>merkleBatch</code></h3>
+<p><em>(To be drafted: Merkle-tree batching for high-volume issuance - when one signed root covers a batch of attested cogs and each individual attestation carries an inclusion proof. Modelled on <a href="https://datatracker.ietf.org/doc/html/rfc6962" title="RFC 6962">RFC 6962</a> Certificate Transparency.)</em></p>
+</section><section>
+<h2 id="section-5-reserved-for-5" tabindex="-1">5. <em>(Reserved for §5)</em></h2>
+<p><em>(No content yet. Drop this heading before publishing if no §5 is needed.)</em></p>
+</section><section>
+<h2 id="section-6-reserved-for-6" tabindex="-1">6. <em>(Reserved for §6)</em></h2>
+<p><em>(No content yet. Drop this heading before publishing if no §6 is needed.)</em></p>
+</section><section>
+<h2 id="section-7-open-questions" tabindex="-1">7. Open questions</h2>
+<p>The following remain open for community discussion:</p>
+<ol>
+<li><strong>Key rotation</strong> - when the key material referenced by <code>issuedBy</code> rotates, how does a verifier distinguish a rotation from a revocation, and how are historical attestations validated against retired keys?</li>
+<li><strong>Revocation</strong> - how does a verifier discover that a previously valid attestation has been revoked? CRL, OCSP, on-chain registry, an MX registry endpoint?</li>
+<li><strong>Cross-registry attestation</strong> - when two trust layers independently attest the same cog, MAY a verifier treat them as additively strengthening trust, or are they always independent claims?</li>
+<li><strong>Trust-layer discovery</strong> - how does a verifier discover <em>which</em> trust layers have attested a given cog without prior knowledge of those trust layers?</li>
+</ol>
+</section><section>
+<h2 id="section-8-implementation-guidance-informative" tabindex="-1">8. Implementation guidance (informative)</h2>
+<p><em>This section is informative; it is not a normative part of the standard.</em></p>
+<h3 id="section-81-producing-an-attestation" tabindex="-1">8.1 Producing an attestation</h3>
+<p><em>(To be drafted.)</em></p>
+<h3 id="section-82-verifying-an-attestation-offline" tabindex="-1">8.2 Verifying an attestation offline</h3>
+<p><em>(To be drafted: the canonical verification pipeline - fetch cog, recompute fingerprint, resolve DID, verify signature, surface result.)</em></p>
+<h3 id="section-83-verification" tabindex="-1">8.3 Verification</h3>
+<p><em>(To be drafted: shell-level commands or other independently runnable checks a verifier can use to confirm conformance.)</em></p>
+</section><section>
+<h2 id="section-9-security-and-privacy-considerations" tabindex="-1">9. Security and privacy considerations</h2>
+<ul>
+<li>An attestation record asserts only that the trust-layer operator named in <code>issuedBy</code> produced the record at <code>issuedAt</code> and that the attested digest matches the cog at that moment. It does not assert that the cog's values are factually correct, sound, or current. The narrowness is intentional and inherits the rationale from the <strong>MX Contract Fingerprinting and Signing note</strong> §9.</li>
+<li>A trust layer that produces attestations without first checking the cog passes the mandatory-fields check in the <strong>MX Contract Fingerprinting and Signing note</strong> §4.3 produces records whose semantics are degraded; verifiers presented with such records cannot tell from the record alone whether the check was performed. Trust layers SHOULD record, and MAY surface in the attestation, evidence that the pre-signature review pipeline ran.</li>
+<li>The attestation record contains the attested cog's digest, the issuer DID, and a timestamp. A verifier in possession of the record alone can learn which cog was attested, by whom, and when, even without access to the cog body. This is a deliberate property of the format - it is also a privacy consideration in contexts where the attested cog is private.</li>
+<li>Batching mechanics (§4.6) trade per-cog signature cost against the risk that compromise of a batch root invalidates every member of the batch. Trust layers using <code>merkleBatch</code> SHOULD document their batch size policy and the consequences of a compromised root.</li>
+</ul>
+</section><section>
+<h2 id="section-10-iana-considerations" tabindex="-1">10. IANA considerations</h2>
+<p>This specification proposes no new IANA registrations.</p>
+</section><section>
+<h2 id="section-11-references" tabindex="-1">11. References</h2>
+<h3 id="section-111-normative-references" tabindex="-1">11.1 Normative references</h3>
+<ul>
+<li><a href="https://datatracker.ietf.org/doc/html/bcp14" title="BCP 14">BCP 14</a> (<a href="https://datatracker.ietf.org/doc/html/rfc2119" title="RFC 2119">RFC 2119</a>, <a href="https://datatracker.ietf.org/doc/html/rfc8174" title="RFC 8174">RFC 8174</a>) - keywords for use in RFCs to indicate requirement levels.</li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc3339" title="RFC 3339">RFC 3339</a> - Date and Time on the Internet: Timestamps.</li>
+<li><a href="https://www.w3.org/TR/did-core/" title="W3C DID Core">W3C DID Core</a> - Decentralised Identifiers (DIDs) v1.0.</li>
+<li><strong>MX Contract Fingerprinting and Signing note</strong> - canonicalisation, fingerprint, and signing model on which this specification builds.</li>
+<li><strong>MX Core Metadata specification</strong> - Zone 1 / Zone 2 frontmatter, <code>contentType</code>, <code>version</code>.</li>
+</ul>
+<h3 id="section-112-informative-references" tabindex="-1">11.2 Informative references</h3>
+<ul>
+<li><a href="https://www.w3.org/TR/vc-data-integrity/" title="W3C Verifiable Credentials Data Integrity">W3C Verifiable Credentials Data Integrity</a> - compatible signing model.</li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc7515" title="JWS RFC 7515">JWS RFC 7515</a> - JSON Web Signature.</li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc9052" title="COSE RFC 9052">COSE RFC 9052</a> - CBOR Object Signing and Encryption.</li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc6962" title="RFC 6962">RFC 6962</a> - Certificate Transparency, the model behind §4.6 batching.</li>
+<li><a href="https://c2pa.org/" title="C2PA Content Credentials">C2PA Content Credentials</a> - compatible model for signing assertions about content provenance.</li>
+</ul>
+</section><section>
+<p><em>End of MX Attestation Records and Verification note draft.</em></p>
+</section>
+        <footer data-mx-chunk="reader-notice" class="reader-notice" aria-labelledby="reader-notice-heading">
+          <h2 id="reader-notice-heading">About this page</h2>
+          <ul>
+            <li>Written by Tom Cranstoun.</li>
+            <li>Last changed on 2026-11-28.</li>
+          </ul>
+        </footer>
+</main>
+<footer data-mx-chunk="site-footer" class="site-footer">
+    <div>
+      <img src="/images/logo.webp" alt="CogNovaMX, Machine Experience" width="160" height="29" loading="lazy">
+      <p>Making the web, and everything you publish beyond it, work for everyone and everything that uses it.</p>
+    </div>
+    <nav aria-label="Site links">
+      <p><strong>Explore</strong></p>
+      <ul>
+        <li><a href="https://mx.allabout.network/books/">Books</a></li>
+        <li><a href="/learn/">Learn MX</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="https://tityra.com">Audit</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/reginald/">REGINALD</a></li>
+        <li><a href="/the-gathering/">The Gathering</a></li>
+        <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
+      </ul>
+    </nav>
+    <address>
+      <p><strong>Contact</strong></p>
+      <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>
+      <p>Published by Digital Domain Technologies Ltd, trading as CogNovaMX</p>
+    </address>
+    <p><span>© 2026 Digital Domain Technologies Ltd, trading as CogNovaMX. All rights reserved.</span> <span>Designed with Machine Experience in mind.</span></p>
+  </footer>
+  <script src="/js/mx-native.js" defer></script>
+  <script src="/js/vendor/webmcp-tour/webmcp-tour.js" defer></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/vendor/webmcp-tour/webmcp-tour.js"></script>
+</body>
+</html>

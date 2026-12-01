@@ -8,15 +8,14 @@ modified: "2026-11-23"
 type: "blog-post"
 mx:
   mxSpecVersion: "0.9"
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/mx-site/blog/drafts/foundations/benefits-of-mx.md
+  canonicalUri: https://mx.allabout.network/blog/drafts/foundations/benefits-of-mx.md
   servedAt: https://mx.allabout.network/blog/drafts/foundations/benefits-of-mx.md
-  derivedFrom: datalake/draft-site/blog/foundations/benefits-of-mx.md
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "draft"
   contextProvides:
     - "Blog post draft: Benefits of Machine Experience - Why MX Matters"
-  runbook: "Generated from datalake/draft-site/blog/foundations/benefits-of-mx.md; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."
+  runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."
   purpose: "The markdown version of https://mx.allabout.network/blog/drafts/foundations/benefits-of-mx.html, built from its source: the same text as the page, without its navigation or footer."
 ---
 

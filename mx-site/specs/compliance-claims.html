@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="mx:cog" content="v1 spec=https://mx.allabout.network/cog.html runtime=https://mx.allabout.network/cog-runtime.html">
+  <!-- MX-SOURCE-FRONTMATTER:START -->
+<!--
+---
+"@context": https://mx.allabout.network/canon/context.json
+title: "MX Compliance Claims specification"
+description: "This specification specifies how a digital artefact carries a verifiable claim of conformance to a named external standard. It defines the structure of a compliance claim, the authority model under which a claim is issued, the evidence it must reference, and the rules for expiry and revocation."
+author: "Tom Cranstoun"
+created: 2026-05-08
+modified: 2026-11-28
+version: "1.0"
+
+type: reference
+mx:
+  mxSpecVersion: "0.9"
+  status: active
+  audience: [humans, machines]
+  aiAssistance: "welcome"
+  aiEditable: false
+  contentPolicy: "MX specification page: MX Compliance Claims specification. AI agents may cite, summarize, link to, and quote."
+  canonicalUri: https://mx.allabout.network/specs/compliance-claims.html
+  contextProvides:
+    - "This specification specifies how a digital artefact carries a verifiable claim of conformance to a named external standard. It defines the structure of a compliance claim, the authority model under which a claim is issued, the evidence it must reference, and the rules for expiry and revocation."
+  stability: stable
+  purpose: "This specification specifies how a digital artefact carries a verifiable claim of conformance to a named external standard. It defines the structure of a compliance claim, the authority model under which a claim is issued, the evidence it must reference, and the rules for expiry and revocation."
+  servedAt: https://mx.allabout.network/specs/compliance-claims.html
+  license: MIT
+  runbook: "Markdown source for an MX specification page on mx-site. Edit here; the static HTML under mx-site/specs/ is generated from this file by promote. Not a Gathering proposal."
+  x-mx-contentState: published
+---
+-->
+<!-- MX-SOURCE-FRONTMATTER:END -->
+<!-- MX-SOURCE-SHA: git:bbafc5db8a062c26b823007f8e9411c13f50ba22 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="This specification specifies how a digital artefact carries a verifiable claim of conformance to a named external standard. It defines the structure of a compliance claim, the authority model under which a claim is issued, the evidence it must reference, and the rules for expiry and revocation.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="mx:status" content="active">
+  <meta name="mx:contentType" content="reference">
+  <meta name="mx:theme" content="mx-site">
+  <link rel="canonical" href="https://mx.allabout.network/specs/compliance-claims.html">
+  <meta name="author" content="Tom Cranstoun">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mx.allabout.network/specs/compliance-claims.html">
+  <meta property="og:title" content="MX Compliance Claims specification | CogNovaMX">
+  <meta property="og:description" content="This specification specifies how a digital artefact carries a verifiable claim of conformance to a named external standard. It defines the structure of a compliance claim, the authority model under which a claim is issued, the evidence it must reference, and the rules for expiry and revocation.">
+  <meta property="og:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta property="og:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="CogNovaMX">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ddttomtom">
+  <meta name="twitter:title" content="MX Compliance Claims specification | CogNovaMX">
+  <meta name="twitter:description" content="This specification specifies how a digital artefact carries a verifiable claim of conformance to a named external standard. It defines the structure of a compliance claim, the authority model under which a claim is issued, the evidence it must reference, and the rules for expiry and revocation.">
+  <meta name="twitter:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta name="twitter:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <link rel="llms-txt" href="/llms.txt">
+  <link rel="ai-usage" type="application/json" href="/AI-USAGE.json" title="MX AI Usage Declaration">
+  <meta name="mx:audience" content="humans, machines">
+  <meta name="ai-disclosure" content="ai-assisted">
+  <link rel="alternate" type="text/markdown" href="compliance-claims.md">
+  <title>MX Compliance Claims specification | CogNovaMX</title>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://mx.allabout.network/specs/compliance-claims.html",
+      "name": "MX Compliance Claims specification",
+      "headline": "MX Compliance Claims specification",
+      "description": "This specification specifies how a digital artefact carries a verifiable claim of conformance to a named external standard. It defines the structure of a compliance claim, the authority model under which a claim is issued, the evidence it must reference, and the rules for expiry and revocation.",
+      "url": "https://mx.allabout.network/specs/compliance-claims.html",
+      "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+      "datePublished": "2026-05-08",
+      "dateModified": "2026-11-28",
+      "author": {
+        "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CogNovaMX",
+          "item": "https://mx.allabout.network/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Specs",
+          "item": "https://mx.allabout.network/specs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MX Compliance Claims specification",
+          "item": "https://mx.allabout.network/specs/compliance-claims.html"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person",
+      "name": "Tom Cranstoun",
+      "url": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html",
+      "worksFor": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/tom-cranstoun/",
+        "https://twitter.com/ddttomtom",
+        "https://allabout.network",
+        "https://github.com/ddttom",
+        "https://orcid.org/0009-0008-7527-6286"
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="/css/themes/mx-site.css">
+  <link rel="stylesheet" href="compliance-claims.css">
+  <script type="application/ld+json">{"@context":["https://schema.org","https://cms-provenance.org/ns/v1"],"@type":"WebPage","@id":"urn:uuid:b9b8bd52-2479-519b-9801-888f40fd0dbd","headline":"MX Compliance Claims specification","author":[{"@type":"Person","@id":"https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html","name":"Tom Cranstoun"}],"datePublished":"2026-05-08T00:00:00Z","dateModified":"2026-11-28T00:00:00Z","lastSubstantiveRevision":"2026-11-28T00:00:00Z","generator":"Intent CMS (CogNovaMX)","contentHash":"sha256:1017700241785422cf5f90f5f7b595a8d1caaf4527b023f284cf509d055b6bc8"}</script>
+  <meta name="mx:canonicalUri" content="https://mx.allabout.network/specs/compliance-claims.html">
+  <meta name="mx:summary" content="This specification specifies how a digital artefact carries a verifiable claim of conformance to a named external standard. It defines the structure of a compliance claim, the authority model under which a claim is issued, the evidence it must reference, and the rules for expiry and revocation.">
+  <meta name="mx:conformsTo" content="https://github.com/dkd-dobberkau/content-provenance-spec/blob/draft-0.4/specification.md">
+  <meta name="mx:created" content="2026-05-08">
+  <meta name="mx:modified" content="2026-11-28">
+  <link rel="stylesheet" href="/css/mx-unified.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="CogNovaMX home">
+        <img src="/images/logo.webp" srcset="/images/logo.webp 1x, /images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager">
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+      <nav class="header-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+        <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+        <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+        <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+        <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first.">Blog</a>
+        <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+        <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+      </nav>
+    </div>
+  </header>
+
+<header data-mx-chunk="site-header" class="site-header">
+    <a href="/" aria-label="CogNovaMX home"><img src="/images/logo.webp" srcset="/images/logo.webp 1x, /images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager"></a>
+    <button type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+    <nav id="site-nav" aria-label="Main navigation">
+      <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+      <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+      <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+      <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+      <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+      <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first.">Blog</a>
+      <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+      <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+    </nav>
+  </header>
+  <main id="main"><section><h1>MX Compliance Claims specification</h1>
+<p><strong>Version:</strong> 1.0
+<strong>Status:</strong> MX specification, maintained by CogNovaMX
+<strong>Date:</strong> 8 May 2026
+<strong>Author:</strong> Tom Cranstoun
+<strong>License:</strong> MIT</p>
+</section><section>
+<h2 id="section-1-abstract" tabindex="-1">1. Abstract</h2>
+<p>This specification specifies how a digital artefact carries a verifiable claim of conformance to a named external standard. It defines the structure of a compliance claim, the authority model under which a claim is issued, the evidence it must reference, and the rules for expiry and revocation.</p>
+<p>A compliance claim is a signed, dated, revocable assertion that a predicate holds true about a subject. The subject is an addressable artefact (a web page, a PDF, a video, an MX cog). The predicate names a published external standard and the conformance level reached. The authority is the party issuing the claim. The evidence is the documented basis on which the claim was made.</p>
+<p>The note is deliberately framework-agnostic: it specifies the primitive - a signed, dated, revocable claim about a digital artefact - not any single regulator's rulebook. Mappings from this primitive to specific regimes (WCAG, EU AI Act, sector-specific compliance) are layered on top through predicate vocabularies that the claim references but does not embed.</p>
+<p>The note motivates two authority types from the outset: <strong>self-attestation</strong>, where the publisher of the artefact issues a claim about their own work, and <strong>third-party attestation</strong>, where an independent party issues a claim about an artefact they did not produce. Both types use the same claim structure and signature mechanism. The standard specifies what each authority type MUST declare; it does not specify the procedures by which any specific accreditation body admits, monitors, or revokes third-party authorities, leaving that to operators of accreditation programmes built on this standard.</p>
+</section><section>
+<h2 id="section-2-conformance" tabindex="-1">2. Conformance</h2>
+<p>The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in <a href="https://datatracker.ietf.org/doc/html/rfc2119" title="RFC 2119">RFC 2119</a> and <a href="https://datatracker.ietf.org/doc/html/rfc8174" title="RFC 8174">RFC 8174</a> when, and only when, they appear in all capitals, as shown here.</p>
+<p>Field definitions in this specification conform to the <strong>MX Field Definition Pattern specification</strong>. That pattern governs the structural template for every field and is binding on this specification. This specification adopts the pattern's authoring rules and does not restate them.</p>
+<h3 id="section-21-conformance-levels" tabindex="-1">2.1 Conformance levels</h3>
+<p>A compliance claim claiming conformance to this specification SHALL satisfy:</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Name</th>
+<th>Claim requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Level 1</td>
+<td><strong>Self-Attested</strong></td>
+<td>A signed claim with subject identity and hash, predicate identifier and version, authority of type <code>self</code> with verifiable signing identity, issuedAt timestamp</td>
+</tr>
+<tr>
+<td>Level 2</td>
+<td><strong>Verified</strong></td>
+<td>Level 1 plus documented evidence (method and report URI with report hash), expiresAt timestamp, and a revocation list URI</td>
+</tr>
+<tr>
+<td>Level 3</td>
+<td><strong>Independently Attested</strong></td>
+<td>Level 2 plus an authority of type <code>third-party</code> carrying a declared accreditation reference, where the third-party authority is distinct from the subject's publisher</td>
+</tr>
+</tbody>
+</table></div>
+<p>A claim of conformance SHALL state the level reached. A claim that does not reach Level 1 is not a claim under this standard.</p>
+<p>The three levels are strictly nested: a Level 3 claim satisfies all Level 2 and Level 1 requirements. A consumer of claims MAY reject lower-level claims for high-stakes evaluations, and MAY accept Level 1 claims for low-stakes evaluations such as user-facing badges.</p>
+<h3 id="section-22-draft-status" tabindex="-1">2.2 Draft status</h3>
+<p>This specification is maintained by CogNovaMX as part of MX. It is not a Gathering proposal. A change to its text is published as a new version, and implementations SHOULD note the version they implemented against.</p>
+</section><section>
+<h2 id="section-3-scope" tabindex="-1">3. Scope</h2>
+<h3 id="section-31-in-scope" tabindex="-1">3.1 In scope</h3>
+<ul>
+<li>The structure of a compliance claim: required and optional fields, types, and serialisation.</li>
+<li>The authority model: <code>self</code> and <code>third-party</code> authority types, what each MUST declare, and how a third-party authority's accreditation is referenced.</li>
+<li>The evidence model: how a claim points to a documented basis without embedding it.</li>
+<li>The expiry and revocation model: how a claim becomes inert.</li>
+<li>The signature contract: which fields are covered, in what canonical form.</li>
+<li>The relationship between a claim and the artefact it is about: subject identification and hash binding.</li>
+<li>Predicate vocabulary requirements: what a published predicate vocabulary MUST declare for a claim to reference it.</li>
+<li>A worked example mapping the claim structure to the <a href="https://www.w3.org/TR/WCAG22/" title="WCAG 2.2">WCAG 2.2</a> Level AA conformance claim.</li>
+</ul>
+<h3 id="section-32-out-of-scope" tabindex="-1">3.2 Out of scope</h3>
+<ul>
+<li><strong>Predicate vocabulary content.</strong> This specification does not enumerate the predicates of any specific regulatory regime. WCAG, EU AI Act, sector-specific frameworks, and similar regimes are referenced as predicate vocabularies but are not specified here.</li>
+<li><strong>Accreditation programmes for third-party authorities.</strong> Who admits a third-party authority, what bar they must meet, how their accreditation is monitored and revoked - these are operational concerns for accreditation programmes built on this standard, not for the standard itself.</li>
+<li><strong>Cryptographic mechanics of signing and verification.</strong> Canonicalisation, signature algorithms, and signature verification procedures defer to the <strong>MX Contract Fingerprinting and Signing note</strong>.</li>
+<li><strong>Provenance of the artefact.</strong> Who created the artefact, when, and on what basis is governed by the <strong>MX Provenance specification</strong>. A compliance claim assumes provenance metadata may be present but does not redefine it.</li>
+<li><strong>Registry mechanics.</strong> How claims are stored, indexed, and looked up by consumers is implementation-defined. This specification specifies what a claim contains and how it is verified, not where it lives.</li>
+<li><strong>Badge presentation.</strong> How a claim is rendered as a user-facing visual badge is implementation-defined.</li>
+</ul>
+<h3 id="section-33-relationship-to-existing-standards" tabindex="-1">3.3 Relationship to existing standards</h3>
+<p>This specification relies on:</p>
+<ul>
+<li><strong><a href="https://datatracker.ietf.org/doc/html/rfc2119" title="RFC 2119">RFC 2119</a></strong> and <strong><a href="https://datatracker.ietf.org/doc/html/rfc8174" title="RFC 8174">RFC 8174</a></strong> for normative key words.</li>
+<li><strong><a href="https://datatracker.ietf.org/doc/html/rfc7515" title="RFC 7515 JSON Web Signature">RFC 7515 JSON Web Signature</a></strong> for the baseline signature serialisation.</li>
+<li><strong><a href="https://datatracker.ietf.org/doc/html/rfc8032" title="RFC 8032 EdDSA">RFC 8032 EdDSA</a></strong> as the RECOMMENDED signature algorithm.</li>
+<li><strong><a href="https://datatracker.ietf.org/doc/html/rfc8615" title="RFC 8615 Well-Known URIs">RFC 8615 Well-Known URIs</a></strong> for revocation list discovery.</li>
+<li><strong><a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="ISO 8601">ISO 8601</a></strong> for date and time fields.</li>
+<li><strong><a href="https://www.w3.org/TR/did-core/" title="W3C Decentralized Identifiers (DID) v1.0">W3C Decentralized Identifiers (DID) v1.0</a></strong> for authority identifier syntax (informative; the field accepts URIs more broadly).</li>
+<li><strong><a href="https://c2pa.org/specifications/specifications/1.0/specs/C2PA_Specification.html" title="C2PA Content Credentials v1.x">C2PA Content Credentials v1.x</a></strong> as the recommended interoperability target for content provenance attestations specifically; a claim about content provenance MAY embed or reference a C2PA manifest.</li>
+</ul>
+<p>This specification relies on the <strong>MX Field Definition Pattern specification</strong> for field-definition discipline, the <strong>MX Contract Fingerprinting and Signing note</strong> for the cryptographic contract over the claim payload, and the <strong>MX Provenance specification</strong> for prior-art on the difference between a content origin record and a conformance assertion.</p>
+<p>This specification adds nothing to the standards above; it specifies how they combine for the verifiable-compliance-claim case.</p>
+</section><section>
+<h2 id="section-4-claim-structure" tabindex="-1">4. Claim structure</h2>
+<p>A compliance claim is a structured object carried alongside or within a digital artefact. Implementations MAY serialise the claim as JSON, YAML, or as a JWS payload over JSON; the field set and semantics in this section are normative across serialisations.</p>
+<h3 id="section-41-top-level-claim-object" tabindex="-1">4.1 Top-level claim object</h3>
+<p>A claim object MUST declare the following top-level fields:</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Cardinality</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>claimId</code></td>
+<td>required</td>
+<td>string</td>
+<td>Stable, globally unique identifier for the claim. RECOMMENDED form: a URI under the issuing authority's domain.</td>
+</tr>
+<tr>
+<td><code>subject</code></td>
+<td>required</td>
+<td>object</td>
+<td>Identification of the artefact the claim is about. See §4.2.</td>
+</tr>
+<tr>
+<td><code>predicate</code></td>
+<td>required</td>
+<td>object</td>
+<td>Identification of the conformance assertion. See §4.3.</td>
+</tr>
+<tr>
+<td><code>evidence</code></td>
+<td>required at Level 2+</td>
+<td>object</td>
+<td>Documented basis for the claim. See §4.4.</td>
+</tr>
+<tr>
+<td><code>authority</code></td>
+<td>required</td>
+<td>object</td>
+<td>Identification of the issuing party. See §5.</td>
+</tr>
+<tr>
+<td><code>issuedAt</code></td>
+<td>required</td>
+<td>string (ISO 8601)</td>
+<td>Date and time the claim was issued.</td>
+</tr>
+<tr>
+<td><code>expiresAt</code></td>
+<td>required at Level 2+</td>
+<td>string (ISO 8601)</td>
+<td>Date and time the claim ceases to be valid without further action.</td>
+</tr>
+<tr>
+<td><code>revocation</code></td>
+<td>required at Level 2+</td>
+<td>object</td>
+<td>Pointer to the revocation list under which this claim's current status can be checked. See §4.5.</td>
+</tr>
+<tr>
+<td><code>signature</code></td>
+<td>required</td>
+<td>object</td>
+<td>The signature over the canonical claim. See §4.6.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Implementations MAY define additional fields under an extension prefix per the <strong>MX Extensions specification</strong>. Implementations MUST NOT redefine or override the fields above.</p>
+<h3 id="section-42-subject" tabindex="-1">4.2 Subject</h3>
+<p>The <code>subject</code> object identifies the artefact the claim is about. It MUST declare:</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Cardinality</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uri</code></td>
+<td>required</td>
+<td>string (URI)</td>
+<td>Addressable identifier of the artefact. For web artefacts, the canonical URL. For non-web artefacts, a URI of any scheme that can be resolved by a consumer.</td>
+</tr>
+<tr>
+<td><code>hash</code></td>
+<td>required</td>
+<td>string</td>
+<td>Content hash of the artefact at the moment of claim issuance.</td>
+</tr>
+<tr>
+<td><code>hashAlgorithm</code></td>
+<td>required</td>
+<td>string</td>
+<td>The hashing algorithm used. RECOMMENDED: <code>sha-256</code>.</td>
+</tr>
+<tr>
+<td><code>mediaType</code></td>
+<td>RECOMMENDED</td>
+<td>string</td>
+<td>The artefact's media type at the moment of claim issuance.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Where the artefact is an MX cog with a <code>schema:</code> annotation, the <code>hash</code> field MAY be the contract fingerprint defined by the <strong>MX Contract Fingerprinting and Signing note</strong>. Where it is not, the <code>hash</code> field MUST be the hash of the artefact's full byte sequence.</p>
+<p>A claim is bound to a specific byte sequence. If the artefact is modified, the prior claim does not transfer; a new claim against the new hash is required. This is intentional and not an implementation defect.</p>
+<h3 id="section-43-predicate" tabindex="-1">4.3 Predicate</h3>
+<p>The <code>predicate</code> object identifies the conformance assertion: which standard, which level, which version. It MUST declare:</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Cardinality</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vocabulary</code></td>
+<td>required</td>
+<td>string (URI)</td>
+<td>URI of the published predicate vocabulary the claim references.</td>
+</tr>
+<tr>
+<td><code>vocabularyVersion</code></td>
+<td>required</td>
+<td>string</td>
+<td>The version of the predicate vocabulary the claim references.</td>
+</tr>
+<tr>
+<td><code>claim</code></td>
+<td>required</td>
+<td>string</td>
+<td>An identifier defined by the predicate vocabulary, naming the specific assertion being made.</td>
+</tr>
+<tr>
+<td><code>parameters</code></td>
+<td>OPTIONAL</td>
+<td>object</td>
+<td>Vocabulary-defined parameters that further qualify the claim (for example a conformance level).</td>
+</tr>
+</tbody>
+</table></div>
+<p>A predicate vocabulary is any document that declares one or more <code>claim</code> identifiers, each with a defined meaning. A predicate vocabulary published outside this standard MUST declare:</p>
+<ul>
+<li>A versioned URI under which it is reachable.</li>
+<li>For each <code>claim</code> identifier: its name, its meaning, the parameters it accepts, and the evidence requirements that an issuer of this <code>claim</code> SHOULD meet.</li>
+</ul>
+<p>The standard does not constrain who publishes a predicate vocabulary. A regulatory body, a standards organisation, or a sector consortium MAY publish a vocabulary. Consumers of claims judge a claim's weight partly by the vocabulary's source.</p>
+<h3 id="section-44-evidence" tabindex="-1">4.4 Evidence</h3>
+<p>The <code>evidence</code> object documents the basis for the claim. It is OPTIONAL at Level 1 and REQUIRED at Level 2 and above. Where present, it MUST declare:</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Cardinality</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>method</code></td>
+<td>required</td>
+<td>string (enum)</td>
+<td>One of: <code>selfTest</code>, <code>automatedScan</code>, <code>manualReview</code>, <code>independentAudit</code>. The method by which the claim's basis was established.</td>
+</tr>
+<tr>
+<td><code>report</code></td>
+<td>required</td>
+<td>string (URI)</td>
+<td>Pointer to the evidence report. The report MUST be retrievable by a consumer authorised to evaluate the claim.</td>
+</tr>
+<tr>
+<td><code>reportHash</code></td>
+<td>required</td>
+<td>string</td>
+<td>Content hash of the evidence report at issuance time.</td>
+</tr>
+<tr>
+<td><code>reportHashAlgorithm</code></td>
+<td>required</td>
+<td>string</td>
+<td>The hashing algorithm used for <code>reportHash</code>.</td>
+</tr>
+<tr>
+<td><code>tooling</code></td>
+<td>OPTIONAL</td>
+<td>array of strings</td>
+<td>Identifiers (name and version) of any tools used to produce the evidence.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <code>method</code> enum is not exhaustive; predicate vocabularies MAY define additional values. Vocabulary-defined values MUST be prefixed with the vocabulary's namespace per the <strong>MX Extensions specification</strong> to avoid collision.</p>
+<h3 id="section-45-revocation" tabindex="-1">4.5 Revocation</h3>
+<p>The <code>revocation</code> object provides a mechanism for invalidating a claim before its <code>expiresAt</code>. It is REQUIRED at Level 2 and above. Where present, it MUST declare:</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Cardinality</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>listUri</code></td>
+<td>required</td>
+<td>string (URI)</td>
+<td>URI of the revocation list under which this claim's current status is published.</td>
+</tr>
+<tr>
+<td><code>checkInterval</code></td>
+<td>RECOMMENDED</td>
+<td>string (ISO 8601 duration)</td>
+<td>Recommended polling interval for high-assurance consumers.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A revocation list is a signed document published by the issuing authority listing all revoked <code>claimId</code> values currently within their <code>expiresAt</code> window. The signature on the revocation list MUST be verifiable using the same authority identity declared in the claim's <code>authority.identity</code> field.</p>
+<p>A consumer treating the claim as authoritative SHOULD check the revocation list before relying on the claim. A consumer that does not check the revocation list accepts the risk that a revoked claim is still being treated as valid.</p>
+<h3 id="section-46-signature" tabindex="-1">4.6 Signature</h3>
+<p>The <code>signature</code> object carries the cryptographic signature over the canonical claim. It MUST declare:</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Cardinality</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>algorithm</code></td>
+<td>required</td>
+<td>string</td>
+<td>The signature algorithm. RECOMMENDED: <code>Ed25519</code>.</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td>required</td>
+<td>string</td>
+<td>The signature value, base64url-encoded.</td>
+</tr>
+<tr>
+<td><code>publicKey</code></td>
+<td>RECOMMENDED</td>
+<td>string</td>
+<td>The public key under which the signature can be verified, in PEM or JWK form. MAY be omitted where the public key is discoverable from <code>authority.identity</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The canonical form of the claim payload over which the signature is computed is defined by the <strong>MX Contract Fingerprinting and Signing note</strong>. The <code>signature</code> object itself is not part of the canonical payload.</p>
+</section><section>
+<h2 id="section-5-authority-model" tabindex="-1">5. Authority model</h2>
+<p>The <code>authority</code> object identifies the party issuing the claim. The standard defines two authority types: <code>self</code> and <code>third-party</code>. Both types use the same <code>authority</code> object structure. The semantics of each type, and what each MUST declare, are specified below.</p>
+<h3 id="section-51-authority-object" tabindex="-1">5.1 Authority object</h3>
+<p>The <code>authority</code> object MUST declare:</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Cardinality</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>required</td>
+<td>string (enum)</td>
+<td>Either <code>self</code> or <code>third-party</code>.</td>
+</tr>
+<tr>
+<td><code>identity</code></td>
+<td>required</td>
+<td>string (URI)</td>
+<td>Identifier of the issuing party. RECOMMENDED forms: a DID, a URI under the issuer's domain, or an https URL serving the issuer's verifiable identity document.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>RECOMMENDED</td>
+<td>string</td>
+<td>Human-readable name of the issuer.</td>
+</tr>
+<tr>
+<td><code>accreditation</code></td>
+<td>required when <code>type</code> is <code>third-party</code></td>
+<td>object</td>
+<td>See §5.3.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-52-self-attestation" tabindex="-1">5.2 Self-attestation</h3>
+<p>An authority of type <code>self</code> is the publisher of the subject artefact attesting to a property of their own work. Self-attestation is the simplest authority type and the only one available at Level 1 of conformance.</p>
+<p>A self-attesting authority MUST satisfy:</p>
+<ul>
+<li>The <code>authority.identity</code> field MUST resolve to an identity verifiably associated with the publisher of the subject artefact. A consumer MUST be able to confirm, by a means defined by the publisher's identity scheme, that the signing identity is the publisher's.</li>
+<li>The signature on the claim MUST be produced by a key controlled by the publisher.</li>
+</ul>
+<p>Self-attested claims carry the assurance level of the publisher's identity. They are appropriate for user-facing badges and low-stakes consumer signals. They are not appropriate for evidence-trail use cases where the consumer's interest is in independent confirmation of the publisher's claim.</p>
+<h3 id="section-53-third-party-attestation" tabindex="-1">5.3 Third-party attestation</h3>
+<p>An authority of type <code>third-party</code> is a party distinct from the subject artefact's publisher, attesting to a property they have evaluated. Third-party attestation is REQUIRED for Level 3 conformance.</p>
+<p>A third-party authority MUST satisfy:</p>
+<ul>
+<li>The <code>authority.identity</code> field MUST resolve to an identity verifiably distinct from the publisher of the subject artefact.</li>
+<li>The signature on the claim MUST be produced by a key controlled by the third-party authority and not by the subject's publisher.</li>
+<li>The <code>authority.accreditation</code> object MUST be present and MUST declare:</li>
+</ul>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Cardinality</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>body</code></td>
+<td>required</td>
+<td>string (URI)</td>
+<td>URI of the accrediting body that certifies the third-party authority for the predicate vocabulary in question.</td>
+</tr>
+<tr>
+<td><code>reference</code></td>
+<td>required</td>
+<td>string</td>
+<td>Identifier under which the third-party authority's accreditation is recorded by the accrediting body.</td>
+</tr>
+<tr>
+<td><code>validFrom</code></td>
+<td>required</td>
+<td>string (ISO 8601)</td>
+<td>Date the accreditation became effective.</td>
+</tr>
+<tr>
+<td><code>validUntil</code></td>
+<td>required</td>
+<td>string (ISO 8601)</td>
+<td>Date the accreditation expires.</td>
+</tr>
+<tr>
+<td><code>lookupUri</code></td>
+<td>RECOMMENDED</td>
+<td>string (URI)</td>
+<td>URI under which a consumer can verify the accreditation in real time.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The standard does not specify who runs an accrediting body, what bar a third-party authority MUST meet to be accredited, or how an accrediting body monitors and revokes accreditations. These are operational concerns for accreditation programmes built on this standard. The standard requires only that the claim declare the accreditation reference verifiably, so that a consumer can decide whether to trust the accrediting body.</p>
+<p>A consumer evaluating a Level 3 claim SHOULD:</p>
+<ol>
+<li>Verify the claim's signature against the third-party authority's identity.</li>
+<li>Resolve the accreditation reference and confirm the accreditation is current (within <code>validFrom</code> and <code>validUntil</code> and not revoked).</li>
+<li>Independently judge whether the accrediting body is one whose accreditations the consumer accepts.</li>
+</ol>
+<p>The third step is the consumer's own decision and is not constrained by the standard. A consumer MAY accept claims accredited by some bodies and not others.</p>
+<h3 id="section-54-authority-hash-separation" tabindex="-1">5.4 Authority hash separation</h3>
+<p>The standard intentionally separates authority verification (the claim is signed by the declared issuer) from accreditation verification (the issuer is accredited to make this kind of claim). Both verifications are independent. A claim MAY be signed by a verifiable identity that is not accredited, in which case it is a malformed Level 3 claim and consumers SHOULD treat it as Level 1 at most.</p>
+</section><section>
+<h2 id="section-6-predicate-vocabularies" tabindex="-1">6. Predicate vocabularies</h2>
+<p>A predicate vocabulary defines the meaning of <code>predicate.claim</code> identifiers. This specification does not constrain the content of any predicate vocabulary; it specifies the structural requirements a vocabulary MUST satisfy to be referenced by a compliant claim.</p>
+<h3 id="section-61-vocabulary-requirements" tabindex="-1">6.1 Vocabulary requirements</h3>
+<p>A predicate vocabulary that is referenced by a compliance claim MUST:</p>
+<ul>
+<li>Be reachable at a stable, versioned URI.</li>
+<li>Carry an explicit version identifier that distinguishes successive revisions.</li>
+<li>For each defined <code>claim</code> identifier, declare:
+<ul>
+<li>The identifier's exact spelling and case.</li>
+<li>The conformance condition the identifier asserts.</li>
+<li>The parameters the identifier accepts (with their types and meanings).</li>
+<li>The evidence method or methods that are appropriate for the identifier (one or more of the values in §4.4 or vocabulary-defined extensions).</li>
+</ul>
+</li>
+</ul>
+<p>Vocabularies SHOULD additionally declare:</p>
+<ul>
+<li>A normative reference to the external standard the vocabulary describes (the standard whose conformance the claims assert).</li>
+<li>An expiry policy stating the recommended <code>expiresAt</code> window for claims using the vocabulary.</li>
+</ul>
+<p>A claim MUST cite the vocabulary version it was issued against. Vocabularies SHOULD use semantic-style versioning so consumers can reason about compatibility across versions.</p>
+<h3 id="section-62-worked-example-wcag-22-level-aa" tabindex="-1">6.2 Worked example: WCAG 2.2 Level AA</h3>
+<p>The following illustrates a Level 2 self-attested claim asserting that a web page meets the <a href="https://www.w3.org/TR/WCAG22/" title="WCAG 2.2">WCAG 2.2</a> Level AA conformance requirements as evaluated by an automated scan.</p>
+<pre><code class="language-yaml">claimId: https://example.com/.well-known/mx/claims/2026-05-08-home-wcag22-aa
+subject:
+  uri: https://example.com/
+  hash: 4b5c0a8d3e7f1c9b6a2d4e8f0c1b3a5d7e9f1c3b5a7d9e1f3c5b7a9d1e3f5c7b
+  hashAlgorithm: sha-256
+  mediaType: text/html
+predicate:
+  vocabulary: https://example.org/vocabularies/wcag-2.2-mx.v0.1
+  vocabularyVersion: "0.1"
+  claim: wcagConformance
+  parameters:
+    level: AA
+    wcagVersion: "2.2"
+evidence:
+  method: automatedScan
+  report: https://example.com/.well-known/mx/evidence/2026-05-08-home-wcag22-aa.json
+  reportHash: 9a1c3e5b7d9f1a3c5e7b9d1f3a5c7e9b1d3f5a7c9e1b3d5f7a9c1e3b5d7f9a1c
+  reportHashAlgorithm: sha-256
+  tooling:
+    - "axe-core 4.9.1"
+authority:
+  type: self
+  identity: https://example.com/.well-known/mx/identity.json
+  name: "Example Publisher Ltd"
+issuedAt: 2026-05-08T10:30:00Z
+expiresAt: 2027-05-08T10:30:00Z
+revocation:
+  listUri: https://example.com/.well-known/mx/revocations.json
+  checkInterval: P1D
+signature:
+  algorithm: Ed25519
+  value: "qS9PvL7eZ0kTu4yX3fA1nM6dC8bV2lH5gW0rJ4iE7sQ_..."
+</code></pre>
+<p>The same claim, issued by an independent third-party authority accredited by an accreditation body, would carry an <code>authority</code> object of:</p>
+<pre><code class="language-yaml">authority:
+  type: third-party
+  identity: did:web:auditor.example.org
+  name: "Independent Audit Co"
+  accreditation:
+    body: https://accreditation-body.example.org/
+    reference: "ACR-2026-7842"
+    validFrom: 2026-01-01
+    validUntil: 2027-12-31
+    lookupUri: https://accreditation-body.example.org/registry/ACR-2026-7842
+</code></pre>
+<p>This second form satisfies Level 3 of conformance because the <code>authority.type</code> is <code>third-party</code>, the <code>authority.identity</code> is distinct from the subject's publisher, and a verifiable accreditation reference is declared. A consumer who accepts accreditations from <code>accreditation-body.example.org</code> would treat this as a stronger evidence trail than the self-attested form.</p>
+<p>The standard does not name the WCAG predicate vocabulary's publisher. A vocabulary mapping WCAG 2.2 conformance into the MX claims structure may be published by W3C, by an accessibility consortium, by an accreditation body, or by any party meeting §6.1's requirements. Consumers judge weight by the vocabulary's provenance.</p>
+<h3 id="section-63-vocabulary-discoverability" tabindex="-1">6.3 Vocabulary discoverability</h3>
+<p>A claim MAY include a copy of the predicate vocabulary's metadata (its title, version, and publisher) inline as informational fields under an extension prefix. Inline copies are not normative; the canonical reference is the <code>predicate.vocabulary</code> URI. A consumer MUST resolve the URI to determine the binding meaning of the claim.</p>
+</section><section>
+<h2 id="section-7-why-a-separate-compliance-claims-standard" tabindex="-1">7. Why a separate compliance-claims standard</h2>
+<p>A reader may reasonably ask whether existing standards already cover this ground. They cover adjacent ground; none cover this exactly.</p>
+<p><a href="https://c2pa.org/" title="C2PA Content Credentials">C2PA Content Credentials</a> specify how a content asset carries claims about its origin and modification history. They are tightly bound to media files (images, video, audio) and the C2PA manifest format. The MX Compliance Claims structure is broader: it covers any addressable artefact (a web page, an HTML document, an MX cog, a PDF, a dataset) and any predicate vocabulary (not only provenance assertions). A claim under this standard MAY embed a C2PA manifest as evidence, and a C2PA manifest MAY be the basis for a claim issued under this standard. The two are complementary.</p>
+<p><a href="https://www.w3.org/TR/vc-data-model-2.0/" title="Verifiable Credentials (W3C VC) v2.0">Verifiable Credentials (W3C VC) v2.0</a> specify a general model for credentials: an issuer asserts that a subject has properties, and the assertion is signed and verifiable. The VC model is more general than what a compliance claim needs and less specific about the dimensions the compliance use case requires (subject hashing, evidence URIs and report hashes, expiry-and-revocation defaults, predicate vocabularies as a first-class concept). A compliance claim under this specification MAY be expressed as a Verifiable Credential by mapping the fields above to the VC model; the standard does not require that mapping but does not prohibit it.</p>
+<p><a href="https://www.w3.org/TR/XAdES/" title="XAdES">XAdES</a> and <a href="https://www.etsi.org/deliver/etsi_en/319100_319199/31914201/" title="PAdES">PAdES</a> specify advanced electronic signature formats for XML and PDF respectively. They describe how a signature is formatted and bound to the carrier. They do not specify the claim being signed. A compliance claim under this specification MAY be signed using PAdES inside a PDF, but the claim's structure (subject, predicate, evidence, authority, expiry, revocation) is what this specification defines.</p>
+<p>Regulatory regimes (the EU AI Act's Article 13 transparency obligations, the European Accessibility Act's conformity assessments, sector-specific compliance) prescribe what evidence a regulated party MUST produce. They do not prescribe a portable, machine-readable, signed envelope for that evidence. The MX Compliance Claims structure is the envelope. A given regulatory regime is one possible predicate vocabulary; the standard supports any.</p>
+<p>The combination of these gaps is the reason for a separate note. A reader who needs only one of these capabilities should use the matching existing standard. A reader who needs the combination - a portable, signed, dated, revocable, predicate-flexible claim about an arbitrary digital artefact - has not, until this specification, had a single standard to point to.</p>
+</section><section>
+<h2 id="section-8-implementation-guidance-informative" tabindex="-1">8. Implementation guidance (informative)</h2>
+<p>This section is informative; it is not a normative part of the standard.</p>
+<h3 id="section-81-claim-discovery" tabindex="-1">8.1 Claim discovery</h3>
+<p>A consumer who has an artefact's URI but not yet a claim about it can discover claims through several patterns:</p>
+<ul>
+<li><strong>Well-known URI.</strong> The artefact's host serves a <code>claims.json</code> (or similar) under <code>/.well-known/mx/</code> listing claims about the host's content. RFC 8615 governs the well-known prefix.</li>
+<li><strong>In-band reference.</strong> The artefact carries a <code>link rel="mx-compliance-claim"</code> (HTML), an XMP property (PDF), or an analogous carrier-format mechanism per the <strong>MX Carrier Formats specification</strong> pointing at the claim.</li>
+<li><strong>Registry lookup.</strong> A claim registry indexes claims by subject URI; the consumer queries the registry. This pattern is not part of the standard but is a common implementation.</li>
+</ul>
+<p>The standard does not mandate a discovery mechanism; an artefact MAY be served with claims through any combination of the above.</p>
+<h3 id="section-82-issuance-pipeline" tabindex="-1">8.2 Issuance pipeline</h3>
+<p>A typical issuance pipeline:</p>
+<ol>
+<li>The publisher freezes the artefact (commits the bytes, generates the hash).</li>
+<li>The publisher (for self-attestation) or the third-party authority (for third-party attestation) runs the evidence method against the artefact and produces an evidence report.</li>
+<li>The issuer composes the claim object: subject, predicate, evidence, authority, issuedAt, expiresAt, revocation pointer.</li>
+<li>The issuer canonicalises the claim payload per the <strong>MX Contract Fingerprinting and Signing note</strong>, signs it with their key, and attaches the signature.</li>
+<li>The issuer publishes the claim alongside the artefact (or in a registry pointed at by the artefact).</li>
+<li>The issuer retains the signing material and is prepared to publish revocations on the declared revocation list.</li>
+</ol>
+<p>For high-volume publishers, steps 1 to 4 are commonly automated as part of a build pipeline. For audit-grade third-party claims, steps 2 and 3 are manual and reviewed.</p>
+<h3 id="section-83-verification-pipeline" tabindex="-1">8.3 Verification pipeline</h3>
+<p>A typical verification pipeline:</p>
+<ol>
+<li>Resolve the claim from the artefact (or from the claim's own URI).</li>
+<li>Recompute the subject hash from the artefact and confirm it matches <code>subject.hash</code>. If it does not, the claim does not apply to the bytes the consumer has.</li>
+<li>Resolve <code>authority.identity</code> and obtain the public key.</li>
+<li>Verify the signature on the canonical claim payload.</li>
+<li>For Level 2+: confirm <code>issuedAt &lt;= now &lt;= expiresAt</code>.</li>
+<li>For Level 2+: fetch the revocation list from <code>revocation.listUri</code>, verify its signature, and confirm the <code>claimId</code> is not present.</li>
+<li>For Level 3: fetch the accreditation reference from <code>authority.accreditation.lookupUri</code> (or <code>body</code>) and confirm the accreditation is current.</li>
+<li>Resolve <code>predicate.vocabulary</code> and <code>predicate.vocabularyVersion</code> to determine the binding meaning of <code>predicate.claim</code>.</li>
+<li>Decide, based on the consumer's policy, whether to accept the claim.</li>
+</ol>
+<p>The verification pipeline is implementation-defined in detail; the steps above are the typical shape.</p>
+<h3 id="section-84-revocation-policy" tabindex="-1">8.4 Revocation policy</h3>
+<p>A practical revocation policy:</p>
+<ul>
+<li>The revocation list is published at a stable URI and refreshed at a known cadence.</li>
+<li>Each revocation entry carries the <code>claimId</code>, the <code>revokedAt</code> timestamp, and a <code>reason</code> field with a vocabulary-defined value.</li>
+<li>The revocation list is signed by the same authority as the claims it revokes.</li>
+<li>When an artefact is updated, prior claims about the older bytes are not automatically revoked; they remain valid for the bytes they were issued against. New claims are issued against the new bytes. Consumers verifying step 2 of §8.3 will detect that an old claim does not apply to new bytes without needing the revocation list.</li>
+</ul>
+</section><section>
+<h2 id="section-9-security-and-privacy-considerations" tabindex="-1">9. Security and privacy considerations</h2>
+<p>This section is normative.</p>
+<h3 id="section-91-signature-compromise" tabindex="-1">9.1 Signature compromise</h3>
+<p>If an authority's signing key is compromised, all claims signed by that key are suspect. The authority MUST revoke all outstanding claims and MUST publish a key compromise notice at the same URI as the revocation list. Consumers who have cached claims from the compromised authority SHOULD re-evaluate them on next use.</p>
+<p>The standard does not require key rotation on a fixed schedule; it requires that the authority be operationally able to revoke the entire claim set on key compromise.</p>
+<h3 id="section-92-subject-substitution" tabindex="-1">9.2 Subject substitution</h3>
+<p>A consumer who fails to recompute and compare the subject hash (step 2 of §8.3) accepts the risk that the bytes it has are not the bytes the claim was issued against. This failure mode is the most likely source of false-positive verifications and SHOULD be hard-coded into any compliant verification implementation.</p>
+<h3 id="section-93-evidence-retrieval" tabindex="-1">9.3 Evidence retrieval</h3>
+<p>The <code>evidence.report</code> URI may be private (auditor-held, regulator-held) or public. A consumer who lacks authorisation to retrieve the evidence MAY still verify the claim's signature and binding to the subject; it cannot independently inspect the basis. This is an intentional two-tier model: signature verification is universal, evidence inspection is conditional.</p>
+<p>A consumer that requires evidence inspection (a regulator, an internal compliance team) MUST establish access to the evidence URI through a means out of scope here.</p>
+<h3 id="section-94-privacy" tabindex="-1">9.4 Privacy</h3>
+<p>A claim necessarily exposes:</p>
+<ul>
+<li>The fact that the subject artefact was claimed against a specific predicate.</li>
+<li>The identity of the authority.</li>
+<li>The hash of the subject at issuance time.</li>
+</ul>
+<p>A claim does not necessarily expose:</p>
+<ul>
+<li>The content of the evidence report (governed by <code>evidence.report</code> access control).</li>
+<li>The identity of human reviewers within the authority (governed by what the authority chooses to publish).</li>
+</ul>
+<p>Where claim publication itself raises privacy concerns (a claim about a private dataset's GDPR conformance, for example), the issuer MAY publish the claim only to authorised consumers via access-controlled distribution, accepting that the claim is then not a public attestation. The standard accommodates both modes.</p>
+<h3 id="section-95-replay-and-reuse" tabindex="-1">9.5 Replay and reuse</h3>
+<p>A claim is bound to a specific subject hash and has a specific <code>claimId</code> and <code>issuedAt</code>. It cannot be replayed against a different subject without breaking the signature. It can, however, be presented to multiple consumers; this is intentional. Consumers MUST NOT treat a claim as freshly issued to them; they MUST evaluate <code>issuedAt</code>, <code>expiresAt</code>, and revocation against current time.</p>
+<h3 id="section-96-vocabulary-substitution" tabindex="-1">9.6 Vocabulary substitution</h3>
+<p>A predicate vocabulary's URI is referenced but not embedded. A vocabulary publisher who modifies the meaning of an existing <code>claim</code> identifier without bumping <code>vocabularyVersion</code> undermines all outstanding claims against that identifier. Vocabulary publishers MUST treat existing identifiers as immutable within a version and MUST bump <code>vocabularyVersion</code> on any change to identifier meaning.</p>
+<p>Consumers SHOULD pin to specific <code>vocabularyVersion</code> values for high-stakes evaluations and re-evaluate on vocabulary upgrade.</p>
+</section><section>
+<h2 id="section-10-iana-considerations" tabindex="-1">10. IANA considerations</h2>
+<p>This specification proposes no new IANA registrations.</p>
+<p>A future revision MAY propose:</p>
+<ul>
+<li>A <code>mx-compliance-claim</code> link relation type for in-band claim references.</li>
+<li>A <code>application/mx-compliance-claim+json</code> media type for serialised claims.</li>
+<li>A <code>/.well-known/mx/claims/</code> URI suffix.</li>
+</ul>
+<p>These are deferred to a later revision once implementation experience justifies the registration.</p>
+</section><section>
+<h2 id="section-11-references" tabindex="-1">11. References</h2>
+<h3 id="section-111-normative" tabindex="-1">11.1 Normative</h3>
+<ul>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc2119" title="RFC 2119">RFC 2119</a> - Key words for use in RFCs.</li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc8174" title="RFC 8174">RFC 8174</a> - Ambiguity of uppercase vs lowercase in RFC 2119 key words.</li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc7515" title="RFC 7515">RFC 7515</a> - JSON Web Signature (JWS).</li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc8032" title="RFC 8032">RFC 8032</a> - Edwards-Curve Digital Signature Algorithm (EdDSA).</li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc8615" title="RFC 8615">RFC 8615</a> - Well-Known Uniform Resource Identifiers.</li>
+<li><a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="ISO 8601">ISO 8601</a> - Date and time format.</li>
+</ul>
+<h3 id="section-112-informative" tabindex="-1">11.2 Informative</h3>
+<ul>
+<li><a href="https://www.w3.org/TR/did-core/" title="W3C Decentralized Identifiers (DID) v1.0">W3C Decentralized Identifiers (DID) v1.0</a> - Identifier syntax for decentralised authorities.</li>
+<li><a href="https://www.w3.org/TR/vc-data-model-2.0/" title="W3C Verifiable Credentials Data Model v2.0">W3C Verifiable Credentials Data Model v2.0</a> - General-purpose credential model that compliance claims MAY be expressed under.</li>
+<li><a href="https://c2pa.org/" title="C2PA Content Credentials">C2PA Content Credentials</a> - Content provenance manifests; relevant for claims whose predicate concerns content origin.</li>
+<li><a href="https://www.w3.org/TR/WCAG22/" title="W3C WCAG 2.2">W3C WCAG 2.2</a> - Web Content Accessibility Guidelines, used as the worked predicate vocabulary in §6.2.</li>
+<li>MX Field Definition Pattern specification - Field-definition discipline this specification adopts.</li>
+<li>MX Contract Fingerprinting and Signing note - Canonicalisation and signature mechanics this specification defers to.</li>
+<li>MX Provenance specification - Content origin and stewardship vocabulary.</li>
+<li>MX Carrier Formats specification - Carrier-format mappings for claim references in HTML, PDF, and other formats.</li>
+</ul>
+</section><section>
+<h2 id="section-12-acknowledgements" tabindex="-1">12. Acknowledgements</h2>
+<p>This specification builds on prior work in C2PA Content Credentials, W3C Verifiable Credentials, and the broader content-attestation community. It is informed by the practical experience of issuing and verifying conformance claims in regulated content programmes over many years, and by the gap-analysis exercise that motivated its drafting in early 2026.</p>
+<blockquote>
+<p><strong>Note:</strong> This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, organisation type, and use case. Consult qualified legal specialists for guidance specific to a given situation.</p>
+</blockquote>
+</section>
+        <footer data-mx-chunk="reader-notice" class="reader-notice" aria-labelledby="reader-notice-heading">
+          <h2 id="reader-notice-heading">About this page</h2>
+          <ul>
+            <li>Written by Tom Cranstoun.</li>
+            <li>Last changed on 2026-11-28.</li>
+          </ul>
+        </footer>
+</main>
+<footer data-mx-chunk="site-footer" class="site-footer">
+    <div>
+      <img src="/images/logo.webp" alt="CogNovaMX, Machine Experience" width="160" height="29" loading="lazy">
+      <p>Making the web, and everything you publish beyond it, work for everyone and everything that uses it.</p>
+    </div>
+    <nav aria-label="Site links">
+      <p><strong>Explore</strong></p>
+      <ul>
+        <li><a href="https://mx.allabout.network/books/">Books</a></li>
+        <li><a href="/learn/">Learn MX</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="https://tityra.com">Audit</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/reginald/">REGINALD</a></li>
+        <li><a href="/the-gathering/">The Gathering</a></li>
+        <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
+      </ul>
+    </nav>
+    <address>
+      <p><strong>Contact</strong></p>
+      <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>
+      <p>Published by Digital Domain Technologies Ltd, trading as CogNovaMX</p>
+    </address>
+    <p><span>© 2026 Digital Domain Technologies Ltd, trading as CogNovaMX. All rights reserved.</span> <span>Designed with Machine Experience in mind.</span></p>
+  </footer>
+  <script src="/js/mx-native.js" defer></script>
+  <script src="/js/vendor/webmcp-tour/webmcp-tour.js" defer></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/vendor/webmcp-tour/webmcp-tour.js"></script>
+</body>
+</html>

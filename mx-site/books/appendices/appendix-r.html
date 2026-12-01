@@ -6,19 +6,19 @@
 ---
 "@context": https://mx.allabout.network/canon/context.json
 title: "Appendix R: Testing Agent Comprehension"
-description: "Methodology for testing how AI agents read web content - the relevance layer, the unreliable narrator problem, the Hawthorne effect on agents, the canary-token method for measuring agent comprehension, and HEAD-based publisher self-testing for sitemap and link health"
+description: "Methodology for testing how AI agents read web content - the relevance layer, the unreliable narrator problem, the Hawthorne effect on agents, the canary-token method for measuring agent comprehension, HEAD-based publisher self-testing for sitemap and link health, pre-registered measurement of metadata effect and decider calibration, method records on published findings, checking a machine's answer against the record, and conformance harnesses for MX tooling"
 author: "Tom Cranstoun"
 created: 2026-04-07
-modified: 2026-10-10
+modified: 2026-11-10
 version: "1.1"
 
 type: reference
-tags: [appendix, agent-testing, canary-tokens, relevance-layer, hawthorne-effect, comprehension, head-self-test, sitemap-health, mx]
+tags: [appendix, agent-testing, canary-tokens, relevance-layer, hawthorne-effect, comprehension, head-self-test, sitemap-health, pre-registration, calibration, conformance-harness, mx]
 mx:
   mxSpecVersion: "0.9"
   status: active
   audience: [humans, machines]
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/datalake/manuscripts/mx-books/mx-appendices/appendix-r-testing-agent-comprehension.md
+  canonicalUri: https://mx.allabout.network/books/appendices/appendix-r.html
 
 ---
 -->
@@ -26,6 +26,7 @@ mx:
 <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.12" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun" />
   <meta name="description" content="Practical guidance from MX-Protocols book on designing AI agent-friendly websites" />
   <title>Appendix R: Testing Agent Comprehension</title>
@@ -94,7 +95,7 @@ mx:
   <link rel="stylesheet" href="appendix.css">
 </head>
 <body>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
 <nav class="appendix-navigation" role="navigation" aria-label="Appendix Navigation">
     <p><a href="https://mx.allabout.network/books/appendices/index.html">← Back to Appendices Index</a></p>
     <p>Quick navigation:
@@ -152,6 +153,13 @@ id="toc-the-canary-token-method">The canary-token method</a></li>
 example</a></li>
 <li><a href="#scoring-and-interpretation"
 id="toc-scoring-and-interpretation">Scoring and interpretation</a></li>
+<li><a href="#recording-a-run" id="toc-recording-a-run">Recording a
+run</a></li>
+<li><a href="#registering-the-bar-before-the-run"
+id="toc-registering-the-bar-before-the-run">Registering the bar before
+the run</a></li>
+<li><a href="#checking-a-machines-answer"
+id="toc-checking-a-machines-answer">Checking a machine's answer</a></li>
 <li><a href="#publisher-self-testing-with-head-requests"
 id="toc-publisher-self-testing-with-head-requests">Publisher
 self-testing with HEAD requests</a></li>
@@ -161,6 +169,9 @@ browser</a></li>
 <li><a href="#reading-your-own-accessibility-tree"
 id="toc-reading-your-own-accessibility-tree">Reading your own
 accessibility tree</a></li>
+<li><a href="#conformance-harnesses-for-the-tools-themselves"
+id="toc-conformance-harnesses-for-the-tools-themselves">Conformance
+harnesses for the tools themselves</a></li>
 <li><a href="#cross-references"
 id="toc-cross-references">Cross-references</a></li>
 <li><a href="#acknowledgements"
@@ -472,6 +483,205 @@ signals publishers have about how their content is actually consumed by
 AI agents. It is not a benchmark of which agent is best. It is a
 feedback loop telling publishers which of their pages can be read at
 all.</p>
+<h2 id="recording-a-run">Recording a run</h2>
+<p>A score with no method attached cannot be compared with the next one.
+Record each run of the test as an eval record in the MX
+<code>eval</code> profile (Appendix M, 22.AP): <code>evalTask</code>
+names the reading task, <code>evalSubjects</code> gives the version and
+settings of what was tested, <code>evalGrading: script</code> says the
+reporting form did the marking, <code>evalRuns</code> says how many
+times the agent met the site, and <code>evalKey.fixedAt</code> dates the
+canary reference table. In <code>evalResults</code>, <code>score</code>
+counts the canaries found and <code>wrong</code> counts any the agent
+reported that were never planted, because an invented canary is a
+separate failure from a missed one. Consistency across re-runs, the
+second caveat above, can then be read from the records rather than
+remembered.</p>
+<p>The same discipline applies to the findings a publisher reads as well
+as the runs it makes. A vendor study that sent identical prompts to
+ChatGPT, Claude and Gemini and counted the search queries each issued
+before answering found three different retrieval strategies. The finding
+is useful; the counts are fragile. Retrieval behaviour is set by system
+prompts, routers and separate query-decomposition models, all of which
+change between releases without notice, so the table describes three
+configurations on the days they were tested rather than three models.
+None of the three engines publishes its sub-queries either, so a
+reported count is either a scrape of whatever an interface happens to
+show or a synthetic estimate of what the engine probably asked
+(Cranstoun, 2026, <a
+href="https://mx.allabout.network/blog/you-are-measuring-configurations-not-models.html"
+class="uri">https://mx.allabout.network/blog/you-are-measuring-configurations-not-models.html</a>).
+Both are legitimate methods, and they support different claims. A
+finding about agent behaviour is usable only when it carries its method
+record: which surface was tested, on what date, against which build,
+captured how (observed or synthesised), and with which gaps known. A
+number without that record cannot be audited, and no tactic should
+depend on it.</p>
+<h2 id="registering-the-bar-before-the-run">Registering the bar before
+the run</h2>
+<p>A publisher who designs a test can shape it, without intending to,
+towards the answer they hope to see. The defence is the one clinical
+research uses: write the pass marks down before the first call, run the
+cases, and report every mark that was missed. A registration names the
+question, the case set, the answer key, the confidence bar a decision
+must clear before it may act unattended, and the accuracy or gain each
+lane must reach. Once the run starts, none of them moves.</p>
+<p>A registered test run in October 2026 shows how this works. Synthetic
+pages for a fictional company on the <code>.example</code> domain were
+shown to agents twice: once as plain prose, and once carrying MX
+metadata in frontmatter or the HTML head. The questions were ones an
+agent would act on (what does this cost, who wrote it, is this page
+still in force, may I reuse it), with a declared "cannot be determined"
+option. Some pages held the fact only in the metadata, some stated a
+price or policy in prose that the metadata marked as superseded or
+expired, and some held the fact nowhere, to test whether metadata tempts
+a model to invent. The score counted the answer that was right in the
+world the page describes, not agreement with the visible text, because
+an agent acts on the world (Cranstoun, 2026, <a
+href="https://mx.allabout.network/blog/i-tested-whether-metadata-changes-what-an-agent-does.html"
+class="uri">https://mx.allabout.network/blog/i-tested-whether-metadata-changes-what-an-agent-does.html</a>).</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Model</th>
+<th>Bare page</th>
+<th>With MX metadata</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local decider, 3B</td>
+<td>20.8%</td>
+<td>54.2%</td>
+</tr>
+<tr>
+<td>Local decider, 8B</td>
+<td>37.5%</td>
+<td>83.3%</td>
+</tr>
+<tr>
+<td>Local model writing its answer, 3B</td>
+<td>33.3%</td>
+<td>62.5%</td>
+</tr>
+<tr>
+<td>Claude Haiku</td>
+<td>25%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>TypeSafe's hosted Jev (separate registered run, same pass
+marks)</td>
+<td>25%</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<p>The largest change was on the out-of-date pages, where nothing in the
+wording says the page is stale. Claude Haiku went from none right to all
+right, and the 8B decider from 12.5% to 87.5%. Claude's low bare score
+is the honest kind: where nothing was declared, it answered "cannot be
+determined". The metadata did not raise invention where the fact was
+absent, and a correct answer cost fewer input tokens with it on every
+model, even though the declared page is longer (for Claude Haiku,
+1,946.7 tokens per correct answer fell to 551.7). The run also missed
+two of its own registered marks, and the report says so. On the
+out-of-date pages the 3B decider gained 50 points but reached only 50%,
+against a 60% mark. On facts held only in the metadata, the 3B
+generating model gained 20 points against a required 40. A follow-up on
+82 pairs of real served pages, metadata stripped and then as served,
+with the same registered marks, took Claude Haiku from 20% to 100% and
+hosted Jev from 28.3% to 100%. The 3B decider reached 95% but still
+missed its gain mark, because its bare score was inflated by guesses
+that happened to land. Those facts were housekeeping (last-changed
+dates, versions) rather than prices, and the pages were the publisher's
+own; read the figures with both limits in mind.</p>
+<p>Registration matters most for calibration. A decision model returns a
+label and a confidence, and the confidence decides whether the answer
+acts without a person. The measure is how often the model is wrong when
+it says it is sure. TypeSafe's hosted Jev (<a
+href="https://typesafe.ai/blog/introducing-system-one-models-and-jev"
+class="uri">https://typesafe.ai/blog/introducing-system-one-models-and-jev</a>)
+was run on 354 hand-labelled cases across 17 decision evals. It scored
+95.8% and gave 267 answers at a confidence of 0.9 or above, 2 of them
+wrong. A local rebuild of the same interface on an 8B open model scored
+74.6% and gave 248 answers at 0.9 or above, 42 of them wrong. A later
+run under a registration written before the first call found a
+calibration error of 0.027 against a registered ceiling of 0.10. A bar
+fitted at 0.9 on thirty refund messages then held on a fresh set of
+thirty that no run had seen: 21 answered at the bar, none wrong. Apple's
+on-device Foundation Model exposes no token probabilities, so its
+confidence had to be approximated by asking ten times and counting
+votes. When nine or ten of ten votes agreed, the answer was still wrong
+57 times in 270. A made-up answer is a wrong answer that asserts an
+owner, status or verdict rather than "cannot be determined". Paired
+evals showed 64 items bare and then with MX metadata. Made-up answers
+fell from 44 to 20 on a 3B rebuild, 26 to 9 on the 8B, 8 to 2 on a 70B,
+and 19 to 11 on Apple's model. Hosted Jev made none either way
+(Cranstoun, 2026, <a
+href="https://mx.allabout.network/blog/agent-web/i-built-a-decider-and-measured-it.html"
+class="uri">https://mx.allabout.network/blog/agent-web/i-built-a-decider-and-measured-it.html</a>).
+The case sets are small and hand-written, so every figure is indicative
+rather than a benchmark.</p>
+<p>The same runs give method rules that carry beyond any one model:</p>
+<ol type="1">
+<li><strong>Declare the escape label, then measure whether it is
+used.</strong> A restricted choice always sums to one, so a decider can
+say "none of these" only when "none" is a label. The small deciders
+routed a leaked customer list, a legal request for personal data and a
+user receiving threats to "account access" at confidences between 0.82
+and 0.97. Declaring the escape is necessary but not sufficient.</li>
+<li><strong>Measure determinism rather than assume it.</strong> Across
+three passes every local decider made the same decision 100 times out of
+100, while its probabilities drifted by up to 0.008493 with prompt-cache
+state. That is reproducible given the cache state, not bit-identical
+across it.</li>
+<li><strong>Pick the decider from the calibration, not the
+accuracy.</strong> A bar of 0.9 held for the hosted model and for none
+of the local rebuilds, so a local decider's confident answer is a
+suggestion for a person or a larger model to check (Cranstoun, 2026, <a
+href="https://mx.allabout.network/blog/write-the-decision-into-the-prompt.html"
+class="uri">https://mx.allabout.network/blog/write-the-decision-into-the-prompt.html</a>).</li>
+<li><strong>When two unrelated models fail the same cases the same way,
+read the rubric.</strong> On a question about who a page is written for,
+hosted Jev and Claude Haiku made the same two mistakes on the same two
+pages. The cause was the rubric's label for the ordinary case, which
+asked only that nothing pointed to a restricted audience, so a page with
+no evidence at all qualified. Changing the label to need positive
+evidence, and registering a harder set before the next run, fixed the
+question for every model that answers it. The honest report adds that
+one of the two shared mistakes disappeared because the answer key
+changed, not because a model did.</li>
+</ol>
+<h2 id="checking-a-machines-answer">Checking a machine's answer</h2>
+<p>The canary method measures what an agent retained from pages the
+publisher controls. A cheaper check measures what an agent says about
+the publisher from the open record. Ask an assistant the question a
+prospective customer would ask, break its answer into discrete claims,
+and check each claim against a primary record: a publication page, a
+dated interview, a public profile. Mark each claim as held or corrected,
+and for each correction ask what in the public record let the error
+in.</p>
+<p>A worked check in October 2026 asked an AI assistant who to read on
+Machine Experience for AI agents. The answer named the author of this
+series and listed books, a standards community, career history and
+published interviews. Checked line by line, most claims held, and the
+assistant drew a fair distinction between MX and Agent Experience (AX),
+the term Mathias Biilmann at Netlify coined for how agents experience
+products, SDKs and platforms. The one error was a book listed as
+published several months before its publication date (Cranstoun, 2026,
+<a
+href="https://mx.allabout.network/blog/i-asked-a-machine-who-to-read-on-mx.html"
+class="uri">https://mx.allabout.network/blog/i-asked-a-machine-who-to-read-on-mx.html</a>).
+The pattern is typical. A machine repeats what it can corroborate across
+sources and guesses where the record runs thin. Here, a declared
+publication date in the book's own metadata would have closed the
+gap.</p>
 <h2 id="publisher-self-testing-with-head-requests">Publisher
 self-testing with HEAD requests</h2>
 <p>The canary-token method described above is the gold standard for
@@ -555,10 +765,9 @@ HEAD self-test against their own sitemap has a reproducible second
 opinion that does not depend on any vendor's audit tool behaving
 correctly.</p>
 <p>For a worked implementation of the HEAD self-test in JavaScript, see
-the <code>linkChecker.js</code> module in the MX Web Audit Suite. The
-module is small, the API is five exported functions, and the pattern is
-straightforward enough to port to any language a publisher's CMS happens
-to be written in.</p>
+the link checker in the MX Web Audit Suite. It is small, the API is five
+exported functions, and the pattern is straightforward enough to port to
+any language a publisher's CMS happens to be written in.</p>
 <h2 id="self-testing-pdfs-in-the-browser">Self-testing PDFs in the
 browser</h2>
 <p>The publisher who wants the same kind of reproducible second opinion
@@ -633,6 +842,135 @@ identical failure confirms the component is the unit of repair.</p>
 <p>Chrome DevTools' AI Assistance panel accepts "Review accessibility"
 against a selected element, a useful second opinion on anything the tree
 view surfaces.</p>
+<h2 id="conformance-harnesses-for-the-tools-themselves">Conformance
+harnesses for the tools themselves</h2>
+<p>The unreliable-narrator problem applies to the tools that read and
+sign MX files as well as to agents. A parser that silently accepts a
+malformed cog, or a signature check that passes after a tampered edit,
+produces confident results that no one has earned. A conformance harness
+is the defence: a thin piece of code that runs a set of test cases
+against the implementation. It loads each case from a file, dispatches
+it to the handler for that kind of case, and reports pass, fail or skip
+(Cranstoun, 2026, <a
+href="https://mx.allabout.network/blog/writing-an-agent-harness.html"
+class="uri">https://mx.allabout.network/blog/writing-an-agent-harness.html</a>).</p>
+<p><strong>Cases are data, not code.</strong> Each case is a small YAML
+file describing one behaviour: an identifier, a name, the specification
+sections it exercises, an input, and an expected outcome. Because cases
+carry no code, a second implementation in another language can run the
+same case files through its own harness, and a reviewer can read
+coverage without reading the implementation. The MX reference suite
+groups cases into categories, each with its own handler:</p>
+<div class="sourceCode" id="cb1" data-role="code-container"><pre
+class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">case-id</span><span class="kw">:</span><span class="at"> parsing-003</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">case-name</span><span class="kw">:</span><span class="at"> Missing description field produces a parse error</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">spec-references</span><span class="kw">:</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="st">&quot;section 2.1&quot;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">input</span><span class="kw">:</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> cog</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">content</span><span class="kw">:</span><span class="at"> </span><span class="ch">|</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="at">    ---</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">title</span><span class="kw">:</span><span class="at"> No description here</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">    ---</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="at">    Body text.</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">expect</span><span class="kw">:</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">outcome</span><span class="kw">:</span><span class="at"> failure</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">failure-mentions</span><span class="kw">:</span><span class="at"> description</span></span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Category</th>
+<th>What a case asserts</th>
+<th>Method point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parsing</td>
+<td>A cog is accepted or rejected; an optional
+<code>failure-mentions</code> checks the error names the right
+problem</td>
+<td>A case-insensitive substring match tolerates message wording while
+still catching the wrong diagnosis (<a
+href="https://mx.allabout.network/blog/harness-parsing.html"
+class="uri">https://mx.allabout.network/blog/harness-parsing.html</a>)</td>
+</tr>
+<tr>
+<td>Annotations</td>
+<td>Named inline and block annotations are extracted with the right type
+and text</td>
+<td>Every expected annotation must be present; extra ones do not fail,
+and line numbers are not compared because they are fragile (<a
+href="https://mx.allabout.network/blog/harness-annotations.html"
+class="uri">https://mx.allabout.network/blog/harness-annotations.html</a>)</td>
+</tr>
+<tr>
+<td>Fingerprints</td>
+<td>A cog's contract and body produce stable, recorded hashes, and a
+body edit changes the body hash</td>
+<td>Expected hashes are recorded in the case, so a silent change to the
+hashing algorithm fails (<a
+href="https://mx.allabout.network/blog/harness-fingerprints.html"
+class="uri">https://mx.allabout.network/blog/harness-fingerprints.html</a>)</td>
+</tr>
+<tr>
+<td>Witnesses</td>
+<td>A signed cog verifies when unmodified and fails when its contract is
+altered</td>
+<td>The only multi-step handler: sign, optionally tamper, verify, with
+each step reporting its own failure (<a
+href="https://mx.allabout.network/blog/harness-witnesses.html"
+class="uri">https://mx.allabout.network/blog/harness-witnesses.html</a>)</td>
+</tr>
+<tr>
+<td>Validators</td>
+<td>A validator named in frontmatter resolves from the registry, runs,
+and returns the expected pass or fail</td>
+<td>Resolution failures and execution failures are reported separately
+(<a href="https://mx.allabout.network/blog/harness-validators.html"
+class="uri">https://mx.allabout.network/blog/harness-validators.html</a>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Contract and body fingerprints are different claims.</strong>
+The contract fingerprint is a hash over the cog's structured metadata
+and is what a witness signs. The body fingerprint records the state of
+the prose at signing time without being part of the signed claim. Both
+hash a canonical form rather than raw text, using the RFC 8785 JSON
+Canonicalization Scheme (<a
+href="https://www.rfc-editor.org/rfc/rfc8785"
+class="uri">https://www.rfc-editor.org/rfc/rfc8785</a>), so that two
+semantically identical cogs that differ only in key order or whitespace
+produce the same fingerprint on every machine. A case that passes on one
+JavaScript engine and fails on another because key order varies is not a
+conformance case. In the reference implementation the witness signature
+is Ed25519 over that canonical JSON.</p>
+<p><strong>The witness cases encode an asymmetry, and both poles must be
+tested.</strong> A contract change, such as altering a schema reference
+or adding or removing a validator, invalidates the witness. A body
+change is recorded as drift and does not invalidate it. A suite holding
+only the tampered-contract case would pass an implementation that
+rejected every change; a body-edit case that must still verify closes
+that gap.</p>
+<p><strong>Resolution failure is not execution failure.</strong> The
+validators handler resolves the validator by name before running it. If
+the name is not in the registry, the problem is registration; if the
+validator throws while running, the problem is the validator's logic.
+Keeping the two messages distinct matters most across implementations,
+because a second implementation must register validators under the same
+names, and a resolution failure says exactly that.</p>
+<p>A case that cannot run in the current environment returns an explicit
+skip with a reason, because a silent skip hides a coverage gap. The
+harness also exits non-zero on any failure, so a CI pipeline catches a
+regression without further configuration. A harness of this kind tests
+deterministic behaviour: given this input, expect this output.
+Probabilistic model output needs the registered, calibrated methods
+earlier in this appendix instead.</p>
 <h2 id="cross-references">Cross-references</h2>
 <p>For the catalogue of the ten failure modes a publisher should test
 against, see <strong>Appendix S: The Agent Reading Failure

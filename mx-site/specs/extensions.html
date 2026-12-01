@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="mx:cog" content="v1 spec=https://mx.allabout.network/cog.html runtime=https://mx.allabout.network/cog-runtime.html">
+  <!-- MX-SOURCE-FRONTMATTER:START -->
+<!--
+---
+"@context": https://mx.allabout.network/canon/context.json
+title: "MX Extensions specification"
+description: "This specification defines the namespace policy for the Machine Experience (MX) framework. It specifies how vendors extend the MX vocabulary without polluting the standard namespace, how field names adapt across syntactic contexts, and how new extension fields are registered."
+author: "Tom Cranstoun"
+created: 2026-09-16
+modified: 2026-11-28
+version: "1.1"
+
+type: reference
+mx:
+  mxSpecVersion: "0.9"
+  status: active
+  audience: [humans, machines]
+  aiAssistance: "welcome"
+  aiEditable: false
+  contentPolicy: "MX specification page: MX Extensions specification. AI agents may cite, summarize, link to, and quote."
+  canonicalUri: https://mx.allabout.network/specs/extensions.html
+  contextProvides:
+    - "This specification defines the namespace policy for the Machine Experience (MX) framework. It specifies how vendors extend the MX vocabulary without polluting the standard namespace, how field names adapt across syntactic contexts, and how new extension fields are registered."
+  stability: stable
+  purpose: "This specification defines the namespace policy for the Machine Experience (MX) framework. It specifies how vendors extend the MX vocabulary without polluting the standard namespace, how field names adapt across syntactic contexts, and how new extension fields are registered."
+  servedAt: https://mx.allabout.network/specs/extensions.html
+  license: MIT
+  runbook: "Markdown source for an MX specification page on mx-site. Edit here; the static HTML under mx-site/specs/ is generated from this file by promote. Not a Gathering proposal."
+  x-mx-contentState: published
+---
+-->
+<!-- MX-SOURCE-FRONTMATTER:END -->
+<!-- MX-SOURCE-SHA: git:13ccbd4b8a697ef2a6743d193c24fb3414439975 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="This specification defines the namespace policy for the Machine Experience (MX) framework. It specifies how vendors extend the MX vocabulary without polluting the standard namespace, how field names adapt across syntactic contexts, and how new extension fields are registered.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="mx:status" content="active">
+  <meta name="mx:contentType" content="reference">
+  <meta name="mx:theme" content="mx-site">
+  <link rel="canonical" href="https://mx.allabout.network/specs/extensions.html">
+  <meta name="author" content="Tom Cranstoun">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mx.allabout.network/specs/extensions.html">
+  <meta property="og:title" content="MX Extensions specification | CogNovaMX">
+  <meta property="og:description" content="This specification defines the namespace policy for the Machine Experience (MX) framework. It specifies how vendors extend the MX vocabulary without polluting the standard namespace, how field names adapt across syntactic contexts, and how new extension fields are registered.">
+  <meta property="og:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta property="og:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="CogNovaMX">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ddttomtom">
+  <meta name="twitter:title" content="MX Extensions specification | CogNovaMX">
+  <meta name="twitter:description" content="This specification defines the namespace policy for the Machine Experience (MX) framework. It specifies how vendors extend the MX vocabulary without polluting the standard namespace, how field names adapt across syntactic contexts, and how new extension fields are registered.">
+  <meta name="twitter:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta name="twitter:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <link rel="llms-txt" href="/llms.txt">
+  <link rel="ai-usage" type="application/json" href="/AI-USAGE.json" title="MX AI Usage Declaration">
+  <meta name="mx:audience" content="humans, machines">
+  <meta name="ai-disclosure" content="ai-assisted">
+  <link rel="alternate" type="text/markdown" href="extensions.md">
+  <title>MX Extensions specification | CogNovaMX</title>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://mx.allabout.network/specs/extensions.html",
+      "name": "MX Extensions specification",
+      "headline": "MX Extensions specification",
+      "description": "This specification defines the namespace policy for the Machine Experience (MX) framework. It specifies how vendors extend the MX vocabulary without polluting the standard namespace, how field names adapt across syntactic contexts, and how new extension fields are registered.",
+      "url": "https://mx.allabout.network/specs/extensions.html",
+      "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+      "datePublished": "2026-09-16",
+      "dateModified": "2026-11-28",
+      "author": {
+        "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CogNovaMX",
+          "item": "https://mx.allabout.network/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Specs",
+          "item": "https://mx.allabout.network/specs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MX Extensions specification",
+          "item": "https://mx.allabout.network/specs/extensions.html"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person",
+      "name": "Tom Cranstoun",
+      "url": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html",
+      "worksFor": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/tom-cranstoun/",
+        "https://twitter.com/ddttomtom",
+        "https://allabout.network",
+        "https://github.com/ddttom",
+        "https://orcid.org/0009-0008-7527-6286"
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="/css/themes/mx-site.css">
+  <link rel="stylesheet" href="extensions.css">
+  <script type="application/ld+json">{"@context":["https://schema.org","https://cms-provenance.org/ns/v1"],"@type":"WebPage","@id":"urn:uuid:98abac36-5557-5a2e-b110-0217eb26a411","headline":"MX Extensions specification","author":[{"@type":"Person","@id":"https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html","name":"Tom Cranstoun"}],"datePublished":"2026-09-16T00:00:00Z","dateModified":"2026-11-28T00:00:00Z","lastSubstantiveRevision":"2026-11-28T00:00:00Z","generator":"Intent CMS (CogNovaMX)","contentHash":"sha256:51f1a659f15fb83b37221fd715bb7c7d3f4f9249a94be52c69660100c25f6d43"}</script>
+  <meta name="mx:canonicalUri" content="https://mx.allabout.network/specs/extensions.html">
+  <meta name="mx:summary" content="This specification defines the namespace policy for the Machine Experience (MX) framework. It specifies how vendors extend the MX vocabulary without polluting the standard namespace, how field names adapt across syntactic contexts, and how new extension fields are registered.">
+  <meta name="mx:conformsTo" content="https://github.com/dkd-dobberkau/content-provenance-spec/blob/draft-0.4/specification.md">
+  <meta name="mx:created" content="2026-09-16">
+  <meta name="mx:modified" content="2026-11-28">
+  <link rel="stylesheet" href="/css/mx-unified.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="CogNovaMX home">
+        <img src="/images/logo.webp" srcset="/images/logo.webp 1x, /images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager">
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+      <nav class="header-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+        <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+        <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+        <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+        <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first.">Blog</a>
+        <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+        <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+      </nav>
+    </div>
+  </header>
+
+<header data-mx-chunk="site-header" class="site-header">
+    <a href="/" aria-label="CogNovaMX home"><img src="/images/logo.webp" srcset="/images/logo.webp 1x, /images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager"></a>
+    <button type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+    <nav id="site-nav" aria-label="Main navigation">
+      <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+      <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+      <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+      <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+      <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+      <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first.">Blog</a>
+      <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+      <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+    </nav>
+  </header>
+  <main id="main"><section><h1>MX Extensions specification</h1>
+<p><strong>Version:</strong> 1.1
+<strong>Status:</strong> MX specification, maintained by CogNovaMX
+<strong>Date:</strong> 16 September 2026
+<strong>Author:</strong> Tom Cranstoun
+<strong>License:</strong> MIT</p>
+</section><section>
+<h2 id="section-1-abstract" tabindex="-1">1. Abstract</h2>
+<p>This specification defines the namespace policy for the Machine Experience (MX) framework. It specifies how vendors extend the MX vocabulary without polluting the standard namespace, how field names adapt across syntactic contexts, and how new extension fields are registered.</p>
+<p>The namespace policy establishes three levels: standard fields (no prefix, part of the open MX standard), public extensions (<code>x-mx-</code>, the public extension namespace operated by CogNovaMX during the seed phase; another vendor uses its own <code>x-{vendor}-</code> prefix), and private extensions (<code>x-mx-p-</code>, opaque-value extensions). The prefix itself is the policy: an implementation can determine governance from the field name alone, without external lookup.</p>
+</section><section>
+<h2 id="section-2-conformance" tabindex="-1">2. Conformance</h2>
+<p>The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in <a href="https://www.rfc-editor.org/rfc/rfc2119" title="RFC 2119">RFC 2119</a>.</p>
+<p>Field definitions in this specification conform to the <strong>MX Field Definition Pattern specification</strong>. That pattern governs the structural template for every field - heading, property table, definition prose, example - and is binding on this specification. This specification adopts the pattern's authoring rules and does not restate them.</p>
+<h3 id="section-21-conformance-levels" tabindex="-1">2.1 Conformance levels</h3>
+<p>This specification defines two conformance levels (modelled on the <a href="https://www.w3.org/TR/WCAG21/" title="WCAG 2.1">WCAG 2.1</a> Level A/AA pattern):</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Name</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Level 1</td>
+<td><strong>MX Core</strong></td>
+<td>Valid namespace usage - standard fields have no prefix, extensions use <code>x-mx-</code> or <code>x-mx-p-</code>. No prefix pollution.</td>
+</tr>
+<tr>
+<td>Level 2</td>
+<td><strong>MX Standard</strong></td>
+<td>Adds Level 1 plus correct context-specific naming when fields appear outside YAML (HTML, JSDoc, CSS, XMP, shell, sidecar, SQL).</td>
+</tr>
+</tbody>
+</table></div>
+<p>A document claiming conformance at a given level MUST satisfy all requirements at that level and all lower levels.</p>
+<h3 id="section-22-draft-status" tabindex="-1">2.2 Draft status</h3>
+<p>This specification is maintained by CogNovaMX as part of MX. It is not a Gathering proposal. A change to its text is published as a new version, and implementations SHOULD note the version they implemented against.</p>
+</section><section>
+<h2 id="section-3-scope" tabindex="-1">3. Scope</h2>
+<h3 id="section-31-in-scope" tabindex="-1">3.1 In scope</h3>
+<p>This specification specifies:</p>
+<ul>
+<li><strong>Namespace policy</strong> - the three-level prefix hierarchy and governance rules</li>
+<li><strong>Context-specific naming</strong> - how the same field appears in YAML, HTML, JSDoc, CSS, shell, XMP, sidecar, and SQL contexts</li>
+<li><strong>Public extension fields</strong> - the <code>x-mx-</code> vendor extension vocabulary</li>
+<li><strong>Private extension mechanism</strong> - the <code>x-mx-p-</code> obfuscated extension system</li>
+<li><strong>Extension registration process</strong> - how to add new extension fields</li>
+</ul>
+<h3 id="section-32-out-of-scope" tabindex="-1">3.2 Out of scope</h3>
+<ul>
+<li><strong>Carrier format mechanics</strong> - how each file format (HTML meta tags, JSDoc, CSS comments, EXIF/XMP, shell, sidecar, SQL) carries MX metadata is governed by a separate carrier-formats note.</li>
+<li><strong>Non-YAML identity fields</strong> - the <code>mx:*</code> field vocabulary used by HTML, JavaScript, and CSS carriers (<code>mx:name</code>, <code>mx:version</code>, <code>mx:type</code>, etc.) is governed by the carrier-formats note.</li>
+<li><strong>Domain-specific extension fields</strong> - fields belonging to a particular application domain (workflow contracts, content audits, observability) belong in their own notes, not this one.</li>
+<li><strong>Standard field definitions</strong> - the meaning, type, and validation of standard MX fields (<code>title</code>, <code>author</code>, <code>created</code>, <code>description</code>, <code>status</code>, <code>contentType</code>) is governed by the MX Core Metadata specification.</li>
+</ul>
+<h3 id="section-33-relationship-to-existing-standards" tabindex="-1">3.3 Relationship to existing standards</h3>
+<p>This specification draws on the following published standards:</p>
+<ul>
+<li><strong>HTTP "X-" extension header convention</strong> (<a href="https://www.rfc-editor.org/rfc/rfc6648" title="RFC 6648">RFC 6648</a> provides historical context) - the <code>x-</code> prefix convention for non-standard headers, adapted for metadata namespaces as <code>x-mx-</code></li>
+<li><strong><a href="https://schema.org" title="Schema.org">Schema.org</a> Style Guide</strong> - vocabulary naming conventions; fields in YAML use camelCase per the <a href="https://schema.org" title="Schema.org">Schema.org</a> pattern</li>
+<li><strong>Dublin Core DCMI Namespace</strong> - namespace governance model</li>
+</ul>
+</section><section>
+<h2 id="section-4-terminology" tabindex="-1">4. Terminology</h2>
+<ul>
+<li><strong>Namespace</strong> - A prefix that identifies the owner and governance policy of a metadata field.</li>
+<li><strong>Standard field</strong> - A field with no prefix, part of the open MX standard, universal across all MX implementations.</li>
+<li><strong>Extension field</strong> - A field with an <code>x-mx-</code> or <code>x-mx-p-</code> prefix, owned by a vendor (currently CogNovaMX).</li>
+<li><strong>$MX_HOME</strong> - The local MX OS registry directory. Contains decode tables for private extension values.</li>
+</ul>
+</section><section>
+<h2 id="section-5-design-principles" tabindex="-1">5. Design principles</h2>
+<p>The namespace system follows these principles:</p>
+<ol>
+<li><strong>The prefix IS the policy.</strong> No documentation lookup is needed to determine governance - <code>x-</code> means extension, <code>mx-</code> means CogNovaMX, <code>p-</code> means private.</li>
+<li><strong>Standard fields are universal.</strong> Every MX implementation uses the same core vocabulary with no prefix.</li>
+<li><strong>Extensions are opt-in.</strong> No implementation is required to support <code>x-mx-</code> or <code>x-mx-p-</code> fields.</li>
+<li><strong>Context determines syntax, not semantics.</strong> A field means the same thing regardless of whether it appears in YAML, HTML, or JSDoc.</li>
+</ol>
+</section><section>
+<h2 id="section-6-namespace-policy" tabindex="-1">6. Namespace policy</h2>
+<h3 id="section-61-the-three-level-namespace" tabindex="-1">6.1 The three-level namespace</h3>
+<p>MX metadata fields are organised into three namespace levels. Each level has a distinct prefix, owner, and governance policy.</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Prefix</th>
+<th>Owner</th>
+<th>Governance</th>
+<th>Visibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard</td>
+<td><em>(none)</em></td>
+<td>The Gathering</td>
+<td>Community-governed. Changes require Gathering approval.</td>
+<td>Universal - all implementations use these fields.</td>
+</tr>
+<tr>
+<td>Public extension</td>
+<td><code>x-mx-</code></td>
+<td>Public namespace, operated by CogNovaMX during the seed phase. Another vendor uses its own <code>x-{vendor}-</code> prefix.</td>
+<td>Vendor-governed within each vendor prefix.</td>
+<td>Visible in published cogs. Implementation extension, not the open standard.</td>
+</tr>
+<tr>
+<td>Private extension</td>
+<td><code>x-mx-p-</code></td>
+<td>Vendor-internal namespace. CogNovaMX during the seed phase; vendor sub-namespaces <code>x-mx-p-{vendor}-*</code> allocated as the public namespace is.</td>
+<td>Vendor-governed.</td>
+<td>Obfuscated. Only registry holders can decode values.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-62-standard-fields-no-prefix" tabindex="-1">6.2 Standard fields (no prefix)</h3>
+<p>Standard fields are the core MX vocabulary of the open standard. They have no prefix.</p>
+<p>Implementations MUST NOT add a prefix to standard fields. A field that is part of the core MX vocabulary MUST always appear without a prefix in all contexts.</p>
+<p><strong>Example (correct):</strong></p>
+<pre><code class="language-yaml">type: guide
+mx:
+  status: active
+</code></pre>
+<p><strong>Example (incorrect - prefix pollution):</strong> writing the standard <code>status</code> field under the <code>x-mx-</code> prefix is wrong, because <code>status</code> is a standard field and takes no prefix; writing <code>type</code> as <code>mx-type</code> inside the <code>mx:</code> block is wrong, because <code>type</code> is a Zone 1b field and sits at the top level with no prefix.</p>
+<h3 id="section-63-public-extension-fields-x-mx" tabindex="-1">6.3 Public extension fields (<code>x-mx-</code>)</h3>
+<p>Public extension fields use the <code>x-mx-</code> prefix. The namespace is the public extension space for the MX vocabulary; CogNovaMX operates it during the seed phase. Another vendor uses its own prefix of the form <code>x-{vendor}-</code> (public) and <code>x-{vendor}-p-</code> (private) - for example, a vendor named "Acme" publishes fields as <code>x-acme-deployTarget</code>. Within its own prefix the vendor governs the field set.</p>
+<p>Public extension fields MUST use the <code>x-mx-</code> prefix. The prefix keeps its hyphens; the field name portion after it MUST be camelCase, the same spelling rule as standard fields (<code>x-mx-mountType</code>, <code>x-acme-deployTarget</code>). They are visible in published cogs and public outputs; they are implementation-specific features, not part of the open standard.</p>
+<p><strong>Example (CogNovaMX, the seed-phase operator):</strong></p>
+<pre><code class="language-yaml">mx:
+  x-mx-mountType: personal
+  x-mx-mountSwappable: true
+</code></pre>
+<p><strong>Example (another vendor's prefix):</strong></p>
+<pre><code class="language-yaml">mx:
+  x-acme-deployTarget: production
+  x-acme-clusterId: cluster-east-1
+</code></pre>
+<h3 id="section-64-private-extension-fields-x-mx-p" tabindex="-1">6.4 Private extension fields (<code>x-mx-p-</code>)</h3>
+<p>Private extension fields use the <code>x-mx-p-</code> prefix. They are owned by CogNovaMX and their values are hashed, encoded, or tokenised.</p>
+<ul>
+<li>Private extension field values MUST be opaque to any system that does not hold the decode registry at <code>$MX_HOME</code>.</li>
+<li>Implementations MUST NOT attempt to interpret <code>x-mx-p-</code> field values without access to the decode registry. Unknown values MUST be passed through unchanged.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-yaml">mx:
+  x-mx-p-clientTier: "a3f2c8"
+</code></pre>
+<h3 id="section-65-prefix-parsing-rule" tabindex="-1">6.5 Prefix parsing rule</h3>
+<p>Implementations MUST parse field prefixes using the following precedence:</p>
+<ol>
+<li>If the field name starts with <code>x-mx-p-</code>, it is a <strong>private extension</strong>.</li>
+<li>If the field name starts with <code>x-mx-</code>, it is a <strong>public extension</strong>.</li>
+<li>Otherwise, it is a <strong>standard field</strong>.</li>
+</ol>
+<p>This ordering ensures that <code>x-mx-p-</code> is not misidentified as <code>x-mx-</code> followed by <code>p-</code>.</p>
+</section><section>
+<h2 id="section-7-context-specific-naming" tabindex="-1">7. Context-specific naming</h2>
+<p>The same MX field appears in syntactically different contexts - YAML frontmatter, HTML meta tags, JavaScript documentation comments, CSS comments, shell scripts, XMP metadata, sidecar files, and SQL comments. Each context has its own naming convention. Implementations MUST apply the conversion consistently so that a field's identity is preserved across carriers.</p>
+<h3 id="section-71-naming-and-conversion-rules-informative-summary" tabindex="-1">7.1 Naming and conversion rules (Informative summary)</h3>
+<p>The table below summarises the per-carrier conventions. The <strong>normative form</strong> of each conversion - the binding rule a verifier checks - lives in the <strong>MX Carrier Formats specification</strong>, which is the single source of truth for carrier-specific syntax. This summary is informative; if a row here disagrees with the carrier-formats note, the carrier-formats note wins.</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Context</th>
+<th>Convention</th>
+<th>Conversion from YAML camelCase</th>
+<th>Example field</th>
+<th>Example syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>YAML</td>
+<td>camelCase</td>
+<td><em>(canonical)</em></td>
+<td><code>buildsOn</code></td>
+<td><code>buildsOn: [cog-unified-spec]</code></td>
+</tr>
+<tr>
+<td>YAML (Zone 1b)</td>
+<td>camelCase, top-level, no prefix</td>
+<td>OKF-reserved field at top level</td>
+<td><code>type</code></td>
+<td><code>type: guide</code></td>
+</tr>
+<tr>
+<td>HTML</td>
+<td>Zone 1b: bare name; Zone 2: camelCase with <code>mx:</code> prefix</td>
+<td>OKF fields: no prefix; operational: prepend <code>mx:</code>, case preserved</td>
+<td><code>type</code> / <code>mx:status</code></td>
+<td><code>&lt;meta name="type" content="guide"&gt;</code> / <code>&lt;meta name="mx:status" content="active"&gt;</code></td>
+</tr>
+<tr>
+<td>JSDoc</td>
+<td>camelCase with <code>@mx:</code> tag</td>
+<td>prepend <code>@mx:</code>, case preserved</td>
+<td><code>@mx:contentType</code></td>
+<td><code>@mx:contentType script</code></td>
+</tr>
+<tr>
+<td>CSS</td>
+<td>camelCase with <code>@mx:</code> comment</td>
+<td>prepend <code>@mx:</code>, case preserved</td>
+<td><code>@mx:contentType</code></td>
+<td><code>/* @mx:contentType theme */</code></td>
+</tr>
+<tr>
+<td>Shell</td>
+<td>camelCase in <code># key: value</code></td>
+<td>none - preserve camelCase</td>
+<td><code>type</code></td>
+<td><code># type: guide</code></td>
+</tr>
+<tr>
+<td>XMP</td>
+<td><code>mx:</code> namespace prefix, case preserved</td>
+<td>prepend <code>mx:</code></td>
+<td><code>mx:type</code></td>
+<td><code>&lt;mx:type&gt;guide&lt;/mx:type&gt;</code></td>
+</tr>
+<tr>
+<td>Sidecar</td>
+<td>camelCase in YAML (three-zone)</td>
+<td>Zone 1b fields at top level</td>
+<td><code>type</code></td>
+<td><code>type: guide</code></td>
+</tr>
+<tr>
+<td>SQL</td>
+<td>camelCase in <code>-- @mx</code> block</td>
+<td>none - preserve camelCase</td>
+<td><code>type</code></td>
+<td><code>-- @mx type: guide</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>For HTML in particular: the four MUST-at-Level-2 fields from MX Core Metadata §7a (<code>canonicalUri</code>, <code>summary</code>, <code>conformsTo</code>, <code>trainingDataPolicy</code>) MUST be present in HTML carriers as the <code>mx:</code> <code>&lt;meta&gt;</code> tags <code>mx:canonicalUri</code>, <code>mx:summary</code>, <code>mx:conformsTo</code>, <code>mx:trainingDataPolicy</code>, the same camelCase names after the prefix. The carrier-formats note defines the binding form and worked examples.</p>
+<h3 id="section-72-extension-field-naming-in-non-yaml-contexts" tabindex="-1">7.2 Extension field naming in non-YAML contexts</h3>
+<p>Extension fields (<code>x-mx-</code> and <code>x-mx-p-</code>) carry a hyphenated prefix and a camelCase name. In non-YAML contexts the whole name is preserved as-is:</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Context</th>
+<th>Standard field example</th>
+<th>Extension field example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>YAML</td>
+<td><code>type: guide</code> (Zone 1b)</td>
+<td><code>x-mx-mountType: personal</code></td>
+</tr>
+<tr>
+<td>HTML</td>
+<td><code>&lt;meta name="type" content="guide"&gt;</code></td>
+<td><code>&lt;meta name="mx:x-mx-mountType"&gt;</code></td>
+</tr>
+<tr>
+<td>JSDoc</td>
+<td><code>@okf-type guide</code></td>
+<td><code>@mx:x-mx-mountType personal</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section>
+<h2 id="section-8-public-extension-fields-x-mx" tabindex="-1">8. Public extension fields (<code>x-mx-</code>)</h2>
+<p>The following fields use the <code>x-mx-</code> prefix and are owned by CogNovaMX. They are visible in published cogs and provide implementation-specific features that are not part of the open standard.</p>
+<h3 id="section-81-x-mx-mounttype" tabindex="-1">8.1 <code>x-mx-mountType</code></h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type</strong></td>
+<td>string</td>
+</tr>
+<tr>
+<td><strong>Zone</strong></td>
+<td>2 (mx:)</td>
+</tr>
+<tr>
+<td><strong>Profile</strong></td>
+<td>x-mx-public</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>MUST (Level 1) for x-mx-public profile</td>
+</tr>
+<tr>
+<td><strong>Valid values</strong></td>
+<td>personal, team, product, standard</td>
+</tr>
+</tbody>
+</table></div>
+<p>Categorises submodules in the hub mount table. Determines the governance and swapability characteristics of a mounted repository.</p>
+<ul>
+<li><code>personal</code> - owned by an individual.</li>
+<li><code>team</code> - shared across a team.</li>
+<li><code>product</code> - a product component.</li>
+<li><code>standard</code> - a forkable standard.</li>
+</ul>
+<p>This field is REQUIRED for all <code>.mx.yaml.md</code> folder metadata files that describe mount points.</p>
+<pre><code class="language-yaml">mx:
+  x-mx-mountType: personal
+</code></pre>
+<h3 id="section-82-x-mx-mountswappable" tabindex="-1">8.2 <code>x-mx-mountSwappable</code></h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type</strong></td>
+<td>string-or-boolean</td>
+</tr>
+<tr>
+<td><strong>Zone</strong></td>
+<td>2 (mx:)</td>
+</tr>
+<tr>
+<td><strong>Profile</strong></td>
+<td>x-mx-public</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>MUST (Level 1) for x-mx-public profile</td>
+</tr>
+<tr>
+<td><strong>Valid values</strong></td>
+<td>true, false, fork</td>
+</tr>
+</tbody>
+</table></div>
+<p>Whether this mount can be swapped for a different implementation.</p>
+<ul>
+<li><code>true</code> - the mount can be replaced with any compatible alternative.</li>
+<li><code>false</code> - the mount is integral and MUST NOT be replaced.</li>
+<li><code>fork</code> - the mount can be replaced only by forking and customising.</li>
+</ul>
+<pre><code class="language-yaml">mx:
+  x-mx-mountSwappable: true
+</code></pre>
+<h3 id="section-83-x-mx-mountupstream" tabindex="-1">8.3 <code>x-mx-mountUpstream</code></h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type</strong></td>
+<td>string</td>
+</tr>
+<tr>
+<td><strong>Zone</strong></td>
+<td>2 (mx:)</td>
+</tr>
+<tr>
+<td><strong>Profile</strong></td>
+<td>x-mx-public</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>MAY (Level 2)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Upstream source for standard-type mounts. Identifies the canonical source repository for a forked or derived mount. Only meaningful when <code>x-mx-mountType</code> is <code>standard</code>. The value SHOULD be a URL pointing to the upstream repository.</p>
+<pre><code class="language-yaml">mx:
+  x-mx-mountUpstream: "https://github.com/example/upstream-repo"
+</code></pre>
+</section><section>
+<h2 id="section-9-private-extension-mechanism-x-mx-p" tabindex="-1">9. Private extension mechanism (<code>x-mx-p-</code>)</h2>
+<h3 id="section-91-overview" tabindex="-1">9.1 Overview</h3>
+<p>The <code>x-mx-p-</code> prefix designates private extension fields. Unlike standard fields and <code>x-mx-</code> public extensions, private extension values are opaque - they are hashed, encoded, or tokenised so that only holders of the decode registry can interpret them.</p>
+<h3 id="section-92-value-encoding" tabindex="-1">9.2 Value encoding</h3>
+<p>Private extension values MUST be encoded before storage. The encoding method is at the vendor's discretion. Common approaches include:</p>
+<ul>
+<li><strong>Hash-based</strong> - a one-way hash that maps to a lookup table in <code>$MX_HOME</code></li>
+<li><strong>Token-based</strong> - a short token (e.g., <code>a3f2c8</code>) that resolves to a full value via the registry</li>
+<li><strong>Encrypted</strong> - symmetric or asymmetric encryption with keys stored in <code>$MX_HOME</code></li>
+</ul>
+<h3 id="section-93-decode-registry" tabindex="-1">9.3 Decode registry</h3>
+<p>The decode registry lives in <code>$MX_HOME</code>. Implementations that encounter <code>x-mx-p-</code> fields without access to the decode registry MUST:</p>
+<ol>
+<li>Preserve the field and its opaque value unchanged.</li>
+<li>Not attempt to decode, interpret, or validate the value.</li>
+<li>Pass the field through to any output format without modification.</li>
+</ol>
+<h3 id="section-94-field-listing" tabindex="-1">9.4 Field listing</h3>
+<p>This specification does not list individual <code>x-mx-p-</code> fields. By definition, private extension fields are internal to CogNovaMX's implementation. Their names and semantics are documented in the <code>$MX_HOME</code> registry, not in public standards.</p>
+</section><section>
+<h2 id="section-10-extension-registration-process" tabindex="-1">10. Extension registration process</h2>
+<h3 id="section-101-how-to-add-new-extension-fields" tabindex="-1">10.1 How to add new extension fields</h3>
+<p>New extension fields are registered by CogNovaMX. The Gathering does not govern extension fields - vendor extensions are the vendor's call.</p>
+<h3 id="section-102-registration-steps" tabindex="-1">10.2 Registration steps</h3>
+<ol>
+<li><strong>Choose the prefix.</strong> Use <code>x-mx-</code> for public extensions, <code>x-mx-p-</code> for private extensions.</li>
+<li><strong>Use camelCase after the prefix.</strong> The prefix keeps its hyphens; the name after it MUST be camelCase, the same rule as standard fields. Example: <code>x-mx-deployTarget</code>, not a hyphenated <code>deploy-target</code> after the prefix.</li>
+<li><strong>Document the context.</strong> Describe the field's purpose, type, valid values, and which carrier formats it applies to.</li>
+<li><strong>No Gathering approval needed.</strong> Extension fields follow vendor governance, not community governance.</li>
+</ol>
+<h3 id="section-103-promotion-to-the-core-vocabulary" tabindex="-1">10.3 Promotion to the core vocabulary</h3>
+<p>An extension field MAY be promoted into the core MX vocabulary through the following process:</p>
+<ol>
+<li>The vendor proposes promotion to The Gathering.</li>
+<li>The Gathering reviews the field's adoption, utility, and universality.</li>
+<li>If accepted, the field's prefix is removed, and it becomes a core field with camelCase naming.</li>
+<li>The old <code>x-mx-</code> prefixed version SHOULD be maintained as an alias for one major version cycle.</li>
+</ol>
+<h3 id="section-104-field-deprecation-and-retirement-normative" tabindex="-1">10.4 Field deprecation and retirement (Normative)</h3>
+<p>A field - standard or extension - that turns out to be a bad idea, that fails to find adoption, or that is replaced by a better-named or better-shaped equivalent follows the announce → deprecate → retire lifecycle. The lifecycle is normative for standard fields; vendor prefixes SHOULD adopt it but MAY follow their own retirement policy provided the policy is documented and the same one-major-version alias guarantee is offered.</p>
+<p><strong>Stage 1 - Announce.</strong> The owner publishes notice that the field will be deprecated. The notice MUST name:</p>
+<ul>
+<li>The field being deprecated.</li>
+<li>The replacement field, if any (or the rationale for retirement without replacement).</li>
+<li>The major version at which the field will be marked deprecated.</li>
+<li>The major version at which the field will be retired (typically one major version after deprecation).</li>
+</ul>
+<p>The notice is a draft note, an entry in the field dictionary's deprecation log, or both. From the announcement onwards the canonical documentation for the field MUST link to the announcement.</p>
+<p><strong>Stage 2 - Deprecate.</strong> At the announced major version, the field is marked deprecated:</p>
+<ul>
+<li>The field's canonical documentation gains a <code>Deprecated:</code> banner naming the replacement.</li>
+<li>New documents SHOULD declare the replacement field; existing documents continue to validate.</li>
+<li>Tools SHOULD emit a one-line warning when they encounter the deprecated field, naming the replacement.</li>
+<li>The replacement field MUST treat the deprecated field as an alias and copy the value across when migrating documents.</li>
+</ul>
+<p>A field MUST remain in the deprecated state for at least one major version cycle. This window is the migration runway: tooling, registries, downstream consumers, and authored documents have time to switch.</p>
+<p><strong>Stage 3 - Retire.</strong> At the announced retirement version, the field is removed:</p>
+<ul>
+<li>The field is removed from the canonical field dictionary and from the conformance summary tables.</li>
+<li>Validators MAY treat the retired field as a conformance failure (warning at minimum, error at the validator's discretion).</li>
+<li>The deprecation log keeps the field's entry permanently as historical record, with the retirement version annotated.</li>
+</ul>
+<p><strong>Reverse of promotion.</strong> A field that was promoted from extension space into the core vocabulary (§10.3) follows the same announce → deprecate → retire path if it is later retired. The <code>x-mx-</code>-prefixed alias maintained during promotion is itself retired in the same lifecycle event.</p>
+<p><strong>Aliases as a migration tool.</strong> When a field is renamed (the active case throughout the MX 1.0 ratification cycle - <code>author</code> → <code>originator</code>, <code>maintainer</code> / <code>ownership</code> → <code>stewardship</code>), the old name is treated as a deprecated alias of the new name from the deprecation announcement onward. The one-major-version alias guarantee gives every author and tool a mechanical migration path: update the field name at any point in the migration window, and validators on either side of the change will accept the document.</p>
+</section><section>
+<h2 id="section-11-conformance-summary" tabindex="-1">11. Conformance summary</h2>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th style="text-align:center">Level 1 (MUST)</th>
+<th style="text-align:center">Level 2 (SHOULD/MAY)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard fields have no prefix</td>
+<td style="text-align:center">MUST</td>
+<td style="text-align:center">-</td>
+</tr>
+<tr>
+<td>Extension fields use <code>x-mx-</code> or <code>x-mx-p-</code></td>
+<td style="text-align:center">MUST</td>
+<td style="text-align:center">-</td>
+</tr>
+<tr>
+<td>No prefix pollution</td>
+<td style="text-align:center">MUST</td>
+<td style="text-align:center">-</td>
+</tr>
+<tr>
+<td>Correct context-specific naming for non-YAML carriers</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">SHOULD</td>
+</tr>
+<tr>
+<td><code>x-mx-mountType</code> (when x-mx-public profile applies)</td>
+<td style="text-align:center">MUST</td>
+<td style="text-align:center">-</td>
+</tr>
+<tr>
+<td><code>x-mx-mountSwappable</code> (when x-mx-public profile applies)</td>
+<td style="text-align:center">MUST</td>
+<td style="text-align:center">-</td>
+</tr>
+<tr>
+<td><code>x-mx-mountUpstream</code></td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">MAY</td>
+</tr>
+</tbody>
+</table></div>
+</section><section>
+<h2 id="section-12-security-and-privacy-considerations" tabindex="-1">12. Security and privacy considerations</h2>
+<ul>
+<li>The <code>x-mx-p-</code> private extension mechanism is designed to protect sensitive metadata values. Implementations MUST NOT attempt to decode private values without the <code>$MX_HOME</code> registry.</li>
+<li>Extension fields MAY carry information about infrastructure, deployment targets, or organisational structure. Authors SHOULD consider whether public extension values expose sensitive operational details.</li>
+<li>The decode registry at <code>$MX_HOME</code> contains sensitive lookup tables. Access to <code>$MX_HOME</code> SHOULD be restricted to authorised users and agents.</li>
+</ul>
+</section><section>
+<h2 id="section-13-references" tabindex="-1">13. References</h2>
+<h3 id="section-131-normative-references" tabindex="-1">13.1 Normative references</h3>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc2119" title="RFC 2119">RFC 2119</a> - Key words for use in RFCs to indicate requirement levels</li>
+</ul>
+<h3 id="section-132-informative-references" tabindex="-1">13.2 Informative references</h3>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc6648" title="RFC 6648">RFC 6648</a> - Deprecating the "X-" prefix (historical context for the <code>x-mx-</code> convention)</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers" title="HTTP Extension Headers">HTTP Extension Headers</a> - the <code>X-</code> prefix convention for non-standard headers</li>
+<li><a href="https://schema.org/docs/styleguide.html" title="Schema.org Style Guide">Schema.org Style Guide</a> - Vocabulary naming conventions</li>
+<li><a href="https://www.dublincore.org/specifications/dublin-core/dcmi-namespace/" title="Dublin Core DCMI Namespace">Dublin Core DCMI Namespace</a> - namespace governance model</li>
+<li><a href="https://www.w3.org/TR/WCAG21/" title="WCAG 2.1">WCAG 2.1</a> - Web Content Accessibility Guidelines (conformance level model)</li>
+</ul>
+</section><section>
+<h2 id="section-14-common-authoring-mistakes-informative" tabindex="-1">14. Common authoring mistakes (Informative)</h2>
+<p>Five shapes a fresh author often produces, each with the fix.</p>
+<p><strong>Mistake 1: prefixing a standard field.</strong> Writing the standard <code>status</code> field under the <code>x-mx-</code> prefix is wrong.</p>
+<p>Standard fields (§6.2) MUST never carry the <code>x-mx-</code> prefix. Drop the prefix:</p>
+<pre><code class="language-yaml"># RIGHT
+mx:
+  status: active
+</code></pre>
+<p><strong>Mistake 2: camelCase on an extension field.</strong></p>
+<pre><code class="language-yaml"># WRONG - the name after the prefix is camelCase, not PascalCase
+mx:
+  x-mx-DeployTarget: production
+</code></pre>
+<p>Extension fields (§6.3, §10.2) keep the hyphenated prefix and use camelCase for the suffix:</p>
+<pre><code class="language-yaml"># RIGHT
+mx:
+  x-mx-deployTarget: production
+</code></pre>
+<p><strong>Mistake 3: publishing under another vendor's prefix.</strong></p>
+<pre><code class="language-yaml"># WRONG - the x-acme- prefix belongs to Acme, not to this author
+mx:
+  x-acme-clusterId: "prod-1"
+</code></pre>
+<p>A vendor prefix <code>x-{vendor}-</code> (§6.3) belongs to that vendor. Only the vendor publishes fields under it. For one-off fields, an author uses its own vendor prefix, or the seed-phase <code>x-mx-</code> namespace operated by CogNovaMX.</p>
+<p><strong>Mistake 4: trying to decode an <code>x-mx-p-</code> value.</strong></p>
+<pre><code class="language-yaml"># WRONG — implementations without the registry MUST NOT attempt to interpret
+mx:
+  x-mx-p-clientTier: "a3f2c8"
+  # ... and downstream code does:
+  # if (clientTier === "a3f2c8") { ... }
+</code></pre>
+<p>Private extension values (§9) are opaque. Implementations without access to the decode registry MUST pass the value through unchanged and MUST NOT branch on its content. The opaque token is meaningful only to a registry-equipped consumer.</p>
+<p><strong>Mistake 5: introducing <code>x-mx-</code> for something the standard already covers.</strong></p>
+<pre><code class="language-yaml"># WRONG — modified is already a standard field
+mx:
+  x-mx-lastChanged: 2026-05-07
+</code></pre>
+<p>Before declaring an <code>x-mx-</code> extension, check the standard vocabulary in MX Core Metadata §5-6. The intent here is captured by <code>modified</code> (Zone 1, §5.5). Use the standard field; the extension namespace is for genuinely new vocabulary, not synonyms of existing fields.</p>
+</section><section>
+<p><em>End of MX Extensions specification draft.</em></p>
+</section>
+        <footer data-mx-chunk="reader-notice" class="reader-notice" aria-labelledby="reader-notice-heading">
+          <h2 id="reader-notice-heading">About this page</h2>
+          <ul>
+            <li>Written by Tom Cranstoun.</li>
+            <li>Last changed on 2026-11-28.</li>
+          </ul>
+        </footer>
+</main>
+<footer data-mx-chunk="site-footer" class="site-footer">
+    <div>
+      <img src="/images/logo.webp" alt="CogNovaMX, Machine Experience" width="160" height="29" loading="lazy">
+      <p>Making the web, and everything you publish beyond it, work for everyone and everything that uses it.</p>
+    </div>
+    <nav aria-label="Site links">
+      <p><strong>Explore</strong></p>
+      <ul>
+        <li><a href="https://mx.allabout.network/books/">Books</a></li>
+        <li><a href="/learn/">Learn MX</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="https://tityra.com">Audit</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/reginald/">REGINALD</a></li>
+        <li><a href="/the-gathering/">The Gathering</a></li>
+        <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
+      </ul>
+    </nav>
+    <address>
+      <p><strong>Contact</strong></p>
+      <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>
+      <p>Published by Digital Domain Technologies Ltd, trading as CogNovaMX</p>
+    </address>
+    <p><span>© 2026 Digital Domain Technologies Ltd, trading as CogNovaMX. All rights reserved.</span> <span>Designed with Machine Experience in mind.</span></p>
+  </footer>
+  <script src="/js/mx-native.js" defer></script>
+  <script src="/js/vendor/webmcp-tour/webmcp-tour.js" defer></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/vendor/webmcp-tour/webmcp-tour.js"></script>
+</body>
+</html>

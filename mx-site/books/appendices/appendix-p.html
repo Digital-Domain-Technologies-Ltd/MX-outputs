@@ -6,7 +6,7 @@
 ---
 "@context": https://mx.allabout.network/canon/context.json
 author: "Tom Cranstoun"
-modified: 2026-10-10
+modified: 2026-11-10
 created: 2026-01-26
 description: "Complete content generation workflow demonstrating Machine Experience principles through metadata-driven content management, state tracking, and WCAG 2.1 AA compliance."
 
@@ -15,6 +15,7 @@ tags: [content-workflow, metadata-schema, yaml-frontmatter, html-generation, wca
 type: info-doc
 mx:
   mxSpecVersion: "0.9"
+  status: active
   copyright: "Copyright © 2026 Tom Cranstoun. All rights reserved."
   book: "MX: The Protocols"
   appendix: "P"
@@ -25,7 +26,7 @@ mx:
     Write definitive present tense. Historical context about subject matter
     (industry events, product launches) is allowed.
     This document is copyrighted material. No part may be reproduced without permission.
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/datalake/manuscripts/mx-books/mx-appendices/appendix-p-content-generation-workflow.md
+  canonicalUri: https://mx.allabout.network/books/appendices/appendix-p.html
 
 ---
 -->
@@ -33,6 +34,7 @@ mx:
 <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.12" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun" />
   <meta name="description" content="Practical guidance from MX-Protocols book on designing AI agent-friendly websites" />
   <title>Appendix P: Content Generation Workflow</title>
@@ -101,7 +103,7 @@ mx:
   <link rel="stylesheet" href="appendix.css">
 </head>
 <body>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
 <nav class="appendix-navigation" role="navigation" aria-label="Appendix Navigation">
     <p><a href="https://mx.allabout.network/books/appendices/index.html">← Back to Appendices Index</a></p>
     <p>Quick navigation:
@@ -155,8 +157,11 @@ id="toc-generation-workflow">Generation Workflow</a></li>
 <li><a href="#generation-instruction-provenance"
 id="toc-generation-instruction-provenance">Generation Instruction
 Provenance</a></li>
-<li><a href="#wcag-2.1-aa-compliance"
-id="toc-wcag-2.1-aa-compliance">WCAG 2.1 AA Compliance</a></li>
+<li><a href="#register-as-generation-metadata"
+id="toc-register-as-generation-metadata">Register as Generation
+Metadata</a></li>
+<li><a href="#wcag-2.1-aa-checks" id="toc-wcag-2.1-aa-checks">WCAG 2.1
+AA Checks</a></li>
 <li><a href="#practical-implementation"
 id="toc-practical-implementation">Practical Implementation</a></li>
 <li><a href="#related-documentation"
@@ -174,8 +179,9 @@ metadata-driven content management.</p>
 <h2 id="overview">Overview</h2>
 <p>This appendix documents a complete content generation workflow built
 on the Machine Experience principles discussed throughout this book. It
-transforms markdown drafts into WCAG 2.1 AA compliant HTML with complete
-metadata, state tracking, and AI-friendly semantic structure.</p>
+transforms markdown drafts into HTML built to WCAG 2.1 AA guidance, with
+complete metadata, state tracking, and AI-friendly semantic
+structure.</p>
 <p><strong>Why this workflow matters:</strong> Most content management
 systems treat metadata as optional decorations added after the writing
 is done. This workflow inverts that relationship. Metadata drives the
@@ -186,7 +192,7 @@ understand content state, relationships, and context at every stage.</p>
 <li>Metadata schema design for both human and machine readability</li>
 <li>State tracking through the content lifecycle</li>
 <li>Automated HTML generation preserving semantic structure</li>
-<li>WCAG 2.1 AA compliance verification patterns</li>
+<li>WCAG 2.1 AA check patterns</li>
 <li>File organisation strategies that work across tools</li>
 </ul>
 <p>This workflow runs in production for all Machine Experience content.
@@ -417,7 +423,7 @@ deployment</li>
 <p><strong>Allowed Operations:</strong></p>
 <ul>
 <li>Review HTML in browser</li>
-<li>Validate WCAG 2.1 AA compliance</li>
+<li>Check against WCAG 2.1 AA</li>
 <li>Check HTML validation</li>
 <li>Verify all image/SVG paths exist</li>
 <li>Run accessibility checkers (Pa11y, WAVE, Lighthouse)</li>
@@ -601,7 +607,7 @@ class="sourceCode bash"><code class="sourceCode bash" data-role="code-content"><
 <p><strong>Output:</strong></p>
 <ul>
 <li>HTML file with semantic structure</li>
-<li>CSS file with WCAG 2.1 AA compliant styles</li>
+<li>CSS file with styles built to WCAG 2.1 AA contrast ratios</li>
 <li>SVG social media card (1200×630px)</li>
 <li>Extracted SVG diagrams with semantic filenames</li>
 <li>All files placed in <code>output/blogs/</code></li>
@@ -736,8 +742,8 @@ class="sourceCode javascript"><code class="sourceCode javascript" data-role="cod
 <span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a>  fs<span class="op">.</span><span class="fu">writeFileSync</span>(<span class="vs">`output/blogs/</span><span class="sc">${</span>filename<span class="sc">}</span><span class="vs">-social.svg`</span><span class="op">,</span> svg)<span class="op">;</span></span>
 <span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
-<h4 id="generate-css-with-wcag-2.1-aa-compliance">6. Generate CSS with
-WCAG 2.1 AA Compliance</h4>
+<h4 id="generate-css-to-wcag-2.1-aa-contrast-ratios">6. Generate CSS to
+WCAG 2.1 AA Contrast Ratios</h4>
 <p>Create scoped styles meeting contrast requirements:</p>
 <div class="sourceCode" id="cb26" data-role="code-container"><pre
 class="sourceCode css"><code class="sourceCode css" data-role="code-content"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* WCAG 2.1 AA Contrast Requirements:</span></span>
@@ -901,8 +907,9 @@ class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><
 exists before proceeding. Missing <code>mx.generate</code> causes
 immediate failure with clear error messages.</p>
 <p><strong>Why mandatory:</strong> Without explicit generation
-instructions, files become opaque artifacts. Mandatory validation
-guarantees that every generated file can be traced and regenerated.</p>
+instructions, files become opaque artifacts. Mandatory validation means
+every generated file that passes it carries the instructions to trace
+and regenerate it.</p>
 <h3 id="generated-file-provenance">Generated File Provenance</h3>
 <p>When generation completes, outputs receive complete provenance
 metadata:</p>
@@ -1252,7 +1259,84 @@ for each format</li>
 </ol>
 <p>This system transforms generation from "hidden build script magic" to
 "explicit, verifiable, agent-friendly provenance."</p>
-<h2 id="wcag-2.1-aa-compliance">WCAG 2.1 AA Compliance</h2>
+<h2 id="register-as-generation-metadata">Register as Generation
+Metadata</h2>
+<p>When a language model drafts or edits content in this workflow, the
+prompt's register does more work than its instructions. Register selects
+the neighbourhood of behaviour, and the instructions pick a point within
+it. Technical documentation, a press release and a how-to manual can be
+built from identical facts; what separates them is who the reader is,
+the situation they read in, and what the writing owes them (<a
+href="https://mx.allabout.network/blog/prompting-by-register.html">Cranstoun,
+2026</a>).</p>
+<p><strong>The method, per document:</strong></p>
+<ol type="1">
+<li><strong>Name the reader and the moment of reading:</strong> "an
+engineer mid-task with the error message open in another window", not
+"write formally"</li>
+<li><strong>Declare the register parameters:</strong> person and tense,
+distance from the reader, what counts as evidence, what is banned</li>
+<li><strong>Anchor with a short sample, not adjectives,</strong>
+introduced with "match the register of this sample, not its subject".
+Choose one on a distant subject, written by a person, a paragraph or two
+long; when a declared parameter and the sample conflict, the sample
+wins</li>
+<li><strong>Separate the facts from the voice:</strong> put specs,
+dates, names and steps in a labelled block, and state that the register
+instructions apply to the output, not to the facts</li>
+<li><strong>Verify against register as well as content:</strong> drift
+usually starts midway through, where the model relaxes into its default
+explanatory voice; point at the paragraph where it starts</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 28%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr>
+<th>Document</th>
+<th>Register</th>
+<th>Failure smell</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Technical documentation</td>
+<td>Timeless present, declarative, byte-exact identifiers, no adjectives
+of quality, no changelog prose</td>
+<td>Future tense, "new", marketing adjectives, paragraphs about why
+rather than what</td>
+</tr>
+<tr>
+<td>Press release</td>
+<td>Third person, inverted pyramid, evaluative language only inside
+attributed quotes, neutral boilerplate and media contact</td>
+<td>Enthusiasm in the narration, the story buried below the first
+paragraph</td>
+</tr>
+<tr>
+<td>How-to manual</td>
+<td>Second person imperative, one action per step, a checkpoint after
+each step, warnings before the step they protect</td>
+<td>Paragraphs where steps should be, passive voice, bundled
+actions</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Install the register in the document.</strong> A prompt
+applies a register once. The <code>type</code> field in the frontmatter
+declares it for every later reader: the next model asked to edit the
+file reads the register there instead of re-inferring it from the prose.
+Declare the type at draft stage, alongside the generation instructions
+in <code>mx.generate</code>, so every regeneration and every edit keeps
+the document what it is.</p>
+<p>The argument that register outranks instructions is set out in
+"Registers Before Instructions" (<a
+href="https://mx.allabout.network/blog/registers-before-instructions.html"
+class="uri">https://mx.allabout.network/blog/registers-before-instructions.html</a>).</p>
+<h2 id="wcag-2.1-aa-checks">WCAG 2.1 AA Checks</h2>
 <h3 id="contrast-requirements">Contrast Requirements</h3>
 <p>All blog styles must meet WCAG 2.1 AA contrast ratios:</p>
 <p><strong>Normal text (&lt; 18pt):</strong> 4.5:1 minimum</p>
@@ -1308,7 +1392,7 @@ class="sourceCode html"><code class="sourceCode html" data-role="code-content"><
 <span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- ✗ WRONG: Generic or missing alt text --&gt;</span></span>
 <span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">img</span><span class="ot"> src</span><span class="op">=</span><span class="st">&quot;workflow-diagram.svg&quot;</span><span class="ot"> alt</span><span class="op">=</span><span class="st">&quot;diagram&quot;</span><span class="dt">&gt;</span></span></code></pre></div>
 <h3 id="validation-process">Validation Process</h3>
-<p>After HTML generation, validate compliance:</p>
+<p>After HTML generation, run the checks:</p>
 <h4 id="html-validation">1. HTML Validation</h4>
 <div class="sourceCode" id="cb53" data-role="code-container"><pre
 class="sourceCode bash"><code class="sourceCode bash" data-role="code-content"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> html-validate output/blogs/<span class="pp">[</span><span class="ss">filename</span><span class="pp">]</span>.html</span></code></pre></div>
@@ -1348,7 +1432,7 @@ class="sourceCode bash"><code class="sourceCode bash" data-role="code-content"><
 </ul>
 <h4 id="manual-screen-reader-testing">4. Manual Screen Reader
 Testing</h4>
-<p>Automated tools catch ~40% of accessibility issues. Manual testing
+<p>Automated tools catch only some accessibility issues. Manual testing
 with real screen readers is essential:</p>
 <p><strong>macOS:</strong> VoiceOver (Cmd+F5) <strong>Windows:</strong>
 NVDA (free) or JAWS <strong>Linux:</strong> Orca</p>
@@ -1426,8 +1510,9 @@ encoded explicitly, readable by both humans and machines</p></li>
 the lifecycle through machine-parseable fields</p></li>
 <li><p><strong>Semantically structured:</strong> HTML uses proper
 heading hierarchy, ARIA landmarks, and Schema.org markup</p></li>
-<li><p><strong>WCAG 2.1 AA compliant:</strong> All colour contrasts meet
-minimum ratios, semantic HTML aids screen readers</p></li>
+<li><p><strong>Built to WCAG 2.1 AA:</strong> colour contrasts are
+chosen to meet minimum ratios, semantic HTML aids screen
+readers</p></li>
 <li><p><strong>File organisation:</strong> Clear separation between
 draft (structure/) and generated (output/) content</p></li>
 <li><p><strong>Automated validation:</strong> HTML, XML, and

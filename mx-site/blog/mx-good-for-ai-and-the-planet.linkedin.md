@@ -18,9 +18,9 @@ mx:
   runbook: "Standalone LinkedIn deliverable. Paste into LinkedIn as an article; delete the paste-and-publish notes block first. Not promoted to HTML."
   quotes:
     - "Choose what is better for the planet. Reduce compute, reduce inference, reduce energy."
-    - "This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, organisation type, and use case. Consult qualified legal specialists for guidance specific to your situation."
+    - "This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, type of business, and use case. Consult qualified legal specialists for guidance specific to your situation."
   contextProvides: ["LinkedIn article on MX reducing hallucinations, inference cost, and energy, with a free-audit CTA."]
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/mx-site/blog/mx-good-for-ai-and-the-planet.linkedin.md
+  canonicalUri: https://mx.allabout.network/blog/mx-good-for-ai-and-the-planet.linkedin.md
 
 ---
 
@@ -40,7 +40,7 @@ For a company that shows up two ways. Where you pay by the token, fewer wasted i
 
 There's a third reason this matters now, and it's the law.
 
-> **Note:** This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, organisation type, and use case. Consult qualified legal specialists for guidance specific to your situation.
+> **Note:** This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, type of business, and use case. Consult qualified legal specialists for guidance specific to your situation.
 
 The EU AI Act's transparency obligations apply from 2 August 2026: providers of AI systems that generate text, image, audio, or video have to mark those outputs in a machine-readable format. The European Accessibility Act has been in force since June 2025. The direction is the same in every jurisdiction I watch: regulators want records a machine can read and verify. MX produces that kind of record as a matter of course.
 

@@ -7,7 +7,7 @@ description: >-
   identity, provenance, context and intended use. Generated from the dictionary The Gathering governs
   (fields-data.yaml); MX defers to Dublin Core, Schema.org, PROV-O and FOAF wherever they already have a term, and each
   such field carries that term as its slot_uri.
-version: '6.76'
+version: '6.79'
 license: MIT
 see_also:
   - https://mx.allabout.network/canon/fields-data.yaml
@@ -670,6 +670,7 @@ classes:
       - aiUsageDeclaration
       - aiUsageDeclarationUri
       - aimsScope
+      - altText
       - alternateFormats
       - appendix
       - applicability
@@ -690,6 +691,7 @@ classes:
       - cacheability
       - cancellationTerms
       - canonicalUri
+      - caption
       - category
       - chapter
       - citeAs
@@ -707,6 +709,8 @@ classes:
       - confidenceMethod
       - confidential
       - conformsTo
+      - containsCredential
+      - contentHash
       - contentPolicy
       - contentRating
       - contentType
@@ -724,6 +728,7 @@ classes:
       - correctionSla
       - corroboratedBy
       - created
+      - creditText
       - cue
       - currency
       - dataProcessing
@@ -759,6 +764,7 @@ classes:
       - execute
       - expires
       - finalConfidence
+      - focalPoint
       - folderType
       - format
       - funder
@@ -786,7 +792,6 @@ classes:
       - isGenerated
       - jurisdictionalEvidence
       - keyFields
-      - lastReviewed
       - layoutConstraints
       - ld
       - legalEffect
@@ -879,6 +884,7 @@ classes:
       - revisionTraces
       - revocationUri
       - rights
+      - rightsExpires
       - riskTreatment
       - routing
       - runbook
@@ -1366,6 +1372,13 @@ slots:
     examples:
       - value: AI systems that produce patient-facing content in the UK business unit.
     status: mx:canonical
+  altText:
+    description: 'The text alternative for an image or other non-text asset: what a reader who cannot see it needs in its place.'
+    slot_uri: mx:altText
+    range: string
+    examples:
+      - value: Fishing boats moored in a small harbour at dawn
+    status: mx:experimental
   alternateFormats:
     description: >-
       The other renderings of this same document a reader may fetch instead - the markdown behind an HTML page, the PDF
@@ -1533,6 +1546,13 @@ slots:
     examples:
       - value: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/README.md
     status: mx:canonical
+  caption:
+    description: The caption shown with an asset where it is used. Aligns with Schema.org caption.
+    slot_uri: schema:caption
+    range: string
+    examples:
+      - value: The harbour at Mousehole, Cornwall.
+    status: mx:experimental
   category:
     description: >-
       The functional grouping a document belongs to, declared at Zone 1a (top level) beside its identity, so a registry,
@@ -1668,6 +1688,24 @@ slots:
     range: string
     multivalued: true
     status: mx:canonical
+  containsCredential:
+    description: >-
+      Whether this file holds a live secret, such as a credential, API key, token or private key, that grants access to
+      a system.
+    slot_uri: mx:containsCredential
+    range: boolean
+    examples:
+      - value: 'true'
+    status: mx:experimental
+  contentHash:
+    description: >-
+      The SHA-256 of the binary an asset sidecar describes, as sha256:<hex>. It identifies the asset whatever its path.
+      Aligns with Schema.org sha256.
+    slot_uri: schema:sha256
+    range: string
+    examples:
+      - value: sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+    status: mx:experimental
   contentPolicy:
     description: >-
       What a machine may do with this document's content at the point of reading it: a recognised token
@@ -1802,6 +1840,13 @@ slots:
     examples:
       - value: '2026-03-01'
     status: mx:canonical
+  creditText:
+    description: The credit to show with an asset, as its rights holder asks for it. Aligns with Schema.org creditText.
+    slot_uri: schema:creditText
+    range: string
+    examples:
+      - value: Photo by Jane Doe for Example Pictures
+    status: mx:experimental
   cue:
     description: A short human-facing note a narrative layer carries beside a component, never in place of its metadata.
     slot_uri: mx:cue
@@ -2086,6 +2131,11 @@ slots:
     examples:
       - value: '0.92'
     status: mx:canonical
+  focalPoint:
+    description: The point of an image that a crop keeps, as x and y fractions of its width and height from the top left (0 to 1).
+    slot_uri: mx:focalPoint
+    range: Any
+    status: mx:experimental
   folderType:
     description: Type of folder.
     slot_uri: mx:folderType
@@ -2310,13 +2360,6 @@ slots:
     range: string
     multivalued: true
     status: mx:canonical
-  lastReviewed:
-    description: The ISO 8601 date on which the document's content was last reviewed for accuracy as a whole.
-    slot_uri: mx:lastReviewed
-    range: string
-    examples:
-      - value: '2026-10-16'
-    status: mx:canonical
   layoutConstraints:
     description: >-
       The declared layout constraints a grid mount places components by, so position carries no meaning the metadata
@@ -2388,9 +2431,11 @@ slots:
       - value: Tom Cranstoun
     status: mx:canonical
   maintainedDate:
-    description: Date the cog was last confirmed accurate by its maintainer. ISO 8601 format (YYYY-MM-DD).
+    description: The ISO 8601 date on which the document's content was last confirmed accurate by its maintainer.
     slot_uri: mx:maintainedDate
     range: string
+    examples:
+      - value: '2026-03-01'
     status: mx:canonical
   maintainer:
     description: >-
@@ -3019,6 +3064,11 @@ slots:
       - schema:license
     range: string
     status: mx:canonical
+  rightsExpires:
+    description: The last day the rights to use an asset hold, as an ISO 8601 date (YYYY-MM-DD).
+    slot_uri: mx:rightsExpires
+    range: string
+    status: mx:experimental
   riskTreatment:
     description: The treatment option chosen for an identified risk and the actions that carry it out.
     slot_uri: mx:riskTreatment

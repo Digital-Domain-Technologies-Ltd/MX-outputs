@@ -18,7 +18,7 @@ type: info-doc
 tags: [mcp, connectors, tools, routing, third-party, fable5, example]
 mx:
   mxSpecVersion: "0.9"
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/mx-site/blog/drafts/fable5-cogs/09-connectors.cog.md
+  canonicalUri: https://mx.allabout.network/blog/drafts/fable5-cogs/09-connectors.cog.md
   status: active
   partOf: site-domaincog
   audience: [machines]

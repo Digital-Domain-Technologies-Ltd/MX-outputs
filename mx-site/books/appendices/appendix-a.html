@@ -6,18 +6,23 @@
 ---
 "@context": https://mx.allabout.network/canon/context.json
 author: "Tom Cranstoun"
-modified: 2026-10-10
+modified: 2026-11-16
 created: 2026-01-22
-description: "Quick-reference code recipes for implementing machine compatibility patterns, including persistent errors, explicit state, and semantic forms."
+description: "Quick-reference code recipes for implementing machine compatibility patterns, including persistent errors, explicit state, semantic forms, tagged PDFs, retrieval lineage for Amazon Bedrock, and automated-decision notices with embedded provenance."
 
 title: 'Appendix A: Implementation Cookbook'
-tags: [implementation-cookbook, code-recipes, quick-reference, persistent-errors, explicit-state, semantic-forms]
+tags: [implementation-cookbook, code-recipes, quick-reference, persistent-errors, explicit-state, semantic-forms, retrieval-lineage, tagged-pdf]
 type: info-doc
 mx:
   mxSpecVersion: "0.9"
+  status: active
   copyright: "Copyright © 2026 Tom Cranstoun. All rights reserved."
   book: "Shared"
   appendix: "A"
+  quotes:
+    - "When an AI agent answers confidently and wrong, the cause is usually the data pipeline, not the model"
+    - "None of those are model problems. They're data problems."
+    - "a control the model can be talked out of isn't a control."
   runbook: |
     This document is copyrighted material. No part may be reproduced without permission.
     This is a book manuscript appendix. Write as if it has always existed.
@@ -25,7 +30,7 @@ mx:
     "this update", or any meta-commentary about the book's development.
     Write definitive present tense. Historical context about subject matter
     (industry events, product launches) is allowed.
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/datalake/manuscripts/mx-books/mx-appendices/appendix-a-implementation-cookbook.md
+  canonicalUri: https://mx.allabout.network/books/appendices/appendix-a.html
 
 ---
 -->
@@ -33,6 +38,7 @@ mx:
 <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.12" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun" />
   <meta name="description" content="Practical guidance from MX-Protocols book on designing AI agent-friendly websites" />
   <title>Appendix A: Implementation Cookbook</title>
@@ -102,7 +108,7 @@ mx:
   <link rel="stylesheet" href="appendix.css">
 </head>
 <body>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
 <nav class="appendix-navigation" role="navigation" aria-label="Appendix Navigation">
     <p><a href="https://mx.allabout.network/books/appendices/index.html">← Back to Appendices Index</a></p>
     <p>Quick navigation:
@@ -188,6 +194,22 @@ Validation and Common Pitfalls</a></li>
 <li><a href="#recipe-14-tagged-pdfs-for-human-and-machine-readers"
 id="toc-recipe-14-tagged-pdfs-for-human-and-machine-readers">Recipe 14:
 Tagged PDFs for Human and Machine Readers</a></li>
+<li><a
+href="#recipe-15-retrieval-lineage-from-the-file-amazon-bedrock-knowledge-bases"
+id="toc-recipe-15-retrieval-lineage-from-the-file-amazon-bedrock-knowledge-bases">Recipe
+15: Retrieval Lineage From the File (Amazon Bedrock Knowledge
+Bases)</a></li>
+<li><a
+href="#recipe-16-an-automated-decision-notice-as-a-tagged-pdf-with-embedded-provenance"
+id="toc-recipe-16-an-automated-decision-notice-as-a-tagged-pdf-with-embedded-provenance">Recipe
+16: An Automated-Decision Notice as a Tagged PDF With Embedded
+Provenance</a></li>
+<li><a href="#recipe-17-check-what-an-ai-crawler-actually-receives"
+id="toc-recipe-17-check-what-an-ai-crawler-actually-receives">Recipe 17:
+Check What an AI Crawler Actually Receives</a></li>
+<li><a href="#recipe-18-a-conformance-case-as-data"
+id="toc-recipe-18-a-conformance-case-as-data">Recipe 18: A Conformance
+Case as Data</a></li>
 <li><a href="#cross-references"
 id="toc-cross-references">Cross-References</a></li>
 </ul></li>
@@ -1268,6 +1290,12 @@ disability accommodation. The artefact the law produces - a structure
 tree of headings, paragraphs, lists, tables, figures, captions, and
 reading order - is exactly what an AI agent needs to read the document
 without inference.</p>
+<blockquote>
+<p><strong>Note:</strong> This page describes regulatory frameworks in
+general terms only. Nothing here is legal advice. Requirements vary by
+jurisdiction, organisation type, and use case. Consult qualified legal
+specialists for guidance specific to your situation.</p>
+</blockquote>
 <p>Two consequences of an untagged PDF:</p>
 <ul>
 <li><strong>Hallucination.</strong> An agent that has reconstructed a
@@ -1291,9 +1319,11 @@ satisfied:</p>
 plus a <code>/MarkInfo</code> dictionary with <code>/Marked true</code>.
 Every glyph in the visible page belongs to a node in the tree.</li>
 <li><strong>Level 2 - Declared.</strong> The PDF's XMP metadata packet
-carries a <code>pdfuaid:part</code> claim (typically <code>1</code>),
+holds a <code>pdfuaid:part</code> claim (typically <code>1</code>),
 declaring the conformance level so verifiers and audit tools can
-identify it without parsing the structure tree.</li>
+identify it without parsing the structure tree. The claim is written
+only when a PDF/UA validator passes the finished document; on one that
+fails, it is an untrue statement, worse than none.</li>
 <li><strong>Level 3 - Verified.</strong> An independent check (an
 automated audit, a human verifier, or both) records that the PDF
 actually meets the standard rather than only claiming to.</li>
@@ -1322,20 +1352,24 @@ manuscripts).</strong> Declare
 at the top of the source. The kernel auto-loads tagpdf when the standard
 is declared.</li>
 </ul></li>
-<li><p><strong>Inject the Level 2 XMP claim.</strong> The structure tree
-alone is not enough - verifiers also key on the
-<code>pdfuaid:part</code> XMP property. Post-process with a tool that
-registers the <code>http://www.aiim.org/pdfua/ns/id/</code> namespace
-and writes the claim. Without the namespace registration, the write may
-silently land in a private namespace that no verifier
-recognises.</p></li>
+<li><p><strong>Validate, then write the Level 2 XMP claim.</strong> The
+<code>pdfuaid:part</code> property tells every validator to check the
+file against ISO 14289, so it is written only after one has. Add the
+property to a temporary copy and validate it with veraPDF (or another
+PDF/UA validator). On a pass, the copy replaces the source file; on a
+fail, the original stays unclaimed and the failing rules are logged. Use
+a tool that registers the <code>http://www.aiim.org/pdfua/ns/id/</code>
+namespace with the standard lower-case property name <code>part</code>.
+Without that registration, the write may silently land somewhere no
+verifier recognises.</p></li>
 <li><p><strong>Verify before publish.</strong> A pre-deploy check that
-walks every PDF in the publish directory and asserts (a)
+walks every PDF in the output directory and asserts (a)
 <code>/StructTreeRoot</code> is present, (b)
-<code>/MarkInfo /Marked true</code>, (c) the XMP packet contains
-<code>pdfuaid:part</code>. Block the deploy on any failure. Catching the
-omission at publish costs seconds; catching it after publication costs
-every machine read of the document for the rest of its life.</p></li>
+<code>/MarkInfo /Marked true</code>, (c) any <code>pdfuaid:part</code>
+in the XMP packet is one the validator passes. Block the deploy on any
+failure. Catching the omission before deploy costs seconds; catching it
+after publication costs every machine read of the document for the rest
+of its life.</p></li>
 <li><p><strong>Make the rule a publishing requirement, not a publishing
 afterthought.</strong> The same audit that gates the deploy should run
 as part of the build, and the build should fail when an authored source
@@ -1392,6 +1426,25 @@ Dublin Core, Schema.org, IPTC, or IETF metadata vocabularies. The
 contribution MX makes is consolidating them into one namespace and
 rendering them in every carrier the document is emitted in, so they
 survive copying and reformatting.</p>
+<h3 id="the-companion-page">The Companion Page</h3>
+<p>A common publishing pattern pairs a web page that summarises a
+report's main findings with the full report as a PDF. Search engines
+index both: Google converts a PDF to a web-page-like form before
+indexing, follows the links inside it, and can show it in AI answers. So
+a reader, human or machine, can reach the PDF without passing through
+the page. Three rules keep the pair coherent:</p>
+<ol type="1">
+<li><strong>Link both ways.</strong> The page links to the PDF. The PDF
+names the page in <code>alternateFormats</code>, links to it visibly,
+and names its own <code>canonicalUrl</code>.</li>
+<li><strong>One version, two carriers.</strong> Both carry the same
+<code>version</code> and <code>modified</code> date, and the page states
+which edition of the report it summarises. A release gate that compares
+the two fails the build when they drift.</li>
+<li><strong>Chain the editions.</strong> A new edition names the one it
+replaces, and the old file is updated to name its successor, so a
+machine holding any copy can walk to the current one.</li>
+</ol>
 <h3 id="the-discipline">The Discipline</h3>
 <p>The pattern generalises beyond PDF. Every non-HTML carrier has the
 same structure decision and an analogous standard:</p>
@@ -1480,12 +1533,383 @@ people in noisy environments, agents reading the document
 programmatically, search engines indexing the content, downstream
 pipelines extracting facts. Compliance with the disability law is
 compliance with the machine experience. The work to satisfy the human
-auditor is the same work that satisfies the agent reading the document
-next year.</p>
+auditor is the same work that satisfies every agent that reads the
+document later.</p>
 <p><strong>See also:</strong> Chapter 22 (The Carrier Argument
 Generalises Beyond HTML), Appendix C (Web Audit Suite Guide) for
 tagged-PDF audit tooling, Appendix L (Proposed AI Metadata Patterns) for
 the related governance metadata layer.</p>
+<hr />
+<h2
+id="recipe-15-retrieval-lineage-from-the-file-amazon-bedrock-knowledge-bases">Recipe
+15: Retrieval Lineage From the File (Amazon Bedrock Knowledge
+Bases)</h2>
+<p><strong>Problem:</strong> A retrieval agent cites a retired procedure
+with full confidence, because nothing in what it retrieved says a newer
+one replaced it.</p>
+<p>Amazon Web Services' learning module on data pipelines and lineage
+for AI agents puts it plainly: "When an AI agent answers confidently and
+wrong, the cause is usually the data pipeline, not the model", and "None
+of those are model problems. They're data problems." It asks every chunk
+in a knowledge base to carry its source URI, ingestion time,
+last-modified date, domain, access level and a SHA-256 hash of the text,
+and asks for retired content to be tombstoned (flagged and dated) rather
+than deleted, so the audit trail survives (Amazon Web Services, n.d., <a
+href="https://aws.amazon.com/marketplace/build-learn/ai-agent-learning-series/data-pipelines-and-lineage"
+class="uri">https://aws.amazon.com/marketplace/build-learn/ai-agent-learning-series/data-pipelines-and-lineage</a>).</p>
+<p>Most pipelines reconstruct those facts from the outside: the source
+from an S3 path, the domain from a folder name, the access level from a
+bucket role, the retirement from a support ticket. Whoever wrote the
+file knew every one of them. An MX file declares them at the top, so the
+enrichment stage becomes a lookup (Cranstoun, 2026, <a
+href="https://mx.allabout.network/blog/a-data-problem-not-a-model-problem.html"
+class="uri">https://mx.allabout.network/blog/a-data-problem-not-a-model-problem.html</a>).</p>
+<p><strong>The carrier:</strong> Amazon Bedrock Knowledge Bases reads,
+beside each document in an S3 data source, a companion file with the
+same name plus <code>.metadata.json</code>. Each attribute is typed
+(string, number, boolean or string list) and becomes a filter at
+retrieval time (<a
+href="https://docs.aws.amazon.com/bedrock/latest/userguide/s3-data-source-connector.html"
+class="uri">https://docs.aws.amazon.com/bedrock/latest/userguide/s3-data-source-connector.html</a>).
+An exporter reads the MX frontmatter and writes the companion.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>MX field</th>
+<th>Bedrock attribute</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>canonicalUri</code></td>
+<td><code>source_uri</code></td>
+<td>String</td>
+</tr>
+<tr>
+<td><code>modified</code>, <code>created</code></td>
+<td><code>source_modified</code>, <code>source_created</code></td>
+<td>Number (yyyymmdd)</td>
+</tr>
+<tr>
+<td><code>domain</code>, <code>category</code></td>
+<td><code>domain</code>, <code>category</code></td>
+<td>String</td>
+</tr>
+<tr>
+<td><code>audience</code></td>
+<td><code>audience</code></td>
+<td>String list</td>
+</tr>
+<tr>
+<td><code>disclosureTier</code>, <code>confidential</code></td>
+<td><code>disclosure_tier</code>, <code>confidential</code></td>
+<td>String, boolean</td>
+</tr>
+<tr>
+<td><code>status</code>, <code>supersededBy</code></td>
+<td><code>status</code>, <code>superseded_by</code>, plus
+<code>is_deprecated</code></td>
+<td>String, boolean</td>
+</tr>
+<tr>
+<td><code>claimBasis</code></td>
+<td><code>claim_basis</code></td>
+<td>String</td>
+</tr>
+<tr>
+<td>The body text</td>
+<td><code>content_sha256</code></td>
+<td>String</td>
+</tr>
+</tbody>
+</table>
+<p><code>is_deprecated</code> is true when the status is deprecated,
+archived, superseded, withdrawn or retired. The ingestion timestamp is
+left to the pipeline, because nothing else knows when it ran. Dates
+become numbers so a filter can ask for anything changed after a given
+day, and the hash covers the body only, so editing the metadata does not
+make a document look changed.</p>
+<p><strong>The source file:</strong></p>
+<div class="sourceCode" id="cb21" data-role="code-container"><pre
+class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;Deploying checkout-api&quot;</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tags</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">deployment</span><span class="kw">,</span><span class="at"> checkout</span><span class="kw">]</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mx</span><span class="kw">:</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">canonicalUri</span><span class="kw">:</span><span class="at"> https://example.com/runbooks/deploy-checkout.md</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">modified</span><span class="kw">:</span><span class="at"> </span><span class="bn">2026-03-02</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">domain</span><span class="kw">:</span><span class="at"> operations</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">audience</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">humans</span><span class="kw">,</span><span class="at"> machines</span><span class="kw">]</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">status</span><span class="kw">:</span><span class="at"> deprecated</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">supersededBy</span><span class="kw">:</span><span class="at"> https://example.com/runbooks/deploy-checkout-v2.md</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a><span class="fu">Step one</span><span class="kw">:</span><span class="at"> drain the canary.</span></span></code></pre></div>
+<p><strong>The companion it produces (trimmed):</strong></p>
+<div class="sourceCode" id="cb22" data-role="code-container"><pre
+class="sourceCode json"><code class="sourceCode json" data-role="code-content"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;metadataAttributes&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;source_uri&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;value&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;STRING&quot;</span><span class="fu">,</span> <span class="dt">&quot;stringValue&quot;</span><span class="fu">:</span> <span class="st">&quot;https://example.com/runbooks/deploy-checkout.md&quot;</span> <span class="fu">},</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;includeForEmbedding&quot;</span><span class="fu">:</span> <span class="kw">false</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">},</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;title&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;value&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;STRING&quot;</span><span class="fu">,</span> <span class="dt">&quot;stringValue&quot;</span><span class="fu">:</span> <span class="st">&quot;Deploying checkout-api&quot;</span> <span class="fu">},</span></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;includeForEmbedding&quot;</span><span class="fu">:</span> <span class="kw">true</span></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">},</span></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;source_modified&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;value&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;NUMBER&quot;</span><span class="fu">,</span> <span class="dt">&quot;numberValue&quot;</span><span class="fu">:</span> <span class="dv">20260302</span> <span class="fu">},</span></span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;includeForEmbedding&quot;</span><span class="fu">:</span> <span class="kw">false</span></span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">},</span></span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;superseded_by&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;value&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;STRING&quot;</span><span class="fu">,</span> <span class="dt">&quot;stringValue&quot;</span><span class="fu">:</span> <span class="st">&quot;https://example.com/runbooks/deploy-checkout-v2.md&quot;</span> <span class="fu">},</span></span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;includeForEmbedding&quot;</span><span class="fu">:</span> <span class="kw">false</span></span>
+<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">},</span></span>
+<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;is_deprecated&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;value&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;BOOLEAN&quot;</span><span class="fu">,</span> <span class="dt">&quot;booleanValue&quot;</span><span class="fu">:</span> <span class="kw">true</span> <span class="fu">},</span></span>
+<span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;includeForEmbedding&quot;</span><span class="fu">:</span> <span class="kw">false</span></span>
+<span id="cb22-22"><a href="#cb22-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb22-23"><a href="#cb22-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb22-24"><a href="#cb22-24" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p><code>is_deprecated: true</code> is the tombstone the module asks
+for, produced without a ticket. A default retrieval filter on it keeps
+the old runbook out of answers while an audit query can still ask for it
+by name, and <code>superseded_by</code> points to the current procedure.
+Putting only the title into the embedding helps a query that names the
+runbook find it; everything else stays as filterable metadata.</p>
+<p><strong>Rules for the exporter:</strong></p>
+<ul>
+<li><strong>Confidential files stay out by default.</strong> A file that
+declares itself confidential, or private in its disclosure tier, is
+withheld and listed with the reason, never silently skipped.</li>
+<li><strong>Limits are enforced, never hidden.</strong> Bedrock caps a
+string at 2,048 characters, a list at ten items and the companion at 10
+KB. Lists are trimmed to the cap, and a companion that would still
+exceed 10 KB is reported as a failure rather than truncated.</li>
+<li><strong>Output is repeatable.</strong> The same file produces the
+same bytes, so companions can be kept in version control and
+diffed.</li>
+<li><strong>A declared integrity hash is checked.</strong> When a file
+declares a SHA-256 signature over its body, the exporter recomputes it
+and writes <code>integrity_match</code>, so a filter can keep out a copy
+whose text no longer matches what its author signed.</li>
+</ul>
+<p><strong>A declaration feeds enforcement and does not replace
+it.</strong> The module's own guardrail holds here: "a control the model
+can be talked out of isn't a control." An MX file saying
+<code>disclosureTier: guarded</code> states what the author intended; it
+stops nobody reading anything. Enforcement stays in the retrieval
+service, the IAM policy and the server-side filter. MX changes where
+that filter gets its facts: from the author, at the moment of writing,
+instead of from a lineage table rebuilt afterwards.</p>
+<hr />
+<h2
+id="recipe-16-an-automated-decision-notice-as-a-tagged-pdf-with-embedded-provenance">Recipe
+16: An Automated-Decision Notice as a Tagged PDF With Embedded
+Provenance</h2>
+<p><strong>Problem:</strong> A notice that tells a person an automated
+tool took part in a decision about them is usually a word-processor file
+exported to an untagged PDF. It fails a screen-reader user, it records
+nothing about how the decision was made, and it reads as if the machine
+decided.</p>
+<p>New York City Local Law 144 is the clearest current example. An
+employer or employment agency using an automated employment decision
+tool in the city must have it bias-audited and must give candidates
+notice of its use (<a
+href="https://www.osc.ny.gov/state-agencies/audits/2025/12/02/enforcement-local-law-144-automated-employment-decision-tools"
+class="uri">https://www.osc.ny.gov/state-agencies/audits/2025/12/02/enforcement-local-law-144-automated-employment-decision-tools</a>).
+The same document problem follows any rule that reaches automated
+decisions about individuals, in lending, insurance or healthcare
+(Cranstoun, 2026, <a
+href="https://mx.allabout.network/blog/employment-agency-ai-letters.html"
+class="uri">https://mx.allabout.network/blog/employment-agency-ai-letters.html</a>).</p>
+<p><strong>Three problems, one artefact:</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What the notice needs</th>
+<th>Where it lives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accessibility</td>
+<td>Heading, body, required action and contact in a declared reading
+order</td>
+<td>The PDF structure tree (Recipe 14)</td>
+</tr>
+<tr>
+<td>Provenance</td>
+<td>Which tool contributed, what it was given, the policy version that
+governed the decision, when, and who is accountable</td>
+<td>MX fields in the source frontmatter, injected into the XMP
+packet</td>
+</tr>
+<tr>
+<td>Human-in-Command</td>
+<td>That a named person reviewed the tool's output, held authority over
+the outcome and directed the action</td>
+<td>The same record, naming the accountable role</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The recipe:</strong></p>
+<ol type="1">
+<li><p><strong>Author the notice in markdown or HTML</strong> with a
+real heading hierarchy, one paragraph for the action the recipient can
+take, and a contact block. Declare the language.</p></li>
+<li><p><strong>Declare the decision record in frontmatter.</strong> Use
+canonical fields where they exist: <code>parties</code> with the
+<code>decisionOwner</code> role (experimental) for the accountable
+person, <code>aiInvolvement</code> as one sentence naming the tool and
+the human who directed it, <code>provenanceOrigin</code> for how the
+notice itself was produced, and <code>refersTo</code> or
+<code>refersToExternal</code> for the governing policy version.</p>
+<div class="sourceCode" id="cb23" data-role="code-container"><pre
+class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;Notice of automated tool use in your application&quot;</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">created</span><span class="kw">:</span><span class="at"> </span><span class="bn">2026-06-17</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mx</span><span class="kw">:</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">audience</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">humans</span><span class="kw">]</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">aiInvolvement</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;Candidate ranking by Example Screening Tool v4.2; reviewed and decided by the hiring manager named below&quot;</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">provenanceOrigin</span><span class="kw">:</span><span class="at"> human-directed</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">parties</span><span class="kw">:</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">- </span><span class="fu">role</span><span class="kw">:</span><span class="at"> decisionOwner</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Hiring Manager, Example Agency</span></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">organisation</span><span class="kw">:</span><span class="at"> Example Agency</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">country</span><span class="kw">:</span><span class="at"> US</span></span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">refersTo</span><span class="kw">:</span></span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">- </span><span class="at">https://example.com/policies/automated-screening-v3.md</span></span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div></li>
+<li><p><strong>Render to a tagged PDF and inject the fields into
+XMP</strong> through the same pipeline as Recipe 14, so the provenance
+travels inside the file.</p></li>
+<li><p><strong>Verify before sending.</strong> The structure tree must
+be present, and the injected record must parse and name the accountable
+person. A notice that fails either check is not sent.</p></li>
+<li><p><strong>Keep the PDF as the record.</strong> If the recipient
+asks for an explanation, or a regulator asks for the trail, the employer
+opens the same file and walks the chain without reconstructing it from
+logs.</p></li>
+</ol>
+<p>The declaration supports the employer's obligations and does not
+discharge them. Whether a notice meets the law that applies to it is a
+legal question for the employer and its advisers.</p>
+<hr />
+<h2 id="recipe-17-check-what-an-ai-crawler-actually-receives">Recipe 17:
+Check What an AI Crawler Actually Receives</h2>
+<p><strong>Problem:</strong> robots.txt allows the AI retrievers, yet
+the site never appears in ChatGPT, Claude or Perplexity answers. The
+file is not the response. A CDN rule, a bot challenge, a leftover
+<code>noindex</code>, a <code>nosnippet</code> directive or an empty
+JavaScript shell can each stop a crawler the file welcomes (Chapter 12,
+"When Allowed Is Not Reachable").</p>
+<p><strong>Trigger:</strong> before launch, after any CDN or firewall
+change, and whenever a page that should be quoted is not.</p>
+<p><strong>The recipe:</strong></p>
+<ol type="1">
+<li><p><strong>Fetch each key page as each crawler.</strong> The script
+prints the status code, any <code>X-Robots-Tag</code> header, any robots
+meta tag, and whether a phrase you know is on the page appears in the
+served HTML.</p>
+<div class="sourceCode" id="cb24" data-role="code-container"><pre
+class="sourceCode bash"><code class="sourceCode bash" data-role="code-content"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/usr/bin/env bash</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="co"># usage: ./crawler-check.sh https://example.com/pricing &quot;From £49 a month&quot;</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="va">url</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$1</span><span class="st">&quot;</span><span class="kw">;</span> <span class="va">phrase</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$2</span><span class="st">&quot;</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ua <span class="kw">in</span> <span class="st">&quot;OAI-SearchBot/1.0&quot;</span> <span class="st">&quot;ChatGPT-User/1.0&quot;</span> <span class="st">&quot;Claude-SearchBot/1.0&quot;</span> <span class="dt">\</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;Claude-User/1.0&quot;</span> <span class="st">&quot;PerplexityBot/1.0&quot;</span> <span class="st">&quot;Googlebot/2.1&quot;</span> <span class="st">&quot;bingbot/2.0&quot;</span><span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="va">body</span><span class="op">=</span><span class="va">$(</span><span class="ex">curl</span> <span class="at">-s</span> <span class="at">-A</span> <span class="st">&quot;Mozilla/5.0 (compatible; </span><span class="va">$ua</span><span class="st">)&quot;</span> <span class="at">-D</span> /tmp/h <span class="at">-o</span> <span class="at">-</span> <span class="st">&quot;</span><span class="va">$url</span><span class="st">&quot;</span><span class="va">)</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>  <span class="va">status</span><span class="op">=</span><span class="va">$(</span><span class="fu">head</span> <span class="at">-1</span> /tmp/h <span class="kw">|</span> <span class="fu">awk</span> <span class="st">&#39;{print $2}&#39;</span><span class="va">)</span></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>  <span class="va">xrobots</span><span class="op">=</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-i</span> <span class="st">&#39;^x-robots-tag&#39;</span> /tmp/h <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-d</span> <span class="st">&#39;\r&#39;</span><span class="va">)</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>  <span class="va">meta</span><span class="op">=</span><span class="va">$(</span><span class="bu">echo</span> <span class="st">&quot;</span><span class="va">$body</span><span class="st">&quot;</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-io</span> <span class="st">&#39;&lt;meta[^&gt;]*name=&quot;robots&quot;[^&gt;]*&gt;&#39;</span> <span class="kw">|</span> <span class="fu">head</span> <span class="at">-1</span><span class="va">)</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>  <span class="va">found</span><span class="op">=</span><span class="va">$(</span><span class="bu">echo</span> <span class="st">&quot;</span><span class="va">$body</span><span class="st">&quot;</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-qF</span> <span class="st">&quot;</span><span class="va">$phrase</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span> <span class="bu">echo</span> yes <span class="kw">||</span> <span class="bu">echo</span> NO<span class="va">)</span></span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">&quot;</span><span class="va">$ua</span><span class="st"> | </span><span class="va">$status</span><span class="st"> | phrase: </span><span class="va">$found</span><span class="st"> | </span><span class="va">$xrobots</span><span class="st"> </span><span class="va">$meta</span><span class="st">&quot;</span></span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div></li>
+<li><p><strong>Read the result.</strong> Anything other than 200 is a
+block. A 200 where the phrase is <code>NO</code> is a challenge page or
+a JavaScript shell. A <code>noindex</code> keeps the page out of every
+index; a <code>nosnippet</code> keeps it out of Google's AI Overviews
+and AI Mode.</p></li>
+<li><p><strong>Confirm in the access log.</strong> The script tests
+user-agent rules only, because it runs from your address. Rules that
+match verified crawler IP ranges show up only in the log. Filter for
+requests that pass reverse DNS verification and count status codes per
+crawler over a week.</p></li>
+<li><p><strong>Check the other index.</strong> Confirm the site is
+verified in Bing Webmaster Tools with the sitemap submitted, since
+Microsoft Copilot is grounded in Bing and ChatGPT search draws on
+third-party providers.</p></li>
+</ol>
+<p><strong>Expected result:</strong> every retriever you allow gets a
+200 with the phrase present and no <code>noindex</code> or
+<code>nosnippet</code>, and the log shows verified requests from
+each.</p>
+<hr />
+<h2 id="recipe-18-a-conformance-case-as-data">Recipe 18: A Conformance
+Case as Data</h2>
+<p><strong>Problem:</strong> A second implementation of an MX reader
+claims to behave like the first, and nobody can check the claim without
+reading both codebases.</p>
+<p><strong>The pattern:</strong> Write each test case as a small YAML
+file, not as code. A harness loads the case, passes it to the handler
+for its category, and reports pass, fail or skip. Any implementation can
+run the same files through its own harness, so the cases become the
+shared contract and the harness stays thin.</p>
+<div class="sourceCode" id="cb25" data-role="code-container"><pre
+class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">case-id</span><span class="kw">:</span><span class="at"> fingerprints-007</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">case-name</span><span class="kw">:</span><span class="at"> Contract hash ignores prose edits</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="fu">spec-references</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">mx-spec-witness-contract</span><span class="kw">]</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="fu">input</span><span class="kw">:</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">file</span><span class="kw">:</span><span class="at"> inputs/minimal-cog.cog.md</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="fu">expect</span><span class="kw">:</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">outcome</span><span class="kw">:</span><span class="at"> pass</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">contract-sha256</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;&lt;computed once by a reference run, then fixed&gt;&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb26" data-role="code-container"><pre
+class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">case-id</span><span class="kw">:</span><span class="at"> parsing-012</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="fu">case-name</span><span class="kw">:</span><span class="at"> Unclosed frontmatter is refused</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="fu">spec-references</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">mx-spec-frontmatter</span><span class="kw">]</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="fu">input</span><span class="kw">:</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">file</span><span class="kw">:</span><span class="at"> inputs/unclosed-frontmatter.cog.md</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="fu">expect</span><span class="kw">:</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">outcome</span><span class="kw">:</span><span class="at"> error</span></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">failure-mentions</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">frontmatter</span><span class="kw">]</span></span></code></pre></div>
+<p><strong>Layout:</strong> One folder per category, so a reader can see
+coverage at a glance.</p>
+<pre class="text" data-role="code-block" data-language="text"><code>conformance/
+  cases/
+    parsing/        well-formed parses, malformed is refused
+    annotations/    body markers extracted by type and text
+    fingerprints/   fixed expected hashes for fixed inputs
+    validators/     registry lookup and execution, failures kept apart
+    witnesses/      sign, optionally tamper, then verify
+  inputs/</code></pre>
+<p><strong>Rules that keep it honest:</strong></p>
+<ul>
+<li><code>failure-mentions</code> checks that an error names the right
+problem, not just that some error occurred.</li>
+<li>A precomputed hash turns a case into a contract: a different hash
+from another implementation is a bug, and a silent change of algorithm
+fails the suite.</li>
+<li>Assert on what the specification fixes, never on incidental detail
+such as line numbers.</li>
+<li>A case the harness cannot run is reported as a skip, never
+dropped.</li>
+<li>Run a case written to fail and see it go red before trusting a green
+suite.</li>
+</ul>
+<p>Chapter 28 of MX: The Protocols explains where conformance cases sit
+beside profiles and eval records.</p>
 <hr />
 <h2 id="cross-references">Cross-References</h2>
 <p><strong>For full context and business implications:</strong></p>

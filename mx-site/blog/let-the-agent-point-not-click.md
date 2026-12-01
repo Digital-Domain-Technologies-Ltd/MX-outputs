@@ -9,16 +9,15 @@ type: "blog-post"
 tags: ["webmcp", "agents", "guided-tours", "intent-cms", "machine-experience", "accessibility"]
 mx:
   mxSpecVersion: "0.9"
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/mx-site/blog/let-the-agent-point-not-click.md
+  canonicalUri: https://mx.allabout.network/blog/let-the-agent-point-not-click.md
   servedAt: https://mx.allabout.network/blog/let-the-agent-point-not-click.md
-  derivedFrom: datalake/draft-site/blog/agent-web/let-the-agent-point-not-click.md
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "draft"
   contextProvides:
     - "What webmcp-tour is, who made it, and what its four read-only tools do."
     - "Why a declared description on a control beats an agent's guess, and how the Intent CMS emits one from a single site table."
-  runbook: "Generated from datalake/draft-site/blog/agent-web/let-the-agent-point-not-click.md; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."
+  runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."
   purpose: "The markdown version of https://mx.allabout.network/blog/let-the-agent-point-not-click.html, built from its source: the same text as the page, without its navigation or footer."
 ---
 

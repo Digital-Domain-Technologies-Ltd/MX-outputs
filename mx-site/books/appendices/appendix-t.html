@@ -6,7 +6,7 @@
 ---
 "@context": https://mx.allabout.network/canon/context.json
 author: "Tom Cranstoun"
-modified: 2026-10-10
+modified: 2026-11-16
 created: 2026-04-10
 description: "Proposed MX field vocabulary - complete reference of standard fields, profiles, naming conventions, inheritance rules, and namespace policy offered to the MX community via tg.community."
 
@@ -15,6 +15,7 @@ tags: [field-dictionary, metadata, vocabulary, proposed-standard, the-gathering,
 type: info-doc
 mx:
   mxSpecVersion: "0.9"
+  status: active
   copyright: "Copyright © 2026 Tom Cranstoun. All rights reserved."
   runbook: |
     This document is copyrighted material. No part may be reproduced without permission.
@@ -23,7 +24,7 @@ mx:
     the appendix itself, "we added", "new section", "this update", or any
     meta-commentary about the document's development. Write definitive present
     tense. Historical context about subject matter is allowed.
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/datalake/manuscripts/mx-books/mx-appendices/appendix-t-mx-field-dictionary.md
+  canonicalUri: https://mx.allabout.network/books/appendices/appendix-t.html
 
 ---
 -->
@@ -31,6 +32,7 @@ mx:
 <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.12" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun" />
   <meta name="description" content="Practical guidance from MX-Protocols book on designing AI agent-friendly websites" />
   <title>Appendix T: MX Field Dictionary</title>
@@ -99,7 +101,7 @@ mx:
   <link rel="stylesheet" href="appendix.css">
 </head>
 <body>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
 <nav class="appendix-navigation" role="navigation" aria-label="Appendix Navigation">
     <p><a href="https://mx.allabout.network/books/appendices/index.html">← Back to Appendices Index</a></p>
     <p>Quick navigation:
@@ -160,6 +162,10 @@ id="toc-ai-management-system-records">AI Management System
 Records</a></li>
 <li><a href="#personal-cogs" id="toc-personal-cogs">Personal
 Cogs</a></li>
+<li><a href="#agent-publishing-point-and-cms-cogs"
+id="toc-agent-publishing-point-and-cms-cogs">Agent, Publishing-Point and
+CMS Cogs</a></li>
+<li><a href="#eval-records" id="toc-eval-records">Eval Records</a></li>
 <li><a href="#cog-fields" id="toc-cog-fields">Cog Fields</a></li>
 <li><a href="#ai-policy-fields" id="toc-ai-policy-fields">AI Policy
 Fields</a></li>
@@ -373,10 +379,9 @@ optional fields as their documented default value.</p>
 <h2 id="namespace-policy">Namespace Policy</h2>
 <p>MX uses a three-level attribute namespace, and the prefix IS the
 policy; no additional visibility markers are needed. Standard fields
-carry no prefix, belong to The Gathering open standard, and are the
-subject of this dictionary. A vendor extending MX declares its fields
-under its own prefix, so an extension never squats on the shared
-namespace.</p>
+carry no prefix, belong to the open standard, and are the subject of
+this dictionary. A vendor extending MX declares its fields under its own
+prefix, so an extension never squats on the shared namespace.</p>
 <p>The three levels, the prefix rule, and the way it adapts to each
 carrier are set out in the "Namespace policy" section of Appendix M:
 Index of Metadata. This dictionary covers the standard vocabulary
@@ -1117,6 +1122,10 @@ cannot do without and nothing more:</p>
 <td><code>aims:policy</code></td>
 <td><code>aims-policy</code></td>
 </tr>
+<tr>
+<td><code>aims:decisionRight</code></td>
+<td><code>aims-decision-right</code> (experimental)</td>
+</tr>
 </tbody>
 </table>
 <p>The profiles are named for the management system rather than for one
@@ -1214,7 +1223,7 @@ versions.</td>
 <tr>
 <td><code>systemRef</code></td>
 <td>string</td>
-<td>risk register, impact assessment</td>
+<td>risk register, impact assessment, decision right</td>
 <td>The AI system inventory entry the record concerns, as a repository
 path, an https URI or a registry cogUrn.</td>
 </tr>
@@ -1247,7 +1256,7 @@ records that evidence it.</td>
 <tr>
 <td><code>approvedAt</code></td>
 <td>string</td>
-<td>statement of applicability, policy</td>
+<td>statement of applicability, policy, decision right</td>
 <td>The approval date; the approver is a <code>parties</code> entry with
 role <code>approver</code>.</td>
 </tr>
@@ -1289,8 +1298,37 @@ keys as <code>residualRisk</code>.</td>
 <td>impact assessment</td>
 <td>The date the assessment was carried out.</td>
 </tr>
+<tr>
+<td><code>decisionScope</code></td>
+<td>string</td>
+<td>decision right</td>
+<td>The class of AI decision the record allocates, stated so a person or
+an agent can tell whether a given decision falls inside it.
+Experimental.</td>
+</tr>
+<tr>
+<td><code>decisionRightRef</code></td>
+<td>string</td>
+<td>risk register, statement of applicability, impact assessment</td>
+<td>The decision-right record whose owner should have signed this
+record, so a registry can compare the two. Experimental.</td>
+</tr>
+<tr>
+<td><code>escalation</code></td>
+<td>object</td>
+<td>decision right</td>
+<td>The <code>trigger</code> under which the decision goes up a level
+and the role or record it goes <code>to</code>. Experimental.</td>
+</tr>
 </tbody>
 </table>
+<p>A decision-right record names exactly one <code>parties</code> entry
+with role <code>decisionOwner</code>, the single role accountable for
+the class of decision. Other executives appear with role
+<code>consulted</code>: their view is taken before the decision, and
+they do not share ownership of it. The record says who should decide;
+the sign-off on a particular decision stays on that decision's own
+record.</p>
 <p><code>status</code> gains two values for these records:
 <code>disputed</code> and <code>withdrawn</code>, each explained by a
 <code>statusNotice</code>. The profiles define a record's structure and
@@ -1332,8 +1370,24 @@ signed.</p>
 <td>required</td>
 <td>What the cog declares: <code>accessibility</code>,
 <code>consent</code>, <code>dietary</code>, <code>health</code>,
-<code>interests</code>, <code>preferences</code>, <code>reception</code>
-or <code>skills</code>.</td>
+<code>interests</code>, <code>persona</code>, <code>preferences</code>,
+<code>reception</code>, <code>role</code> or <code>skills</code>. A
+<code>role</code> cog is a setting that selects the active role on the
+sites it names; it is never matched and never travels. A
+<code>persona</code> cog is a setting too: the person's instructions to
+their reader app's assistant, never matched and never sent to a
+venue.</td>
+</tr>
+<tr>
+<td><code>personalRole</code></td>
+<td>array</td>
+<td>required</td>
+<td>The roles the cog takes part in, such as <code>consumer</code>,
+<code>trade-buyer</code> or <code>carer</code>; <code>any</code> places
+it in every role, and a reader reads <code>any</code> when the field is
+absent. On a <code>role</code> cog, the one role it selects. The active
+role is the one the person chose for the session, else the one the
+site's <code>role</code> cogs select, else none.</td>
 </tr>
 <tr>
 <td><code>disclosureTier</code></td>
@@ -1397,11 +1451,338 @@ class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">mx</span><span class="kw">:</span></span>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">personalKind</span><span class="kw">:</span><span class="at"> accessibility</span></span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">personalIdentity</span><span class="kw">:</span><span class="at"> base</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">disclosureTier</span><span class="kw">:</span><span class="at"> derived</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">disclosesAs</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">audio-first</span><span class="kw">,</span><span class="at"> described-images</span><span class="kw">]</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">revisionTraces</span><span class="kw">:</span><span class="at"> kept</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">personalRole</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">any</span><span class="kw">]</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">disclosureTier</span><span class="kw">:</span><span class="at"> derived</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">disclosesAs</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">audio-first</span><span class="kw">,</span><span class="at"> described-images</span><span class="kw">]</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">revisionTraces</span><span class="kw">:</span><span class="at"> kept</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
 <p>The Gathering approved the family on 2026-10-04.</p>
+<hr />
+<h2 id="agent-publishing-point-and-cms-cogs">Agent, Publishing-Point and
+CMS Cogs</h2>
+<p>An agent cog is the record an AI agent carries and presents when it
+acts on someone's behalf. It states which agent is acting, whom it acts
+for, and the mandate it holds. A publishing-point cog is the record a
+CMS, site, feed, API, newsletter or marketplace publishes to state its
+terms for the agents that act there. The record kinds are the OKF
+<code>type</code> values <code>agent-cog</code> and
+<code>publishing-point-cog</code>, and the <code>agent</code> and
+<code>publishing-point</code> profiles list their fields. Both share one
+vocabulary of action: <code>read</code>, <code>draft</code>,
+<code>write</code>, <code>submit</code>, <code>publish</code>,
+<code>unpublish</code>, <code>delete</code>, <code>message</code> and
+<code>pay</code>. An agent may take an action at a publishing point only
+if its <code>mandate</code> and the point's <code>agentActions</code>
+both name it. The action waits for a person if either cog lists it in
+<code>humanApprovalFor</code>.</p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 15%" />
+<col style="width: 34%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Requirement</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agentId</code></td>
+<td>string</td>
+<td>required (agent)</td>
+<td>The agent's stable identifier, a URI its developer controls.</td>
+</tr>
+<tr>
+<td><code>actingFor</code></td>
+<td>object</td>
+<td>required (agent)</td>
+<td>The principal whose authority the mandate carries, as
+<code>name</code> and an optional <code>id</code>. Never the developer,
+who is a <code>parties</code> entry with role
+<code>provider</code>.</td>
+</tr>
+<tr>
+<td><code>principalAttestation</code></td>
+<td>string</td>
+<td>optional (agent)</td>
+<td>A pointer to an attestation, issued by a party other than the
+provider or deployer, that the principal in <code>actingFor</code> is
+accountable. States a claim, not an identity. Experimental.</td>
+</tr>
+<tr>
+<td><code>mandate</code></td>
+<td>array</td>
+<td>required (agent)</td>
+<td>The kinds of action the agent holds authority for. An action not
+listed is outside the mandate.</td>
+</tr>
+<tr>
+<td><code>agentVersion</code></td>
+<td>string</td>
+<td>recommended (agent)</td>
+<td>The release the cog describes, so a mandate given to one release is
+not read as given to the next.</td>
+</tr>
+<tr>
+<td><code>revocationUri</code></td>
+<td>string</td>
+<td>recommended (agent)</td>
+<td>Where the mandate's current status is published. A publishing point
+checks it before an irreversible or high-risk action and refuses when it
+reports the mandate withdrawn or cannot be reached.</td>
+</tr>
+<tr>
+<td><code>operatesAt</code></td>
+<td>array</td>
+<td>optional (agent)</td>
+<td>The publishing points the mandate covers, as host patterns or
+URIs.</td>
+</tr>
+<tr>
+<td><code>spendLimit</code></td>
+<td>object</td>
+<td>optional (agent)</td>
+<td>The most a <code>pay</code> mandate may commit: <code>amount</code>,
+ISO 4217 <code>currency</code>, and <code>period</code>. A
+<code>pay</code> mandate without one declares no ceiling and is
+refused.</td>
+</tr>
+<tr>
+<td><code>humanApprovalFor</code></td>
+<td>array</td>
+<td>recommended (both)</td>
+<td>The kinds of action that stop for a named person's approval before
+they take effect.</td>
+</tr>
+<tr>
+<td><code>actionLog</code></td>
+<td>string</td>
+<td>recommended (both)</td>
+<td>Where actions are recorded, each attributed to the agent, its
+release and its principal.</td>
+</tr>
+<tr>
+<td><code>publishingPointKind</code></td>
+<td>string</td>
+<td>required (publishing point)</td>
+<td><code>cms</code>, <code>website</code>, <code>feed</code>,
+<code>api</code>, <code>newsletter</code>, <code>social-channel</code>,
+<code>marketplace</code> or <code>document-store</code>.</td>
+</tr>
+<tr>
+<td><code>agentAccess</code></td>
+<td>string</td>
+<td>required (publishing point)</td>
+<td><code>open</code>, <code>declared</code> (any agent presenting an
+agent cog), <code>listed</code> or <code>closed</code>.</td>
+</tr>
+<tr>
+<td><code>agentActions</code></td>
+<td>array</td>
+<td>required (publishing point)</td>
+<td>The most an admitted agent may do there. A ceiling, never a
+grant.</td>
+</tr>
+<tr>
+<td><code>agentInterface</code></td>
+<td>string</td>
+<td>recommended (publishing point)</td>
+<td>The API, MCP server, feed or submission folder agents use in place
+of the human interface.</td>
+</tr>
+<tr>
+<td><code>admittedAgents</code></td>
+<td>array</td>
+<td>optional (publishing point)</td>
+<td>The <code>agentId</code> values admitted when
+<code>agentAccess</code> is <code>listed</code>.</td>
+</tr>
+<tr>
+<td><code>principalAttestationFor</code></td>
+<td>array</td>
+<td>optional (publishing point)</td>
+<td>The kinds of action for which an admitted agent must present a
+<code>principalAttestation</code> the point can verify. A requirement,
+never a grant. Experimental.</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb3" data-role="code-container"><pre
+class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;Shop: agent terms&quot;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;Which agents may buy from the Example Shop, and on what terms.&quot;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">author</span><span class="kw">:</span><span class="at"> Jane Doe</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">created</span><span class="kw">:</span><span class="at"> </span><span class="bn">2026-10-19</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">modified</span><span class="kw">:</span><span class="at"> </span><span class="bn">2026-10-19</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">type</span><span class="kw">:</span><span class="at"> publishing-point-cog</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">mx</span><span class="kw">:</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">publishingPointKind</span><span class="kw">:</span><span class="at"> marketplace</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">agentAccess</span><span class="kw">:</span><span class="at"> declared</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">agentActions</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">read</span><span class="kw">,</span><span class="at"> submit</span><span class="kw">,</span><span class="at"> pay</span><span class="kw">]</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">humanApprovalFor</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">pay</span><span class="kw">]</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">agentInterface</span><span class="kw">:</span><span class="at"> https://shop.example.com/api/agents</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
+<p>A CMS cog, record kind <code>cms-cog</code> and profile
+<code>cms</code>, describes the system that controls the publishing
+points.</p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 15%" />
+<col style="width: 34%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Requirement</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cmsProduct</code></td>
+<td>string</td>
+<td>required</td>
+<td>The product, as its vendor names it.</td>
+</tr>
+<tr>
+<td><code>publishingPoints</code></td>
+<td>array</td>
+<td>required</td>
+<td>The publishing points the CMS controls, as paths or URIs of their
+publishing-point cogs, or the URLs they serve.</td>
+</tr>
+<tr>
+<td><code>cmsVersion</code></td>
+<td>string</td>
+<td>recommended</td>
+<td>The release the instance runs.</td>
+</tr>
+<tr>
+<td><code>cmsArchitecture</code></td>
+<td>string</td>
+<td>recommended</td>
+<td><code>coupled</code>, <code>headless</code>, <code>decoupled</code>,
+<code>static-generator</code> or <code>hybrid</code>.</td>
+</tr>
+<tr>
+<td><code>machineOutputs</code></td>
+<td>array</td>
+<td>recommended</td>
+<td>The machine-readable outputs the running instance emits, such as
+<code>json-ld</code>, <code>sitemap</code> or <code>llms-txt</code>. An
+audit can check the list against what is served.</td>
+</tr>
+</tbody>
+</table>
+<p>The fields are experimental for internal dogfood and are not put to
+Gathering review until after January 2027 (dogfood
+BDR).</p>
+<hr />
+<h2 id="eval-records">Eval Records</h2>
+<p>An eval record states what a test put to one or more models and how
+the answers were scored, beside the scores themselves. A benchmark table
+gives results; an eval record gives a reader enough to repeat the test,
+or to judge how far the result should travel. The record kind is the OKF
+<code>type</code> value <code>eval-record</code>, and the
+<code>eval</code> profile lists its fields. The family is experimental:
+proposed to The Gathering and not ratified.</p>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 15%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Requirement</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>evalTask</code></td>
+<td>string</td>
+<td>required</td>
+<td>The work put to each model and the capability it measures, in one
+sentence.</td>
+</tr>
+<tr>
+<td><code>evalSubjects</code></td>
+<td>array</td>
+<td>required</td>
+<td>Each model tested: <code>model</code> (the exact version),
+<code>provider</code>, <code>route</code> and
+<code>settings</code>.</td>
+</tr>
+<tr>
+<td><code>evalGrading</code></td>
+<td>string</td>
+<td>required</td>
+<td>How answers were scored: <code>script</code>, <code>human</code>,
+<code>model</code> or <code>mixed</code>. A model-judged score carries
+the judge's errors.</td>
+</tr>
+<tr>
+<td><code>evalRuns</code></td>
+<td>integer</td>
+<td>required</td>
+<td>How many times the task was put to each model. One run is an
+observation, not a rate.</td>
+</tr>
+<tr>
+<td><code>evalKey</code></td>
+<td>object</td>
+<td>recommended</td>
+<td><code>fixedAt</code>, the date the answer key was fixed, and
+<code>location</code>, absent when the key is withheld.</td>
+</tr>
+<tr>
+<td><code>evalResults</code></td>
+<td>array</td>
+<td>recommended</td>
+<td>Per model: <code>score</code> and <code>outOf</code>, with optional
+<code>wrong</code> (answers the key marks incorrect),
+<code>costUsd</code>, <code>tokensIn</code>, <code>tokensOut</code>,
+<code>seconds</code> and <code>runAt</code>. Token counts do not compare
+across tokenizers.</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb4" data-role="code-container"><pre
+class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;Billing spec eval&quot;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;A subscription billing spec scored by 80 hidden tests on dates and rounding.&quot;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">author</span><span class="kw">:</span><span class="at"> Jane Doe</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">created</span><span class="kw">:</span><span class="at"> </span><span class="bn">2026-10-15</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">modified</span><span class="kw">:</span><span class="at"> </span><span class="bn">2026-10-15</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="fu">type</span><span class="kw">:</span><span class="at"> eval-record</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">mx</span><span class="kw">:</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">evalTask</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;Build a billing engine from a written spec.&quot;</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">evalSubjects</span><span class="kw">:</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">- </span><span class="fu">model</span><span class="kw">:</span><span class="at"> example-model-4</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">provider</span><span class="kw">:</span><span class="at"> example-lab</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">route</span><span class="kw">:</span><span class="at"> openrouter</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">settings</span><span class="kw">:</span><span class="at"> default reasoning</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">evalGrading</span><span class="kw">:</span><span class="at"> script</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">evalRuns</span><span class="kw">:</span><span class="at"> </span><span class="dv">5</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">evalKey</span><span class="kw">:</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">fixedAt</span><span class="kw">:</span><span class="at"> </span><span class="bn">2026-10-12</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">evalResults</span><span class="kw">:</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">- </span><span class="fu">model</span><span class="kw">:</span><span class="at"> example-model-4</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">score</span><span class="kw">:</span><span class="at"> </span><span class="dv">80</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">outOf</span><span class="kw">:</span><span class="at"> </span><span class="dv">80</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
 <hr />
 <h2 id="cog-fields">Cog Fields</h2>
 <p>Fields specific to <code>.cog.md</code> files. Profile:
@@ -1772,18 +2153,18 @@ field (see Lifecycle and Classification).</td>
 </tbody>
 </table>
 <h3 id="lineage-example">Lineage Example</h3>
-<div class="sourceCode" id="cb3" data-role="code-container"><pre
-class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;MX Blog&quot;</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;Machine Experience blog posts - published HTML&quot;</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mx</span><span class="kw">:</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">folderType</span><span class="kw">:</span><span class="at"> content</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">status</span><span class="kw">:</span><span class="at"> active</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">domain</span><span class="kw">:</span><span class="at"> mx-blog</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">derivedFrom</span><span class="kw">:</span><span class="at"> mx-canon/mx-maxine-lives/communications/blogs/md/</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">publishedTo</span><span class="kw">:</span><span class="at"> https://allabout.network/blogs/mx/</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
+<div class="sourceCode" id="cb5" data-role="code-container"><pre
+class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;MX Blog&quot;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;Machine Experience blog posts - published HTML&quot;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mx</span><span class="kw">:</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">folderType</span><span class="kw">:</span><span class="at"> content</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">status</span><span class="kw">:</span><span class="at"> active</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">domain</span><span class="kw">:</span><span class="at"> mx-blog</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">derivedFrom</span><span class="kw">:</span><span class="at"> mx-canon/mx-maxine-lives/communications/blogs/md/</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">publishedTo</span><span class="kw">:</span><span class="at"> https://allabout.network/blogs/mx/</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
 <p>This declares a provenance chain: blog content is authored in a
 source folder, compiled into HTML in this folder, and published to the
 live website. The MX graph resolves these declarations into edges, so an
@@ -1906,17 +2287,43 @@ the vocabulary defines profiles for specific content types:</p>
 <td><strong>aims-system-inventory</strong>,
 <strong>aims-statement-of-applicability</strong>,
 <strong>aims-risk-register</strong>,
-<strong>aims-impact-assessment</strong>,
-<strong>aims-policy</strong></td>
+<strong>aims-impact-assessment</strong>, <strong>aims-policy</strong>,
+<strong>aims-decision-right</strong> (experimental)</td>
 <td>AI management system records</td>
 <td><code>recordId</code>, <code>parties</code>,
 <code>jurisdictionalEvidence</code>, and the record fields above</td>
+</tr>
+<tr>
+<td><strong>agent</strong></td>
+<td>Agent cogs, presented by an agent when it acts</td>
+<td><code>agentId</code>, <code>actingFor</code>, <code>mandate</code>,
+and the agent-cog fields above</td>
 </tr>
 <tr>
 <td><strong>personal</strong></td>
 <td>Personal cogs held on their owner's device</td>
 <td><code>personalKind</code>, <code>disclosureTier</code>, and the
 personal-cog fields above</td>
+</tr>
+<tr>
+<td><strong>publishing-point</strong></td>
+<td>The agent terms of a CMS, site, feed, API or marketplace</td>
+<td><code>publishingPointKind</code>, <code>agentAccess</code>,
+<code>agentActions</code></td>
+</tr>
+<tr>
+<td><strong>cms</strong></td>
+<td>A CMS as the controller of publishing points</td>
+<td><code>cmsProduct</code>, <code>publishingPoints</code>,
+<code>machineOutputs</code></td>
+</tr>
+<tr>
+<td><strong>eval</strong></td>
+<td>Eval records: a task put to models, how it was scored, and the
+scores</td>
+<td><code>evalTask</code>, <code>evalSubjects</code>,
+<code>evalGrading</code>, <code>evalRuns</code>, and the eval fields
+above</td>
 </tr>
 <tr>
 <td><strong>x-mx-public</strong></td>
@@ -2052,12 +2459,12 @@ href="https://tg.community">tg.community</a></li>
 <h2 id="for-the-community">For the Community</h2>
 <p>This vocabulary is offered to the MX community via <a
 href="https://tg.community">tg.community</a> as a proposed standard. The
-standard namespace (fields without prefix) is published under the MIT
-licence, so anyone may implement it, and it will be donated to The
-Gathering as an open standard. CogNovaMX's implementation demonstrates
-the vocabulary in production use across multiple repositories with
-folder metadata, cog files, carrier formats, and graph-based lineage
-tracing.</p>
+standard namespace (fields without prefix) is public, so anyone may
+implement it. CogNovaMX stewards the common MX vocabulary today and
+dogfoods it first; ownership and governance pass to the Gathering after
+donation. CogNovaMX's implementation demonstrates the vocabulary in
+production use across multiple repositories with folder metadata, cog
+files, carrier formats, and graph-based lineage tracing.</p>
 <p>The vocabulary is designed for adoption:</p>
 <ul>
 <li><strong>No vendor lock-in:</strong> standard fields belong to The

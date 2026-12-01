@@ -8,9 +8,11 @@
 
 ## What this file is
 
-`llms-understanding.txt` is a knowledge bundle for AI agents, search engines, and human reviewers who want the entire MX proposal in one place without crawling page-by-page. It contains every draft note from the public mx-shared-gathering repository (https://github.com/ddttom/mx-shared-gathering), in the recommended reading order, with each draft prefixed by its canonical URL.
+`llms-understanding.txt` is a knowledge bundle for AI agents, search engines, and human reviewers who want the entire MX proposal in one place without crawling page-by-page. It contains every draft note kept at the `pre-first-proposal-archive` tag of the public mx-shared-gathering repository (https://github.com/ddttom/mx-shared-gathering/tree/pre-first-proposal-archive), in the recommended reading order, with each draft prefixed by its URL at that tag.
 
-The drafts are **not ratified standards**. They are proposals authored by Tom Cranstoun and offered to The Gathering (https://tg.community) community for review via Stream (https://stream.tg.community). Each draft is standalone and refers only to existing published external standards (RFC, ISO, W3C, NIST, Schema.org, Dublin Core, SPDX) for normative content. Where one draft excludes a topic owned by a sister draft, it names the sister draft for orientation; no draft depends on another for normative material — except that every sister note adheres to the field-definition discipline laid down in the primary `MX Field Definition Pattern note`.
+These drafts were withdrawn from the main branch of that repository on 2026-11-30 and are kept there, unchanged, at the tag. Each Gathering draft is now published from a GitHub repository of its own, created from https://github.com/TG-Community/stream-draft-template and named after the draft, with review in that repository's issues and pull requests.
+
+The drafts are **not ratified standards**. They are proposals authored by Tom Cranstoun and were offered to The Gathering (https://tg.community) community for review via Stream (https://stream.tg.community). Each draft is standalone and refers only to existing published external standards (RFC, ISO, W3C, NIST, Schema.org, Dublin Core, SPDX) for normative content. Where one draft excludes a topic owned by a sister draft, it names the sister draft for orientation; no draft depends on another for normative material, except that every sister note adheres to the field-definition discipline laid down in the primary `MX Field Definition Pattern note`.
 
 ## How to read this file
 
@@ -32,9 +34,9 @@ The recommended order is the order of sections below.
 
 ## Provenance of this bundle
 
-**Generated:** 2026-10-13
-**Source repository:** https://github.com/ddttom/mx-shared-gathering
-**Canonical home for each draft:** https://github.com/ddttom/mx-shared-gathering/blob/main/<filename>
+**Generated:** 2026-11-30
+**Source repository:** https://github.com/ddttom/mx-shared-gathering/tree/pre-first-proposal-archive
+**Archived home for each draft:** https://github.com/ddttom/mx-shared-gathering/blob/pre-first-proposal-archive/<filename>
 **Licence:** MIT. The MX vocabulary is free, open, and vendor-neutral.
 **Format convention:** llms-full.txt — popularised by Fern and Mintlify; compatible with the llms-ctx-full.txt pattern at llmstxt.org.
 
@@ -42,7 +44,7 @@ The recommended order is the order of sections below.
 
 ## MX Field Definition Pattern note (primary)
 
-**URL:** https://github.com/ddttom/mx-shared-gathering/blob/main/draft-field-pattern.md
+**URL:** https://github.com/ddttom/mx-shared-gathering/blob/pre-first-proposal-archive/draft-field-pattern.md
 **File:** `draft-field-pattern.md`
 
 # MX Field Definition Pattern note
@@ -278,7 +280,7 @@ A second-order consideration: a uniform field-definition pattern makes automated
 
 ## MX Core Metadata note
 
-**URL:** https://github.com/ddttom/mx-shared-gathering/blob/main/draft-core-metadata.md
+**URL:** https://github.com/ddttom/mx-shared-gathering/blob/pre-first-proposal-archive/draft-core-metadata.md
 **File:** `draft-core-metadata.md`
 
 # MX Core Metadata note
@@ -1354,7 +1356,7 @@ A document at Level 2 MUST declare `canonicalUri`, `summary`, `conformsTo`, and 
 
 ## MX Cogs note
 
-**URL:** https://github.com/ddttom/mx-shared-gathering/blob/main/draft-cogs.md
+**URL:** https://github.com/ddttom/mx-shared-gathering/blob/pre-first-proposal-archive/draft-cogs.md
 **File:** `draft-cogs.md`
 
 # MX Cogs note
@@ -1910,6 +1912,20 @@ A cog at Tier A is registry-locatable. At Tier B it is identifiable to unfamilia
 - Cogs declaring `execute` contracts give agents a runnable surface. Operators MUST treat `execute.command` and `execute.actions[]` values as untrusted input and apply the same sandboxing, allowlisting, and audit measures they apply to any user-supplied command.
 - A signed cog only attests provenance and integrity, never the truth of the content. Even when a cog's signature verifies cleanly, downstream consumers MUST NOT treat the values as factually correct — the signature confirms only that the cog genuinely came from the named signer and has not been altered. Editorial truth-curation is a different problem and out of scope for the cog format. User-facing language SHOULD say *attested*, not *verified*, to avoid implying a truth claim no signer makes.
 
+### 8.1 Receiver behaviour: a received cog is declarative
+
+A cog that a consumer receives from another system is a statement about the file it wraps, not an instruction to the consumer. The consumer reads it and does not act on it.
+
+- **Execution needs a human promotion.** A consumer **MUST NOT** run a received cog's `execute` contract, or follow its `runbook` or `usage` text, until a human on the consuming side has reviewed the cog and promoted it for execution. The promotion **MUST** be bound to the cog's declared `version` and to the SHA-256 of the bytes as received. A change to either **MUST** revoke it. Attestation does not substitute for this review: a signature says who published the cog and that it arrived intact, not that its instructions are safe to follow on the consuming system.
+- **The received bytes are evidence.** A consumer **SHOULD** keep the bytes exactly as received and **MUST NOT** edit them in place.
+- **Three triggers.** A consumer **SHOULD** investigate a received cog only on three occasions: when it first sees the cog, when the cog changes (a different declared `version` or a different SHA-256), and when it receives a notice that the cog was deleted. Between triggers the consumer does not re-decide, so an accepted cog stays as it was accepted.
+- **Four decisions.** Each investigation reads the cog, runs the consumer's safety checks, and **SHOULD** record one decision, together with who made it and when:
+  - *accept* relies on the cog unchanged.
+  - *review* refers it to a human, together with the findings that prompted the referral.
+  - *modify* means the consumer writes its own derived cog, which references the received original by SHA-256 and keeps the original beside it.
+  - *reject* means the consumer does not rely on it, and keeps the bytes and the reason.
+- **Deletion withdraws, it does not erase.** On a notice of deletion, a consumer **SHOULD** stop relying on the cog and revoke any promotion. It keeps the received bytes and the decision record, so that what it relied on stays answerable.
+
 ---
 
 ## 9. References
@@ -2064,13 +2080,13 @@ All cog structural fields live in Zone 2 (§6) unless explicitly noted as top-le
 
 *End of MX Cogs note draft.*
 
-<!-- cog-spec-sync: 2026-07-01-a -->
+<!-- cog-spec-sync: 2026-10-23-a -->
 
 ---
 
 ## MX Extensions note
 
-**URL:** https://github.com/ddttom/mx-shared-gathering/blob/main/draft-extensions.md
+**URL:** https://github.com/ddttom/mx-shared-gathering/blob/pre-first-proposal-archive/draft-extensions.md
 **File:** `draft-extensions.md`
 
 # MX Extensions note
@@ -2544,14 +2560,14 @@ Before declaring an `x-mx-` extension, check the standard vocabulary in MX Core 
 
 ## MX Provenance note
 
-**URL:** https://github.com/ddttom/mx-shared-gathering/blob/main/draft-provenance.md
+**URL:** https://github.com/ddttom/mx-shared-gathering/blob/pre-first-proposal-archive/draft-provenance.md
 **File:** `draft-provenance.md`
 
 # MX Provenance note
 
-**Version:** 1.3
+**Version:** 1.5
 **Status:** Draft by Tom Cranstoun, offered to The Gathering for review
-**Date:** 17 September 2026
+**Date:** 28 November 2026
 **Author:** Tom Cranstoun
 **License:** MIT
 
@@ -2596,6 +2612,7 @@ This note is a draft authored by Tom Cranstoun and offered to The Gathering for 
 - **Attribution fields** — authorship, publishing entity, content origin, source material, and generation instructions
 - **Quality and trust fields** — accuracy commitments, review cycles, compliance levels, and the quality triad
 - **Maintenance fields** — freshness tracking, maintainer identity, expiry, and update triggers
+- **Currency fields** - when a document was last reviewed, which laws it makes claims under, and when each time-dependent claim must be checked again
 - **Decision record references** — links to architecture, naming, and business decision records
 - **Migration fields** — content relocation tracking
 
@@ -2910,7 +2927,9 @@ mx:
 | **Zone** | 2 (mx:) |
 | **Conformance** | SHOULD (Level 2) |
 
-How often content is reviewed for accuracy. Common values: `weekly`, `monthly`, `quarterly`, `annually`, `on-change`.
+How often the document's content is reviewed for accuracy. The value is one of the named cycles `daily`, `weekly`, `monthly`, `quarterly` or `annually`, or an [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) duration such as `P90D`. A named cycle maps to a duration: `daily` is `P1D`, `weekly` is `P7D`, `monthly` is `P1M`, `quarterly` is `P3M` and `annually` is `P1Y`.
+
+With `maintainedDate` (§7.1), `reviewCycle` gives the date the next review is due: `maintainedDate` plus one cycle. A consumer SHOULD treat a document whose due date has passed as unreviewed.
 
 ```yaml
 mx:
@@ -3063,6 +3082,79 @@ mx:
 
 ---
 
+### 7.5 (withdrawn)
+
+Version 1.4 defined `lastReviewed` as a synonym of `maintainedDate`. Version 1.5 withdraws it, because no document declared it and one name is clearer: the Content Provenance Specification (cms-provenance.org) adopts `maintainedDate` from MX. Declare `maintainedDate` (§7.1). The section number is kept so later references stay stable.
+
+---
+
+### 7.6 `legalInstruments`
+
+| Property | Value |
+|----------|-------|
+| **Type** | array of strings |
+| **Zone** | 2 (mx:) |
+| **Conformance** | SHOULD on any document that states what a law, regulation or ruling requires, allows or decided; otherwise MAY |
+
+The laws, regulations, standards and court proceedings this document makes claims under, so that a change to any of them obliges the document to be checked again.
+
+```yaml
+mx:
+  legalInstruments:
+    - eu-accessibility-act
+    - eu-ai-act-article-50
+    - EN 301 549
+```
+
+- The field is operational governance, not subject matter: it names the instruments whose change puts the document's claims at risk. A document that only mentions a law in passing does not declare it.
+- Each entry is a stable instrument identifier where the publisher keeps a register of instrument dates, otherwise the instrument's own citation as text.
+- A document carrying the field is one a reader treats as legal or regulatory content: general information, never legal advice, unless it says otherwise.
+- Distinct from a jurisdiction field, which says where the document is in force, and from a field naming what the document is about.
+
+---
+
+### 7.7 `claims[].checkedOn`
+
+| Property | Value |
+|----------|-------|
+| **Type** | string (ISO 8601 date) |
+| **Zone** | 2 (mx:), inside an entry of the `claims` array |
+| **Conformance** | MAY |
+
+A document MAY carry a `claims` array in which each entry states one claim the document makes and the basis it rests on. This note defines two date sub-keys for those entries.
+
+`checkedOn` is the date on which the claim was last verified against the source its basis names. It is distinct from the date the claim was first recorded: a claim can be recorded once and checked many times, and each check that finds it still true moves `checkedOn` alone. A check that finds it false changes the claim or its basis instead.
+
+---
+
+### 7.8 `claims[].recheckBy`
+
+| Property | Value |
+|----------|-------|
+| **Type** | string (ISO 8601 date) |
+| **Zone** | 2 (mx:), inside an entry of the `claims` array |
+| **Conformance** | SHOULD on a claim whose truth depends on time; otherwise not declared |
+
+The date by which the claim must be verified again, because the fact it states can change: a pending court ruling, a compliance deadline, a figure that is revised, a date a legislator can move.
+
+```yaml
+mx:
+  legalInstruments:
+    - eu-accessibility-act
+  claims:
+    - statement: "The regulator's compliance deadline for this rule is 1 March 2027."
+      basis: corroborated
+      checkedOn: 2026-10-16
+      recheckBy: 2026-12-04
+```
+
+- Past `recheckBy`, a consumer SHOULD treat the claim as unverified, whatever its basis, until `checkedOn` moves past that date.
+- The document as a whole is due for review on the earliest `recheckBy` among its claims, or on its `reviewCycle` due date (§6.2) if that comes first.
+- A claim that does not change carries no `recheckBy`.
+- Tooling MAY refuse to publish a document whose earliest due date has passed.
+
+---
+
 ## 8. Decision record references
 
 The fields `adr`, `ndr`, and `bdr` link a document to the formal decision record that governs an aspect of its content. Decision records provide governance traceability — they explain why certain choices were made.
@@ -3156,6 +3248,9 @@ mx:
 | `maintainedBy` | maintenance | — | — | MAY |
 | `expires` | maintenance | — | — | MAY |
 | `updateTriggers` | maintenance | — | — | MAY |
+| `legalInstruments` | currency | — | SHOULD (legal or regulatory content) | MAY |
+| `claims[].checkedOn` | currency | — | — | MAY |
+| `claims[].recheckBy` | currency | — | SHOULD (time-dependent claims) | — |
 | `adr` | decisions | — | — | MAY |
 | `ndr` | decisions | — | — | MAY |
 | `bdr` | decisions | — | — | MAY |
@@ -3170,6 +3265,7 @@ mx:
 - The `publisher.contact` sub-field MAY contain email addresses or other contact information. Implementations SHOULD consider whether such values are appropriate for public exposure before publishing this metadata externally.
 - The `provenanceOrigin` field declares the human-machine authorship balance. Publishers SHOULD declare this field honestly to maintain trust with consumers and agents.
 - Decision record references (`adr`, `ndr`, `bdr`) MAY link to internal governance documents. Implementations SHOULD verify that referenced documents are accessible to the intended audience before publishing these links externally.
+- The `legalInstruments` field signals that a document makes legal or regulatory claims. Declaring it does not make the document legal advice, and a consumer SHOULD NOT present it as such.
 - The `generate` field contains instructions for content regeneration. Implementations SHOULD ensure that generation prompts do not expose sensitive business logic or proprietary processes in publicly accessible metadata.
 
 ---
@@ -3254,7 +3350,7 @@ mx:
 
 ## MX Temporal Stance note
 
-**URL:** https://github.com/ddttom/mx-shared-gathering/blob/main/draft-temporal-stance.md
+**URL:** https://github.com/ddttom/mx-shared-gathering/blob/pre-first-proposal-archive/draft-temporal-stance.md
 **File:** `draft-temporal-stance.md`
 
 # MX Temporal Stance note
@@ -3604,7 +3700,7 @@ contractFields:
 
 ## MX Carrier Formats note
 
-**URL:** https://github.com/ddttom/mx-shared-gathering/blob/main/draft-carrier-formats.md
+**URL:** https://github.com/ddttom/mx-shared-gathering/blob/pre-first-proposal-archive/draft-carrier-formats.md
 **File:** `draft-carrier-formats.md`
 
 # MX Carrier Formats note
@@ -4369,7 +4465,7 @@ MX is explicit about deferring to established vocabularies:
 
 ## MX Workflow Contracts note
 
-**URL:** https://github.com/ddttom/mx-shared-gathering/blob/main/draft-workflow-contracts.md
+**URL:** https://github.com/ddttom/mx-shared-gathering/blob/pre-first-proposal-archive/draft-workflow-contracts.md
 **File:** `draft-workflow-contracts.md`
 
 # MX Workflow Contracts note
@@ -4559,7 +4655,7 @@ The following rules apply across all fields in §3:
 
 ## MX Agent Directory Discovery note
 
-**URL:** https://github.com/ddttom/mx-shared-gathering/blob/main/draft-agent-directory-discovery.md
+**URL:** https://github.com/ddttom/mx-shared-gathering/blob/pre-first-proposal-archive/draft-agent-directory-discovery.md
 **File:** `draft-agent-directory-discovery.md`
 
 # MX Agent Directory Discovery note
@@ -4810,7 +4906,7 @@ The author thanks the llms.txt and Common Crawl communities, whose work and conv
 
 ## MX Document Accessibility note
 
-**URL:** https://github.com/ddttom/mx-shared-gathering/blob/main/draft-document-accessibility.md
+**URL:** https://github.com/ddttom/mx-shared-gathering/blob/pre-first-proposal-archive/draft-document-accessibility.md
 **File:** `draft-document-accessibility.md`
 
 # MX Document Accessibility note
@@ -5040,7 +5136,7 @@ The author thanks the PDF/UA, WCAG, and EPUB accessibility communities, whose de
 
 ## MX Contract Fingerprinting and Signing note
 
-**URL:** https://github.com/ddttom/mx-shared-gathering/blob/main/draft-contract-fingerprinting.md
+**URL:** https://github.com/ddttom/mx-shared-gathering/blob/pre-first-proposal-archive/draft-contract-fingerprinting.md
 **File:** `draft-contract-fingerprinting.md`
 
 # MX Contract Fingerprinting and Signing note
@@ -5576,7 +5672,7 @@ The signature attests provenance and integrity, not truth (§9). The cog came fr
 
 ## MX Compliance Claims note
 
-**URL:** https://github.com/ddttom/mx-shared-gathering/blob/main/draft-compliance-claims.md
+**URL:** https://github.com/ddttom/mx-shared-gathering/blob/pre-first-proposal-archive/draft-compliance-claims.md
 **File:** `draft-compliance-claims.md`
 
 # MX Compliance Claims note
@@ -6073,7 +6169,7 @@ This note builds on prior work in C2PA Content Credentials, W3C Verifiable Crede
 
 ## MX Attestation Records and Verification note
 
-**URL:** https://github.com/ddttom/mx-shared-gathering/blob/main/draft-attestation-records.md
+**URL:** https://github.com/ddttom/mx-shared-gathering/blob/pre-first-proposal-archive/draft-attestation-records.md
 **File:** `draft-attestation-records.md`
 
 # MX Attestation Records and Verification note
@@ -6272,7 +6368,7 @@ This note proposes no new IANA registrations.
 
 ## MX Decision Records note
 
-**URL:** https://github.com/ddttom/mx-shared-gathering/blob/main/draft-decision-records.md
+**URL:** https://github.com/ddttom/mx-shared-gathering/blob/pre-first-proposal-archive/draft-decision-records.md
 **File:** `draft-decision-records.md`
 
 # MX Decision Records note
@@ -6578,7 +6674,7 @@ This note draws on the documentation-evidence framing that emerged from internal
 
 ## MX Policy Records note
 
-**URL:** https://github.com/ddttom/mx-shared-gathering/blob/main/draft-policy-records.md
+**URL:** https://github.com/ddttom/mx-shared-gathering/blob/pre-first-proposal-archive/draft-policy-records.md
 **File:** `draft-policy-records.md`
 
 # MX Policy Records note
@@ -6847,7 +6943,7 @@ This note draws on the documentation-evidence framing that emerged from internal
 
 ## MX AI Usage Declaration note
 
-**URL:** https://github.com/ddttom/mx-shared-gathering/blob/main/draft-ai-usage-declaration.md
+**URL:** https://github.com/ddttom/mx-shared-gathering/blob/pre-first-proposal-archive/draft-ai-usage-declaration.md
 **File:** `draft-ai-usage-declaration.md`
 
 # MX AI Usage Declaration note
@@ -7336,7 +7432,7 @@ The author thanks the publishers and authors whose first-person AI-usage disclos
 
 ## MX scope note: machine-readable documents beyond web optimisation (boundary note)
 
-**URL:** https://github.com/ddttom/mx-shared-gathering/blob/main/draft-mx-not-geo.md
+**URL:** https://github.com/ddttom/mx-shared-gathering/blob/pre-first-proposal-archive/draft-mx-not-geo.md
 **File:** `draft-mx-not-geo.md`
 
 # MX scope note: machine-readable documents beyond web optimisation
@@ -7479,7 +7575,7 @@ This note is a scope clarification. It does not introduce new fields or change e
 
 ## MX scope note: file-borne provenance beyond memory-pool architectures (boundary note)
 
-**URL:** https://github.com/ddttom/mx-shared-gathering/blob/main/draft-mx-not-memory-pool.md
+**URL:** https://github.com/ddttom/mx-shared-gathering/blob/pre-first-proposal-archive/draft-mx-not-memory-pool.md
 **File:** `draft-mx-not-memory-pool.md`
 
 # MX scope note: file-borne provenance beyond memory-pool architectures

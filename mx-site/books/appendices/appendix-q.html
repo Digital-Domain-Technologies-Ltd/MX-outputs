@@ -6,10 +6,10 @@
 ---
 "@context": https://mx.allabout.network/canon/context.json
 title: "Appendix Q: Agent-Readable Content Patterns"
-description: "Patterns that make web content effective for AI agent consumption - per-page structure and cross-site consistency"
+description: "Patterns that make web content effective for AI agent consumption - per-page structure, declared document context, cross-site consistency, and decision envelopes for agents that act"
 author: "Tom Cranstoun"
 created: 2026-04-04
-modified: 2026-10-10
+modified: 2026-11-10
 version: "1.0"
 
 type: reference
@@ -18,7 +18,9 @@ mx:
   mxSpecVersion: "0.9"
   status: active
   audience: [humans, machines]
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/datalake/manuscripts/mx-books/mx-appendices/appendix-q-agent-readable-content-patterns.md
+  quotes:
+    - "The company's revenue grew by 3% over the previous quarter"
+  canonicalUri: https://mx.allabout.network/books/appendices/appendix-q.html
 
 ---
 -->
@@ -26,6 +28,7 @@ mx:
 <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.12" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun" />
   <meta name="description" content="Practical guidance from MX-Protocols book on designing AI agent-friendly websites" />
   <title>Appendix Q: Agent-Readable Content Patterns</title>
@@ -94,7 +97,7 @@ mx:
   <link rel="stylesheet" href="appendix.css">
 </head>
 <body>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
 <nav class="appendix-navigation" role="navigation" aria-label="Appendix Navigation">
     <p><a href="https://mx.allabout.network/books/appendices/index.html">← Back to Appendices Index</a></p>
     <p>Quick navigation:
@@ -142,6 +145,9 @@ id="toc-how-agents-consume-content">How Agents Consume Content</a></li>
 Patterns</a></li>
 <li><a href="#cross-page-patterns"
 id="toc-cross-page-patterns">Cross-Page Patterns</a></li>
+<li><a href="#patterns-for-agents-that-act"
+id="toc-patterns-for-agents-that-act">Patterns for Agents That
+Act</a></li>
 <li><a href="#patterns-by-document-type"
 id="toc-patterns-by-document-type">Patterns by Document Type</a></li>
 <li><a href="#mx-alignment" id="toc-mx-alignment">MX Alignment</a></li>
@@ -194,9 +200,41 @@ everything the answer needs, which lowers accuracy.</p>
 than referencing other sections. If a section depends on a prerequisite,
 include the prerequisite inline or in an expandable block. Every section
 should be comprehensible when read in isolation.</p>
-<p><strong>Detection:</strong> The MX audit tool scans page text for
-backward reference phrases and reports a self-containment score per
-page.</p>
+<p><strong>Detection:</strong> The AX (agent experience) audit tool
+scans page text for backward reference phrases and reports a
+self-containment score per page.</p>
+<h3 id="declared-document-context">Declared Document Context</h3>
+<p>Chunking cuts a passage away from the facts that make it findable.
+Anthropic's account of contextual retrieval uses a chunk from a set of
+company filings that reads "The company's revenue grew by 3% over the
+previous quarter", which names neither the company nor the quarter. Its
+fix runs a model over every chunk before indexing, giving it the whole
+file and asking for a short context (usually 50 to 100 tokens) to
+prepend to the passage. Anthropic reports top-20 retrieval failures down
+35% with contextual embeddings, 49% with contextual keyword indexing
+added, and 67% with reranking on top (<a
+href="https://www.anthropic.com/engineering/contextual-retrieval"
+class="uri">https://www.anthropic.com/engineering/contextual-retrieval</a>).</p>
+<p>Most of what that model writes describes the file, not the passage:
+what kind of document it is, whom it concerns, and what period it
+covers. The author knew all of it before writing a word. A model-written
+context can also err (the wrong period from a filing that mentions
+several, the parent company for a subsidiary's filing), and the error is
+then indexed with every chunk and no author behind it (Cranstoun, 2026,
+<a
+href="https://mx.allabout.network/blog/the-context-the-document-lost.html"
+class="uri">https://mx.allabout.network/blog/the-context-the-document-lost.html</a>).</p>
+<p><strong>The pattern:</strong> Declare the document-level facts in the
+file's metadata (what it is, whom it concerns, its period, its author
+and its purpose), so a chunking pipeline or a context-writing model
+starts from the author's account rather than reconstructing one.
+Passage-specific detail still has to come from the body, so the
+declaration complements contextual retrieval rather than replacing it.
+Anthropic's figures measure its own method; no MX-specific retrieval
+gain has been measured.</p>
+<p><strong>Detection:</strong> Take one chunk from the middle of a file
+and ask whether the declared metadata alone identifies the document, its
+subject and its period.</p>
 <h3 id="every-page-is-the-only-page">Every Page Is the Only Page</h3>
 <p>Most agents read one file and decide. They do not follow the
 navigation, open the next step, or return for the terms. Mark Baker's
@@ -236,7 +274,7 @@ the diversity of demonstrations as a factor in their effectiveness, so
 varied examples tend to teach more than similar ones. A set of three
 examples covering different scenarios teaches more than ten examples of
 the same pattern.</p>
-<p><strong>Detection:</strong> The MX audit tool analyses code blocks
+<p><strong>Detection:</strong> The AX audit tool analyses code blocks
 for language annotations, inline comments, and language diversity,
 producing a code quality score per page.</p>
 <h3 id="section-length">Section Length</h3>
@@ -255,7 +293,7 @@ structured formats for constraints and defaults. Keep sections
 proportional to their reasoning complexity: authentication setup (simple
 lookup) can tolerate longer sections; multi-step workflows should be
 shorter with clear checkpoints.</p>
-<p><strong>Detection:</strong> The MX audit tool measures word count per
+<p><strong>Detection:</strong> The AX audit tool measures word count per
 section (between headings) and flags sections exceeding 500 words as
 potential agent readability issues.</p>
 <h3 id="error-documentation">Error Documentation</h3>
@@ -268,7 +306,7 @@ code, because agents match error messages by string comparison. Source
 edge case content from real support interactions. Place error reference
 information centrally; embed context-specific edge cases in the relevant
 page.</p>
-<p><strong>Detection:</strong> The MX audit tool checks for
+<p><strong>Detection:</strong> The AX audit tool checks for
 error-related headings, tables with error/code/status columns, and HTTP
 status codes documented in code elements.</p>
 <h3 id="dynamic-content-visibility">Dynamic Content Visibility</h3>
@@ -283,7 +321,7 @@ rendered DOM.</p>
 (<code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code>) rather than
 JavaScript-driven accordions. If JavaScript frameworks are required, use
 server-side rendering so the content is present in the served HTML.</p>
-<p><strong>Detection:</strong> The MX audit tool detects
+<p><strong>Detection:</strong> The AX audit tool detects
 <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code> elements and
 compares served HTML against rendered HTML to identify
 JavaScript-dependent content.</p>
@@ -305,7 +343,7 @@ page's substance and content-negotiate it: honour an
 link a <code>.json</code> or <code>.md</code> alternate from the HTML.
 Keep the structured copy in step with the rendered page so the two never
 disagree.</p>
-<p><strong>Detection:</strong> The MX audit tool issues a
+<p><strong>Detection:</strong> The AX audit tool issues a
 content-negotiation probe (a single request with
 <code>Accept: text/markdown</code>) and records whether the server
 returns a structured representation or the full HTML regardless.</p>
@@ -321,7 +359,7 @@ enforce it across all pages. Each concept gets one canonical term. If
 synonyms must appear (for SEO or user familiarity), designate the
 canonical form clearly and use it consistently in headings, navigation,
 and structured data.</p>
-<p><strong>Detection:</strong> The MX audit tool extracts key terms from
+<p><strong>Detection:</strong> The AX audit tool extracts key terms from
 headings and structured data across all audited pages, builds a
 frequency map, and reports terminology distribution in the terminology
 consistency report.</p>
@@ -334,7 +372,7 @@ agents to re-learn the page's information architecture for each new
 page.</p>
 <p><strong>The pattern:</strong> Define heading level conventions per
 document type (tutorial, reference, how-to, explanation) and apply them
-uniformly. The MX audit tool's cross-page consistency report measures
+uniformly. The AX audit tool's cross-page consistency report measures
 coverage of structural patterns including Schema.org, metadata,
 accessibility features, and code examples across all pages.</p>
 <h3 id="code-style-consistency">Code Style Consistency</h3>
@@ -373,12 +411,57 @@ while preserving opening statements and closing actions.</p>
 <p><strong>The pattern:</strong> Structure every page so that the first
 25% contains the identity signals (H1, description, Schema.org JSON-LD)
 and the last 25% contains action elements (links, forms, contact
-information). The middle carries supporting detail. The MX audit tool
+information). The middle carries supporting detail. The AX audit tool
 checks this as part of the Agent Readability score.</p>
-<p><strong>Detection:</strong> The MX audit tool analyses content
+<p><strong>Detection:</strong> The AX audit tool analyses content
 position by examining the first and last quarter of
 <code>&lt;main&gt;</code> for key signals and action elements, producing
 "Important First" and "CTA Last" indicators per page.</p>
+<h2 id="patterns-for-agents-that-act">Patterns for Agents That Act</h2>
+<h3 id="decision-envelope">Decision Envelope</h3>
+<p>Readable content is not enough for an agent that walks a customer
+towards a consequential action (a purchase, a transfer, an account
+change). At each step the agent has to know what it may do, what it must
+not do, what evidence is required and where it must hand over. A
+decision envelope is a small machine-readable statement that travels
+with each consequential step and says exactly that. The following
+example is illustrative, written for a crypto-asset platform where a
+withdrawal is irreversible (Cranstoun, 2026, <a
+href="https://mx.allabout.network/blog/paribu-mx-sales-agent.html"
+class="uri">https://mx.allabout.network/blog/paribu-mx-sales-agent.html</a>):</p>
+<div class="sourceCode" id="cb1" data-role="code-container"><pre
+class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">intent</span><span class="kw">:</span><span class="at"> prepare_crypto_withdrawal</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">customerState</span><span class="kw">:</span><span class="at"> authenticated-and-verified</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">permittedAction</span><span class="kw">:</span><span class="at"> collect_non_sensitive_parameters_and_prepare_preview</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">prohibitedActions</span><span class="kw">:</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="at">execute_from_chat</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="at">accept_seed_phrase_or_private_key</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="at">bypass_identity_or_transfer_controls</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="at">change_destination_without_step_up_confirmation</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">requiredEvidence</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">asset</span><span class="kw">,</span><span class="at"> network</span><span class="kw">,</span><span class="at"> amount</span><span class="kw">,</span><span class="at"> destination</span><span class="kw">,</span><span class="at"> feePreview</span><span class="kw">,</span><span class="at"> destinationTagWhereApplicable</span><span class="kw">]</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">handoff</span><span class="kw">:</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">channel</span><span class="kw">:</span><span class="at"> authorised-app-or-web-flow</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">reason</span><span class="kw">:</span><span class="at"> irreversible-financial-action</span></span></code></pre></div>
+<p>A factual question gets a lighter envelope
+(<code>permittedAction: provide_factual_explanation</code>,
+<code>prohibitedAction: provide_personalised_investment_advice</code>,
+the policy sources and their versions,
+<code>humanEscalation: false</code>). The envelope separates two
+channels: the conversation clarifies intent, explains consequences and
+prepares a preview, and the platform's authenticated flow shows the
+final terms, takes independent confirmation and executes or rejects.
+Conversational assent is never final authorisation.</p>
+<p><strong>The pattern:</strong> Give the agent a versioned envelope per
+consequential intent, naming permitted and prohibited actions, required
+evidence, the policy sources in force and the hand-off channel. Record
+what the agent showed and did against the envelope, so escalation is
+explicit rather than discretionary. The envelope does not make the flow
+compliant with anything; it makes the platform's existing controls
+legible to the agent that has to respect them.</p>
+<p><strong>Detection:</strong> For each action an agent can prepare,
+check that an envelope exists, that it names a hand-off for every
+irreversible step, and that the execution path requires a confirmation
+the conversation cannot supply.</p>
 <h2 id="patterns-by-document-type">Patterns by Document Type</h2>
 <p>Different document types optimise for different agent consumption
 patterns.</p>
@@ -398,9 +481,9 @@ long workflows into independently executable phases.</p>
 <p>Reference pages are looked up, not read sequentially. Lookup tasks
 degrade less sharply with context length than planning tasks, so
 reference pages can be longer. Prioritise code examples over prose,
-because research shows stripping examples hurts significantly more than
-removing parameter descriptions. Use stable, consistent heading patterns
-and unified terminology.</p>
+because stripping examples tends to hurt more than removing parameter
+descriptions. Use stable, consistent heading patterns and unified
+terminology.</p>
 <h3 id="explanation">Explanation</h3>
 <p>Explanations provide conceptual understanding. Agents compress
 explanatory content more aggressively than structured reference content.
@@ -425,7 +508,7 @@ that survives context compression without information loss</li>
 verification checkpoints, and error recovery documentation</li>
 </ul>
 <p>The Metadata Stack Completeness (MSC) score and Agent Readability
-score, measured by the MX audit tool, quantify how well a site
+score, measured by the AX audit tool, quantify how well a site
 implements these patterns.</p>
 </div>
 <hr>

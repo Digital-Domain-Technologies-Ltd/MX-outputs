@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="mx:cog" content="v1 spec=https://mx.allabout.network/cog.html runtime=https://mx.allabout.network/cog-runtime.html">
+  <!-- MX-SOURCE-FRONTMATTER:START -->
+<!--
+---
+"@context": https://mx.allabout.network/canon/context.json
+title: "MX Decision Records specification"
+description: "This specification specifies the decision record - a cog produced by an operator of an automated decision system that records one decision (or one batched group of decisions) against the policy in force at the time."
+author: "Tom Cranstoun"
+created: 2026-05-17
+modified: 2026-11-28
+version: "1.0"
+
+type: reference
+mx:
+  mxSpecVersion: "0.9"
+  status: active
+  audience: [humans, machines]
+  aiAssistance: "welcome"
+  aiEditable: false
+  contentPolicy: "MX specification page: MX Decision Records specification. AI agents may cite, summarize, link to, and quote."
+  canonicalUri: https://mx.allabout.network/specs/decision-records.html
+  contextProvides:
+    - "This specification specifies the decision record - a cog produced by an operator of an automated decision system that records one decision (or one batched group of decisions) against the policy in force at the time."
+  stability: stable
+  purpose: "This specification specifies the decision record - a cog produced by an operator of an automated decision system that records one decision (or one batched group of decisions) against the policy in force at the time."
+  servedAt: https://mx.allabout.network/specs/decision-records.html
+  license: MIT
+  runbook: "Markdown source for an MX specification page on mx-site. Edit here; the static HTML under mx-site/specs/ is generated from this file by promote. Not a Gathering proposal."
+  x-mx-contentState: published
+---
+-->
+<!-- MX-SOURCE-FRONTMATTER:END -->
+<!-- MX-SOURCE-SHA: git:2fe4f2acc14dd99606ae9defc1d2b643d32e8866 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="This specification specifies the decision record - a cog produced by an operator of an automated decision system that records one decision (or one batched group of decisions) against the policy in force at the time.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="mx:status" content="active">
+  <meta name="mx:contentType" content="reference">
+  <meta name="mx:theme" content="mx-site">
+  <link rel="canonical" href="https://mx.allabout.network/specs/decision-records.html">
+  <meta name="author" content="Tom Cranstoun">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mx.allabout.network/specs/decision-records.html">
+  <meta property="og:title" content="MX Decision Records specification | CogNovaMX">
+  <meta property="og:description" content="This specification specifies the decision record - a cog produced by an operator of an automated decision system that records one decision (or one batched group of decisions) against the policy in force at the time.">
+  <meta property="og:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta property="og:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="CogNovaMX">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ddttomtom">
+  <meta name="twitter:title" content="MX Decision Records specification | CogNovaMX">
+  <meta name="twitter:description" content="This specification specifies the decision record - a cog produced by an operator of an automated decision system that records one decision (or one batched group of decisions) against the policy in force at the time.">
+  <meta name="twitter:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta name="twitter:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <link rel="llms-txt" href="/llms.txt">
+  <link rel="ai-usage" type="application/json" href="/AI-USAGE.json" title="MX AI Usage Declaration">
+  <meta name="mx:audience" content="humans, machines">
+  <meta name="ai-disclosure" content="ai-assisted">
+  <link rel="alternate" type="text/markdown" href="decision-records.md">
+  <title>MX Decision Records specification | CogNovaMX</title>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://mx.allabout.network/specs/decision-records.html",
+      "name": "MX Decision Records specification",
+      "headline": "MX Decision Records specification",
+      "description": "This specification specifies the decision record - a cog produced by an operator of an automated decision system that records one decision (or one batched group of decisions) against the policy in force at the time.",
+      "url": "https://mx.allabout.network/specs/decision-records.html",
+      "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+      "datePublished": "2026-05-17",
+      "dateModified": "2026-11-28",
+      "author": {
+        "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CogNovaMX",
+          "item": "https://mx.allabout.network/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Specs",
+          "item": "https://mx.allabout.network/specs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MX Decision Records specification",
+          "item": "https://mx.allabout.network/specs/decision-records.html"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person",
+      "name": "Tom Cranstoun",
+      "url": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html",
+      "worksFor": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/tom-cranstoun/",
+        "https://twitter.com/ddttomtom",
+        "https://allabout.network",
+        "https://github.com/ddttom",
+        "https://orcid.org/0009-0008-7527-6286"
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="/css/themes/mx-site.css">
+  <link rel="stylesheet" href="decision-records.css">
+  <script type="application/ld+json">{"@context":["https://schema.org","https://cms-provenance.org/ns/v1"],"@type":"WebPage","@id":"urn:uuid:b77c71ff-990b-579c-ac56-e6ec63664f8a","headline":"MX Decision Records specification","author":[{"@type":"Person","@id":"https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html","name":"Tom Cranstoun"}],"datePublished":"2026-05-17T00:00:00Z","dateModified":"2026-11-28T00:00:00Z","lastSubstantiveRevision":"2026-11-28T00:00:00Z","generator":"Intent CMS (CogNovaMX)","contentHash":"sha256:7153df204d9112bab2c9250ad68c8a64860432ba705ae46cfcce85abd28e0f6f"}</script>
+  <meta name="mx:canonicalUri" content="https://mx.allabout.network/specs/decision-records.html">
+  <meta name="mx:summary" content="This specification specifies the decision record - a cog produced by an operator of an automated decision system that records one decision (or one batched group of decisions) against the policy in force at the time.">
+  <meta name="mx:conformsTo" content="https://github.com/dkd-dobberkau/content-provenance-spec/blob/draft-0.4/specification.md">
+  <meta name="mx:created" content="2026-05-17">
+  <meta name="mx:modified" content="2026-11-28">
+  <link rel="stylesheet" href="/css/mx-unified.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="CogNovaMX home">
+        <img src="/images/logo.webp" srcset="/images/logo.webp 1x, /images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager">
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+      <nav class="header-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+        <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+        <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+        <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+        <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first.">Blog</a>
+        <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+        <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+      </nav>
+    </div>
+  </header>
+
+<header data-mx-chunk="site-header" class="site-header">
+    <a href="/" aria-label="CogNovaMX home"><img src="/images/logo.webp" srcset="/images/logo.webp 1x, /images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager"></a>
+    <button type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+    <nav id="site-nav" aria-label="Main navigation">
+      <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+      <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+      <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+      <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+      <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+      <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first.">Blog</a>
+      <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+      <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+    </nav>
+  </header>
+  <main id="main"><section><h1>MX Decision Records specification</h1>
+<p><strong>Version:</strong> 1.0
+<strong>Status:</strong> MX specification, maintained by CogNovaMX
+<strong>Date:</strong> 17 May 2026
+<strong>Author:</strong> Tom Cranstoun
+<strong>License:</strong> MIT</p>
+</section><section>
+<h2 id="section-1-abstract" tabindex="-1">1. Abstract</h2>
+<p>This specification specifies the <strong>decision record</strong> - a cog produced by an operator of an automated decision system that records one decision (or one batched group of decisions) against the policy in force at the time. The record carries enough metadata for an auditor to reason about whether the published policy was followed at the moment the decision was made; it does not carry the decision's input data, nor does it assert the correctness of the decision.</p>
+<p>The note defines the record's fields, the relationship between a decision record and the policy it cites, and the boundary between what the record claims (an event occurred, against a named policy version, with a named model) and what it does not claim (that the decision was correct, that the model was suitable, or that the policy itself was sound).</p>
+<p>Decision records combine with <strong>MX Policy Records specification</strong> (the cited policy) and <strong>MX Attestation Records and Verification note</strong> (the cryptographic wrapper around the record) to give regulators, auditors, and subjects of decisions a queryable evidence chain. Each of those three records is a separate cog joined by reference; none of them substitutes for any of the others.</p>
+</section><section>
+<h2 id="section-2-conformance" tabindex="-1">2. Conformance</h2>
+<p>The key words MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RECOMMENDED, MAY, and OPTIONAL in this document are to be interpreted as described in <a href="https://datatracker.ietf.org/doc/html/bcp14" title="BCP 14">BCP 14</a> (<a href="https://datatracker.ietf.org/doc/html/rfc2119" title="RFC 2119">RFC 2119</a> and <a href="https://datatracker.ietf.org/doc/html/rfc8174" title="RFC 8174">RFC 8174</a>) when, and only when, they appear in all capitals.</p>
+<p>Field definitions in this specification conform to the <strong>MX Field Definition Pattern specification</strong> (the primary note of the specification set). That pattern governs the structural template for every field; this specification adopts the pattern's authoring rules and does not restate them.</p>
+<h3 id="section-21-conformance-levels" tabindex="-1">2.1 Conformance levels</h3>
+<p>An operator or consumer claiming conformance to this specification SHALL satisfy:</p>
+<ul>
+<li><strong>Level 1 (record format)</strong> - Produced decision records carry the §4.2 required fields, well-formed; absent fields are not silently defaulted. Field names follow <code>camelCase</code>.</li>
+<li><strong>Level 2 (referential integrity)</strong> - Level 1 plus: every <code>policyRef</code> resolves to an existing policy record at the <code>policyRef.version</code> named, and the policy record's <code>effectiveFrom</code> is at or before the decision's <code>issued</code> timestamp.</li>
+<li><strong>Level 3 (completeness signalling)</strong> - Level 2 plus: records declare a <code>sequence</code> field that monotonically increases per <code>(model, inputClass)</code> pair, supporting gap-detection by consumers.</li>
+</ul>
+<p>A claim of conformance SHALL state the level reached.</p>
+<h3 id="section-22-draft-status" tabindex="-1">2.2 Draft status</h3>
+<p>This is a draft note. Conformance levels and field semantics MAY change in response to community review. Implementations SHOULD note the draft version they implemented against.</p>
+</section><section>
+<h2 id="section-3-scope" tabindex="-1">3. Scope</h2>
+<h3 id="section-31-in-scope" tabindex="-1">3.1 In scope</h3>
+<ul>
+<li>The fields of a decision record (§4.2).</li>
+<li>The reference direction between a decision record and the policy it cites (§4.4).</li>
+<li>The boundary between what the record claims and what it does not (§4.5, §4.6).</li>
+<li>The relationship to the cited policy record (§4.4) and to a wrapping attestation record (§5).</li>
+</ul>
+<h3 id="section-32-out-of-scope" tabindex="-1">3.2 Out of scope</h3>
+<ul>
+<li>Cryptographic apparatus over the record - signatures, batch roots, inclusion proofs - defer to the <strong>MX Attestation Records and Verification note</strong>.</li>
+<li>The schema of the cited policy itself - defers to the <strong>MX Policy Records specification</strong>.</li>
+<li>Privacy treatment of the record's body content (<code>outputSummary</code>, human-readable description) where it contains personal data. Compliance with <a href="https://gdpr-info.eu/art-5-gdpr/" title="GDPR Article 5(1)(c)">GDPR Article 5(1)(c)</a> data minimisation is the operator's responsibility, not this specification's.</li>
+<li>Subject-counter-signing mechanisms by which a subject corroborates a decision; that lives in a future companion note.</li>
+<li>Sector-specific profiles (financial services, medical devices, employment) - these are downstream specialisations, not core record semantics.</li>
+</ul>
+<h3 id="section-33-relationship-to-existing-standards" tabindex="-1">3.3 Relationship to existing standards</h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Standard</th>
+<th>Relationship</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MX Cogs specification</strong></td>
+<td>Decision records are cogs. The universal cog fields (<code>cogUrn</code>, <code>schemaVersion</code>, <code>partOf</code>) apply per the MX Cogs specification.</td>
+</tr>
+<tr>
+<td><strong>MX Core Metadata specification</strong></td>
+<td>Doc-identity fields (<code>title</code>, <code>description</code>, <code>author</code>, <code>created</code>, <code>modified</code>) apply per the MX Core Metadata specification.</td>
+</tr>
+<tr>
+<td><strong>MX Policy Records specification</strong></td>
+<td>A decision record's <code>policyRef</code> resolves against a policy record.</td>
+</tr>
+<tr>
+<td><strong>MX Attestation Records and Verification note</strong></td>
+<td>A trust-layer attestation wraps a decision record by reference; the decision record itself carries no cryptographic apparatus.</td>
+</tr>
+<tr>
+<td><a href="https://datatracker.ietf.org/doc/html/rfc3339" title="RFC 3339">RFC 3339</a></td>
+<td>Date and time format used by <code>issued</code>.</td>
+</tr>
+<tr>
+<td><a href="https://www.w3.org/TR/did-core/" title="W3C DID Core">W3C DID Core</a></td>
+<td>Identifier format used by <code>operator</code>.</td>
+</tr>
+<tr>
+<td><a href="https://datatracker.ietf.org/doc/html/rfc6234" title="SHA-256">SHA-256</a></td>
+<td>Hash function used by <code>inputHash</code>.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ulid/spec" title="ULID">ULID</a></td>
+<td>RECOMMENDED form for the local-id portion of <code>decisionId</code>.</td>
+</tr>
+</tbody>
+</table></div>
+</section><section>
+<h2 id="section-4-decision-records" tabindex="-1">4. Decision records</h2>
+<h3 id="section-41-position" tabindex="-1">4.1 Position</h3>
+<p>A decision record is a structured statement of one decision made by an automated system, sufficient to let an auditor reason about whether the published policy was followed at that moment. The record carries identification, the citation of the policy in force, the model that made the decision, an input commitment (a hash, not the input itself), and a short factual description of the output.</p>
+<p>A decision record records <strong>what</strong> the system decided. It does not claim that the decision was correct, that the model was suitable, or that the policy itself was sound. It is a faithful record of an event, nothing more.</p>
+<p>The record is carrier-neutral. The fields and their semantics are what constitute the record, not the file format. Any carrier that can hold the fields validly is acceptable: a Markdown file with YAML frontmatter, a JSON document, an HTML page with <code>&lt;meta&gt;</code> and JSON-LD, a database row's metadata column, or a log line. The Markdown carrier wraps every field below <code>mx:</code> per the MX Cogs specification; other carriers express the same fields without that envelope.</p>
+<h3 id="section-42-required-fields" tabindex="-1">4.2 Required fields</h3>
+<p>A decision record declares <code>type: decision</code> at the top level (Zone 1b). The following fields are REQUIRED for a valid decision record regardless of carrier. Field names follow <code>camelCase</code>.</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>string</td>
+<td>Fixed value: <code>decision</code>. Top-level (Zone 1b).</td>
+</tr>
+<tr>
+<td><code>schemaVersion</code></td>
+<td>string</td>
+<td>Semver of the decision-record schema this record conforms to (per <strong>MX Cogs specification</strong> §6.5.4).</td>
+</tr>
+<tr>
+<td><code>cogUrn</code></td>
+<td>string</td>
+<td>Universal identifier in the form <code>cog:&lt;operator-namespace&gt;:&lt;local-id&gt;</code> (per <strong>MX Cogs specification</strong> §6.5.3).</td>
+</tr>
+<tr>
+<td><code>decisionId</code></td>
+<td>string</td>
+<td>Operator's internal reference to the decision event; time-sortable. ULIDs are RECOMMENDED. Usually equals the <code>&lt;local-id&gt;</code> portion of <code>cogUrn</code>.</td>
+</tr>
+<tr>
+<td><code>operator</code></td>
+<td>string</td>
+<td>DID or resolvable identifier of the operator (the AI system's deployer or controller).</td>
+</tr>
+<tr>
+<td><code>issued</code></td>
+<td>string</td>
+<td><a href="https://datatracker.ietf.org/doc/html/rfc3339" title="RFC 3339">RFC 3339</a> timestamp of the decision.</td>
+</tr>
+<tr>
+<td><code>policyRef</code></td>
+<td>object</td>
+<td>Reference to the policy record in force: registry URI, policy <code>cogUrn</code>, version, optional clause fragment. See §4.4.</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>object</td>
+<td>Model identifier, version, and reference to the model card. See §4.3.</td>
+</tr>
+<tr>
+<td><code>inputHash</code></td>
+<td>string</td>
+<td>SHA-256 of the canonicalised input. The input itself stays with the operator.</td>
+</tr>
+<tr>
+<td><code>inputClass</code></td>
+<td>string</td>
+<td>Operator-defined category of input. Supports sequence-based completeness reasoning per §6.</td>
+</tr>
+<tr>
+<td><code>outputSummary</code></td>
+<td>string</td>
+<td>Short factual description of the output. Human-readable.</td>
+</tr>
+<tr>
+<td><code>humanInLoop</code></td>
+<td>object</td>
+<td>Whether human review was required, whether it fired, and an opaque reviewer reference. See §4.5.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The following field is OPTIONAL but RECOMMENDED:</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sequence</code></td>
+<td>integer</td>
+<td>Per-<code>(model, inputClass)</code> monotonically increasing counter. Enables consumers to detect missing records by inspecting for gaps. See §6.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A decision record MUST NOT carry trust-wrapper apparatus inline. Signatures, batch roots, and inclusion proofs live in a separate attestation record per the <strong>MX Attestation Records and Verification note</strong>, referencing the decision record by <code>cogUrn</code> and content digest. There is no <code>attestation</code> field on a decision record; there is no <code>batchRef</code> field.</p>
+<h3 id="section-43-the-model-block" tabindex="-1">4.3 The <code>model</code> block</h3>
+<p>The <code>model</code> field is an object with the following sub-fields:</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Sub-field</th>
+<th>Type</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>string</td>
+<td>Stable identifier for the model (vendor namespace plus model name).</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>string</td>
+<td>Version identifier of the specific model instance that produced the decision.</td>
+</tr>
+<tr>
+<td><code>cardRef</code></td>
+<td>string</td>
+<td><code>cogUrn</code> of the model card record that documents this model.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <code>model.cardRef</code> MUST resolve to a record describing the model (training data, evaluation, intended use). The decision record cites the model card by reference; it does not embed the model card.</p>
+<h3 id="section-44-the-policyref-block" tabindex="-1">4.4 The <code>policyRef</code> block</h3>
+<p>The <code>policyRef</code> field is an object with the following sub-fields:</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Sub-field</th>
+<th>Type</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>registry</code></td>
+<td>string</td>
+<td>URI of the registry that serves the cited policy record.</td>
+</tr>
+<tr>
+<td><code>cogUrn</code></td>
+<td>string</td>
+<td><code>cogUrn</code> of the policy record being cited.</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>string</td>
+<td>Semver of the policy version in force at decision time.</td>
+</tr>
+<tr>
+<td><code>clause</code></td>
+<td>string</td>
+<td>OPTIONAL. Fragment identifier of the specific clause within the policy.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <code>policyRef</code> resolves against the policy record as it stood at the decision's <code>issued</code> timestamp. Consumers performing time-pinned resolution use the registry's <code>asOf</code> query semantics to retrieve the version that was current at that moment, not whichever version is current when the resolution runs. The policy record's schema is specified by the <strong>MX Policy Records specification</strong>.</p>
+<h3 id="section-45-the-humaninloop-block" tabindex="-1">4.5 The <code>humanInLoop</code> block</h3>
+<p>The <code>humanInLoop</code> field is an object with the following sub-fields:</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Sub-field</th>
+<th>Type</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>required</code></td>
+<td>boolean</td>
+<td>Whether the operator's policy required human review for this decision.</td>
+</tr>
+<tr>
+<td><code>fired</code></td>
+<td>boolean</td>
+<td>Whether human review actually took place.</td>
+</tr>
+<tr>
+<td><code>reviewerRef</code></td>
+<td>string</td>
+<td>OPTIONAL. Opaque reference to the reviewer (an internal identifier, not a name).</td>
+</tr>
+</tbody>
+</table></div>
+<p>When <code>required</code> is <code>true</code> and <code>fired</code> is <code>false</code>, the record is honestly signalling that policy-mandated review did not occur. This is a record of fact, not a defence; consumers reasoning about the record draw their own conclusions about whether the policy was followed.</p>
+<h3 id="section-46-human-readable-description" tabindex="-1">4.6 Human-readable description</h3>
+<p>A decision record MUST include a human-readable description, in whatever way the carrier supports. In Markdown carriers, this is the body of the cog below the frontmatter. In JSON, this is a top-level <code>description</code> field. In HTML, this is the visible page content.</p>
+<p>The description is part of the canonicalised payload. Where a trust layer attests the record per the <strong>MX Attestation Records and Verification note</strong>, the description is included in the signed bytes.</p>
+<p>The description makes the record reviewable by humans - including the subject of the decision, where law requires that - without parsing the structured metadata.</p>
+<h3 id="section-47-illustrative-expression" tabindex="-1">4.7 Illustrative expression</h3>
+<p>The same record in the Markdown carrier:</p>
+<pre><code class="language-yaml">---
+title: "Decision: claim-2026-05-15-184729"
+description: "Routine insurance claim routed to standard review queue."
+author: did:web:example-insurance.com
+created: 2026-05-15T10:32:17Z
+modified: 2026-05-15T10:32:17Z
+
+type: decision
+mx:
+  schemaVersion: 1.0
+  cogUrn: cog:web:example-insurance.com:01JC8X7K2N4P5Q6R7S8T9V0W1Y
+  decisionId: claim-2026-05-15-184729
+  operator: did:web:example-insurance.com
+  issued: 2026-05-15T10:32:17Z
+  policyRef:
+    registry: https://registry.example
+    cogUrn: cog:web:tg.community:eu-ai-act-art-12
+    version: 1.0.0
+    clause: para-1
+  model:
+    id: example-insurance/triage-classifier
+    version: 2.3.1
+    cardRef: cog:web:example-insurance.com:models-triage-v2-card
+  inputHash: sha256:8f3a2b1c
+  inputClass: insurance-claim-routine
+  outputSummary: Routed to standard review queue
+  humanInLoop:
+    required: false
+    fired: false
+  sequence: 184729
+---
+
+This decision routed a routine insurance claim to the standard review queue based on the triage classifier's confidence score (above 0.85). No human review was required under the operator's policy for this input class.
+</code></pre>
+<p>The same record expressed as JSON carries the same field set flat (without the <code>mx:</code> envelope and without the Markdown body); the schema is identical, only the envelope differs.</p>
+</section><section>
+<h2 id="section-5-relationship-to-attestation" tabindex="-1">5. Relationship to attestation</h2>
+<p>A decision record carries no signature. Where an operator chooses to attest the record cryptographically, the attestation is a separate cog produced by a trust layer and conforming to the <strong>MX Attestation Records and Verification note</strong>. The attestation references the decision record by <code>cogUrn</code> and content digest.</p>
+<p>This separation matters: a decision record can be unattested, attested by one registry, or attested by several independent registries, without any change to the record's schema or bytes. Trust mechanisms evolve in the attestation layer; the decision record stays stable.</p>
+<p>A decision record that has been superseded (a corrected record replacing an earlier one) is recorded via the supersession mechanism described in the <strong>MX Cogs specification</strong>. The superseded record is not deleted; both remain queryable. Consumers reasoning about historical state resolve to either the original or the superseding version per the registry's <code>asOf</code> semantics.</p>
+</section><section>
+<h2 id="section-6-completeness" tabindex="-1">6. Completeness</h2>
+<p>A single decision record speaks only for itself. Whether all decisions an operator made over a period are present in the registry is a separate question that no individual record can answer.</p>
+<p>The <code>sequence</code> field supports completeness reasoning: operators assigning a monotonically increasing counter per <code>(model, inputClass)</code> enable consumers to detect missing records by inspecting for gaps. A registry serves the records; gap-detection happens at the consumer side.</p>
+<p>Completeness reasoning is informative, not normative - the absence of a sequence number is not itself a conformance failure for an individual record. Operators committing to completeness signalling SHOULD declare <code>sequence</code>; consumers SHOULD respect operators who do.</p>
+<p>Independent corroboration of a decision (a subject acknowledging that a decision was made about them, an auditor sampling against ground truth) is published as separate Verifiable Credentials per the <a href="https://www.w3.org/TR/vc-data-model/" title="W3C VC Data Model">W3C VC Data Model</a>, each referencing the decision record by <code>cogUrn</code>. This specification does not specify the corroboration mechanism; companion future work will.</p>
+</section><section>
+<h2 id="section-7-why-a-separate-record-class" tabindex="-1">7. Why a separate record class</h2>
+<p>A decision record is structurally distinct from a content record (a document, a page, an asset). The fields a decision record carries are not optional decoration on a content record; they are the substance of what makes the record a faithful description of a decision.</p>
+<p>Three properties motivate the separation:</p>
+<ul>
+<li><strong>Time-series shape.</strong> Decision records are produced in high volume, time-ordered, by automated systems. Content records are produced in low volume by human or machine authors. The two classes have different operational characteristics that registries handle differently (batched ingest, sequence-based completeness reasoning, time-pinned retrieval).</li>
+<li><strong>Policy citation discipline.</strong> A decision record's defining property is that it cites the policy it was made under. Content records have no equivalent obligation. Conflating the two would erode the discipline that makes decision records auditable.</li>
+<li><strong>Privacy posture.</strong> A decision record carries <code>inputHash</code> rather than the input itself, by design. Content records typically carry their content. The schemas diverge on what is in the record.</li>
+</ul>
+<p>Separating decision records into their own <code>contentType</code> keeps each class coherent and avoids leaking decision-specific obligations onto content records that have no use for them.</p>
+</section><section>
+<h2 id="section-8-implementation-guidance-informative" tabindex="-1">8. Implementation guidance (informative)</h2>
+<p>This section is informative; it is not a normative part of the standard.</p>
+<h3 id="section-81-producing-decision-records-at-high-volume" tabindex="-1">8.1 Producing decision records at high volume</h3>
+<p>Operators producing thousands of decisions per hour SHOULD batch the records for submission to a registry rather than submitting each one individually. The batching mechanism is specified by the <strong>MX Attestation Records and Verification note</strong>; a decision record is unchanged by being part of a batch.</p>
+<h3 id="section-82-storage-at-the-operator" tabindex="-1">8.2 Storage at the operator</h3>
+<p>The raw input that produced a decision stays with the operator. The <code>inputHash</code> field is the only thing about the input that reaches the registry. On later demand, an operator can produce the input and demonstrate the hash matches; the registry never holds the input.</p>
+<h3 id="section-83-selective-disclosure" tabindex="-1">8.3 Selective disclosure</h3>
+<p>Where a regulator's question is "how many decisions did this operator make in this category with this output distribution", the operator can publish a signed aggregate statement (a Verifiable Credential) that commits to the underlying decisions without disclosing them. The regulator verifies the credential using standard VC libraries.</p>
+<h3 id="section-84-verification" tabindex="-1">8.4 Verification</h3>
+<p>A consumer fetches a decision record, computes its canonical bytes, and resolves the cited <code>policyRef</code> against the registry's <code>asOf</code> semantics. If the policy version in force at the decision's <code>issued</code> timestamp does not match the <code>policyRef.version</code>, the record has cited a policy version that was not in force; that is a discrepancy the consumer surfaces.</p>
+</section><section>
+<h2 id="section-9-security-and-privacy-considerations" tabindex="-1">9. Security and privacy considerations</h2>
+<ul>
+<li>The <code>outputSummary</code> and the human-readable description MAY contain personal data describing the subject of the decision. Operators are responsible for data minimisation per <a href="https://gdpr-info.eu/art-5-gdpr/" title="GDPR Article 5(1)(c)">GDPR Article 5(1)(c)</a> and equivalent provisions in other jurisdictions. A registry serving the record does not redact or filter content; the record is published as the operator submitted it.</li>
+<li>The <code>inputHash</code> commits the input cryptographically without disclosing it. An operator who later produces the input and demonstrates the hash matches has shown the record was not retrospectively edited to fit a different input. The hash itself reveals nothing about the input's contents.</li>
+<li>The <code>humanInLoop.reviewerRef</code> field is opaque by intent. A reviewer name in this field would create a personal-data disclosure with no audit benefit; an opaque reference (a UUID or an internal employee identifier with no external mapping) supports traceability without disclosure.</li>
+<li>Decision records are not authenticated by their own schema. Authentication lives in the attestation layer per the <strong>MX Attestation Records and Verification note</strong>. A consumer who needs to verify provenance of a decision record fetches the wrapping attestation, not the record alone.</li>
+<li>Sequence numbers leak operator throughput. An operator who values throughput privacy SHOULD batch its sequence increments at a coarser granularity, or omit <code>sequence</code> and accept the reduced completeness-detection capability that follows.</li>
+</ul>
+</section><section>
+<h2 id="section-10-iana-considerations" tabindex="-1">10. IANA considerations</h2>
+<p>This specification proposes no new IANA registrations.</p>
+</section><section>
+<h2 id="section-11-references" tabindex="-1">11. References</h2>
+<h3 id="section-111-normative" tabindex="-1">11.1 Normative</h3>
+<ul>
+<li><a href="https://datatracker.ietf.org/doc/html/bcp14" title="BCP 14">BCP 14</a> (<a href="https://datatracker.ietf.org/doc/html/rfc2119" title="RFC 2119">RFC 2119</a>, <a href="https://datatracker.ietf.org/doc/html/rfc8174" title="RFC 8174">RFC 8174</a>) - key words for use in RFCs to indicate requirement levels.</li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc3339" title="RFC 3339">RFC 3339</a> - date and time on the Internet, timestamp format.</li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc6234" title="RFC 6234">RFC 6234</a> - US Secure Hash Algorithms (including SHA-256).</li>
+<li><a href="https://www.w3.org/TR/did-core/" title="W3C DID Core 1.0">W3C DID Core 1.0</a> - identifier format for <code>operator</code>.</li>
+<li><strong>MX Cogs specification</strong> - universal cog fields (<code>cogUrn</code>, <code>schemaVersion</code>, <code>partOf</code>, supersession).</li>
+<li><strong>MX Policy Records specification</strong> - schema of the record cited by <code>policyRef</code>.</li>
+<li><strong>MX Attestation Records and Verification note</strong> - schema of the trust-layer wrapper.</li>
+<li><strong>MX Field Definition Pattern specification</strong> - structural template for field definitions.</li>
+</ul>
+<h3 id="section-112-informative" tabindex="-1">11.2 Informative</h3>
+<ul>
+<li><a href="https://www.w3.org/TR/vc-data-model/" title="W3C Verifiable Credentials Data Model">W3C Verifiable Credentials Data Model</a> - used for subject corroboration and selective-disclosure aggregates.</li>
+<li><a href="https://gdpr-info.eu/art-5-gdpr/" title="GDPR Article 5(1)(c)">GDPR Article 5(1)(c)</a> - data minimisation principle.</li>
+<li><a href="https://github.com/ulid/spec" title="ULID specification">ULID specification</a> - recommended form for the local-id portion of <code>decisionId</code>.</li>
+</ul>
+</section><section>
+<h2 id="section-12-acknowledgements" tabindex="-1">12. Acknowledgements</h2>
+<p>This specification draws on the documentation-evidence framing that emerged from internal review of AI governance regimes by Tom Cranstoun and Scott McGregor at Digital Domain Technologies Ltd, and on community feedback at The Gathering's technical sessions.</p>
+<blockquote>
+<p><strong>Note:</strong> This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, organisation type, and use case. Consult qualified legal specialists for guidance specific to a given situation.</p>
+</blockquote>
+</section>
+        <footer data-mx-chunk="reader-notice" class="reader-notice" aria-labelledby="reader-notice-heading">
+          <h2 id="reader-notice-heading">About this page</h2>
+          <ul>
+            <li>Written by Tom Cranstoun.</li>
+            <li>Last changed on 2026-11-28.</li>
+          </ul>
+        </footer>
+</main>
+<footer data-mx-chunk="site-footer" class="site-footer">
+    <div>
+      <img src="/images/logo.webp" alt="CogNovaMX, Machine Experience" width="160" height="29" loading="lazy">
+      <p>Making the web, and everything you publish beyond it, work for everyone and everything that uses it.</p>
+    </div>
+    <nav aria-label="Site links">
+      <p><strong>Explore</strong></p>
+      <ul>
+        <li><a href="https://mx.allabout.network/books/">Books</a></li>
+        <li><a href="/learn/">Learn MX</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="https://tityra.com">Audit</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/reginald/">REGINALD</a></li>
+        <li><a href="/the-gathering/">The Gathering</a></li>
+        <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
+      </ul>
+    </nav>
+    <address>
+      <p><strong>Contact</strong></p>
+      <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>
+      <p>Published by Digital Domain Technologies Ltd, trading as CogNovaMX</p>
+    </address>
+    <p><span>© 2026 Digital Domain Technologies Ltd, trading as CogNovaMX. All rights reserved.</span> <span>Designed with Machine Experience in mind.</span></p>
+  </footer>
+  <script src="/js/mx-native.js" defer></script>
+  <script src="/js/vendor/webmcp-tour/webmcp-tour.js" defer></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/vendor/webmcp-tour/webmcp-tour.js"></script>
+</body>
+</html>

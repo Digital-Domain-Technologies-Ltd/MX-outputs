@@ -17,7 +17,7 @@ mx:
   stability: stable
   runbook: "Reference material. Read for context; not an instruction set."
   contextProvides: ["Files Away From Their Source: What Universal Cart Reveals About MX"]
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/mx-site/blog/files-away-from-source.linkedin.md
+  canonicalUri: https://mx.allabout.network/blog/files-away-from-source.linkedin.md
 
 ---
 

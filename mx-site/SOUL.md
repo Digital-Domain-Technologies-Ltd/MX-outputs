@@ -12,7 +12,7 @@ tags:
 description: "How to work in mx-site/: Served HTML and assets for mx.allabout.network."
 mx:
   mxSpecVersion: "0.9"
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/mx-site/SOUL.md
+  canonicalUri: https://mx.allabout.network/SOUL.md
   status: active
   purpose: "How to work in mx-site/. The folder descriptor (.mx.yaml.md) says what it holds; this file says how to work in it."
 ---

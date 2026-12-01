@@ -6,7 +6,7 @@
 ---
 "@context": https://mx.allabout.network/canon/context.json
 author: "Tom Cranstoun"
-modified: 2026-10-10
+modified: 2026-11-10
 created: 2026-01-26
 description: "Production-ready HTML templates for 20 common page types plus full reference sections: Schema.org JSON-LD templates (K.3), call-to-action patterns (K.4), and machine-parsable list structures (K.5). Complete implementations with semantic HTML, WCAG 2.1 AA compliance, and AI-friendly patterns."
 
@@ -15,6 +15,7 @@ tags: [page-patterns, html-templates, schema-org, semantic-html, production-read
 type: info-doc
 mx:
   mxSpecVersion: "0.9"
+  status: active
   copyright: "Copyright © 2026 Tom Cranstoun. All rights reserved."
   book: "Shared"
   appendix: "K"
@@ -25,7 +26,7 @@ mx:
     "this update", or any meta-commentary about the book's development.
     Write definitive present tense. Historical context about subject matter
     (industry events, product launches) is allowed.
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/datalake/manuscripts/mx-books/mx-appendices/appendix-k-common-page-patterns.md
+  canonicalUri: https://mx.allabout.network/books/appendices/appendix-k.html
 
 ---
 -->
@@ -33,6 +34,7 @@ mx:
 <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.12" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun" />
   <meta name="description" content="Practical guidance from MX-Protocols book on designing AI agent-friendly websites" />
   <title>Appendix K: Common Page Patterns</title>
@@ -102,7 +104,7 @@ mx:
   <link rel="stylesheet" href="appendix.css">
 </head>
 <body>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
 <nav class="appendix-navigation" role="navigation" aria-label="Appendix Navigation">
     <p><a href="https://mx.allabout.network/books/appendices/index.html">← Back to Appendices Index</a></p>
     <p>Quick navigation:
@@ -249,7 +251,7 @@ data visible in the DOM</li>
 <li><strong>AI meta tags:</strong> Guiding agent behaviour with proposed
 patterns</li>
 <li><strong>Accessible markup:</strong> ARIA attributes and
-WCAG-compliant structure</li>
+WCAG-informed structure</li>
 <li><strong>Real content:</strong> Actual marketing copy demonstrating
 tone and structure, not lorem ipsum</li>
 </ul>
@@ -270,7 +272,7 @@ provide:</p>
 <ul>
 <li>Consistent colour palette (blue gradients for headers, neutral greys
 for text)</li>
-<li>WCAG AA contrast compliance (4.5:1 minimum for normal text)</li>
+<li>WCAG AA contrast ratio (4.5:1 minimum for normal text)</li>
 <li>Responsive design with mobile breakpoints</li>
 <li>Professional typography using system font stack</li>
 <li>Shared components (cards, buttons, grids, sections)</li>
@@ -2081,6 +2083,52 @@ class="sourceCode html"><code class="sourceCode html" data-role="code-content"><
 <span id="cb9-92"><a href="#cb9-92" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">script</span><span class="ot"> src</span><span class="op">=</span><span class="st">&quot;js/common.js&quot;</span><span class="dt">&gt;&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span></span>
 <span id="cb9-93"><a href="#cb9-93" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">body</span><span class="dt">&gt;</span></span>
 <span id="cb9-94"><a href="#cb9-94" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">html</span><span class="dt">&gt;</span></span></code></pre></div>
+<p><strong>What an event page looks like without the pattern.</strong>
+In October 2026 the public page and agenda overview for MIT Technology
+Review's EmTech AI 2027 (11-13 May 2027, Cambridge, MA and online) were
+loaded in a headless browser with JavaScript allowed to finish (<a
+href="https://mx.allabout.network/blog/when-ai-acts-it-reads-the-page-first.html">Cranstoun,
+2026</a>). The page had a meta description and Open Graph tags, so a
+link preview looked fine. It had no JSON-LD and no microdata, no
+canonical link, no <code>h1</code> and no <code>time</code> element. The
+dates and venue reached a machine only as a sentence: "Join us in-person
+in Cambridge, MA or online May 11-13, 2027." Two further places invited
+an agent to slip: a list of eight speakers marked as past only by its
+heading, "Past speakers", and an agenda marked "subject to change" with
+no version and no modified date. Neither was a mistake by the organiser;
+both are what a page written only for people looks like.</p>
+<p><strong>Fix list for event pages:</strong></p>
+<ul>
+<li><strong>Declare the event with Schema.org
+<code>Event</code></strong> in JSON-LD: <code>name</code>,
+<code>startDate</code> and <code>endDate</code> as ISO dates,
+<code>eventAttendanceMode</code> (<code>MixedEventAttendanceMode</code>
+where attendance is in person or online), a <code>location</code> array
+holding both a <code>Place</code> with a <code>PostalAddress</code> and
+a <code>VirtualLocation</code>, and an <code>organizer</code>. An agent
+then reads the dates, both ways to attend and who runs the event without
+parsing a sentence</li>
+<li><strong>Mark up visible dates with
+<code>&lt;time datetime="..."&gt;</code></strong>, so a person and a
+machine read the same date value</li>
+<li><strong>Give the page one <code>h1</code> and a canonical
+link</strong></li>
+<li><strong>Scope every speaker list to its year.</strong> A heading
+alone does not survive summarisation; a list of past speakers names the
+edition it describes, and the current line-up appears separately under
+its own label</li>
+<li><strong>Version the agenda.</strong> An agenda that may change
+declares a version and the date it last changed (MX <code>version</code>
+and <code>modified</code>), so an agent holding an October copy can tell
+in April whether it still holds</li>
+<li><strong>Fix it in the platform template.</strong> Event pages are
+commonly served by hosted event platforms, and the organiser often
+cannot change the markup alone. One change in the platform's template
+reaches every event the platform hosts</li>
+</ul>
+<p>The test for any event page: load it, let the scripts run, and look
+for what a machine can read without guessing. Then ask whether that page
+could be handed to an agent and trusted to book.</p>
 <hr />
 <h2 id="login-page-user-authentication">Login Page: User
 Authentication</h2>
@@ -3524,7 +3572,7 @@ structured data</li>
 <li><strong>Explicit state:</strong> Making dynamic information visible
 in the DOM</li>
 <li><strong>Accessibility first:</strong> ARIA attributes and
-WCAG-compliant markup</li>
+WCAG-informed markup</li>
 <li><strong>Real content:</strong> Demonstrating tone, structure, and
 practical implementation</li>
 </ul>
@@ -5179,7 +5227,7 @@ structures</li>
 <ul>
 <li>Semantic HTML for universal compatibility</li>
 <li>Schema.org structured data for machine discovery</li>
-<li>WCAG 2.1 AA accessibility compliance</li>
+<li>Built to WCAG 2.1 AA accessibility guidance</li>
 <li>Professional code organisation (external CSS/JS)</li>
 <li>Explicit state attributes and data annotations</li>
 <li>Real-world content (not lorem ipsum)</li>

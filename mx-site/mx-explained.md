@@ -4,7 +4,7 @@ title: "MX Explained"
 description: "What MX is, why it exists, how it defers to existing standards, why it works in any container and for any machine, and when it is worth using."
 author: Tom Cranstoun
 created: 2026-09-24
-modified: 2026-09-30
+modified: 2026-11-23
 version: "1.0"
 
 type: info-doc
@@ -13,7 +13,7 @@ mx:
   mxSpecVersion: "0.9"
   status: active
   audience: [humans, machines, business]
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/mx-site/mx-explained.md
+  canonicalUri: https://mx.allabout.network/mx-explained.md
   generate:
     output: mx-site/mx-explained.pdf
     formats: [Letter]
@@ -54,13 +54,13 @@ A better model does not fix this. A better record does: content that declares wh
 
 The problem grows as files leave home. On its home site, a web page gets context from navigation, branding, an about section, and a contact form. A PDF downloaded from that site, a dataset copied into a pipeline, or an image pasted into a report loses all of it. Whatever the file needs a machine to know, it has to carry itself.
 
-## The Philosophy
+## Philosophy
 
 ### Metadata Is a Protocol
 
 In MX, metadata is not documentation about a file. It is an instruction to the next machine that reads it. A field that says a signature expires on a given date tells a machine to stop trusting the file once it passes. A field that declares a conflict of interest tells a machine to weigh that bias. A field that lists external sources tells a machine it may check them independently.
 
-So every field is written with a question in mind: what should the next reader check, verify, or refuse? We call this Metadata As The Engine Of Application State, or MATEOS.
+Every field is written with a question in mind: what should the next reader check, verify, or refuse? We call this Metadata As The Engine Of Application State, or MATEOS.
 
 ### Design for Both
 
@@ -80,7 +80,7 @@ A file can be perfectly structured and still give an agent no reason to trust it
 
 ### Corroboration over Assertion
 
-A signature proves who published a claim, not that it is right. When a machine has to choose between options, it gives more weight to a claim it can ground in an authoritative external source than to one the publisher only asserts about itself. So a claim that others will act on points to an independent source that states the same thing, and where sources disagree, the file says so instead of hiding it.
+A signature proves who published a claim, not that it is right. When a machine has to choose between options, it gives more weight to a claim it can ground in an authoritative external source than to one the publisher only asserts about itself. A claim that others will act on therefore points to an independent source that states the same thing, and where sources disagree, the file says so instead of hiding it.
 
 ## Defer, Never Duplicate
 
@@ -176,7 +176,7 @@ MX adds little to content that no machine will ever read, or to throwaway materi
 
 ## Evidence, Not a Compliance Grant
 
-> **Note:** This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, organisation type, and use case. Consult qualified legal specialists for guidance specific to your situation.
+> **Note:** This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, type of business, and use case. Consult qualified legal specialists for guidance specific to your situation.
 
 Rules on how AI systems use and produce content are emerging in many jurisdictions. MX and REGINALD do not make an organisation compliant with any of them; compliance stays its own legal duty. What they provide is evidence: structured, machine-readable, tamper-evident records an auditor, an operator, or a regulator can query and verify with standard tools. Sold as evidence, that is what those readers need. Sold as compliance in a box, it would collapse on the first inquiry.
 

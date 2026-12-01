@@ -22,10 +22,12 @@ mx:
     output: "mx-outputs/pdf/blog-one-context-many-harnesses.pdf"
   mxSpecVersion: "0.9"
   x-mx-contentState: draft
+  aiInvolvement: ai-generated
+  domainTerms: [harness, pointer, context]
   audience:
     - humans
     - machines
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/datalake/draft-site/blog/agent-web/one-context-many-harnesses.md
+  canonicalUri: https://mx.allabout.network/blog/drafts/agent-web/one-context-many-harnesses.html
   servedAt: https://mx.allabout.network/blog/drafts/agent-web/one-context-many-harnesses.html
   contextProvides:
     - "Context that has to survive a change of harness belongs in a git repository as plain markdown files with a metadata block, not in any one tool's memory."
@@ -59,10 +61,12 @@ mx:
 <!-- MX-SOURCE-FRONTMATTER:END -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun">
   <meta name="description" content="Run more than one AI harness and each grows its own memory, and the memories drift. Here is how we keep one context in git that every harness reads, what writes back to it, and what we haven't solved yet.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://mx.allabout.network/blog/drafts/agent-web/one-context-many-harnesses.html">
+  <link rel="alternate" type="text/markdown" href="one-context-many-harnesses.md">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
@@ -94,7 +98,7 @@ mx:
   <meta name="mx:status" content="draft">
   <meta name="mx:contentType" content="blog-post">
   <meta name="mx:audience" content="humans, machines">
-  <!-- MX carrier tags. Vendor-namespaced fields are internal (ADR 63) and are
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
        never emitted here; a served page says what the document is, not how this
        estate is organised. Stewardship lives in the markdown source. -->
   <meta name="mx:name" content="One Context, Many Harnesses">
@@ -109,55 +113,128 @@ mx:
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BlogPosting",
-        "name": "One Context, Many Harnesses",
-        "headline": "One Context, Many Harnesses",
-        "description": "Run more than one AI harness and each grows its own memory, and the memories drift. Here is how we keep one context in git that every harness reads, what writes back to it, and what we haven't solved yet.",
-        "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
-        "datePublished": "2026-10-14",
-        "dateModified": "2026-10-14",
-        "author": {
-          "@type": "Person",
-          "name": "Tom Cranstoun",
-          "email": "tom@digitaldomaintechnologies.com",
-          "url": "https://www.linkedin.com/in/tom-cranstoun/",
-          "image": "https://mx.allabout.network/images/avatars/tom-avatar.png"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "CogNovaMX",
-          "legalName": "Digital Domain Technologies Ltd",
-          "alternateName": "CogNovaMX Ltd",
-          "url": "https://mx.allabout.network/"
-        },
-        "mainEntityOfPage": {
-          "@id": "https://mx.allabout.network/blog/drafts/agent-web/one-context-many-harnesses.html"
-        },
-        "articleSection": "Machine Experience",
-        "citation": [{ "@type": "CreativeWork", "url": "https://github.com/Digital-Domain-Technologies-Ltd/one-context-kit" }, { "@type": "CreativeWork", "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files" }, { "@type": "CreativeWork", "url": "https://developers.openai.com/codex/guides/agents-md" }, { "@type": "CreativeWork", "url": "https://cursor.com/docs/context/rules" }, { "@type": "CreativeWork", "url": "https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions" }, { "@type": "CreativeWork", "url": "https://docs.windsurf.com/windsurf/cascade/memories" }],
-        "keywords": ["machine-experience", "ai-agents"],
-        "wordCount": 1231,
-        "inLanguage": "en-GB",
-        "isPartOf": {
-          "@id": "https://mx.allabout.network/#website"
-        }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "name": "One Context, Many Harnesses",
+      "headline": "One Context, Many Harnesses",
+      "description": "Run more than one AI harness and each grows its own memory, and the memories drift. Here is how we keep one context in git that every harness reads, what writes back to it, and what we haven't solved yet.",
+      "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
+      "datePublished": "2026-10-14",
+      "dateModified": "2026-10-14",
+      "author": {
+        "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person"
       },
-      {
-        "@type": "WebPage",
-        "@id": "https://mx.allabout.network/blog/drafts/agent-web/one-context-many-harnesses.html",
-        "name": "One Context, Many Harnesses",
-        "url": "https://mx.allabout.network/blog/drafts/agent-web/one-context-many-harnesses.html",
-        "inLanguage": "en-GB",
-        "isPartOf": {
-          "@id": "https://mx.allabout.network/#website"
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mx.allabout.network/blog/drafts/agent-web/one-context-many-harnesses.html"
+      },
+      "articleSection": "Machine Experience",
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "url": "https://github.com/Digital-Domain-Technologies-Ltd/one-context-kit"
+        },
+        {
+          "@type": "CreativeWork",
+          "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files"
+        },
+        {
+          "@type": "CreativeWork",
+          "url": "https://developers.openai.com/codex/guides/agents-md"
+        },
+        {
+          "@type": "CreativeWork",
+          "url": "https://cursor.com/docs/context/rules"
+        },
+        {
+          "@type": "CreativeWork",
+          "url": "https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions"
+        },
+        {
+          "@type": "CreativeWork",
+          "url": "https://docs.windsurf.com/windsurf/cascade/memories"
         }
+      ],
+      "keywords": [
+        "machine-experience",
+        "ai-agents"
+      ],
+      "wordCount": 1231,
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
       }
-    ]
-  }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mx.allabout.network/blog/drafts/agent-web/one-context-many-harnesses.html",
+      "name": "One Context, Many Harnesses",
+      "url": "https://mx.allabout.network/blog/drafts/agent-web/one-context-many-harnesses.html",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person",
+      "name": "Tom Cranstoun",
+      "url": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html",
+      "worksFor": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/tom-cranstoun/",
+        "https://twitter.com/ddttomtom",
+        "https://allabout.network",
+        "https://github.com/ddttom",
+        "https://orcid.org/0009-0008-7527-6286"
+      ],
+      "email": "tom@digitaldomaintechnologies.com",
+      "image": "https://mx.allabout.network/images/avatars/tom-avatar.png"
+    }
+  ]
+}
   </script>
 
   <!-- Stylesheets -->
@@ -249,6 +326,7 @@ mx:
 <p>Git does the rest. You get a history of every change and the ability to roll one back, and you can see who changed a rule and why. A vendor's memory feature gives you none of that.</p>
 <h2 id="a-pointer-for-every-harness" tabindex="-1">A Pointer for Every Harness</h2>
 <p>Every harness already looks somewhere for project instructions at start-up. So we put a pointer in exactly that place, and it says one thing: read the rules file, and if we ever disagree, the rules win. A pointer carries no rules of its own. If one starts accumulating instructions, it's drifting.</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0">
 <table>
 <thead>
 <tr>
@@ -291,6 +369,7 @@ mx:
 </tr>
 </tbody>
 </table>
+</div>
 <p>Look at how often <code>AGENTS.md</code> turns up. Codex reads it before it does any work (OpenAI, n.d.), Cursor, Copilot and Windsurf read it beside their own files (Cursor, n.d.; GitHub, n.d.; Windsurf, n.d.), and Hermes loads the first it finds of <code>.hermes.md</code>, <code>AGENTS.override.md</code>, <code>AGENTS.md</code>, <code>CLAUDE.md</code> and <code>.cursorrules</code> (Nous Research, n.d.). A well-kept <code>AGENTS.md</code> reaches most of the list on its own. A stray <code>.hermes.md</code> would quietly take Hermes somewhere else.</p>
 <p>The overlap is also the best argument for keeping rules out of the pointers. Several tools read more than one file, so a rule written into two of them is two rules, and the day they disagree you've no control over which one the agent follows. GitHub's own advice is to avoid conflicting sets of instructions, because Copilot is given all of them at once (GitHub, n.d.).</p>
 <p>I'll admit ours isn't perfect on this. Our <code>CLAUDE.md</code> carries rules of its own, because Claude Code is the harness we lean on hardest, and it's the file most likely to drift from the rest. The other pointers are a few lines each.</p>
@@ -349,7 +428,7 @@ mx:
         </div>
         <div class="post-conclusion-cta">
           <p class="post-conclusion-eyebrow">Continue the conversation</p>
-          <p class="post-conclusion-prompt">Want to talk through where your organisation sits on the agent-readiness curve?</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
           <ul class="post-conclusion-links">
             <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
             <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>

@@ -10,7 +10,7 @@ metadata:
   mx.modified: "2026-10-29"
   mx.mxSpecVersion: "0.9"
   mx.status: "active"
-  mx.canonicalUri: "https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/mx-site/.well-known/agent-skills/mx-allabout-network/SKILL.md"
+  mx.canonicalUri: "https://mx.allabout.network/.well-known/agent-skills/mx-allabout-network/SKILL.md"
 ---
 
 # Using mx.allabout.network

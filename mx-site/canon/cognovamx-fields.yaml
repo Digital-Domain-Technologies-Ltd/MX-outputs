@@ -1,7 +1,7 @@
 title: CogNovaMX Field Extensions
-version: '2.15'
+version: '2.19'
 created: '2026-04-15'
-modified: '2026-11-17'
+modified: '2026-11-30'
 author: Tom Cranstoun
 description: >-
   CogNovaMX vendor extensions to the MX open standard, published as a reference pack for other vendors authoring their
@@ -1404,6 +1404,37 @@ mx:
       status: canonical
       profile: x-mx-public
       context: 'Declared under the mx block on action cogs so every friction has a machine-readable, owner-routed resolution.'
+    - name: x-mx-calendarEvents
+      type: array
+      authoring: authored
+      inPlainWords: 'It lists the dates of this project.'
+      definition: >-
+        The dated events a project owns, declared in its project calendar cog. Each entry declares id
+        (project:<project>:<slug>, unique across the calendar), title, start and end (a date for an all-day event, or
+        an ISO 8601 UTC time), and allDay. An entry without id or start is ignored.
+      example: '[{ id: "project:tityra:launch-review", title: Launch review, start: "2026-12-01", end: "2026-12-01", allDay: true }]'
+      notes: >-
+        Read by scripts/lib/comms/calendar.cjs from mx-canon/mx-maxine-lives/calendar/projects/<project>.cog.md and
+        merged by npm run calendar with every machine's events and open pim due dates. The calendar cog
+        (mx-canon/mx-maxine-lives/calendar/calendar.cog.md) carries the full shape.
+      status: experimental
+      profile: cog
+      context: 'Declared under the mx block on a project calendar cog so a project date is a committed, machine-readable record.'
+    - name: x-mx-calendarMatch
+      type: object
+      authoring: authored
+      inPlainWords: 'Events from its named calendars, or titled with its keywords, belong to this project.'
+      definition: >-
+        The rule that marks a machine calendar event as a project's. It declares calendars (calendar names whose every
+        event is the project's) and keywords (words that mark an event as the project's when the title holds one).
+        Both lists match without regard to case.
+      example: '{ calendars: ["Tityra"], keywords: ["tityra"] }'
+      notes: >-
+        Read by scripts/lib/comms/calendar.cjs from mx-canon/mx-maxine-lives/calendar/projects/<project>.cog.md, so
+        npm run calendar -- --project <slug> shows the project's own dates and the machine events it matches.
+      status: experimental
+      profile: cog
+      context: 'Declared under the mx block on a project calendar cog beside x-mx-calendarEvents.'
     - name: x-mx-contentState
       type: string
       authoring: defaulted
@@ -1545,6 +1576,35 @@ mx:
       status: canonical
       profile: x-mx-public
       context: 'Declared on a worktree session record so the fleet index reads as branches rather than paths.'
+    - name: x-mx-allowedPaths
+      type: array
+      authoring: authored
+      definition: >-
+        The worktree-relative paths a session may write, declared on its own session record. A write outside every
+        entry is refused at the write boundary. "dir/" matches everything under dir, a plain path matches that file or
+        that directory, "*" matches within one path segment and "**" across segments.
+      example: '[scripts/session/, tests/test-repeat-error-*.js]'
+      notes: >-
+        Opt-in: a record without the field is not checked. The session's own record is always writable, so the list
+        can be widened by editing it once the operator agrees. Enforced by scripts/lib/session-contract.cjs inside
+        pre-write-worktree-boundary.sh; bypass MX_SKIP_SESSION_CONTRACT=1.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared on a worktree session record so a session cannot edit outside the scope it agreed with the operator.'
+    - name: x-mx-maxFiles
+      type: integer
+      authoring: authored
+      definition: >-
+        The number of distinct files a session may write before each further new file needs the operator's approval,
+        declared on its own session record.
+      example: 8
+      notes: >-
+        Opt-in: a record without the field has no limit. Counted per session in device-local state from the writes the
+        boundary hook allowed, so the count errs high, never low. Enforced by scripts/lib/session-contract.cjs; bypass
+        MX_SKIP_SESSION_CONTRACT=1.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared on a worktree session record so a change that grows past its agreed size stops for the operator.'
     - name: x-mx-artefact
       type: string
       authoring: authored
@@ -1681,7 +1741,7 @@ mx:
       optionalIn: [cog, action]
       definition: The job a cog does inside the estate, from a controlled vocabulary; one role per cog.
       example: guide
-      validValues: [architecture, guide, sop, explainer, notes, tool, prd, reference, definition, template, method, domain-discipline, overview, building-brief, routing, control-plane, example, policy, ubercog, domaincog, obsession, roadmap]
+      validValues: [architecture, guide, sop, explainer, notes, tool, prd, reference, definition, template, method, domain-discipline, overview, building-brief, routing, control-plane, example, policy, ubercog, domaincog, obsession, roadmap, coordinator]
       notes: >-
         The vocabulary's single source is COG_ROLES in scripts/lib/cog-subtype.cjs, which the frontmatter validator
         enforces at write time; npm run cogrole:check (tests/test-cogrole-lockstep.js, in npm test) fails if this list, the
@@ -1716,6 +1776,24 @@ mx:
       status: canonical
       profile: x-mx-public
       context: 'Declared on an obsession cog.'
+    - name: x-mx-coordinator
+      type: object
+      authoring: authored
+      inPlainWords: 'It coordinates one domain of work: {value}.'
+      optionalIn: [cog, action]
+      definition: >-
+        What a coordinator owns: its domain, the architecture cog that describes it, the sources it scans, the acts it
+        performs on its own, and the acts it hands to another party.
+      example: '{domain: reginald, architecture: mx-canon/ssot/architecture/coordinator-reginald.cog.md, sources: [pim-actions, friction-logs], match: {areas: [reginald], terms: [reginald]}, controls: [scan, triage, claim, propose], handsOff: [{act: merge, to: github-controller}, {act: push, to: operator}]}'
+      notes: >-
+        Members domain, architecture (repo-root path to an architecture cog that names this cog back), sources and
+        controls (closed lists in scripts/lib/coordinator-cogs.cjs), handsOff (each act with the party it goes to), and
+        the optional match, holder and command. Declared only on a cog whose x-mx-cogRole is coordinator; enforced by
+        scripts/checks/check-coordinator-cogs.cjs (npm run coordinators:check); see
+        mx-canon/ssot/architecture/coordinator-cogs.cog.md.
+      status: canonical
+      profile: x-mx-public
+      context: 'Declared on a coordinator cog.'
     - name: x-mx-statechart
       type: object
       authoring: authored
@@ -2178,6 +2256,28 @@ mx:
       status: canonical
       profile: x-mx-public
       context: 'Declared on a blog post source in datalake/draft-site/blog.'
+    - name: x-mx-liveCopy
+      type: object
+      authoring: authored
+      inPlainWords: 'It is a live copy of {value}.'
+      requiredIn: [live-copy]
+      definition: >-
+        The multi-site inheritance block of a live copy: the blueprint page or folder it follows (source), its rollout
+        configs (on-change, on-publish, manual), whether it covers a folder's new pages (deep), the properties whose
+        inheritance is cancelled (cancelled, by Jacaranda property name), the children not given live copies
+        (cancelledChildren), whether inheritance is cancelled for the whole page (cancelledAll), the hash of each
+        property as last rolled out (syncedHashes), when (syncedAt) and from which source revision (sourceRevision),
+        and for a translated copy whether a person must review it (reviewRequired), who did (reviewedBy) and the hook
+        that proposed it (translationHook).
+      example: '{source: datalake/sites/global/en/about.md, rolloutConfigs: [on-change], cancelled: [title]}'
+      notes: >-
+        Read and written by scripts/lib/msm/. Rollout writes syncedHashes, syncedAt and sourceRevision; cancel and
+        restore write cancelled and cancelledChildren; the reviewed action clears reviewRequired and writes
+        reviewedBy. A folder's .mx.yaml.md carries the block with deep: true for a live-copy tree. An AEM
+        cq:LiveRelationship lands here on import. Distinct from derivedFrom, which records origin and never
+        inheritance.
+      status: canonical
+      profile: x-mx-public
     - name: x-mx-schemaType
       type: string
       inPlainWords: 'Its structured data calls it a {value}.'
@@ -2210,22 +2310,6 @@ mx:
       status: canonical
       profile: x-mx-public
       context: 'Declared on a draft-site source whose title, as a search result shows it, runs past 60 characters.'
-    - name: x-mx-domainTerms
-      type: array
-      authoring: authored
-      definition: >-
-        The document's central vocabulary: terms of art the prose-quality tooling exempts from distinctive-word-overuse
-        detection. Each entry is a single content word, matched case-insensitively.
-      example:
-        - cog
-        - attestation
-        - provenance
-      notes: >-
-        A paper on cogs that repeats "cog" forty times is honest writing, not algorithmic drift, and this field is how a
-        document says so. Read by the frequency-analysis scanners under scripts/lib/prose/.
-      status: canonical
-      profile: x-mx-public
-      context: 'Declared on a document whose subject forces heavy repetition of a few domain words.'
     - name: x-mx-runtimeProbe
       type: object
       authoring: authored
@@ -2392,6 +2476,69 @@ mx:
       status: canonical
       profile:
         - any
+    - name: x-mx-appEntry
+      type: string
+      authoring: authored
+      inPlainWords: 'The app opens at {value}.'
+      definition: >-
+        The entry file of a web app served by the Palimpsest server, relative to the app's folder. Read from the app's
+        app.cog.md by joymaker/backend/apps.js; it must sit inside the folder.
+      example: index.html
+      notes: Optional; the server uses index.html when it is absent. An app.cog.md written earlier may carry the bare name appEntry, which the server still reads.
+      status: canonical
+      profile:
+        - any
+    - name: x-mx-appExposure
+      type: string
+      authoring: authored
+      inPlainWords: 'The app may be reached by {value}.'
+      definition: >-
+        Who may reach a web app: owner (this machine, while its operator is privileged), paired (the operator and the
+        phones and tablets they paired) or public (anyone with the address). Read by joymaker/backend/app-exposure.js,
+        which Pal's server and scripts/app-exposure-inventory.cjs share.
+      example: owner
+      validValues:
+        - owner
+        - paired
+        - public
+      notes: >-
+        Fail-closed: an app with this field missing, an unknown value, or public exposure over data that is not public
+        is served to its owner only. See the ADR "Every web app declares who may reach it".
+      status: canonical
+      profile:
+        - any
+    - name: x-mx-appOwner
+      type: string
+      authoring: authored
+      inPlainWords: '{value} answers for the app.'
+      definition: The person who answers for a web app, as an operator slug or a name. Read by joymaker/backend/app-exposure.js.
+      example: tom
+      status: canonical
+      profile:
+        - any
+    - name: x-mx-appDataClasses
+      type: array
+      authoring: authored
+      inPlainWords: 'The app shows or stores {value} data.'
+      definition: >-
+        What a web app shows or stores, as a list of data classes: none, public, personal, team, business, financial,
+        health, credentials. A public app may hold only none or public. Read by joymaker/backend/app-exposure.js.
+      example:
+        - team
+        - business
+      validValues:
+        - none
+        - public
+        - personal
+        - team
+        - business
+        - financial
+        - health
+        - credentials
+      notes: none stands alone; listing it beside another class is a declaration defect.
+      status: canonical
+      profile:
+        - any
   profiles:
     # book/blog/contact/report/audit/event profiles intentionally not declared
     # here. fields-data.yaml carries the evidence-grounded versions.
@@ -2536,7 +2683,6 @@ mx:
         - x-mx-tityraFacts
         - x-mx-managedBy
         - x-mx-productionCanonical
-        - x-mx-domainTerms
         - x-mx-runtimeProbe
         - x-mx-priority
         - x-mx-prdState

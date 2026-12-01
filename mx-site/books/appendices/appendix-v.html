@@ -7,13 +7,14 @@
 "@context": https://mx.allabout.network/canon/context.json
 author: "Tom Cranstoun"
 created: "2026-05-16"
-modified: 2026-10-10
+modified: 2026-11-10
 description: "A reference for the record types the REGINALD registry handles beyond the content cog: decision, policy, attestation and provenance records, with AI management system records and the event log. Each section gives the required field set, a worked sample, and the reasoning that links the record back to the registry's separated-layer architecture."
 title: "Appendix V: REGINALD v-next Records Reference"
 tags: [mx, reginald, decision-cog, policy-cog, attestation, merkle-batch, appendix, reference]
 type: info-doc
 mx:
   mxSpecVersion: "0.9"
+  status: active
   copyright: "Copyright © 2026 Tom Cranstoun. All rights reserved."
   runbook: |
     This appendix is a reference for the record types beyond the content cog: decision,
@@ -23,7 +24,7 @@ mx:
     is the trust wrapper; the registry produces but does not verify). Write as if it has
     always existed. NEVER include: publication dates about the appendix itself, "we added",
     "new section", "this update". Write definitive present tense.
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/datalake/manuscripts/mx-books/mx-appendices/appendix-v-reginald-vnext-records.md
+  canonicalUri: https://mx.allabout.network/books/appendices/appendix-v.html
 
 ---
 -->
@@ -31,6 +32,7 @@ mx:
 <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.12" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun" />
   <meta name="description" content="Practical guidance from MX-Protocols book on designing AI agent-friendly websites" />
   <title>Appendix V: REGINALD v-next Records Reference</title>
@@ -99,7 +101,7 @@ mx:
   <link rel="stylesheet" href="appendix.css">
 </head>
 <body>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
 <nav class="appendix-navigation" role="navigation" aria-label="Appendix Navigation">
     <p><a href="https://mx.allabout.network/books/appendices/index.html">← Back to Appendices Index</a></p>
     <p>Quick navigation:
@@ -157,7 +159,10 @@ id="toc-ai-management-system-records">6. AI management system
 records</a></li>
 <li><a href="#the-event-log" id="toc-the-event-log">7. The event
 log</a></li>
-<li><a href="#where-to-read-further" id="toc-where-to-read-further">8.
+<li><a href="#file-attestations-and-run-receipts"
+id="toc-file-attestations-and-run-receipts">8. File attestations and run
+receipts</a></li>
+<li><a href="#where-to-read-further" id="toc-where-to-read-further">9.
 Where to read further</a></li>
 </ul></li>
 </ul>
@@ -217,8 +222,20 @@ decision record to the input via the operator, not via the registry.</p>
 <td>Fixed string: <code>decision</code></td>
 </tr>
 <tr>
-<td><code>cogVersion</code></td>
-<td>Semver of the decision-cog schema this record conforms to</td>
+<td><code>schemaVersion</code></td>
+<td>Version (major.minor) of the decision-cog schema this record
+conforms to</td>
+</tr>
+<tr>
+<td><code>cogUrn</code></td>
+<td>The record's own identifier,
+<code>cog:&lt;method&gt;:&lt;host&gt;:&lt;id&gt;</code>, in the
+operator's namespace</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>Plain-language account of the decision, for a reader who holds only
+the record</td>
 </tr>
 <tr>
 <td><code>decisionId</code></td>
@@ -234,8 +251,8 @@ decision record to the input via the operator, not via the registry.</p>
 </tr>
 <tr>
 <td><code>policyRef</code></td>
-<td>Reference to the policy cog in force: registry URI, cog ID, version,
-optional clause fragment</td>
+<td>Reference to the policy cog in force: registry URI, the policy's
+<code>cogUrn</code>, version, optional clause fragment</td>
 </tr>
 <tr>
 <td><code>model</code></td>
@@ -268,26 +285,28 @@ appendix), never in the decision record itself.</p>
 <div class="sourceCode" id="cb1" data-role="code-container"><pre
 class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">contentType</span><span class="kw">:</span><span class="at"> decision</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cogVersion</span><span class="kw">:</span><span class="at"> </span><span class="fl">1.0</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">decisionId</span><span class="kw">:</span><span class="at"> 01JC8X7K2N4P5Q6R7S8T9V0W1Y</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">operator</span><span class="kw">:</span><span class="at"> did:web:example-insurance.com</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">issued</span><span class="kw">:</span><span class="at"> </span><span class="bn">2026-05-14T10:32:17Z</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">policyRef</span><span class="kw">:</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">registry</span><span class="kw">:</span><span class="at"> https://reginald.tg.community</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cogId</span><span class="kw">:</span><span class="at"> eu-ai-act-art-12</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">version</span><span class="kw">:</span><span class="at"> 1.0.0</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">clause</span><span class="kw">:</span><span class="at"> para-1</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">model</span><span class="kw">:</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">id</span><span class="kw">:</span><span class="at"> example-insurance/triage-classifier</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">version</span><span class="kw">:</span><span class="at"> 2.3.1</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cardRef</span><span class="kw">:</span><span class="at"> cog:web:example-insurance.com:models-triage-v2-card</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">inputHash</span><span class="kw">:</span><span class="at"> sha256:8f3a...</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">inputClass</span><span class="kw">:</span><span class="at"> insurance-claim-routine</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">outputSummary</span><span class="kw">:</span><span class="at"> Routed to standard review queue</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">humanInLoop</span><span class="kw">:</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">required</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">fired</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">schemaVersion</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;1.0&quot;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cogUrn</span><span class="kw">:</span><span class="at"> cog:web:example-insurance.com:01JC8X7K2N4P5Q6R7S8T9V0W1Y</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> The triage classifier routed a routine claim to the standard review queue; no human review was required for this input class.</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">decisionId</span><span class="kw">:</span><span class="at"> 01JC8X7K2N4P5Q6R7S8T9V0W1Y</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">operator</span><span class="kw">:</span><span class="at"> did:web:example-insurance.com</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">issued</span><span class="kw">:</span><span class="at"> </span><span class="bn">2026-05-14T10:32:17Z</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">policyRef</span><span class="kw">:</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">registry</span><span class="kw">:</span><span class="at"> https://reginald.tg.community</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cogUrn</span><span class="kw">:</span><span class="at"> cog:web:tg.community:eu-ai-act-art-12</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">version</span><span class="kw">:</span><span class="at"> 1.0.0</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">clause</span><span class="kw">:</span><span class="at"> para-1</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">model</span><span class="kw">:</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">id</span><span class="kw">:</span><span class="at"> example-insurance/triage-classifier</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">version</span><span class="kw">:</span><span class="at"> 2.3.1</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cardRef</span><span class="kw">:</span><span class="at"> cog:web:example-insurance.com:models-triage-v2-card</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">inputHash</span><span class="kw">:</span><span class="at"> sha256:8f3a...</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">inputClass</span><span class="kw">:</span><span class="at"> insurance-claim-routine</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="fu">outputSummary</span><span class="kw">:</span><span class="at"> Routed to standard review queue</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="fu">humanInLoop</span><span class="kw">:</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">required</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">fired</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
 <h3 id="reasoning">1.3 Reasoning</h3>
 <p>Every field shown is required; nothing optional appears in the
 sample, so what the reader sees is the minimum a valid decision record
@@ -305,6 +324,102 @@ carries no signature: trust apparatus is a separate record (§3 of this
 appendix). The decision record and its attestation are bound only by the
 record's ID and content digest, never by an embedded signature
 field.</p>
+<h3 id="policy-evaluation-fields">1.4 Policy evaluation fields</h3>
+<p>The required fields say which policy was in force but not how it was
+applied. "Approved under policy v12" names a document; it does not say
+which rules evaluated to true for this action, under which role, against
+what state, or whether a person or an automatic condition produced the
+result. A record that answers those questions is a <em>policy
+fingerprint</em>: the policy engine's account of its own evaluation,
+written as the evaluation runs. Chapter 30 of <em>MX: The Protocols</em>
+sets out the argument.</p>
+<p>The fields below are a specified design rather than part of the 1.0
+decision-cog schema, and no engine in the reference implementation
+writes them yet. Where a meaning matches the decision block in §4.4,
+they reuse its names.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>Group</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>policyRef.hash</code></td>
+<td>Policy state</td>
+<td>Content hash of the policy version evaluated, alongside the
+<code>version</code> <code>policyRef</code> already carries, so a
+renamed or re-hosted policy still resolves to the exact text</td>
+</tr>
+<tr>
+<td><code>ruleOutcomes</code></td>
+<td>Policy state</td>
+<td>Array of the rules that evaluated: each rule's <code>id</code>
+within the policy, its <code>outcome</code> (<code>true</code>,
+<code>false</code>, or <code>notEvaluated</code>), and the
+<code>clause</code> it implements where the policy record addresses
+one</td>
+</tr>
+<tr>
+<td><code>actorScope</code></td>
+<td>Execution context</td>
+<td>The role or identity scope the evaluation ran under, as distinct
+from the <code>operator</code> accountable for the record</td>
+</tr>
+<tr>
+<td><code>actionClass</code></td>
+<td>Execution context</td>
+<td>The class of action authorised (for example <code>read-only</code>,
+<code>reversible</code>, <code>destructive</code>, or an
+operator-defined class such as <code>refund</code>), named as a class so
+incidents can be compared</td>
+</tr>
+<tr>
+<td><code>inputSchemaVersion</code></td>
+<td>Execution context</td>
+<td>The version of the input schema the evaluation read; an evaluation
+that passed under one version may fail under the next</td>
+</tr>
+<tr>
+<td><code>stateHash</code></td>
+<td>Decision evidence</td>
+<td><code>sha256:</code> digest of the state snapshot the evaluation
+judged. The state itself is never carried.</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td>Decision evidence</td>
+<td><code>approved</code>, <code>rejected</code>, or
+<code>escalated</code>, as a structured value rather than prose</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>Decision evidence</td>
+<td>How the result was reached, kept apart from <code>result</code>:
+<code>humanApproval</code> with a reference to the person's
+confirmation, or <code>autoApproval</code> naming the condition that
+fired</td>
+</tr>
+</tbody>
+</table>
+<p>Three rules govern the fields. The engine writes them when it
+evaluates, with the human approval as one of its inputs; a record
+reconstructed from a log afterwards cannot be content-addressed against
+the state it describes, so it does not qualify as a fingerprint. The
+record is written once: a changed policy produces new records for later
+actions and leaves earlier ones as they were. The fingerprint also stays
+separate from any content cog the action concerned; it names that cog by
+<code>cogUrn</code> and digest, and the content cog does not refer back.
+Because <code>stateHash</code> and <code>actionClass</code> carry the
+same meaning as in §4.4, a published decision record and the decision
+step travelling in an artefact's chain join on the same digest.</p>
 <h2 id="the-policy-record">2. The policy record</h2>
 <p>A policy record is a regulatory code published as a cog: stable
 identity, semver versioning, addressable clauses, currency tracking
@@ -329,8 +444,18 @@ fixed referent whatever happens to the regulator's website.</p>
 <td>Fixed string: <code>policy</code></td>
 </tr>
 <tr>
-<td><code>cogVersion</code></td>
-<td>Semver of the policy-cog schema this record conforms to</td>
+<td><code>schemaVersion</code></td>
+<td>Version (major.minor) of the policy-cog schema this record conforms
+to</td>
+</tr>
+<tr>
+<td><code>cogUrn</code></td>
+<td>The record's own identifier, in the namespace of whoever publishes
+it</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>Plain-language account of what the policy requires</td>
 </tr>
 <tr>
 <td><code>policyId</code></td>
@@ -398,20 +523,22 @@ regime identifier, in the same shape the MX field uses</td>
 <div class="sourceCode" id="cb2" data-role="code-container"><pre
 class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">contentType</span><span class="kw">:</span><span class="at"> policy</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cogVersion</span><span class="kw">:</span><span class="at"> </span><span class="fl">1.0</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">policyId</span><span class="kw">:</span><span class="at"> eu-ai-act-art-12</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">policyVersion</span><span class="kw">:</span><span class="at"> 1.0.0</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">issuingBody</span><span class="kw">:</span><span class="at"> did:web:digital-strategy.ec.europa.eu</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">jurisdiction</span><span class="kw">:</span><span class="at"> EU</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">effectiveFrom</span><span class="kw">:</span><span class="at"> </span><span class="bn">2027-12-02T00:00:00Z</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="fu">clauses</span><span class="kw">:</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="fu">id</span><span class="kw">:</span><span class="at"> para-1</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">title</span><span class="kw">:</span><span class="at"> Record-keeping requirement</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">bodyAnchor</span><span class="kw">:</span><span class="at"> record-keeping-requirement</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="fu">id</span><span class="kw">:</span><span class="at"> para-2</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">title</span><span class="kw">:</span><span class="at"> Automatic event recording</span></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">bodyAnchor</span><span class="kw">:</span><span class="at"> automatic-event-recording</span></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">schemaVersion</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;1.0&quot;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cogUrn</span><span class="kw">:</span><span class="at"> cog:web:tg.community:eu-ai-act-art-12</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Policy cog rendering of EU AI Act Article 12 on automatic event recording.</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">policyId</span><span class="kw">:</span><span class="at"> eu-ai-act-art-12</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">policyVersion</span><span class="kw">:</span><span class="at"> 1.0.0</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">issuingBody</span><span class="kw">:</span><span class="at"> did:web:digital-strategy.ec.europa.eu</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="fu">jurisdiction</span><span class="kw">:</span><span class="at"> EU</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="fu">effectiveFrom</span><span class="kw">:</span><span class="at"> </span><span class="bn">2027-12-02T00:00:00Z</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="fu">clauses</span><span class="kw">:</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="fu">id</span><span class="kw">:</span><span class="at"> para-1</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">title</span><span class="kw">:</span><span class="at"> Record-keeping requirement</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">bodyAnchor</span><span class="kw">:</span><span class="at"> record-keeping-requirement</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="fu">id</span><span class="kw">:</span><span class="at"> para-2</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">title</span><span class="kw">:</span><span class="at"> Automatic event recording</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">bodyAnchor</span><span class="kw">:</span><span class="at"> automatic-event-recording</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
 <h3 id="reasoning-1">2.3 Reasoning</h3>
 <p>The policy record is the durable referent against which every
 decision record's <code>policyRef</code> resolves. <code>policyId</code>
@@ -458,13 +585,19 @@ data files conforming to a cog schema.</p>
 <td>Fixed string: <code>attestation</code></td>
 </tr>
 <tr>
-<td><code>cogVersion</code></td>
-<td>Semver of the attestation-cog schema</td>
+<td><code>schemaVersion</code></td>
+<td>Version (major.minor) of the attestation-cog schema</td>
+</tr>
+<tr>
+<td><code>cogUrn</code></td>
+<td>The attestation's own identifier, in the registry's namespace</td>
 </tr>
 <tr>
 <td><code>attests</code></td>
-<td>Reference to the cog being attested: cog ID and SHA-256 digest of
-the JCS-canonicalised bytes</td>
+<td>Reference to the cog being attested: its <code>cogUrn</code> and the
+SHA-256 digest of its JCS-canonicalised bytes; for
+<code>selectiveDisclosure</code>, its <code>cogUrn</code> and the salted
+root over the record's claims</td>
 </tr>
 <tr>
 <td><code>issuedBy</code></td>
@@ -476,12 +609,14 @@ the JCS-canonicalised bytes</td>
 </tr>
 <tr>
 <td><code>mechanism</code></td>
-<td>One of <code>individual</code> or <code>merkleBatch</code></td>
+<td>One of <code>individual</code>, <code>merkleBatch</code> or
+<code>selectiveDisclosure</code></td>
 </tr>
 <tr>
 <td><code>signature</code></td>
-<td>For <code>individual</code>: signature over the digest, algorithm
-identifier, key reference</td>
+<td>For <code>individual</code> and <code>selectiveDisclosure</code>:
+signature over the digest or the salted root, algorithm identifier, key
+reference</td>
 </tr>
 <tr>
 <td><code>batch</code></td>
@@ -495,10 +630,10 @@ individual attestation</h3>
 <div class="sourceCode" id="cb3" data-role="code-container"><pre
 class="sourceCode json"><code class="sourceCode json" data-role="code-content"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;contentType&quot;</span><span class="fu">:</span> <span class="st">&quot;attestation&quot;</span><span class="fu">,</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;cogVersion&quot;</span><span class="fu">:</span> <span class="st">&quot;1.0&quot;</span><span class="fu">,</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;cogId&quot;</span><span class="fu">:</span> <span class="st">&quot;cog:web:reginald.tg.community:atst-01JD3K5N7P9Q1R3S5T7V9W2Y4Z&quot;</span><span class="fu">,</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;schemaVersion&quot;</span><span class="fu">:</span> <span class="st">&quot;1.0&quot;</span><span class="fu">,</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;cogUrn&quot;</span><span class="fu">:</span> <span class="st">&quot;cog:web:reginald.tg.community:atst-01JD3K5N7P9Q1R3S5T7V9W2Y4Z&quot;</span><span class="fu">,</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;attests&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;cogId&quot;</span><span class="fu">:</span> <span class="st">&quot;cog:web:example-insurance.com:01JC8X7K2N4P5Q6R7S8T9V0W1Y&quot;</span><span class="fu">,</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;cogUrn&quot;</span><span class="fu">:</span> <span class="st">&quot;cog:web:example-insurance.com:01JC8X7K2N4P5Q6R7S8T9V0W1Y&quot;</span><span class="fu">,</span></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;digest&quot;</span><span class="fu">:</span> <span class="st">&quot;sha256:7e4d8a3c91b25f6e0a4d2b8c7f3e1a9d6b4c2e8a0f9d7c3b1a5e8d4f2c6b9a3e&quot;</span></span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;issuedBy&quot;</span><span class="fu">:</span> <span class="st">&quot;did:web:reginald.tg.community&quot;</span><span class="fu">,</span></span>
@@ -511,12 +646,13 @@ class="sourceCode json"><code class="sourceCode json" data-role="code-content"><
 <span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
 <h3 id="reasoning---individual">3.3 Reasoning - individual</h3>
-<p>The record's own <code>cogId</code> lives in the registry's namespace
-because the registry produced it. The <code>attests</code> block is what
-binds the wrapper to its target: the target's <code>cogId</code> so the
-verifier can fetch the target, and the SHA-256 digest of the target's
-JCS-canonicalised bytes so the verifier can confirm the target has not
-changed since signing. <code>issuedBy</code> is the registry's DID;
+<p>The record's own <code>cogUrn</code> lives in the registry's
+namespace because the registry produced it. The <code>attests</code>
+block is what binds the wrapper to its target: the target's
+<code>cogUrn</code> so the verifier can fetch the target, and the
+SHA-256 digest of the target's JCS-canonicalised bytes so the verifier
+can confirm the target has not changed since signing.
+<code>issuedBy</code> is the registry's DID;
 <code>signature.keyId</code> is the specific verification method inside
 that DID document holding the public key. To verify, the client resolves
 the DID, retrieves the key by <code>keyId</code>, and validates the
@@ -530,10 +666,10 @@ root:</p>
 <div class="sourceCode" id="cb4" data-role="code-container"><pre
 class="sourceCode json"><code class="sourceCode json" data-role="code-content"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;contentType&quot;</span><span class="fu">:</span> <span class="st">&quot;attestation&quot;</span><span class="fu">,</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;cogVersion&quot;</span><span class="fu">:</span> <span class="st">&quot;1.0&quot;</span><span class="fu">,</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;cogId&quot;</span><span class="fu">:</span> <span class="st">&quot;cog:web:reginald.tg.community:atst-01JD3K5N7P9Q1R3S5T7V9W2Y4Z&quot;</span><span class="fu">,</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;schemaVersion&quot;</span><span class="fu">:</span> <span class="st">&quot;1.0&quot;</span><span class="fu">,</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;cogUrn&quot;</span><span class="fu">:</span> <span class="st">&quot;cog:web:reginald.tg.community:atst-01JD3K5N7P9Q1R3S5T7V9W2Y4Z&quot;</span><span class="fu">,</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;attests&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;cogId&quot;</span><span class="fu">:</span> <span class="st">&quot;cog:web:example-insurance.com:01JC8X7K2N4P5Q6R7S8T9V0W1Y&quot;</span><span class="fu">,</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;cogUrn&quot;</span><span class="fu">:</span> <span class="st">&quot;cog:web:example-insurance.com:01JC8X7K2N4P5Q6R7S8T9V0W1Y&quot;</span><span class="fu">,</span></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;digest&quot;</span><span class="fu">:</span> <span class="st">&quot;sha256:7e4d8a3c91b25f6e0a4d2b8c7f3e1a9d6b4c2e8a0f9d7c3b1a5e8d4f2c6b9a3e&quot;</span></span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;issuedBy&quot;</span><span class="fu">:</span> <span class="st">&quot;did:web:reginald.tg.community&quot;</span><span class="fu">,</span></span>
@@ -554,8 +690,8 @@ entire batch:</p>
 <div class="sourceCode" id="cb5" data-role="code-container"><pre
 class="sourceCode json"><code class="sourceCode json" data-role="code-content"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;contentType&quot;</span><span class="fu">:</span> <span class="st">&quot;attestation&quot;</span><span class="fu">,</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;cogVersion&quot;</span><span class="fu">:</span> <span class="st">&quot;1.0&quot;</span><span class="fu">,</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;cogId&quot;</span><span class="fu">:</span> <span class="st">&quot;cog:web:reginald.tg.community:batch-01JD3K5N6P8Q0R2S4T6V8W1Y3Z&quot;</span><span class="fu">,</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;schemaVersion&quot;</span><span class="fu">:</span> <span class="st">&quot;1.0&quot;</span><span class="fu">,</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;cogUrn&quot;</span><span class="fu">:</span> <span class="st">&quot;cog:web:reginald.tg.community:batch-01JD3K5N6P8Q0R2S4T6V8W1Y3Z&quot;</span><span class="fu">,</span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;attests&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;merkleRoot&quot;</span><span class="fu">:</span> <span class="st">&quot;sha256:9f8e7d6c5b4a3210fedcba9876543210abcdef0123456789fedcba0987654321&quot;</span><span class="fu">,</span></span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;leafCount&quot;</span><span class="fu">:</span> <span class="dv">8431</span><span class="fu">,</span></span>
@@ -589,6 +725,108 @@ Ed25519 signature on the root verifies against the registry's public
 key. All three checks are standard-library operations on existing
 primitives. The registry produced these records; the registry does not
 run any of the verification steps.</p>
+<h3 id="worked-sample---selective-disclosure-attestation">3.6 Worked
+sample - selective-disclosure attestation</h3>
+<p>The two mechanisms above sign a digest of a record's whole canonical
+bytes, so a record verifies only when every byte of it is shown. The
+third mechanism, <code>selectiveDisclosure</code>, lets the holder of a
+record show some of its claims under the issuer's signature and keep the
+rest private. Its construction is the salted Merkle tree of Filip
+Kolařík's <em>Salted Merkle Tree for Selective Disclosure</em>
+(CC-BY-4.0), taken as the reference design.</p>
+<p>The issuer flattens the record into claims, one per JSON scalar at
+its JSON Pointer (RFC 6901), each encoded as
+<code>UTF8(pointer) || 0x00 || JCS(value)</code>. An empty object or
+array yields no claim. A secret key <code>K</code> derives a salt for
+every slot as <code>HMAC(K, 0x10 || uint32_be(i))</code>, and sorting
+the slot indices by their salts assigns each claim its slot, so a slot
+says nothing of a claim's original position. The tree has a power-of-two
+number of slots, never fewer than a floor the issuer sets, 32 by
+default. A filled slot hashes as <code>H(0x00 || salt || claim)</code>.
+An empty one holds <code>H(0x00 || salt)</code>, which a verifier cannot
+tell apart from the rest, and each internal node is
+<code>H(0x01 || left || right)</code>. Every record up to the floor
+therefore gives the same depth and path length.</p>
+<p>The issuer signs the root once, over its <code>sha256:</code> form,
+as the other mechanisms sign theirs, and gives the holder <code>K</code>
+and the slot count. The registry keeps neither the record nor
+<code>K</code>. A hosted registry is never sent them: the issuer
+computes the root itself and submits it with the record's
+<code>cogUrn</code> alone. The registry stores the attestation and logs
+the salted root as the attested digest, so the event log answers whether
+the record is current as it does for any other. <code>K</code> never
+reaches a verifier.</p>
+<div class="sourceCode" id="cb6" data-role="code-container"><pre
+class="sourceCode json"><code class="sourceCode json" data-role="code-content"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;contentType&quot;</span><span class="fu">:</span> <span class="st">&quot;attestation&quot;</span><span class="fu">,</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;schemaVersion&quot;</span><span class="fu">:</span> <span class="st">&quot;1.0&quot;</span><span class="fu">,</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;cogUrn&quot;</span><span class="fu">:</span> <span class="st">&quot;cog:web:reginald.tg.community:atst-01JD4M2Q8R0S2T4V6W8Y1Z3A5B&quot;</span><span class="fu">,</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;attests&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;cogUrn&quot;</span><span class="fu">:</span> <span class="st">&quot;cog:web:example-insurance.com:01JD4M2Q7P9R1S3T5V7W9Y2Z4A&quot;</span><span class="fu">,</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;saltedRoot&quot;</span><span class="fu">:</span> <span class="st">&quot;sha256:5d2e8b1f...&quot;</span><span class="fu">,</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;hashFunction&quot;</span><span class="fu">:</span> <span class="st">&quot;sha256&quot;</span><span class="fu">,</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;claimMapping&quot;</span><span class="fu">:</span> <span class="st">&quot;json-pointer-jcs&quot;</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;issuedBy&quot;</span><span class="fu">:</span> <span class="st">&quot;did:web:reginald.tg.community&quot;</span><span class="fu">,</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;issuedAt&quot;</span><span class="fu">:</span> <span class="st">&quot;2026-05-15T11:00:43Z&quot;</span><span class="fu">,</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;mechanism&quot;</span><span class="fu">:</span> <span class="st">&quot;selectiveDisclosure&quot;</span><span class="fu">,</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;signature&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;algorithm&quot;</span><span class="fu">:</span> <span class="st">&quot;ed25519&quot;</span><span class="fu">,</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;keyId&quot;</span><span class="fu">:</span> <span class="st">&quot;did:web:reginald.tg.community#sign-2026&quot;</span><span class="fu">,</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;value&quot;</span><span class="fu">:</span> <span class="st">&quot;z4NwkQ8hR6tS3nM5xL9wC4dF7jJ2aE1eY4uT0sP3vN...&quot;</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>The holder sends a presentation: a reference to the signed
+attestation, each disclosed claim as its JSON Pointer and value, the
+salt and slot of each, and the verification path (the sibling hashes the
+disclosed leaves cannot supply for themselves). A claim travels as a
+pointer and a value rather than inside a partial document, because an
+array with elements withheld would renumber the rest. Salts and sibling
+hashes are 64 hexadecimal characters with no <code>sha256:</code>
+prefix: each sibling is a tree node, not the digest of a record. At the
+default floor, one claim needs a path of five hashes.</p>
+<div class="sourceCode" id="cb7" data-role="code-container"><pre
+class="sourceCode json"><code class="sourceCode json" data-role="code-content"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;attestation&quot;</span><span class="fu">:</span> <span class="st">&quot;cog:web:reginald.tg.community:atst-01JD4M2Q8R0S2T4V6W8Y1Z3A5B&quot;</span><span class="fu">,</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;claims&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span> <span class="dt">&quot;pointer&quot;</span><span class="fu">:</span> <span class="st">&quot;/outcome&quot;</span><span class="fu">,</span> <span class="dt">&quot;value&quot;</span><span class="fu">:</span> <span class="st">&quot;approved&quot;</span> <span class="fu">}</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;salts&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;9c41e07a...&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;indices&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="dv">5</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;path&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;1f3a9c2e...&quot;</span><span class="ot">,</span> <span class="st">&quot;7b0d4e8f...&quot;</span><span class="ot">,</span> <span class="st">&quot;c2e6a915...&quot;</span><span class="ot">,</span> <span class="st">&quot;e4b1d07c...&quot;</span><span class="ot">,</span> <span class="st">&quot;08a3f5d2...&quot;</span><span class="ot">]</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<h3 id="reasoning---selective-disclosure">3.7 Reasoning - selective
+disclosure</h3>
+<p>The attestation carries no claim, salt, key or leaf count: only the
+root, under one signature. A published count would tell every verifier
+how many claims the record holds, and the attestation schema refuses
+one. The verifier first checks that the presentation names the
+attestation, and holds its size and slot numbers to set limits before
+hashing anything. It then rebuilds each disclosed leaf from its claim
+and salt, combines it with the sibling hashes until one hash remains at
+slot 0, and checks the issuer's signature on it. If any disclosed value,
+salt, slot or sibling hash differs from what the issuer committed to,
+the rebuilt root differs and the signature fails, and the verifier
+reports none of the claims. When it succeeds, it reports the disclosed
+claims with the issuer's DID, and nothing else of the record. The
+undisclosed claims stay private because their salts never leave the
+holder, so a verifier cannot test a guess against a published hash.</p>
+<p>The mechanism has a stated limit. Every presentation of one issuance
+shows the same root and signature, so two verifiers who compare what
+they received can tell it came from the same record. It hides what was
+not disclosed; it does not hide that two disclosures share an issuer's
+signature. Unlinkable presentation needs either a fresh issuance per
+verifier or a signature scheme built for it, such as BBS.</p>
+<p>The mechanism serves registry records, read by agents and auditors
+through the MX reader. A personal cog shown to a venue travels instead
+as an SD-JWT under RFC 9901, a standard a venue's software can already
+verify. A key on the owner's device signs each presentation together
+with the recipient's name and a nonce that recipient issues, so a copy
+cannot be replayed anywhere else or later. A clinic that issues a
+dietary cog that way lets its owner disclose <code>gluten-free</code> to
+a restaurant, which checks the clinic's signature without contacting the
+issuer and without seeing the diagnosis behind it. That turns the
+<code>corroborated</code> claim basis of Appendix M (22.AH) from a link
+the venue would have to follow into a signature it can check for
+itself.</p>
 <h2 id="the-provenance-record">4. The provenance record</h2>
 <p>A provenance record is the chain of steps an audit, render, or
 pipeline went through to produce an artefact. The record is the event
@@ -675,60 +913,60 @@ record mirrors the <code>auditOperator</code> entry from
 <code>parties[]</code>, and a <code>frameworksCited</code> array is a
 flat list of identifiers drawn from <code>frameworks[].id</code>.</p>
 <h3 id="worked-sample-2">4.2 Worked sample</h3>
-<div class="sourceCode" id="cb6" data-role="code-container"><pre
-class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">$schema</span><span class="kw">:</span><span class="at"> https://mx.allabout.network/schemas/provenance-ai/v2</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">schemaVersion</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2.0&quot;</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">auditId</span><span class="kw">:</span><span class="at"> example.com-2026-05-28-01</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">target</span><span class="kw">:</span><span class="at"> mx-outputs/audit/2026-05-28/example.com/example-com-report.pdf</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">startedAt</span><span class="kw">:</span><span class="at"> </span><span class="bn">2026-05-28T08:14:02Z</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">lastWriteAt</span><span class="kw">:</span><span class="at"> </span><span class="bn">2026-05-28T09:17:42Z</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="fu">runRevision</span><span class="kw">:</span><span class="at"> </span><span class="dv">2</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="fu">parties</span><span class="kw">:</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="fu">role</span><span class="kw">:</span><span class="at"> auditOperator</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Tom Cranstoun</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">email</span><span class="kw">:</span><span class="at"> info@cognovamx.com</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">identifier</span><span class="kw">:</span><span class="at"> https://allabout.network</span></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">organisation</span><span class="kw">:</span><span class="at"> Digital Domain Technologies Ltd (trading as CogNovaMX)</span></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">country</span><span class="kw">:</span><span class="at"> GB</span></span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="fu">frameworks</span><span class="kw">:</span></span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="fu">id</span><span class="kw">:</span><span class="at"> EU-AI-Act</span></span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="st">&#39;2024/1689&#39;</span></span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">jurisdiction</span><span class="kw">:</span><span class="at"> EU</span></span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">appliesTo</span><span class="kw">:</span><span class="at"> all-steps</span></span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="fu">id</span><span class="kw">:</span><span class="at"> US-NIST-AI-RMF</span></span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="st">&#39;1.0&#39;</span></span>
-<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">jurisdiction</span><span class="kw">:</span><span class="at"> </span><span class="st">&#39;US (voluntary federal framework)&#39;</span></span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">appliesTo</span><span class="kw">:</span><span class="at"> all-steps</span></span>
-<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a><span class="fu">steps</span><span class="kw">:</span></span>
-<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="fu">stepId</span><span class="kw">:</span><span class="at"> no-upstream-provenance</span></span>
-<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">timestamp</span><span class="kw">:</span><span class="at"> </span><span class="bn">2026-05-28T08:14:02Z</span></span>
-<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">agent</span><span class="kw">:</span><span class="at"> mx.pdf.sh</span></span>
-<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">outcome</span><span class="kw">:</span><span class="at"> skipped</span></span>
-<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">intent</span><span class="kw">:</span><span class="at"> chain begins at this render; no signed record of the source pre-existed</span></span>
-<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="fu">stepId</span><span class="kw">:</span><span class="at"> pdf-render</span></span>
-<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">timestamp</span><span class="kw">:</span><span class="at"> </span><span class="bn">2026-05-28T09:17:42Z</span></span>
-<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">agent</span><span class="kw">:</span><span class="at"> mx.pdf.sh</span></span>
-<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">outcome</span><span class="kw">:</span><span class="at"> pass</span></span>
-<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">inputs</span><span class="kw">:</span></span>
-<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">sourceMd</span><span class="kw">:</span><span class="at"> example-com-report.md</span></span>
-<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">sourceSha</span><span class="kw">:</span><span class="at"> a1b2c3d4e5f6...</span></span>
-<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">jurisdictionalEvidence</span><span class="kw">:</span></span>
-<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">EU-AI-Act</span><span class="kw">:</span></span>
-<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">article</span><span class="kw">:</span><span class="at"> </span><span class="st">&#39;12&#39;</span></span>
-<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">claim</span><span class="kw">:</span><span class="at"> automated-log</span></span>
-<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">US-NIST-AI-RMF</span><span class="kw">:</span></span>
-<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">function</span><span class="kw">:</span><span class="at"> MEASURE</span></span>
-<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">category</span><span class="kw">:</span><span class="at"> MEASURE 2.1</span></span>
-<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a><span class="fu">responsiblePerson</span><span class="kw">:</span></span>
-<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Tom Cranstoun</span></span>
-<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">email</span><span class="kw">:</span><span class="at"> info@cognovamx.com</span></span>
-<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">identifier</span><span class="kw">:</span><span class="at"> https://allabout.network</span></span>
-<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">role</span><span class="kw">:</span><span class="at"> auditOperator</span></span>
-<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">organisation</span><span class="kw">:</span><span class="at"> Digital Domain Technologies Ltd (trading as CogNovaMX)</span></span>
-<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">country</span><span class="kw">:</span><span class="at"> GB</span></span>
-<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a><span class="fu">frameworksCited</span><span class="kw">:</span></span>
-<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="at">EU-AI-Act</span></span>
-<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="at">US-NIST-AI-RMF</span></span></code></pre></div>
+<div class="sourceCode" id="cb8" data-role="code-container"><pre
+class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">$schema</span><span class="kw">:</span><span class="at"> https://mx.allabout.network/schemas/provenance-ai/v2</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">schemaVersion</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2.0&quot;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">auditId</span><span class="kw">:</span><span class="at"> example.com-2026-05-28-01</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">target</span><span class="kw">:</span><span class="at"> mx-outputs/audit/2026-05-28/example.com/example-com-report.pdf</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">startedAt</span><span class="kw">:</span><span class="at"> </span><span class="bn">2026-05-28T08:14:02Z</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">lastWriteAt</span><span class="kw">:</span><span class="at"> </span><span class="bn">2026-05-28T09:17:42Z</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="fu">runRevision</span><span class="kw">:</span><span class="at"> </span><span class="dv">2</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">parties</span><span class="kw">:</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="fu">role</span><span class="kw">:</span><span class="at"> auditOperator</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Tom Cranstoun</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">email</span><span class="kw">:</span><span class="at"> info@cognovamx.com</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">identifier</span><span class="kw">:</span><span class="at"> https://allabout.network</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">organisation</span><span class="kw">:</span><span class="at"> Digital Domain Technologies Ltd (trading as CogNovaMX)</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">country</span><span class="kw">:</span><span class="at"> GB</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="fu">frameworks</span><span class="kw">:</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="fu">id</span><span class="kw">:</span><span class="at"> EU-AI-Act</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="st">&#39;2024/1689&#39;</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">jurisdiction</span><span class="kw">:</span><span class="at"> EU</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">appliesTo</span><span class="kw">:</span><span class="at"> all-steps</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="fu">id</span><span class="kw">:</span><span class="at"> US-NIST-AI-RMF</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="st">&#39;1.0&#39;</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">jurisdiction</span><span class="kw">:</span><span class="at"> </span><span class="st">&#39;US (voluntary federal framework)&#39;</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">appliesTo</span><span class="kw">:</span><span class="at"> all-steps</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a><span class="fu">steps</span><span class="kw">:</span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="fu">stepId</span><span class="kw">:</span><span class="at"> no-upstream-provenance</span></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">timestamp</span><span class="kw">:</span><span class="at"> </span><span class="bn">2026-05-28T08:14:02Z</span></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">agent</span><span class="kw">:</span><span class="at"> mx.pdf.sh</span></span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">outcome</span><span class="kw">:</span><span class="at"> skipped</span></span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">intent</span><span class="kw">:</span><span class="at"> chain begins at this render; no signed record of the source pre-existed</span></span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="fu">stepId</span><span class="kw">:</span><span class="at"> pdf-render</span></span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">timestamp</span><span class="kw">:</span><span class="at"> </span><span class="bn">2026-05-28T09:17:42Z</span></span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">agent</span><span class="kw">:</span><span class="at"> mx.pdf.sh</span></span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">outcome</span><span class="kw">:</span><span class="at"> pass</span></span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">inputs</span><span class="kw">:</span></span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">sourceMd</span><span class="kw">:</span><span class="at"> example-com-report.md</span></span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">sourceSha</span><span class="kw">:</span><span class="at"> a1b2c3d4e5f6...</span></span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">jurisdictionalEvidence</span><span class="kw">:</span></span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">EU-AI-Act</span><span class="kw">:</span></span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">article</span><span class="kw">:</span><span class="at"> </span><span class="st">&#39;12&#39;</span></span>
+<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">claim</span><span class="kw">:</span><span class="at"> automated-log</span></span>
+<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">US-NIST-AI-RMF</span><span class="kw">:</span></span>
+<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">function</span><span class="kw">:</span><span class="at"> MEASURE</span></span>
+<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">category</span><span class="kw">:</span><span class="at"> MEASURE 2.1</span></span>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a><span class="fu">responsiblePerson</span><span class="kw">:</span></span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Tom Cranstoun</span></span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">email</span><span class="kw">:</span><span class="at"> info@cognovamx.com</span></span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">identifier</span><span class="kw">:</span><span class="at"> https://allabout.network</span></span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">role</span><span class="kw">:</span><span class="at"> auditOperator</span></span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">organisation</span><span class="kw">:</span><span class="at"> Digital Domain Technologies Ltd (trading as CogNovaMX)</span></span>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">country</span><span class="kw">:</span><span class="at"> GB</span></span>
+<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a><span class="fu">frameworksCited</span><span class="kw">:</span></span>
+<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="at">EU-AI-Act</span></span>
+<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="at">US-NIST-AI-RMF</span></span></code></pre></div>
 <h3 id="reasoning-2">4.3 Reasoning</h3>
 <p>The chain is honest by construction. The first step in a freshly
 initialised chain is <code>no-upstream-provenance</code> with outcome
@@ -808,8 +1046,15 @@ the declared <code>labels</code></td>
 manifest. The prompt and the label set travel as hashes.</td>
 </tr>
 <tr>
+<td><code>measurement</code></td>
+<td>Optional. <code>unmeasured</code> when the decider gives a label and
+no probabilities, such as a general-purpose model asked to choose;
+absent means measured</td>
+</tr>
+<tr>
 <td><code>probabilities</code></td>
-<td>Map of label to probability over the declared labels</td>
+<td>Map of label to probability over the declared labels; null for an
+unmeasured record</td>
 </tr>
 <tr>
 <td><code>decision</code></td>
@@ -817,7 +1062,8 @@ manifest. The prompt and the label set travel as hashes.</td>
 </tr>
 <tr>
 <td><code>confidence</code></td>
-<td>The decision's probability</td>
+<td>The decision's probability; null for an unmeasured record, never
+0</td>
 </tr>
 <tr>
 <td><code>actionClass</code></td>
@@ -868,6 +1114,94 @@ an AI trail must contain. A §1 decision record's <code>inputHash</code>
 and a chain's <code>stateHash</code> are digests of the same input when
 both exist for one call, so the published record and the travelling
 evidence join without either holding it.</p>
+<p>An unmeasured record carries no numbers and never invents them; one
+that carries probabilities or a confidence contradicts itself. Its
+decider's method must be one that gives no probabilities. It may act
+without a person only on a read-only action whose bar is 0, since such
+an action changes nothing; any other unmeasured answer is
+<code>escalated-awaiting</code> until a person confirms it, and the
+confirmation, not a probability, is then its evidence.</p>
+<h3 id="obligation-steps-inside-a-provenance-chain">4.5 Obligation steps
+inside a provenance chain</h3>
+<p>A step in the AI stream may also carry an <code>obligation</code>
+block: the discharge record for one duty owed to an individual, such as
+an erasure, access or rectification request. A retention job that
+deletes data on a timer is a control, and its configuration asserts that
+something happened rather than demonstrating it. The block holds the
+facts a reader needs to check the duty independently.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>regime</code>, <code>article</code>, <code>duty</code></td>
+<td>The framework identifier, the article conferring the right, and the
+plain name of the duty</td>
+</tr>
+<tr>
+<td><code>requestRef</code></td>
+<td>The operator's own case reference; it must not identify the
+individual</td>
+</tr>
+<tr>
+<td><code>subjectRef</code>, <code>subjectRefMethod</code></td>
+<td>A one-way reference to the individual (<code>sha256</code>,
+<code>sha256-salted</code>, or an opaque token kept
+<code>as-supplied</code>). The record travels, so naming the person
+would turn a protective record into a disclosure.</td>
+</tr>
+<tr>
+<td><code>receivedAt</code></td>
+<td>When the request reached the organisation; the clock the deadline
+runs from</td>
+</tr>
+<tr>
+<td><code>dueBy</code>, <code>deadlineBasis</code></td>
+<td>When the response falls due, and where the period came from: the
+canon registry or an operator-supplied period, with its citation and the
+date a human last verified it</td>
+</tr>
+<tr>
+<td><code>action</code></td>
+<td>What the system did to the data, by which job, with evidence. An
+action alone never discharges the duty.</td>
+</tr>
+<tr>
+<td><code>notification</code></td>
+<td>What was sent to the individual: time, channel, and a reference that
+can be produced (<code>messageId</code>, <code>evidenceRef</code> or
+<code>evidenceHash</code>). The duty is discharged here.</td>
+</tr>
+<tr>
+<td><code>assessedAt</code></td>
+<td>The instant at which the verdict was judged, so a record open inside
+its deadline does not silently become overdue as the clock moves</td>
+</tr>
+<tr>
+<td><code>verdict</code></td>
+<td>Derived, never supplied: <code>state</code>
+(<code>discharged</code>, <code>discharged-late</code>,
+<code>undemonstrable</code>, <code>overdue</code>, <code>pending</code>,
+<code>unevidenced</code>), <code>demonstrable</code>, the list of what
+the record cannot show, and a one-sentence <code>summary</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>demonstrable</code> is true only when the individual was
+notified within the deadline and the notification has a reference that a
+reader can request. An integrity gate re-derives the verdict through the
+same shared logic the writer used and refuses a record whose stored
+verdict disagrees with its facts. It reports an overdue duty rather than
+refusing it: a check that blocks the recording of a late response
+teaches people to stop recording late responses.</p>
 <h2 id="how-the-five-record-types-compose">5. How the five record types
 compose</h2>
 <p>The five record types compose without any of them needing to know
@@ -951,32 +1285,90 @@ a <code>systemOwner</code>. A record whose <code>status</code> is
 <code>disputed</code> or <code>withdrawn</code> carries a
 <code>statusNotice</code> saying why and whom to contact; a
 <code>superseded</code> record names its successor.</p>
-<div class="sourceCode" id="cb7" data-role="code-container"><pre
-class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">contentType</span><span class="kw">:</span><span class="at"> aims:riskRegisterEntry</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">recordId</span><span class="kw">:</span><span class="at"> R-001</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">status</span><span class="kw">:</span><span class="at"> active</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">systemRef</span><span class="kw">:</span><span class="at"> cog:web:example.org:aims-system-rewriter</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">parties</span><span class="kw">:</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="fu">role</span><span class="kw">:</span><span class="at"> riskOwner</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Head of Content Operations</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="fu">inherentRisk</span><span class="kw">:</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">level</span><span class="kw">:</span><span class="at"> high</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">basis</span><span class="kw">:</span><span class="at"> A rewrite can change the meaning of a finding the client relies on.</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="fu">riskTreatment</span><span class="kw">:</span></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">option</span><span class="kw">:</span><span class="at"> modify</span></span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">actions</span><span class="kw">:</span></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">- </span><span class="at">A person reviews every rewritten paragraph before delivery.</span></span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="fu">residualRisk</span><span class="kw">:</span></span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">level</span><span class="kw">:</span><span class="at"> low</span></span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="fu">jurisdictionalEvidence</span><span class="kw">:</span></span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ISO-42001</span><span class="kw">:</span></span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">clauses</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;6.1.2&quot;</span><span class="kw">]</span></span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
+<div class="sourceCode" id="cb9" data-role="code-container"><pre
+class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">contentType</span><span class="kw">:</span><span class="at"> aims:riskRegisterEntry</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">schemaVersion</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;1.0&quot;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cogUrn</span><span class="kw">:</span><span class="at"> cog:web:example.org:aims-risk-r-001</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;Risk: a rewrite overstates a finding&quot;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> The risk that a model-drafted rewrite states a finding more strongly than the evidence supports.</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">author</span><span class="kw">:</span><span class="at"> Example Group</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">created</span><span class="kw">:</span><span class="at"> </span><span class="bn">2026-09-27</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="fu">modified</span><span class="kw">:</span><span class="at"> </span><span class="bn">2026-09-27</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="fu">recordId</span><span class="kw">:</span><span class="at"> R-001</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="fu">status</span><span class="kw">:</span><span class="at"> active</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="fu">systemRef</span><span class="kw">:</span><span class="at"> cog:web:example.org:aims-system-rewriter</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="fu">parties</span><span class="kw">:</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="fu">role</span><span class="kw">:</span><span class="at"> riskOwner</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Head of Content Operations</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="fu">inherentRisk</span><span class="kw">:</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">level</span><span class="kw">:</span><span class="at"> high</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">basis</span><span class="kw">:</span><span class="at"> A rewrite can change the meaning of a finding the client relies on.</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="fu">riskTreatment</span><span class="kw">:</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">option</span><span class="kw">:</span><span class="at"> modify</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">actions</span><span class="kw">:</span></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">- </span><span class="at">A person reviews every rewritten paragraph before delivery.</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a><span class="fu">residualRisk</span><span class="kw">:</span></span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">level</span><span class="kw">:</span><span class="at"> low</span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">basis</span><span class="kw">:</span><span class="at"> Every rewrite is reviewed against its finding before it leaves the team.</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a><span class="fu">jurisdictionalEvidence</span><span class="kw">:</span></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ISO-42001</span><span class="kw">:</span></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">clauses</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;6.1.2&quot;</span><span class="kw">]</span></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
 <p>The record states who owns the risk, what it is before and after
 treatment, and which clause of the standard it evidences. It says
 nothing about whether the assessment is sound; that judgement belongs to
 the organisation and its auditor.</p>
+<p>A fifth kind, <code>aims:decisionRight</code>, is experimental for
+internal dogfood and is not put to Gathering review until after January
+2027 (dogfood
+BDR). It records who owns a class of AI decision rather than a
+system or a risk: the <code>decisionScope</code>, exactly one
+<code>decisionOwner</code> among its <code>parties</code>, the roles
+<code>consulted</code>, and an <code>escalation</code> naming the
+condition under which the decision goes up a level and where it goes.
+The schema refuses a record with two owners, so a decision two
+executives share cannot be filed as jointly owned.</p>
+<div class="sourceCode" id="cb10" data-role="code-container"><pre
+class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">contentType</span><span class="kw">:</span><span class="at"> aims:decisionRight</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">schemaVersion</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;1.0&quot;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cogUrn</span><span class="kw">:</span><span class="at"> cog:web:example.org:aims-dr-003</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;Decision right: shared AI tools across teams&quot;</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Who decides whether an AI tool one team asks for is built once for every team, and who is consulted.</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="fu">author</span><span class="kw">:</span><span class="at"> Example Group</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu">created</span><span class="kw">:</span><span class="at"> </span><span class="bn">2026-10-19</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="fu">modified</span><span class="kw">:</span><span class="at"> </span><span class="bn">2026-10-19</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="fu">recordId</span><span class="kw">:</span><span class="at"> DR-003</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="fu">status</span><span class="kw">:</span><span class="at"> active</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="fu">decisionScope</span><span class="kw">:</span><span class="at"> Whether an AI tool requested by one team is built once as a shared service.</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="fu">parties</span><span class="kw">:</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="fu">role</span><span class="kw">:</span><span class="at"> decisionOwner</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Chief Information Officer</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="fu">role</span><span class="kw">:</span><span class="at"> consulted</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Chief Technology Officer</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="fu">role</span><span class="kw">:</span><span class="at"> approver</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> AI Governance Council</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a><span class="fu">escalation</span><span class="kw">:</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">trigger</span><span class="kw">:</span><span class="at"> The tool would process personal data.</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">to</span><span class="kw">:</span><span class="at"> approver</span></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a><span class="fu">approvedAt</span><span class="kw">:</span><span class="at"> </span><span class="bn">2026-10-19</span></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
+<p>The decision-right record and the records of individual decisions
+answer different questions. The first says who should sign; a risk
+entry's <code>residualRisk.acceptedBy</code>, a statement's
+<code>approver</code> and a decision record's
+<code>humanInLoop.reviewer</code> say who did. A risk entry, statement
+of applicability or impact assessment cites its decision right with
+<code>decisionRightRef</code>. A registry that holds both, such as an
+enterprise REGINALD inside the organisation, compares the person who
+signed with the recorded <code>decisionOwner</code>
+(<code>checkSignOffs</code> in the core package) and reports a match, a
+mismatch, or an unresolved case with its reason. A decision record's
+<code>humanInLoop.reviewer</code> is an opaque reference, so decision
+COGs are not compared. The comparison is deterministic. It reports a
+mismatch between two records; it does not judge whether the allocation
+was a good one.</p>
 <h2 id="the-event-log">7. The event log</h2>
 <p>An auditor reading an AI management system asks what happened to a
 record after it was written: when it changed, when its status changed,
@@ -1038,22 +1430,140 @@ A client that keeps each tree head it has seen detects a rewritten,
 reordered or deleted event the next time it asks for a consistency
 proof. Nothing deletes an event, so the log keeps identifiers, digests
 and statuses and never the content of a cog.</p>
-<h2 id="where-to-read-further">8. Where to read further</h2>
+<h2 id="file-attestations-and-run-receipts">8. File attestations and run
+receipts</h2>
+<p>A registry can also vouch for something that is not a cog: a script,
+a PDF, the markdown of an action-cog. Nothing can carry a signature over
+its own bytes, so the registry keeps a <strong>pointer record</strong>
+naming the file by the SHA-256 of its exact contents. The attestation
+over a pointer signs that raw hash, not a JCS canonical form, and says
+so in a top-level field, <code>digestOver: "bytes"</code>. It travels
+beside the file as a companion,
+<code>&lt;file&gt;.attestation.json</code>. A verifier recomputes the
+hash over the bytes it holds, as Subresource Integrity does, and checks
+the signature; when the issuer is a <code>did:key</code>, nothing needs
+fetching.</p>
+<table>
+<thead>
+<tr>
+<th>Field (pointer)</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>contentType</code></td>
+<td>Fixed string: <code>pointer</code></td>
+</tr>
+<tr>
+<td><code>cogUrn</code></td>
+<td>The identity the file declares</td>
+</tr>
+<tr>
+<td><code>operator</code></td>
+<td>DID of the operator vouching for the file</td>
+</tr>
+<tr>
+<td><code>subject.digest</code></td>
+<td>SHA-256 of the file's exact bytes</td>
+</tr>
+<tr>
+<td><code>subject.mediaType</code></td>
+<td>The file's media type</td>
+</tr>
+<tr>
+<td><code>subject.name</code></td>
+<td>Optional: where the file lives</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>Optional: what the file is, such as <code>actionCog</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each run of an attested action-cog leaves a <strong>run
+receipt</strong>. It says what ran, with what result, on which machine,
+and in what order. It holds hashes, never output: of the bytes that ran,
+the arguments, stdout and stderr. Beside them sit the exit code and the
+start and end times. Receipts for one cog on one machine form a chain.
+Each names its sequence and the digest of the receipt before it. The
+registry accepts only the next one, so a missing run is as visible as a
+recorded one: a gap, a replay or a reordering is refused rather than
+stored.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field (run receipt)</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>contentType</code></td>
+<td>Fixed string: <code>runReceipt</code></td>
+</tr>
+<tr>
+<td><code>cogUrn</code></td>
+<td><code>&lt;subject cogUrn&gt;:run:&lt;host&gt;:&lt;sequence&gt;</code></td>
+</tr>
+<tr>
+<td><code>operator</code></td>
+<td>DID of the machine that ran it</td>
+</tr>
+<tr>
+<td><code>subject</code></td>
+<td>The cog's <code>cogUrn</code>, the digest of the bytes that ran, and
+the attestation they matched</td>
+</tr>
+<tr>
+<td><code>chain</code></td>
+<td><code>host</code>, <code>sequence</code> (from 1), and
+<code>predecessor</code>: the previous receipt's digest, or null for the
+first</td>
+</tr>
+<tr>
+<td><code>run</code></td>
+<td><code>startedAt</code>, <code>endedAt</code>, <code>exitCode</code>,
+<code>route</code>, and the digests of the arguments, stdout and
+stderr</td>
+</tr>
+</tbody>
+</table>
+<p>The registry countersigns an accepted receipt as it does any record,
+and its event log carries pointers and receipts like any other cog.</p>
+<p><strong>Status.</strong> The hosted backend's
+<code>POST /v1/attest</code> and <code>POST /v1/receipt</code> routes
+are implemented in the code but not yet deployed: the live database
+still needs the receipt-chain table before the next worker deploy. The
+public REGINALD, the public registry for hosted COGs, is in
+productisation, not live. Across an air gap, receipts and revocations
+are specified to return from the finisher to the clean side on the same
+medium that carried the batch; that reverse path is specified, not
+built. REGINALD handles revocation.</p>
+<h2 id="where-to-read-further">9. Where to read further</h2>
 <p>The event log has its own specification in canon, which also states
 what the log evidences for an AI management system and what it does not.
 The deep specification is the v-next REGINALD PRD in canon: identifier
 semantics, schema versioning, supersession, the submission API, the
 query model, the security threat model, the governance of the standards
-body, the bootstrap problem for first policy cogs, the compliance levels
-mapped onto the new record types. The PRD is normative for the standard;
-this appendix is the book's reference shape and stays at the level of
+body, the bootstrap problem for first policy cogs, the cog levels mapped
+onto the new record types. The PRD is normative for the standard; this
+appendix is the book's reference shape and stays at the level of
 <em>what each record is and how they fit together</em>.</p>
-<p>The chapter that frames the architecture this appendix references is
-Chapter 20 of <em>MX: The Protocols</em>, <em>Cogs and REGINALD</em>,
-particularly the <em>Beyond the content cog</em> section. The companion
-<em>MX Attestation Records and Verification</em> draft note in The
-Gathering's stream is the corresponding open-standard document for the
-attestation record specifically.</p>
+<p>Chapter 20 of <em>MX: The Protocols</em>, <em>Cogs and REGINALD</em>,
+frames the architecture this appendix references, particularly in its
+<em>Beyond the content cog</em> section. Chapter 30, <em>The Record of
+the Act</em>, argues what these records have to hold when the thing
+recorded is an action taken by a machine: the discharge of a duty, an
+approval, an authorisation checked at the moment of effect, and the
+evidence that a person could intervene. The companion <em>MX Attestation
+Records and Verification</em> draft note in The Gathering's stream is
+the corresponding open-standard document for the attestation record
+specifically.</p>
 </div>
 <hr>
 <nav class="appendix-navigation" role="navigation" aria-label="Appendix Navigation">

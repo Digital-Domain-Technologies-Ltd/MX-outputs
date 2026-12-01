@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="mx:cog" content="v1 spec=https://mx.allabout.network/cog.html runtime=https://mx.allabout.network/cog-runtime.html">
+  <!-- MX-SOURCE-FRONTMATTER:START -->
+<!--
+---
+"@context": https://mx.allabout.network/canon/context.json
+title: "Guardrails You Can Run: Deterministic Gates for Agent-Written Code"
+description: "A public postmortem from mittwald shows how one unreviewed shell command became a breach. The fix that travels is a check a script runs every time, plus code that declares what it is for."
+author: Tom Cranstoun
+created: 2026-11-27
+modified: 2026-11-27
+version: "1.0"
+category: mx-content
+type: blog-post
+tags: [agents, security, static-analysis, provenance, machine-experience]
+mx:
+  quotes:
+    - "\"The solution doesn't always have to be an even mightier and smarter model, but can also involve old-school deterministic tooling: Use SAST tools like Opengrep, and set up your agent harness in a way that forces your agent to actually use them.\""
+  mxSpecVersion: "0.9"
+  x-mx-contentState: draft
+  servedAt: https://mx.allabout.network/blog/drafts/guardrails-you-can-run.html
+  audience:
+    - humans
+    - machines
+  canonicalUri: https://mx.allabout.network/blog/drafts/guardrails-you-can-run.html
+  runbook: "Markdown source for the mx-site blog post. Edit here; the static HTML under mx-site/blog is generated from this file by the Intent CMS generator."
+  refersToExternal:
+    - "Helmich, M. (2026, November 25). Postmortem: how an attacker got in through our MCP server and Neos. mittwald (https://www.mittwald.de/blog/mittwald/postmortem-wie-ein-angreifer-ueber-unseren-mcp-server-und-neos-eindrang)"
+  corroboratedBy:
+    - https://www.mittwald.de/blog/mittwald/postmortem-wie-ein-angreifer-ueber-unseren-mcp-server-und-neos-eindrang
+  claimBasis: mixed
+  claims:
+    - statement: An MCP tool that created SSH keys built a shell command from the caller's comment and passphrase and ran it with execSync, which made it a remote code execution hole.
+      basis: corroborated
+      corroboratedBy:
+        - https://www.mittwald.de/blog/mittwald/postmortem-wie-ein-angreifer-ueber-unseren-mcp-server-und-neos-eindrang
+      recordedAt: '2026-11-27'
+    - statement: mittwald took eight days to detect the intrusion, and no static analysis rule for execSync with interpolated variables existed.
+      basis: corroborated
+      corroboratedBy:
+        - https://www.mittwald.de/blog/mittwald/postmortem-wie-ein-angreifer-ueber-unseren-mcp-server-und-neos-eindrang
+      recordedAt: '2026-11-27'
+    - statement: Our own repository now refuses new shell commands built from interpolated strings, and existing instances sit in a baseline that only shrinks.
+      basis: observed
+      observedBy: "The author, from the gate's behaviour in our own repository"
+      recordedAt: '2026-11-27'
+  contextProvides:
+    - "Why a check a script can do should be run by a script wired into the test run and the push gate, and why code that declares its purpose and origin gives a machine something to check."
+  stability: stable
+  purpose: "Credit mittwald's open postmortem, argue that deterministic gates beat remembering to check, and show that declared purpose and provenance give machines a second thing to verify, without claiming any security guarantee."
+---
+-->
+<!-- MX-SOURCE-FRONTMATTER:END -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Tom Cranstoun">
+  <meta name="description" content="A public postmortem from mittwald shows how one unreviewed shell command became a breach. The fix that travels is a check a script runs every time, plus code that declares what it is for.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://mx.allabout.network/blog/drafts/guardrails-you-can-run.html">
+  <link rel="alternate" type="text/markdown" href="guardrails-you-can-run.md">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mx.allabout.network/blog/drafts/guardrails-you-can-run.html">
+  <meta property="og:title" content="Guardrails You Can Run: Deterministic Gates for Agent-Written Code | CogNovaMX">
+  <meta property="og:description" content="A public postmortem from mittwald shows how one unreviewed shell command became a breach. The fix that travels is a check a script runs every time, plus code that declares what it is for.">
+  <meta property="og:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta property="og:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="CogNovaMX">
+  <meta property="og:locale" content="en_GB">
+  <meta property="article:published_time" content="2026-11-27">
+  <meta property="article:author" content="Tom Cranstoun">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Guardrails You Can Run: Deterministic Gates for Agent-Written Code | CogNovaMX">
+  <meta name="twitter:description" content="A public postmortem from mittwald shows how one unreviewed shell command became a breach. The fix that travels is a check a script runs every time, plus code that declares what it is for.">
+  <meta name="twitter:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta name="twitter:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta name="twitter:site" content="@ddttomtom">
+
+  <!-- Discovery -->
+  <link rel="llms-txt" href="/llms.txt">
+  <link rel="ai-usage" type="application/json" href="/AI-USAGE.json" title="MX AI Usage Declaration">
+
+  <!-- MX Carrier -->
+  <meta name="mx:status" content="draft">
+  <meta name="mx:contentType" content="blog-post">
+  <meta name="mx:audience" content="humans, machines">
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
+       never emitted here; a served page says what the document is, not how this
+       estate is organised. Stewardship lives in the markdown source. -->
+  <meta name="mx:name" content="Guardrails You Can Run: Deterministic Gates for Agent-Written Code">
+  <meta name="mx:type" content="blog-post">
+  <meta name="mx:version" content="1.0">
+  <meta name="mx:author" content="Tom Cranstoun">
+  <link rel="mx" href="https://mx.allabout.network/blog/drafts/guardrails-you-can-run.html">
+  <!-- WICG AI Content Disclosure (https://github.com/WICG/proposals/issues/261) - derived from /AI-USAGE.json per the MX AI Usage Declaration draft §4.7 -->
+  <meta name="ai-disclosure" content="ai-assisted">
+
+  <title>Guardrails You Can Run: Deterministic Gates for Agent-Written Code</title>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "name": "Guardrails You Can Run: Deterministic Gates for Agent-Written Code",
+      "headline": "Guardrails You Can Run: Deterministic Gates for Agent-Written Code",
+      "description": "A public postmortem from mittwald shows how one unreviewed shell command became a breach. The fix that travels is a check a script runs every time, plus code that declares what it is for.",
+      "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-11-27",
+      "author": {
+        "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mx.allabout.network/blog/drafts/guardrails-you-can-run.html"
+      },
+      "articleSection": "Machine Experience",
+      "citation": [
+        "Helmich, M. (2026, November 25). Postmortem: how an attacker got in through our MCP server and Neos. mittwald (https://www.mittwald.de/blog/mittwald/postmortem-wie-ein-angreifer-ueber-unseren-mcp-server-und-neos-eindrang)"
+      ],
+      "keywords": [
+        "machine-experience",
+        "ai-agents"
+      ],
+      "wordCount": 889,
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mx.allabout.network/blog/drafts/guardrails-you-can-run.html",
+      "name": "Guardrails You Can Run: Deterministic Gates for Agent-Written Code",
+      "url": "https://mx.allabout.network/blog/drafts/guardrails-you-can-run.html",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person",
+      "name": "Tom Cranstoun",
+      "url": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html",
+      "worksFor": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/tom-cranstoun/",
+        "https://twitter.com/ddttomtom",
+        "https://allabout.network",
+        "https://github.com/ddttom",
+        "https://orcid.org/0009-0008-7527-6286"
+      ],
+      "email": "tom@digitaldomaintechnologies.com",
+      "image": "https://mx.allabout.network/images/avatars/tom-avatar.png"
+    }
+  ]
+}
+  </script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../../css/mx-unified.css">
+  <link rel="stylesheet" href="../../css/mx-blog.css">
+</head>
+<body>
+  <!-- Skip to Content Link (WCAG Accessibility) -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="CogNovaMX home">
+        <img src="../../images/logo.webp" srcset="../../images/logo.webp 1x, ../../images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager">
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+      <nav class="header-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+        <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+        <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+        <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+        <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first." aria-current="page">Blog</a>
+        <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+        <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="blog-page" aria-label="Article">
+
+      <!-- Blog Introduction -->
+      <aside class="blog-introduction" aria-label="Blog introduction" data-component="blog-header">
+        <div class="introduction-content" role="presentation">
+          <a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html" aria-label="View Tom Cranstoun's profile">
+            <img src="../../images/avatars/tom-avatar.png"
+                 alt="Tom Cranstoun profile picture"
+                 class="author-image" width="80" height="80" loading="lazy">
+          </a>
+          <div class="introduction-text" role="presentation">
+            <p class="introduction-message">Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.</p>
+            <address class="author-name">Author: <strong>Tom Cranstoun</strong></address>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Collapsible Index (TOC) - Pre-collapsed -->
+      <details id="index" class="table-of-contents" data-state="initially-collapsed">
+        <summary data-tour-id="post-contents" data-tour-description="The article's index: jump to any section of this post.">Index</summary>
+        <nav aria-label="Table of contents">
+          <ul>
+        <li><a href="#what-happened">What happened</a></li>
+        <li><a href="#determinism-over-inference">Determinism over inference</a></li>
+        <li><a href="#what-we-did-with-it">What we did with it</a></li>
+        <li><a href="#code-should-say-what-it-is-for">Code should say what it is for</a></li>
+        <li><a href="#two-things-to-take">Two things to take</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <!-- Article -->
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="889">
+        <header class="article-header">
+          <h1>Guardrails You Can Run: Deterministic Gates for Agent-Written Code</h1>
+          <div class="article-meta"
+               data-published="2026-11-27"
+               data-modified="2026-11-27"
+               data-reading-time="5 min">
+            <time datetime="2026-11-27">27 November 2026</time>
+            <span>·</span>
+            <span>Tom Cranstoun</span>
+            <span>·</span>
+            <span>5 min read</span>
+          </div>
+        </header>
+
+
+<p>On 25 November 2026 Martin Helmich at mittwald published <a href="https://www.mittwald.de/blog/mittwald/postmortem-wie-ein-angreifer-ueber-unseren-mcp-server-und-neos-eindrang">a postmortem of an attack on their systems</a> (in German). They didn't have to. It names the faulty code, the missing controls and the time it took to notice, and it reads as an engineer's account rather than a press statement. I want to say thank you first, because that kind of openness is how the rest of us learn without paying for the same mistake ourselves.</p>
+<h2 id="what-happened" tabindex="-1">What happened</h2>
+<p>The server in question exposed an MCP tool that created SSH keys. To do it, the code built an ssh-keygen command as a string, dropping in the caller's comment and passphrase between double quotes, and ran it with execSync. Double quotes don't stop command substitution in a shell, so anyone who could call the tool could run commands on the server.</p>
+<p>The code had no real purpose. It deleted the private key straight after creating it. Its prefix, mcp-eval-key-, suggests test code that slipped into production.</p>
+<p>From there the picture is familiar. The session store, holding OAuth tokens for all users, was readable from the container. The filesystem was writable, outbound traffic was unrestricted, and the container wasn't in the SIEM. Several thousand tokens were taken, a few hundred of them still valid. Detection took eight days, and 56 projects were classed as compromised.</p>
+<p>The server had been built largely with AI coding agents. Review concentrated on whether it worked, and no static analysis rule existed for execSync with interpolated variables.</p>
+<p>A second phase followed. A zero-day in Neos, where uploads were handled before the authentication check, let an attacker execute PHP from the upload directory and compromise <a href="http://mittwald.de">mittwald.de</a>. The team reported it to Neos the same night, and Neos shipped a fix on 13 November. A self-hosted DeepSeek model located the vulnerable code in about ten minutes. That's a good use of one: finding, after the fact, something a person then confirms.</p>
+<p>Their new MCP design is plain and sensible: a read-only filesystem, outbound traffic only to their own API, sessions kept apart from tools, tokens with a shorter life and a smaller scope, and central logging.</p>
+<h2 id="determinism-over-inference" tabindex="-1">Determinism over inference</h2>
+<p>Martin's takeaway on LinkedIn is the part worth repeating:</p>
+<blockquote>
+<p>&quot;The solution doesn't always have to be an even mightier and smarter model, but can also involve old-school deterministic tooling: Use SAST tools like Opengrep, and set up your agent harness in a way that forces your agent to actually use them.&quot;</p>
+</blockquote>
+<p>I hold the same view, and it's the rule I work to most: anything that can be verified mechanically belongs in a script. If you can state the mistake mechanically, such as &quot;a shell command assembled from a variable&quot;, a scanner finds it the same way every time, costs almost nothing, and doesn't get tired on a Friday. A reviewer reading for function will miss it. A model asked to review may or may not flag it, and may judge it differently on another attempt.</p>
+<p>The second half of Martin's sentence matters as much as the first. A scanner that's never run protects no one. The check has to run as part of the tests and the push gate, so that neither a person nor an agent can skip it by forgetting. If the only enforcement is a reminder, a checklist or a memory, that's the defect. Agents are quick and cheerful and will happily ship past a rule that exists only as advice.</p>
+<h2 id="what-we-did-with-it" tabindex="-1">What we did with it</h2>
+<p>We applied the lesson to our own repository the same day. We added a gate that refuses new shell commands built from interpolated strings. Code that already did this wasn't rewritten in a rush. Each existing instance is recorded in a baseline that can only shrink: fix one and it comes off the list, add one and the push is refused. Nothing new can arrive while the old items are cleared at a sensible pace.</p>
+<p>I won't claim this makes anything safe. It catches one class of mistake, reliably. Other classes need other rules, and the container controls mittwald describes are a different layer again.</p>
+<h2 id="code-should-say-what-it-is-for" tabindex="-1">Code should say what it is for</h2>
+<p>The second lesson is quieter. Nobody could explain what the key-creation tool was for, because it wasn't for anything. A file that declares its purpose and where it came from gives a machine a stated claim it can test. A tool with no stated purpose, an &quot;eval&quot; prefix in a production path, code with no recorded origin: those are findings a script can raise before a human has to notice.</p>
+<p>MX metadata exists for this. It records where a file came from and what it's meant to do, so any reader, human or machine, can check that claim. It doesn't make code correct and it isn't a security guarantee. It exposes a gap, and a gap you can see can be gated like any other.</p>
+<h2 id="two-things-to-take" tabindex="-1">Two things to take</h2>
+<p>First, write the rule down as a check, put it where it runs without anyone choosing to run it, and let agents meet it as a refusal rather than a suggestion. Second, ask of each file what it is for and where it came from, and record the answer where a machine can read it.</p>
+<p>Thank you again to mittwald, and to Martin, for putting the details in public.</p>
+
+
+        <footer class="reader-notice" aria-labelledby="reader-notice-heading">
+          <h2 id="reader-notice-heading">About this page</h2>
+          <ul>
+            <li>Written by Tom Cranstoun.</li>
+            <li>Last changed on 2026-11-27.</li>
+            <li>Outside sources that make the same claims: <a href="https://www.mittwald.de/blog/mittwald/postmortem-wie-ein-angreifer-ueber-unseren-mcp-server-und-neos-eindrang" rel="noopener">www.mittwald.de/blog/mittwald/postmortem-wie-ein-angreifer-ueber-unseren-mcp-server-und-neos-eindrang</a>.</li>
+            <li>It cites Helmich, M. (2026, November 25). Postmortem: how an attacker got in through our MCP server and Neos. mittwald (https://www.mittwald.de/blog/mittwald/postmortem-wie-ein-angreifer-ueber-unseren-mcp-server-und-neos-eindrang).</li>
+          </ul>
+        </footer>
+
+      </article>
+
+
+      <!-- Post Conclusion: author + CTA + onward links -->
+      <aside class="post-conclusion" aria-label="About the author and next steps" data-tour-id="post-next-steps" data-tour-description="About the author, and where to go next from this article.">
+        <div class="post-conclusion-author">
+          <img src="../../images/avatars/tom-avatar.png" alt="" class="post-conclusion-avatar" width="72" height="72" loading="lazy">
+          <div class="post-conclusion-author-text">
+            <p class="post-conclusion-eyebrow">About the author</p>
+            <p class="post-conclusion-author-name"><a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html">Tom Cranstoun</a></p>
+            <p class="post-conclusion-author-bio">Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.</p>
+          </div>
+        </div>
+        <div class="post-conclusion-cta">
+          <p class="post-conclusion-eyebrow">Continue the conversation</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
+          <ul class="post-conclusion-links">
+            <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
+            <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>
+            <li><a class="post-conclusion-link" href="https://tg.community" rel="noopener">Join The Gathering</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="../../images/logo.webp" alt="CogNovaMX, Machine Experience" width="160" height="29" loading="lazy">
+        <p>Making the web, and everything you publish beyond it, work for everyone and everything that uses it.</p>
+      </div>
+      <nav class="footer-links" aria-label="Site links">
+        <p class="footer-heading"><strong>Explore</strong></p>
+        <ul>
+          <li><a href="https://mx.allabout.network/books/">Books</a></li>
+          <li><a href="/learn/">Learn MX</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="https://tityra.com">Audit</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/reginald/">REGINALD</a></li>
+          <li><a href="/the-gathering/">The Gathering</a></li>
+          <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
+        </ul>
+      </nav>
+      <address class="footer-contact">
+        <p class="footer-heading"><strong>Contact</strong></p>
+        <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>
+        <p>Published by Digital Domain Technologies Ltd, trading as CogNovaMX</p>
+      </address>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Digital Domain Technologies Ltd, trading as CogNovaMX. All rights reserved.</span>
+      <span>Designed with Machine Experience in mind.</span>
+    </div>
+  </footer>
+
+  <script src="../../js/app.js"></script>
+  <script src="../../js/vendor/webmcp-tour/webmcp-tour.js"></script>
+  <script type="module" src="../../js/mx-provenance-demo.js"></script>
+</body>
+</html>

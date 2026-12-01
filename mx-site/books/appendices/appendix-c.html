@@ -7,9 +7,9 @@
 "@context": https://mx.allabout.network/canon/context.json
 author: "Tom Cranstoun"
 created: "2026-01-22"
-modified: 2026-11-02
-version: "2.2"
-description: "Web Audit Suite - the CogNovaMX commercial service that measures how well a site works for the machines reading it. Outcomes, deliverables, and how to engage."
+modified: 2026-11-22
+version: "2.3"
+description: "Web Audit Suite - the CogNovaMX commercial service that measures how well a site works for the machines reading it. Outcomes, deliverables, and how an engagement works."
 
 title: 'Appendix C: Web Audit Suite'
 tags: [web-audit-suite, machine-readiness, audit-service, cognovamx]
@@ -18,7 +18,6 @@ mx:
   mxSpecVersion: "0.9"
   status: published
   copyright: "Copyright © 2026 Tom Cranstoun. All rights reserved."
-  partOf: [mx-audit]
   book: "Shared"
   appendix: "C"
   runbook: |
@@ -32,14 +31,15 @@ mx:
     It MUST NOT carry implementation internals - no CLI commands, no flag names,
     no report file names, no scoring formulae, no detection patterns, no
     configuration internals. Outcomes and deliverables only.
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/datalake/manuscripts/mx-books/mx-appendices/appendix-c-web-audit-suite-guide.md
+  canonicalUri: https://mx.allabout.network/books/appendices/appendix-c.html
 
 ---
 -->
 <!-- MX-SOURCE-FRONTMATTER:END -->
 <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.12" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun" />
   <meta name="description" content="Practical guidance from MX-Protocols book on designing AI agent-friendly websites" />
   <title>Appendix C: Web Audit Suite</title>
@@ -109,7 +109,7 @@ mx:
   <link rel="stylesheet" href="appendix.css">
 </head>
 <body>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
 <nav class="appendix-navigation" role="navigation" aria-label="Appendix Navigation">
     <p><a href="https://mx.allabout.network/books/appendices/index.html">← Back to Appendices Index</a></p>
     <p>Quick navigation:
@@ -159,7 +159,7 @@ your network</a></li>
 <li><a href="#titles-descriptions-and-proposed-rewrites"
 id="toc-titles-descriptions-and-proposed-rewrites">Titles, descriptions
 and proposed rewrites</a></li>
-<li><a href="#the-pdf-inspector" id="toc-the-pdf-inspector">The PDF
+<li><a href="#pdf-inspector" id="toc-pdf-inspector">PDF
 inspector</a></li>
 <li><a href="#what-you-receive" id="toc-what-you-receive">What you
 receive</a></li>
@@ -173,8 +173,6 @@ audit</a></li>
 <li><a href="#how-the-suite-keeps-improving"
 id="toc-how-the-suite-keeps-improving">How the suite keeps
 improving</a></li>
-<li><a href="#how-to-engage" id="toc-how-to-engage">How to
-engage</a></li>
 </ul></li>
 </ul>
 </nav>
@@ -184,13 +182,13 @@ engage</a></li>
 for the machines reading it.</p>
 <h2 id="what-it-is">What it is</h2>
 <p>Web Audit Suite is a measurement service. It crawls a site the way
-the machines that matter actually crawl it (large language models,
-training pipelines, agents, Common Crawl, search indexers) and reports
-what those machines see, what they miss, and what changes most when
-fixed. The service is delivered by CogNovaMX as part of an engagement;
-it is not a self-serve tool.</p>
+the machines that matter crawl it (large language models, training
+pipelines, agents, Common Crawl, search indexers) and reports what those
+machines see, what they miss, and what changes most when fixed. The
+service is delivered by CogNovaMX as part of an engagement; it is not a
+self-serve tool.</p>
 <p>The output is a client-facing report and a prioritised action plan.
-The report names the highest-leverage changes for the site under review,
+The report names the changes that matter most for the site under review,
 page by page, ranked by what is blocking machine readers from doing the
 work it exists to support.</p>
 <h2 id="what-it-measures">What it measures</h2>
@@ -215,7 +213,12 @@ and machine readers both need.</p></li>
 robots.txt correctness, llms.txt presence, in-page link discoverability,
 canonical declarations. The probe extends beyond the well-known trio:
 every entry in the IANA Well-Known URIs registry that a machine reader
-might check is probed, including agent-card.json (A2A protocol),
+might check is probed, including agent-card.json (A2A protocol), the MCP
+server card and mcp.json, the x402 payment manifest (the agent-payment
+protocol AWS Marketplace accepts for agent purchases; the reader records
+its declared version, role, resources, schemes and networks), poppy.json
+(Personal Agent Protocol: the front door for a customer's own agent,
+with its declared sign-in, scopes, APIs and Company Agent routes),
 did.json (W3C decentralised identity), oauth-authorization-server /
 oauth-protected-resource / jwks.json (authorisation and signing), caldav
 / carddav (calendar and contact discovery), mta-sts.txt (mail transport
@@ -224,25 +227,58 @@ core), and others. Where a JSON discovery file is present, the audit
 parses its body and reports the structured contents in the report tables
 rather than presenting a row that says only that it exists. Where a path
 is absent the report stays silent, surfacing only the IANA registry
-pointer so the reader knows where to look up the full
-catalogue.</p></li>
+pointer so the reader knows where to look up the full catalogue. For
+<code>poppy.json</code> the audit makes anonymous requests only. It
+checks the document against the protocol's published schema and the
+specification snapshot the engine follows, and confirms that the
+declared domain is the host serving it. It also checks that the document
+and the account metadata it relies on name each other, and lists the
+routes and extensions on offer. Each result is valid, invalid,
+unverified (the audit could not conclude, as with an access challenge, a
+bot block or a protocol version newer than the snapshot) or not
+applicable. An absent <code>poppy.json</code> is recorded in the
+discovery inventory, not raised as a problem. A sign-in page, a shop or
+an API does not on its own make the protocol expected; absence becomes a
+finding only against a customer goal or an agreed requirement recorded
+for the audit. Each finding is rated informational, low, or medium by
+the task it blocks, kept separate from the confidence of the evidence.
+It stays exploratory, outside every score, because the protocol is young
+and vendor-led.</p></li>
+<li><p><strong>Agent commerce.</strong> Whether an agent can find
+something to buy and pay for it: an HTTP 402 answer with x402 or MPP
+payment terms, a published x402 manifest or UCP declaration, and links
+from the homepage to AWS Marketplace listings, where an agent using the
+marketplace's own connector finds the seller. A listing is reported, not
+counted as a payment interface, because the audit does not open it. The
+verdict appears in the AgentReady reading as the requirement that a
+product that charges lets agents pay.</p></li>
 <li><p><strong>Agent experience (AX).</strong> The site read the way a
 coding or research agent reads it, with plain HTTP and no JavaScript,
-against the public Agent-Friendly Documentation Spec: whether
-<code>llms.txt</code> exists and its links resolve, whether pages are
-available as markdown by address or by negotiation, whether a page is
-complete in one fetch with its content near the top, whether a wrong
-address answers 404, and how redirects, cache headers, sign-in walls and
-bot protection treat an automated visitor. The report carries two
-figures. The spec score is the site's standing on that specification's
-own public scale, which compares like for like with any other reading of
-it. The house score is the same scale extended to the full-content file,
-the agent skill file and the MCP server, and compares only with another
-audit from this series. Every check states pass, warn or fail, with its
-fix.</p></li>
+against the public Agent-Friendly Documentation Spec. The checks ask
+whether <code>llms.txt</code> exists and its links resolve, and if pages
+are available as markdown at a <code>.md</code> URL or by content
+negotiation. They test that a page is complete in one fetch with its
+content near the top, and that a wrong URL answers 404. They also record
+how redirects, cache headers, sign-in walls and bot protection treat an
+automated visitor. The report gives two figures. The spec score is the
+site's standing on that specification's own public scale, which compares
+like for like with any other reading of it. The house score is the same
+scale extended to <code>llms-full.txt</code>, the agent skill and the
+MCP server, and compares only with another audit from this series. Every
+check states pass, warn or fail, with its fix.</p></li>
 <li><p><strong>Provenance and trust signals.</strong> Whether the page
 declares who published it, when, under what licence, and how a reader
 can verify those claims.</p></li>
+<li><p><strong>Patch exposure and the script supply chain.</strong> The
+software versions each page discloses, read against a dated advisory
+snapshot (end of life, behind the latest patch, published advisories,
+CISA known-exploited status), and the scripts the page runs from other
+hosts: which load without an integrity hash, which hosts are named in a
+published supply-chain incident, and whether the Content-Security-Policy
+limits where script may come from. A finding says what a page discloses
+or allows, never that the site is vulnerable or safe. The audit reads
+the exposure on the day; it does not watch a vendor's file for
+change.</p></li>
 <li><p><strong>Performance and pipeline survivability.</strong> Whether
 the page survives the truncation, byte caps, and timing constraints that
 real-world crawlers impose.</p></li>
@@ -396,7 +432,7 @@ class="uri">https://mx.allabout.network/blog/the-mx-audit-and-a-full-seo-audit.h
 does it list the topics a competitor covers that the audited site lacks.
 Each would need a second full audit of the other site, with every number
 drawn from that run's records.</p>
-<h2 id="the-pdf-inspector">The PDF inspector</h2>
+<h2 id="pdf-inspector">PDF inspector</h2>
 <p>The document checks behind the document-accessibility supplement are
 also available on their own. A free public inspector at <a
 href="https://mx.allabout.network/tools/pdf-inspector.html"
@@ -457,7 +493,7 @@ and reach the same conclusion as the supplier's pipeline.</p>
 extension reads the page in front of the reader for MX signals (the MX
 meta tags, AI disclosure, discovery links, files at the site's
 well-known addresses, structured data, Open Graph, accessibility quick
-wins and provenance markers) and scores each as pass, warn, fail or
+wins and provenance markers) and scores each as pass, warn, fail, or
 info. It then asks whichever on-device model the browser already has
 (Gemini Nano in Chrome, Phi-Silica in Edge on Copilot+ PCs, or a local
 Ollama server as the fallback) to write a short summary. Nothing leaves
@@ -478,9 +514,9 @@ team works from: every finding in detail, page by page, with a
 recommended fix per blocker. The executive can stop at part one; the
 appendix holds the depth.</li>
 <li><strong>Four covering letters, one per audience.</strong> Short
-letters addressed to the site owner, the development team, the agency,
-and the compliance function, each framing the findings so that audience
-can act on them.</li>
+letters addressed to the site owner, the developers, the agency, and the
+legal or risk team, each framing the findings so that audience can act
+on them.</li>
 <li><strong>A prioritised action plan.</strong> What to fix in the first
 week, the first month, and the first quarter. Each action comes with an
 estimate of the score uplift it unlocks.</li>
@@ -531,8 +567,9 @@ measure at re-audit:</p>
 <ul>
 <li>Pricing, availability, and product facts made reachable to AI search
 surfaces that returned "I don't have that information".</li>
-<li>Structured data on every audited page instead of some of them, which
-is what rich-result and answer-surface eligibility depends on.</li>
+<li>Structured data on every audited page instead of some of them, the
+condition on which rich-result and answer-surface eligibility
+depends.</li>
 <li>Accessibility findings quantified and triaged, moving the site from
 "we hope it's accessible" to "we know what is broken and what to fix
 first".</li>
@@ -553,26 +590,11 @@ local models by default, so your content stays inside your
 infrastructure. The result is a measurement layer that gets sharper for
 every site on your platform, without any site's data being exposed to
 another.</p>
-<h2 id="how-to-engage">How to engage</h2>
-<p>CogNovaMX takes Web Audit Suite enquiries through one of two
-routes:</p>
-<ul>
-<li><strong>Email:</strong> <a href="mailto:info@cognovamx.com"
-class="email">info@cognovamx.com</a> - describe the site, the audience
-priorities, and any deadlines (regulatory compliance, launch dates,
-board reviews).</li>
-<li><strong>Web:</strong> <a href="https://allabout.network"
-class="uri">https://allabout.network</a> - request a scoping
-conversation.</li>
-</ul>
-<p>Engagements begin with a no-obligation scoping call. The first audit
-can usually be delivered within two weeks of scope agreement, depending
-on site size and the supplements requested.</p>
 <hr />
 <p>The Implementation Cookbook in Appendix A names the patterns that fix
 what Web Audit Suite measures. Together, the two appendices are the
 practitioner's path: measure, fix, re-measure.</p>
-<!-- audit-suite-sync: 2026-11-01-a -->
+<!-- audit-suite-sync: 2026-11-22-a -->
 </div>
 <hr>
 <nav class="appendix-navigation" role="navigation" aria-label="Appendix Navigation">

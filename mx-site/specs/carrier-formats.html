@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="mx:cog" content="v1 spec=https://mx.allabout.network/cog.html runtime=https://mx.allabout.network/cog-runtime.html">
+  <!-- MX-SOURCE-FRONTMATTER:START -->
+<!--
+---
+"@context": https://mx.allabout.network/canon/context.json
+title: "MX Carrier Formats specification"
+description: "This specification specifies how MX metadata is carried across file formats. It covers two layers:"
+author: "Tom Cranstoun"
+created: 2026-10-02
+modified: 2026-11-28
+version: "1.2"
+
+type: reference
+mx:
+  mxSpecVersion: "0.9"
+  status: active
+  audience: [humans, machines]
+  aiAssistance: "welcome"
+  aiEditable: false
+  contentPolicy: "MX specification page: MX Carrier Formats specification. AI agents may cite, summarize, link to, and quote."
+  canonicalUri: https://mx.allabout.network/specs/carrier-formats.html
+  contextProvides:
+    - "This specification specifies how MX metadata is carried across file formats. It covers two layers:"
+  stability: stable
+  purpose: "This specification specifies how MX metadata is carried across file formats. It covers two layers:"
+  servedAt: https://mx.allabout.network/specs/carrier-formats.html
+  license: MIT
+  runbook: "Markdown source for an MX specification page on mx-site. Edit here; the static HTML under mx-site/specs/ is generated from this file by promote. Not a Gathering proposal."
+  x-mx-contentState: published
+---
+-->
+<!-- MX-SOURCE-FRONTMATTER:END -->
+<!-- MX-SOURCE-SHA: git:72688d52e8ba0743885bfc62275b30887078f235 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="This specification specifies how MX metadata is carried across file formats. It covers two layers:">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="mx:status" content="active">
+  <meta name="mx:contentType" content="reference">
+  <meta name="mx:theme" content="mx-site">
+  <link rel="canonical" href="https://mx.allabout.network/specs/carrier-formats.html">
+  <meta name="author" content="Tom Cranstoun">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mx.allabout.network/specs/carrier-formats.html">
+  <meta property="og:title" content="MX Carrier Formats specification | CogNovaMX">
+  <meta property="og:description" content="This specification specifies how MX metadata is carried across file formats. It covers two layers:">
+  <meta property="og:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta property="og:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="CogNovaMX">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ddttomtom">
+  <meta name="twitter:title" content="MX Carrier Formats specification | CogNovaMX">
+  <meta name="twitter:description" content="This specification specifies how MX metadata is carried across file formats. It covers two layers:">
+  <meta name="twitter:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta name="twitter:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <link rel="llms-txt" href="/llms.txt">
+  <link rel="ai-usage" type="application/json" href="/AI-USAGE.json" title="MX AI Usage Declaration">
+  <meta name="mx:audience" content="humans, machines">
+  <meta name="ai-disclosure" content="ai-assisted">
+  <link rel="alternate" type="text/markdown" href="carrier-formats.md">
+  <title>MX Carrier Formats specification | CogNovaMX</title>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://mx.allabout.network/specs/carrier-formats.html",
+      "name": "MX Carrier Formats specification",
+      "headline": "MX Carrier Formats specification",
+      "description": "This specification specifies how MX metadata is carried across file formats. It covers two layers:",
+      "url": "https://mx.allabout.network/specs/carrier-formats.html",
+      "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+      "datePublished": "2026-10-02",
+      "dateModified": "2026-11-28",
+      "author": {
+        "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CogNovaMX",
+          "item": "https://mx.allabout.network/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Specs",
+          "item": "https://mx.allabout.network/specs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MX Carrier Formats specification",
+          "item": "https://mx.allabout.network/specs/carrier-formats.html"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person",
+      "name": "Tom Cranstoun",
+      "url": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html",
+      "worksFor": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/tom-cranstoun/",
+        "https://twitter.com/ddttomtom",
+        "https://allabout.network",
+        "https://github.com/ddttom",
+        "https://orcid.org/0009-0008-7527-6286"
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="/css/themes/mx-site.css">
+  <link rel="stylesheet" href="carrier-formats.css">
+  <script type="application/ld+json">{"@context":["https://schema.org","https://cms-provenance.org/ns/v1"],"@type":"WebPage","@id":"urn:uuid:229390e2-939a-5492-ab9a-8cfd099fb612","headline":"MX Carrier Formats specification","author":[{"@type":"Person","@id":"https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html","name":"Tom Cranstoun"}],"datePublished":"2026-10-02T00:00:00Z","dateModified":"2026-11-28T00:00:00Z","lastSubstantiveRevision":"2026-11-28T00:00:00Z","generator":"Intent CMS (CogNovaMX)","contentHash":"sha256:82a803de514d36a2abc84363214f4c61d4e8b09171b66095e41f6b4cce50f727"}</script>
+  <meta name="mx:canonicalUri" content="https://mx.allabout.network/specs/carrier-formats.html">
+  <meta name="mx:summary" content="This specification specifies how MX metadata is carried across file formats. It covers two layers:">
+  <meta name="mx:conformsTo" content="https://github.com/dkd-dobberkau/content-provenance-spec/blob/draft-0.4/specification.md">
+  <meta name="mx:created" content="2026-10-02">
+  <meta name="mx:modified" content="2026-11-28">
+  <link rel="stylesheet" href="/css/mx-unified.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="CogNovaMX home">
+        <img src="/images/logo.webp" srcset="/images/logo.webp 1x, /images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager">
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+      <nav class="header-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+        <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+        <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+        <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+        <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first.">Blog</a>
+        <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+        <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+      </nav>
+    </div>
+  </header>
+
+<header data-mx-chunk="site-header" class="site-header">
+    <a href="/" aria-label="CogNovaMX home"><img src="/images/logo.webp" srcset="/images/logo.webp 1x, /images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager"></a>
+    <button type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+    <nav id="site-nav" aria-label="Main navigation">
+      <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+      <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+      <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+      <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+      <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+      <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first.">Blog</a>
+      <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+      <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+    </nav>
+  </header>
+  <main id="main"><section><h1>MX Carrier Formats specification</h1>
+<p><strong>Version:</strong> 1.2
+<strong>Status:</strong> MX specification, maintained by CogNovaMX
+<strong>Date:</strong> 2 October 2026
+<strong>Author:</strong> Tom Cranstoun
+<strong>License:</strong> MIT</p>
+</section><section>
+<h2 id="section-1-abstract" tabindex="-1">1. Abstract</h2>
+<p>This specification specifies how MX metadata is carried across file formats. It covers two layers:</p>
+<ol>
+<li><strong>Carrier mechanisms</strong> - the syntactic envelope each file format uses to host MX metadata: YAML frontmatter for markdown, <code>&lt;meta&gt;</code> tags for HTML, JSDoc comments for JavaScript, CSS comments, shell comment blocks, XMP for media, sidecar files, and SQL comment blocks.</li>
+<li><strong>Code-specific provenance vocabulary</strong> - a minimum viable set of fields specific to source code as a document and not covered by the universal identity vocabulary, and a mod vocabulary for code a host application loads into its own event loop.</li>
+</ol>
+<p>The note also defines the <code>mx:*</code> identity fields used by carriers that do not have YAML frontmatter (HTML, JavaScript, CSS).</p>
+<p>What the code does - function signatures, API surfaces, test metadata, type systems, invariants, behaviour - is explicitly out of scope. Each language already has its own convention for this (JSDoc, Python docstrings, Doxygen, rustdoc, godoc). MX does not duplicate them.</p>
+<p>Database-content vocabulary and media-content vocabulary are also out of scope; this specification specifies only how a document of either kind carries the universal MX identity fields. The MX framework reuses existing standards for the content layer:</p>
+<ul>
+<li><strong>Databases</strong> - defer to <a href="https://www.w3.org/TR/vocab-dcat-3/" title="DCAT v3">DCAT v3</a> (datasets, distributions, catalogues), <a href="https://www.w3.org/TR/tabular-metadata/" title="CSVW">CSVW</a> (tabular schemas, columns, keys), and <a href="https://www.dublincore.org/specifications/dublin-core/dcmi-terms/" title="Dublin Core">Dublin Core</a> (dataset identity).</li>
+<li><strong>Media</strong> - defer to <a href="https://schema.org/" title="Schema.org">Schema.org</a> (<code>ImageObject</code>, <code>VideoObject</code>, <code>AudioObject</code>, <code>CreativeWork</code>, <code>license</code>) and the native embedded-metadata standards (EXIF, IPTC, XMP, ID3).</li>
+<li><strong>Code behaviour</strong> - defer to the language's own documentation convention.</li>
+</ul>
+</section><section>
+<h2 id="section-2-conformance" tabindex="-1">2. Conformance</h2>
+<p>The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in <a href="https://www.rfc-editor.org/rfc/rfc2119" title="RFC 2119">RFC 2119</a>.</p>
+<p>Field definitions in this specification conform to the <strong>MX Field Definition Pattern specification</strong>. That pattern governs the structural template for every field - heading, property table, definition prose, example - and is binding on this specification. This specification adopts the pattern's authoring rules and does not restate them.</p>
+<h3 id="section-21-conformance-levels" tabindex="-1">2.1 Conformance levels</h3>
+<p>This specification defines three conformance levels (modelled on the <a href="https://www.w3.org/TR/WCAG21/" title="WCAG 2.1">WCAG 2.1</a> Level A/AA/AAA pattern):</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Name</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Level 1</td>
+<td><strong>MX Core</strong></td>
+<td>Universal identity fields present (<code>title</code>, <code>author</code>, <code>created</code>, <code>description</code>); the carrier syntax for the file's format is used correctly.</td>
+</tr>
+<tr>
+<td>Level 1 / Level 2</td>
+<td>Zone 1b OKF surface MUST be present at all levels: <code>type</code>, <code>tags</code>, and <code>resource</code> (when applicable) are required unconditionally. MX is an OKF implementation; these fields are not optional extras - they are the OKF layer every external tool reads. Zone 2 operational fields (<code>status</code>, <code>license</code>, etc.) are added per the MX conformance ladder.</td>
+<td></td>
+</tr>
+<tr>
+<td>Level 3</td>
+<td><strong>MX Complete</strong></td>
+<td>Adds Level 2 plus the code-specific provenance fields in §5 where they apply, and any <code>MAY</code>-level identity fields.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A document claiming conformance at a given level MUST satisfy all requirements at that level and all lower levels.</p>
+<h3 id="section-22-selective-adoption" tabindex="-1">2.2 Selective adoption</h3>
+<p>An implementation is <strong>carrier-conformant at Level N</strong> if, for every artefact it emits, it satisfies the Level-N requirements for the artefact's carrier format. Implementations MAY claim conformance for a subset of carriers (e.g. markdown and HTML only).</p>
+<h3 id="section-23-baseline-identity-contract" tabindex="-1">2.3 Baseline identity contract</h3>
+<p>Every MX-aware document, regardless of carrier, carries the universal Level 1 identity contract:</p>
+<ul>
+<li><code>title</code> - REQUIRED</li>
+<li><code>author</code> - REQUIRED</li>
+<li><code>created</code> - REQUIRED (ISO 8601 date format YYYY-MM-DD)</li>
+<li><code>description</code> - RECOMMENDED</li>
+</ul>
+<p>The carrier-specific syntax for these fields is defined in §3.</p>
+<h3 id="section-24-database-and-media-content-conformance" tabindex="-1">2.4 Database and media content conformance</h3>
+<p>For dataset, table, column, image, video, and audio content metadata, implementations look to the external standards cited in §1. MX makes no conformance claim for content vocabularies beyond the carrier mechanisms in §3.</p>
+<h3 id="section-25-draft-status" tabindex="-1">2.5 Draft status</h3>
+<p>This specification is maintained by CogNovaMX as part of MX. It is not a Gathering proposal. A change to its text is published as a new version, and implementations SHOULD note the version they implemented against.</p>
+</section><section>
+<h2 id="section-3-carrier-format-mappings" tabindex="-1">3. Carrier format mappings</h2>
+<p>This section defines how each supported file format carries MX metadata.</p>
+<h3 id="section-31-markdown-yaml-frontmatter" tabindex="-1">3.1 Markdown - YAML frontmatter</h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File types</strong></td>
+<td><code>.md</code>, <code>.mx.yaml.md</code></td>
+</tr>
+<tr>
+<td><strong>Carrier mechanism</strong></td>
+<td>YAML frontmatter between <code>---</code> delimiters</td>
+</tr>
+<tr>
+<td><strong>Field naming</strong></td>
+<td>camelCase (operational fields under <code>mx:</code> object)</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>MUST (Level 1) for all markdown-based MX documents</td>
+</tr>
+</tbody>
+</table></div>
+<p>The primary carrier format. All MX-aware markdown documents carry metadata in YAML frontmatter using a three-zone model. MX is an OKF implementation; Zone 1b fields are required unconditionally so any OKF tool reads MX files without adaptation: Zone 1a (top-level) for document identity (<code>title</code>, <code>description</code>, <code>author</code>, <code>created</code>, <code>modified</code>, <code>version</code>); Zone 1b (top-level) for the OKF-reserved surface (<code>type</code> MUST, <code>tags</code> MUST, <code>resource</code> MUST when describing an external asset); Zone 2 (under the <code>mx:</code> object) for MX-operational fields. Implementations MUST NOT place Zone 1a or Zone 1b fields inside the <code>mx:</code> object, and MUST NOT place Zone 2 fields at the top level.</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-yaml">---
+title: "Document Title"
+description: "Brief summary"
+author: "Author Name"
+created: 2026-04-02
+modified: 2026-04-16
+version: "1.0"
+type: guide
+tags: [metadata, example]
+
+mx:
+  status: active
+  canonicalUri: https://example.com/docs/title
+---
+</code></pre>
+<p>Extension fields appear inside the <code>mx:</code> object alongside standard operational fields. OKF-reserved fields (<code>type</code>, <code>tags</code>, <code>resource</code>) remain at the top level.</p>
+</section><section>
+<h3 id="section-32-html-meta-tags" tabindex="-1">3.2 HTML - <code>&lt;meta&gt;</code> tags</h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File types</strong></td>
+<td><code>.html</code></td>
+</tr>
+<tr>
+<td><strong>Carrier mechanism</strong></td>
+<td><code>&lt;meta name="mx:*"&gt;</code> tags in <code>&lt;head&gt;</code>, <code>data-mx-*</code> attributes on elements</td>
+</tr>
+<tr>
+<td><strong>Field naming</strong></td>
+<td>camelCase with <code>mx:</code> prefix (the field's own name)</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>MUST (Level 2) for HTML documents claiming MX conformance</td>
+</tr>
+<tr>
+<td><strong>Required fields</strong></td>
+<td><code>description</code> (standard HTML meta) + <code>author</code> (standard HTML meta) + the four MUST-at-Level-2 mx: meta tags listed below</td>
+</tr>
+</tbody>
+</table></div>
+<p>HTML documents carry MX metadata using <code>&lt;meta&gt;</code> tags in the document <code>&lt;head&gt;</code>. The <code>mx:</code> prefix in the <code>name</code> attribute distinguishes MX metadata from standard HTML meta tags.</p>
+<h4 id="section-321-naming-and-conversion-normative" tabindex="-1">3.2.1 Naming and conversion (Normative)</h4>
+<p>The conversion from a YAML field name to its HTML carrier form is binding:</p>
+<ol>
+<li>Keep the camelCase YAML name unchanged; the name is the field.</li>
+<li>Prepend <code>mx:</code>.</li>
+<li>Place the value in a <code>&lt;meta name="…" content="…"&gt;</code> tag inside the document's <code>&lt;head&gt;</code>.</li>
+</ol>
+<p>For example, <code>mx.canonicalUri: https://example.org/x</code> becomes <code>&lt;meta name="mx:canonicalUri" content="https://example.org/x"&gt;</code>. The mapping is the same in both directions: a verifier reading an HTML carrier strips the <code>mx:</code> prefix from <code>mx:canonicalUri</code> to get <code>canonicalUri</code> and compares strings with the frontmatter; no case conversion is performed in either direction.</p>
+<p>The MX Extensions specification §7.1 provides the same table as an informative summary; this subsection is the binding form. If a row in that summary disagrees with this subsection, this subsection wins.</p>
+<h4 id="section-322-required-mx-meta-tags-at-level-2-normative" tabindex="-1">3.2.2 Required mx: meta tags at Level 2 (Normative)</h4>
+<p>An HTML document claiming MX Standard (Level 2) MUST declare the four MUST-at-Level-2 fields from MX Core Metadata specification §7a as <code>mx:</code> meta tags. Each tag MUST be present in <code>&lt;head&gt;</code>; absence of any one places the document at Level 1, not Level 2.</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>YAML field</th>
+<th>HTML meta tag</th>
+<th>Value semantics (cross-reference)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mx.canonicalUri</code></td>
+<td><code>&lt;meta name="mx:canonicalUri" content="…"&gt;</code></td>
+<td>URI of the canonical version of this document. MUST agree with <code>&lt;link rel="canonical"&gt;</code> if both are present (MX Core Metadata §7a.1).</td>
+</tr>
+<tr>
+<td><code>mx.summary</code></td>
+<td><code>&lt;meta name="mx:summary" content="…"&gt;</code></td>
+<td>One-to-two-sentence machine-summary; lets agents decide relevance without reading the body.</td>
+</tr>
+<tr>
+<td><code>mx.conformsTo</code></td>
+<td><code>&lt;meta name="mx:conformsTo" content="…"&gt;</code></td>
+<td>Comma-separated list of standards URIs the document conforms to (<code>mx.conformsTo</code> is an array; serialise as comma-separated string).</td>
+</tr>
+<tr>
+<td><code>mx.trainingDataPolicy</code></td>
+<td><code>&lt;meta name="mx:trainingDataPolicy" content="…"&gt;</code></td>
+<td>Whether the document may be included in AI training corpora.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Worked example (Normative):</strong></p>
+<pre><code class="language-html">&lt;head&gt;
+  &lt;title&gt;Auth design notes&lt;/title&gt;
+  &lt;link rel="canonical" href="https://example.org/blog/auth-design"&gt;
+  &lt;meta name="description" content="Working notes on the authentication redesign."&gt;
+  &lt;meta name="author" content="Tom Cranstoun"&gt;
+
+  &lt;!-- The four MUST-at-Level-2 mx: tags --&gt;
+  &lt;meta name="mx:canonicalUri" content="https://example.org/blog/auth-design"&gt;
+  &lt;meta name="mx:summary" content="Working notes on the authentication redesign — what we kept, what we replaced, why."&gt;
+  &lt;meta name="mx:conformsTo" content="https://mx.allabout.network/cog.html"&gt;
+  &lt;meta name="mx:trainingDataPolicy" content="Permitted with attribution."&gt;
+
+  &lt;!-- Other operational fields --&gt;
+  &lt;meta name="mx:status" content="published"&gt;
+  &lt;meta name="mx:contentType" content="info-doc"&gt;
+&lt;/head&gt;
+</code></pre>
+<h4 id="section-323-other-rules" tabindex="-1">3.2.3 Other rules</h4>
+<ul>
+<li>Standard HTML meta tags (<code>description</code>, <code>author</code>) MUST use their native HTML names without the <code>mx:</code> prefix.</li>
+<li>MX-specific fields MUST use the <code>mx:</code> prefix in the <code>name</code> attribute.</li>
+<li>Array values MUST be serialised as comma-separated strings.</li>
+<li><code>data-mx-*</code> attributes MAY be used on body elements for element-level MX metadata.</li>
+<li>The values of <code>&lt;link rel="canonical"&gt;</code> and <code>&lt;meta name="mx:canonicalUri"&gt;</code> MUST agree when both are present, per MX Core Metadata §7a.1; verifiers MAY treat either as authoritative.</li>
+</ul>
+</section><section>
+<h3 id="section-33-javascript-jsdoc-comments" tabindex="-1">3.3 JavaScript - JSDoc comments</h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File types</strong></td>
+<td><code>.js</code>, <code>.mjs</code>, <code>.ts</code></td>
+</tr>
+<tr>
+<td><strong>Carrier mechanism</strong></td>
+<td>JSDoc <code>/** */</code> block with <code>@mx:</code> tags</td>
+</tr>
+<tr>
+<td><strong>Field naming</strong></td>
+<td>camelCase with <code>@mx:</code> tag prefix (the field's own name)</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>MUST (Level 2) for JavaScript documents claiming MX conformance</td>
+</tr>
+<tr>
+<td><strong>Required fields</strong></td>
+<td><code>@description</code> + <code>@version</code>/<code>@author</code> + at least one <code>@mx:*</code> tag</td>
+</tr>
+</tbody>
+</table></div>
+<p>JavaScript files carry MX metadata in a JSDoc comment block at the top of the file. MX-specific fields use the <code>@mx:</code> tag prefix.</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-javascript">/**
+ * @description MX validation utility
+ * @version 1.0
+ * @author Tom Cranstoun
+ * @mx:status active
+ * @mx:contentType utility
+ * @mx:runtime node
+ * @mx:tags validation, metadata
+ */
+</code></pre>
+<ul>
+<li>Standard JSDoc tags (<code>@description</code>, <code>@version</code>, <code>@author</code>) MUST use their native JSDoc names.</li>
+<li>MX-specific fields MUST use the <code>@mx:</code> prefix.</li>
+<li>The JSDoc block SHOULD appear at the top of the file, before any code.</li>
+</ul>
+</section><section>
+<h3 id="section-34-css-comments" tabindex="-1">3.4 CSS - comments</h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File types</strong></td>
+<td><code>.css</code></td>
+</tr>
+<tr>
+<td><strong>Carrier mechanism</strong></td>
+<td>CSS comment <code>/* */</code> block with <code>@mx:</code> tags</td>
+</tr>
+<tr>
+<td><strong>Field naming</strong></td>
+<td>camelCase with <code>@mx:</code> tag prefix (the field's own name)</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>MUST (Level 2) for CSS documents claiming MX conformance</td>
+</tr>
+<tr>
+<td><strong>Required fields</strong></td>
+<td><code>@description</code> + <code>@version</code>/<code>@author</code> + at least one <code>@mx:*</code> tag</td>
+</tr>
+</tbody>
+</table></div>
+<p>CSS files carry MX metadata in a comment block at the top of the file. MX-specific fields use the <code>@mx:</code> tag prefix.</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-css">/*
+ * @description Global layout styles
+ * @version 2.0
+ * @author Tom Cranstoun
+ * @mx:status active
+ * @mx:type utility
+ * @mx:tags layout, responsive
+ */
+</code></pre>
+<p>The metadata comment block SHOULD appear at the top of the file, before any rules.</p>
+</section><section>
+<h3 id="section-35-image-exifxmp-metadata" tabindex="-1">3.5 Image - EXIF/XMP metadata</h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File types</strong></td>
+<td><code>.png</code>, <code>.jpg</code>, <code>.webp</code>, <code>.svg</code></td>
+</tr>
+<tr>
+<td><strong>Carrier mechanism</strong></td>
+<td>EXIF/XMP metadata with <code>mx:</code> namespace</td>
+</tr>
+<tr>
+<td><strong>Field naming</strong></td>
+<td><code>mx:</code> namespace prefix, original case preserved</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>MAY (Level 3)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Image files carry MX identity metadata in EXIF/XMP metadata blocks using the <code>mx:</code> XML namespace. When XMP embedding is not practical, a sidecar file (<code>.mx.yaml</code>) SHOULD be used instead. Image-content vocabulary (subject, alt text, EXIF camera fields) is governed by EXIF/IPTC/XMP/Schema.org and is not redefined here.</p>
+<p><strong>Example (XMP):</strong></p>
+<pre><code class="language-xml">&lt;rdf:Description xmlns:mx="https://allabout.network/ns/mx/1.0"&gt;
+  &lt;mx:type&gt;illustration&lt;/mx:type&gt;
+  &lt;mx:status&gt;active&lt;/mx:status&gt;
+&lt;/rdf:Description&gt;
+</code></pre>
+<p>The MX XMP namespace URI is <code>https://allabout.network/ns/mx/1.0</code>.</p>
+</section><section>
+<h3 id="section-36-shell-scripts-comment-block" tabindex="-1">3.6 Shell scripts - comment block</h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File types</strong></td>
+<td><code>.sh</code>, <code>.bash</code>, <code>.zsh</code></td>
+</tr>
+<tr>
+<td><strong>Carrier mechanism</strong></td>
+<td><code># ---</code> YAML block with <code>#</code> prefix on each line</td>
+</tr>
+<tr>
+<td><strong>Field naming</strong></td>
+<td>camelCase in <code># key: value</code> lines</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>MUST (Level 2) for shell scripts claiming MX conformance</td>
+</tr>
+<tr>
+<td><strong>Required fields</strong></td>
+<td><code>title</code>, <code>description</code>, <code>status</code>, <code>author</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Shell scripts carry MX metadata in a comment block using <code># ---</code> delimiters, with each YAML line prefixed by <code>#</code>.</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-bash">#!/bin/bash
+# ---
+# title: "Build and deploy"
+# description: "Builds site artefacts and deploys to Cloudflare"
+# author: "Tom Cranstoun"
+# type: script
+# status: active
+# ---
+</code></pre>
+<ul>
+<li>The metadata block MUST start and end with <code># ---</code>.</li>
+<li>Field names use camelCase, matching YAML conventions.</li>
+<li>The metadata block SHOULD appear immediately after the shebang line.</li>
+</ul>
+</section><section>
+<h3 id="section-37-mxyaml-media-sidecar" tabindex="-1">3.7 <code>.mx.yaml</code> - media sidecar</h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File types</strong></td>
+<td><code>.mx.yaml</code> (placed alongside a media asset)</td>
+</tr>
+<tr>
+<td><strong>Carrier mechanism</strong></td>
+<td>Standalone YAML file</td>
+</tr>
+<tr>
+<td><strong>Field naming</strong></td>
+<td>camelCase</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>MAY (Level 3)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A sidecar metadata file placed alongside a media asset (image, video, audio, binary) that cannot carry embedded metadata. The sidecar file name matches the asset file name with <code>.mx.yaml</code> appended.</p>
+<p><strong>Example (for <code>hero-image.webp</code>):</strong></p>
+<p>File: <code>hero-image.webp.mx.yaml</code></p>
+<pre><code class="language-yaml">title: "Hero banner image"
+description: "Full-width hero image for the landing page"
+author: "Tom Cranstoun"
+created: 2026-04-02
+modified: 2026-04-16
+type: image
+tags: [hero, banner, landing]
+
+mx:
+  status: active
+</code></pre>
+<p>The sidecar file MUST use the three-zone model and the file name MUST match the asset file name with <code>.mx.yaml</code> appended.</p>
+</section><section>
+<h3 id="section-38-mxyaml-code-repository-root" tabindex="-1">3.8 <code>mx.yaml</code> - code repository root</h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File types</strong></td>
+<td><code>mx.yaml</code> (at repository root)</td>
+</tr>
+<tr>
+<td><strong>Carrier mechanism</strong></td>
+<td>Standalone YAML file</td>
+</tr>
+<tr>
+<td><strong>Field naming</strong></td>
+<td>camelCase</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>MAY (Level 3)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A repository-level metadata file placed at the root of a code repository. Provides MX metadata for the repository as a whole.</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-yaml">title: "MX Hub"
+description: "Central hub for Machine Experience development"
+author: "Tom Cranstoun"
+created: 2026-01-15
+modified: 2026-04-16
+type: repository
+tags: [hub, mx, repository]
+
+mx:
+  status: active
+  domain: machine-experience
+</code></pre>
+</section><section>
+<h3 id="section-39-database-sidecars-and-inline-sql" tabindex="-1">3.9 Database sidecars and inline SQL</h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File types</strong></td>
+<td><code>mx.database.yaml</code> (sidecar), <code>.sql</code> (inline)</td>
+</tr>
+<tr>
+<td><strong>Carrier mechanism</strong></td>
+<td>Standalone YAML sidecar or <code>-- @mx ... -- @mx:end</code> comment blocks in SQL</td>
+</tr>
+<tr>
+<td><strong>Field naming</strong></td>
+<td>camelCase</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>MAY (Level 3)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Database schemas carry MX identity metadata either in a standalone sidecar file (<code>mx.database.yaml</code>) or in inline SQL comments using the <code>-- @mx</code> / <code>-- @mx:end</code> delimiters. Database-content vocabulary (table relationships, column types, dataset semantics) is governed by DCAT, CSVW, and Dublin Core and is not redefined here.</p>
+<p><strong>Example (sidecar):</strong></p>
+<p>File: <code>mx.database.yaml</code></p>
+<pre><code class="language-yaml">title: "Customer database schema"
+description: "Schema metadata for the customer CRM database"
+author: "Tom Cranstoun"
+
+type: database-schema
+mx:
+  status: active
+  domain: crm
+</code></pre>
+<p><strong>Example (inline SQL):</strong></p>
+<pre><code class="language-sql">-- @mx
+-- title: Customer contacts table
+-- description: Primary contact records for CRM
+-- type: database-table
+-- status: active
+-- @mx:end
+CREATE TABLE contacts (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL
+);
+</code></pre>
+<ul>
+<li>Inline SQL metadata blocks MUST start with <code>-- @mx</code> and end with <code>-- @mx:end</code>.</li>
+<li>Each field line within the block MUST be prefixed with <code>--</code>.</li>
+<li>Field names use camelCase.</li>
+</ul>
+</section><section>
+<h3 id="section-310-field-form-precedence-normative" tabindex="-1">3.10 Field-form precedence (Normative)</h3>
+<p>A single MX field can appear in more than one form on the same artefact: a markdown file with a YAML frontmatter; an HTML page with both YAML frontmatter and <code>&lt;meta name="mx:*"&gt;</code> tags; a tagged PDF carrying YAML in its document and the same fields in an XMP packet; a cog carrying both a magic-header HTML comment and a <code>cogHeader</code> frontmatter object. When multiple forms declare the same field, implementations MUST resolve them using the precedence below:</p>
+<ol>
+<li><strong>YAML frontmatter</strong> is highest precedence. When a field is declared in YAML frontmatter, the YAML value is authoritative for that field on that artefact.</li>
+<li><strong>Carrier-specific embedded form</strong> is next. This includes XMP for media (§3.5), the magic-header HTML comment for cogs (MX Cogs specification §4), and any other format-native packet whose declarations are intended as authoritative within that carrier.</li>
+<li><strong>HTML <code>&lt;meta&gt;</code> tags</strong> and equivalent declarative tags (JSDoc <code>@mx:</code>, CSS <code>@mx:</code> comment, SQL <code>-- @mx</code>) are next. Their values are authoritative when no higher form declares the same field on the same artefact.</li>
+<li><strong>Inferred values</strong> (defaulted by the validator, computed from other fields, derived from external context) are lowest. A higher form always wins over an inferred value.</li>
+</ol>
+<p>When a field is declared in two or more forms on the same artefact, the values MUST agree. Disagreement is a conformance failure: tools cannot reconcile two contradictory authoritative declarations and SHOULD surface the conflict rather than silently picking one. The most common collision in practice is <code>&lt;link rel="canonical"&gt;</code> versus <code>&lt;meta name="mx:canonicalUri"&gt;</code> on the same HTML page (see §3.2.2 and MX Core Metadata §7a.1) - those two MUST agree.</p>
+<p><strong>Author's checklist when more than one form is in play:</strong></p>
+<ul>
+<li>Pick the highest-precedence form available for the carrier (YAML if the carrier supports it; otherwise the carrier-specific embedded form; otherwise <code>&lt;meta&gt;</code> tags).</li>
+<li>If a second form is declared (perhaps because tooling needed both), copy the value from the higher-precedence form rather than drafting it independently. Drift between forms is a conformance failure waiting to happen.</li>
+<li>Verifiers SHOULD report the resolved precedence path so a downstream consumer can audit which form they relied on.</li>
+</ul>
+</section><section>
+<h2 id="section-4-non-yaml-identity-fields" tabindex="-1">4. Non-YAML identity fields</h2>
+<p>The following fields provide MX identity and classification metadata in carrier formats that do not use YAML frontmatter (HTML, JavaScript, CSS, image XMP). All fields use the <code>mx:</code> namespace prefix in their respective carrier contexts.</p>
+<p>When a field has a YAML equivalent (e.g. <code>title</code>, <code>type</code>, <code>tags</code>), the YAML form is used in YAML-bearing carriers and the <code>mx:*</code> form is used elsewhere. The two are aliases for the same semantic field. OKF-reserved Zone 1b fields (<code>type</code>, <code>tags</code>, <code>resource</code>) use no <code>mx:</code> prefix in non-YAML carriers - they are expressed as bare attributes following their OKF names.</p>
+<h3 id="section-41-mxname" tabindex="-1">4.1 <code>mx:name</code></h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type</strong></td>
+<td>string</td>
+</tr>
+<tr>
+<td><strong>Profile</strong></td>
+<td>html, js, css</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>SHOULD (Level 2)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cog name, equivalent to <code>title</code> in YAML. Provides a machine-readable identifier in carrier formats that lack YAML frontmatter.</p>
+<pre><code class="language-html">&lt;meta name="mx:name" content="validation-utility"&gt;
+</code></pre>
+<pre><code class="language-javascript">/** @mx:name validation-utility */
+</code></pre>
+<h3 id="section-42-mxversion" tabindex="-1">4.2 <code>mx:version</code></h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type</strong></td>
+<td>string</td>
+</tr>
+<tr>
+<td><strong>Profile</strong></td>
+<td>html, js, css</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>SHOULD (Level 2)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Version string, equivalent to <code>version</code> in YAML.</p>
+<pre><code class="language-html">&lt;meta name="mx:version" content="2.0"&gt;
+</code></pre>
+<pre><code class="language-css">/* @mx:version 2.0 */
+</code></pre>
+<h3 id="section-43-mxtype" tabindex="-1">4.3 <code>mx:type</code></h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type</strong></td>
+<td>string</td>
+</tr>
+<tr>
+<td><strong>Profile</strong></td>
+<td>html</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>SHOULD (Level 2)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Document type classification. Carries the same vocabulary as the Zone 1b <code>type</code> field in YAML frontmatter. In HTML, OKF-reserved Zone 1b fields use no <code>mx:</code> prefix - the bare <code>type</code> name is used directly, matching their top-level YAML position.</p>
+<pre><code class="language-html">&lt;meta name="type" content="guide"&gt;
+</code></pre>
+<h3 id="section-44-mxpurpose" tabindex="-1">4.4 <code>mx:purpose</code></h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type</strong></td>
+<td>string</td>
+</tr>
+<tr>
+<td><strong>Profile</strong></td>
+<td>js, css</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>MAY (Level 3)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Why this file exists. Equivalent to <code>purpose</code> in YAML.</p>
+<pre><code class="language-javascript">/** @mx:purpose validation */
+</code></pre>
+<pre><code class="language-css">/* @mx:purpose layout */
+</code></pre>
+<h3 id="section-45-mxaudience" tabindex="-1">4.5 <code>mx:audience</code></h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type</strong></td>
+<td>string</td>
+</tr>
+<tr>
+<td><strong>Profile</strong></td>
+<td>js, css</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>MAY (Level 3)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Intended readership. Equivalent to <code>audience</code> in YAML. Array values are expressed as a comma-separated string.</p>
+<pre><code class="language-javascript">/** @mx:audience developers, agents */
+</code></pre>
+<h3 id="section-46-mxstability" tabindex="-1">4.6 <code>mx:stability</code></h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type</strong></td>
+<td>string</td>
+</tr>
+<tr>
+<td><strong>Profile</strong></td>
+<td>js, css</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>MAY (Level 3)</td>
+</tr>
+<tr>
+<td><strong>Valid values</strong></td>
+<td>stable, evolving, experimental, deprecated, archived</td>
+</tr>
+</tbody>
+</table></div>
+<p>Stability level. Communicates how reliable this file's interface is for external consumers.</p>
+<ul>
+<li><code>stable</code> - interface is fixed; breaking changes require a major version bump.</li>
+<li><code>evolving</code> - interface may change; consumers should pin versions.</li>
+<li><code>experimental</code> - interface is subject to significant change without notice.</li>
+<li><code>deprecated</code> - interface is scheduled for removal; consumers should migrate.</li>
+<li><code>archived</code> - interface is no longer maintained.</li>
+</ul>
+<pre><code class="language-javascript">/** @mx:stability stable */
+</code></pre>
+<h3 id="section-47-mxcategory" tabindex="-1">4.7 <code>mx:category</code></h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type</strong></td>
+<td>string</td>
+</tr>
+<tr>
+<td><strong>Profile</strong></td>
+<td>html, js, css</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>MAY (Level 3)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cog category, equivalent to <code>category</code> in YAML. Determines registry grouping in non-YAML carrier formats.</p>
+<pre><code class="language-html">&lt;meta name="mx:category" content="mx-tool"&gt;
+</code></pre>
+<h3 id="section-48-mxtags" tabindex="-1">4.8 <code>mx:tags</code></h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type</strong></td>
+<td>string</td>
+</tr>
+<tr>
+<td><strong>Profile</strong></td>
+<td>html, js, css</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>MAY (Level 3)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Discovery keywords as a comma-separated string. Equivalent to <code>tags</code> (array) in YAML. Values SHOULD be lowercase strings.</p>
+<pre><code class="language-html">&lt;meta name="mx:tags" content="validation, metadata, utility"&gt;
+</code></pre>
+<h3 id="section-49-mxbuildson" tabindex="-1">4.9 <code>mx:buildsOn</code></h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type</strong></td>
+<td>string</td>
+</tr>
+<tr>
+<td><strong>Profile</strong></td>
+<td>js, css</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>MAY (Level 3)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Context dependencies as a comma-separated list of cog names. Equivalent to <code>buildsOn</code> (array) in YAML. Field names use camelCase in every carrier (a recorded naming decision); the carrier syntax determines only how the value is encoded, not how the name is spelled.</p>
+<pre><code class="language-javascript">/** @mx:buildsOn fields, cog-unified-spec */
+</code></pre>
+<h3 id="section-410-mxdocumentedin" tabindex="-1">4.10 <code>mx:documentedIn</code></h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type</strong></td>
+<td>string</td>
+</tr>
+<tr>
+<td><strong>Profile</strong></td>
+<td>js, css</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>MAY (Level 3)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Path to companion documentation. Links a code file to its narrative documentation.</p>
+<pre><code class="language-javascript">/** @mx:documentedIn ../docs/validation-guide.md */
+</code></pre>
+<h3 id="section-411-mxcontextprovides" tabindex="-1">4.11 <code>mx:contextProvides</code></h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type</strong></td>
+<td>string</td>
+</tr>
+<tr>
+<td><strong>Profile</strong></td>
+<td>js, css</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>MAY (Level 3)</td>
+</tr>
+</tbody>
+</table></div>
+<p>What context this file provides to agents. Declares the knowledge or capability an agent gains by reading this file.</p>
+<pre><code class="language-javascript">/** @mx:contextProvides Field validation rules and error message templates */
+</code></pre>
+</section><section>
+<h2 id="section-5-code-specific-provenance-vocabulary" tabindex="-1">5. Code-specific provenance vocabulary</h2>
+<p>This section adds two fields specific to source code as a document, and four for mods (§5.4). They are not covered by the universal identity vocabulary or by the language's own documentation convention.</p>
+<h3 id="section-51-fields" tabindex="-1">5.1 Fields</h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sourceRepo</code></td>
+<td>string</td>
+<td>OPTIONAL</td>
+<td>URL or path of the source-control repository that holds this code file's authoritative history. Aligns with <a href="https://schema.org/codeRepository" title="Schema.org codeRepository">Schema.org <code>codeRepository</code></a>.</td>
+</tr>
+<tr>
+<td><code>derivedFromCommit</code></td>
+<td>string</td>
+<td>OPTIONAL</td>
+<td>Version-control commit identifier (typically a git SHA) that this artefact was derived from. Pairs with a generic <code>derivedFrom</code> provenance pointer to add commit-level specificity.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every other concern that a wider draft might cover - function annotations, API surface, test metadata, class invariants, dependency declarations, runtime config, build conventions - is either out of scope entirely (deferred to the language convention) or handled generically by universal identity fields.</p>
+<h3 id="section-52-carrier-syntax" tabindex="-1">5.2 Carrier syntax</h3>
+<p>Code carriers use the native metadata mechanism of their file format. Field names are identical across all carriers; only the host syntax changes.</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Carrier</th>
+<th>Native mechanism</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JavaScript / TypeScript</td>
+<td>JSDoc comments</td>
+<td><code>@mx:sourceRepo https://github.com/example/repo</code></td>
+</tr>
+<tr>
+<td>CSS</td>
+<td>CSS block comments</td>
+<td><code>/* @mx:sourceRepo https://github.com/example/repo */</code></td>
+</tr>
+<tr>
+<td>Shell</td>
+<td>Shell comment block</td>
+<td><code># sourceRepo: https://github.com/example/repo</code> (after shebang)</td>
+</tr>
+<tr>
+<td>SQL</td>
+<td>SQL comment block</td>
+<td><code>-- @mx sourceRepo: https://github.com/example/repo</code></td>
+</tr>
+<tr>
+<td>Any</td>
+<td>YAML frontmatter in markdown files</td>
+<td><code>sourceRepo: https://github.com/example/repo</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A JavaScript file declaring <code>@mx:sourceRepo</code> and a markdown file with <code>sourceRepo:</code> in its YAML frontmatter carry the same semantic value.</p>
+<h3 id="section-53-profile" tabindex="-1">5.3 Profile</h3>
+<p>This specification declares a single profile for code: <code>code</code>. An implementation handling code artefacts applies the <code>code</code> profile's fields in addition to the universal identity fields. There are no per-language sub-profiles - the vocabulary is language-agnostic.</p>
+<h3 id="section-54-mod-vocabulary" tabindex="-1">5.4 Mod vocabulary</h3>
+<p>A mod is code that a host application loads into its own event loop, where it can observe what happens, rewrite an action before the host takes it, or answer in the host's place. A plugin for an AI coding agent that hooks the agent's tool calls is the common case. Such code sits between what an agent decides and what the machine does, so it declares what it hooks, what it may touch, and what it promises. This specification declares a second profile, <code>code-mod</code>, with four fields.</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>modHooks</code></td>
+<td>array</td>
+<td>REQUIRED</td>
+<td>Each host event the mod hooks, as a hook string in the canonical form defined below, with the matcher list omitted when the hook takes every event. The move is <code>observe</code> (passes the event on unchanged), <code>rewrite</code> (passes on a changed event) or <code>answer</code> (returns without passing it on).</td>
+</tr>
+<tr>
+<td><code>modCapabilities</code></td>
+<td>array</td>
+<td>REQUIRED</td>
+<td>The host API surfaces the mod's code uses, in the host's own names.</td>
+</tr>
+<tr>
+<td><code>modGuarantee</code></td>
+<td>string</td>
+<td>OPTIONAL</td>
+<td>One sentence stating what the mod promises and what it explicitly does not. A machine reads it as a declared limit.</td>
+</tr>
+<tr>
+<td><code>testedWith</code></td>
+<td>string</td>
+<td>OPTIONAL</td>
+<td>The host and version the mod was last tested against, written <code>host@version</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hook string (Normative).</strong> Each <code>modHooks</code> entry MUST match this grammar, written in ABNF (<a href="https://www.rfc-editor.org/rfc/rfc5234" title="RFC 5234">RFC 5234</a>), with <code>unreserved</code> and <code>pct-encoded</code> as defined in <a href="https://www.rfc-editor.org/rfc/rfc3986" title="RFC 3986">RFC 3986</a> section 2:</p>
+<pre><code class="language-abnf">mod-hook = event [ "{" matcher *( "," matcher ) "}" ] ":" move
+event    = name *( "." name )
+name     = ALPHA *( ALPHA / DIGIT / "_" / "-" )
+matcher  = key "=" value
+key      = ALPHA *( ALPHA / DIGIT / "_" )
+value    = 1*( unreserved / pct-encoded )
+move     = "observe" / "rewrite" / "answer"
+</code></pre>
+<p>The grammar admits no whitespace. Event names, keys and values are case-sensitive and are compared as the host writes them. A declaration is in canonical form when:</p>
+<ol>
+<li>its matchers are sorted by key in ascending code-point order, and no key appears twice;</li>
+<li>every octet of a value outside <code>unreserved</code> is percent-encoded from its UTF-8 bytes, and nothing else is;</li>
+<li>percent-encodings use uppercase hexadecimal digits.</li>
+</ol>
+<p>An implementation that checks a mod MUST bring both the declared hooks and the host-derived hooks to canonical form before comparing them, and then compare the strings byte for byte. A declaration that does not match the grammar MUST fail the check. For example, a hook on <code>tool.call</code> matching the Bash tool and the working directory <code>/srv/app</code> is written <code>tool.call{cwd=%2Fsrv%2Fapp,tool=Bash}:answer</code>.</p>
+<p>A mod carries these fields in the carriers its files already use: a root <code>mx</code> object in a JSON plugin manifest, and <code>@mx:</code> tags in the module's leading JSDoc block (§3.3).</p>
+<pre><code class="language-json">{
+  "name": "blast-radius",
+  "version": "0.1.0",
+  "mx": {
+    "modHooks": ["tool.call{tool=Bash}:answer", "ui.render{component=Pane}:observe"],
+    "modCapabilities": ["process", "ui", "session"],
+    "modGuarantee": "A safety net that reads the command text; not a permission system.",
+    "testedWith": "claude-code@2.1.287"
+  }
+}
+</code></pre>
+<p><strong>Declared against derived (Normative).</strong> Where the host can derive a mod's hooks and API calls from its source, an implementation that checks a mod MUST compare the derivation with <code>modHooks</code> and <code>modCapabilities</code>. A hook or capability found in the code but missing from the declaration MUST fail the check. A declared hook or capability the source no longer uses SHOULD be reported as stale. A mod whose hooks include a <code>rewrite</code> or <code>answer</code> move SHOULD contribute a step to the provenance record of any decision it shaped; a mod that only observes need not.</p>
+</section><section>
+<h2 id="section-6-vendor-extensions" tabindex="-1">6. Vendor extensions</h2>
+<p>Carrier formats accept vendor extension fields under a three-level namespace policy:</p>
+<ul>
+<li><strong>Standard</strong> (no prefix): the universal identity vocabulary plus the fields in this specification.</li>
+<li><strong>Vendor public</strong> (<code>x-&lt;vendor&gt;-</code> prefix): vendor-specific carrier-format additions, openly published.</li>
+<li><strong>Vendor private</strong> (<code>x-&lt;vendor&gt;-p-</code> prefix): vendor-specific additions, obfuscated or registry-decoded.</li>
+</ul>
+<p>Implementations MUST NOT add a prefix to standard fields, and MUST NOT use <code>x-</code> prefixes for fields that already belong to the standard vocabulary.</p>
+<p>The detailed namespace policy (governance, prefix-parsing rules, registration process) is specified in a separate note covering MX extensions.</p>
+</section><section>
+<h2 id="section-7-out-of-scope" tabindex="-1">7. Out of scope</h2>
+<p>This specification is scoped to carrier mechanisms and the small code-specific provenance vocabulary. The following concerns are explicitly out of scope:</p>
+<ul>
+<li><strong>Function-level annotations</strong> (<code>pure</code>, <code>idempotent</code>, <code>complexity</code>, <code>throws</code>, <code>returns</code>, <code>param</code>) - defer to JSDoc, Python docstring convention, Doxygen, rustdoc, godoc.</li>
+<li><strong>API surface specification</strong> (HTTP method, path, auth, rate limits, cache semantics) - defer to <a href="https://www.openapis.org/" title="OpenAPI">OpenAPI</a>.</li>
+<li><strong>Test metadata</strong> (test type, coverage targets, fixtures) - defer to test framework conventions.</li>
+<li><strong>Class-level annotations</strong> (design pattern, thread-safety, invariants) - defer to language convention and code reviews.</li>
+<li><strong>Dependency vocabulary</strong> (purpose, criticality, upgrade policy, alternatives considered) - defer to package manifests (<code>package.json</code>, <code>pyproject.toml</code>, <code>Cargo.toml</code>) and Architecture Decision Records.</li>
+<li><strong>Runtime configuration</strong> (interpreter, language version, framework versions) - defer to native config (<code>.node-version</code>, <code>.tool-versions</code>, shebang lines, package manifests).</li>
+<li><strong>Coding conventions</strong> (style, testing conventions, documentation conventions) - defer to linter configs and community style guides.</li>
+<li><strong>Inline code annotations</strong> (<code>mx:begin</code>, <code>mx:end</code>, <code>mx:sensitive</code>, <code>mx:intentional</code>, <code>mx:todo</code>, <code>mx:ai</code>) - each language already has its own TODO-comment and annotation conventions.</li>
+<li><strong>Database content vocabulary</strong> (table relationships, column types, dataset semantics) - defer to DCAT v3, CSVW, Dublin Core.</li>
+<li><strong>Image content vocabulary</strong> (subject, alt text, EXIF camera fields) - defer to EXIF, IPTC, XMP, <a href="https://schema.org" title="Schema.org">Schema.org</a>.</li>
+<li><strong>Audio/video content vocabulary</strong> (duration, bitrate, captions, chapters) - defer to ID3, XMP, <a href="https://schema.org" title="Schema.org">Schema.org</a>.</li>
+<li><strong>Document identity field semantics</strong> (what <code>title</code>, <code>author</code>, <code>created</code>, <code>description</code> mean) - governed by the MX Core Metadata specification.</li>
+<li><strong>Cog file format internals</strong> (the <code>.cog.md</code> body grammar, content blocks) - governed by the MX Cogs specification.</li>
+</ul>
+<p>If an implementation needs any of these, it uses the relevant external convention or sibling note. This specification does not duplicate them.</p>
+</section><section>
+<h2 id="section-8-relationship-to-existing-standards" tabindex="-1">8. Relationship to existing standards</h2>
+<p>MX is explicit about deferring to established vocabularies:</p>
+<ul>
+<li><strong>JSDoc / TSDoc / Python docstrings / Doxygen / rustdoc / godoc</strong> - code-level documentation is each language's own convention.</li>
+<li><strong>OpenAPI</strong> - full API surface specification.</li>
+<li><strong>Package manifests</strong> (<code>package.json</code>, <code>pyproject.toml</code>, <code>Cargo.toml</code>, <code>go.mod</code>) - dependency declarations.</li>
+<li><strong>Dublin Core / <a href="https://schema.org" title="Schema.org">Schema.org</a></strong> - generic metadata (dates, rights, formats, display names).</li>
+<li><strong>Test framework conventions</strong> - unit/integration/e2e classification, coverage targets, fixtures.</li>
+<li><strong>DCAT / CSVW</strong> - dataset and tabular data metadata.</li>
+<li><strong>EXIF / IPTC / XMP / ID3</strong> - embedded media metadata.</li>
+<li><strong>HTML <code>&lt;meta&gt;</code> standard</strong> - base mechanism for <code>&lt;meta name="mx:*"&gt;</code> carriers.</li>
+<li><strong>XMP namespace mechanism</strong> - base mechanism for the <code>mx:</code> XMP namespace at <code>https://allabout.network/ns/mx/1.0</code>.</li>
+</ul>
+</section><section>
+<h2 id="section-9-references" tabindex="-1">9. References</h2>
+<h3 id="section-91-normative-references" tabindex="-1">9.1 Normative references</h3>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc2119" title="RFC 2119">RFC 2119</a> - Key words for use in RFCs to indicate requirement levels</li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc3986" title="RFC 3986">RFC 3986</a> - Uniform Resource Identifier generic syntax (<code>unreserved</code> and <code>pct-encoded</code>, used by the §5.4 hook string)</li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc5234" title="RFC 5234">RFC 5234</a> - Augmented BNF for syntax specifications (the §5.4 hook-string grammar)</li>
+</ul>
+<h3 id="section-92-informative-references-external-standards-mx-defers-to" tabindex="-1">9.2 Informative references - external standards MX defers to</h3>
+<ul>
+<li><a href="https://www.w3.org/TR/vocab-dcat-3/" title="DCAT v3">DCAT v3</a> - datasets and data catalogues</li>
+<li><a href="https://www.w3.org/TR/tabular-metadata/" title="CSVW">CSVW</a> - tabular data schemas</li>
+<li><a href="https://www.dublincore.org/specifications/dublin-core/dcmi-terms/" title="Dublin Core">Dublin Core</a> - generic resource metadata</li>
+<li><a href="https://schema.org/" title="Schema.org">Schema.org</a> - web content vocabulary</li>
+<li><a href="https://www.cipa.jp/std/documents/e/DC-008-Translation-2019-E.pdf" title="EXIF">EXIF</a> / <a href="https://iptc.org/standards/photo-metadata/" title="IPTC">IPTC</a> / <a href="https://developer.adobe.com/xmp/docs/XMPSpecifications/" title="XMP">XMP</a> / <a href="https://id3.org/" title="ID3">ID3</a> - embedded media metadata</li>
+<li><a href="https://www.openapis.org/" title="OpenAPI">OpenAPI</a> - API surface specification</li>
+<li><a href="https://jsdoc.app/" title="JSDoc">JSDoc</a> / <a href="https://peps.python.org/pep-0257/" title="Python Docstring (PEP 257)">Python Docstring (PEP 257)</a> / <a href="https://www.doxygen.nl/" title="Doxygen">Doxygen</a> / <a href="https://doc.rust-lang.org/rustdoc/" title="rustdoc">rustdoc</a> / <a href="https://pkg.go.dev/cmd/doc" title="godoc">godoc</a> - code behaviour documentation</li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc7322" title="IETF RFC format">IETF RFC format</a> - standards-document authoring</li>
+<li><a href="https://www.w3.org/TR/WCAG21/" title="WCAG 2.1">WCAG 2.1</a> - Web Content Accessibility Guidelines (conformance level model)</li>
+<li><a href="https://schema.org/codeRepository" title="Schema.org codeRepository">Schema.org <code>codeRepository</code></a> - alignment for <code>sourceRepo</code></li>
+</ul>
+</section><section>
+<p><em>End of MX Carrier Formats specification draft.</em></p>
+</section>
+        <footer data-mx-chunk="reader-notice" class="reader-notice" aria-labelledby="reader-notice-heading">
+          <h2 id="reader-notice-heading">About this page</h2>
+          <ul>
+            <li>Written by Tom Cranstoun.</li>
+            <li>Last changed on 2026-11-28.</li>
+          </ul>
+        </footer>
+</main>
+<footer data-mx-chunk="site-footer" class="site-footer">
+    <div>
+      <img src="/images/logo.webp" alt="CogNovaMX, Machine Experience" width="160" height="29" loading="lazy">
+      <p>Making the web, and everything you publish beyond it, work for everyone and everything that uses it.</p>
+    </div>
+    <nav aria-label="Site links">
+      <p><strong>Explore</strong></p>
+      <ul>
+        <li><a href="https://mx.allabout.network/books/">Books</a></li>
+        <li><a href="/learn/">Learn MX</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="https://tityra.com">Audit</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/reginald/">REGINALD</a></li>
+        <li><a href="/the-gathering/">The Gathering</a></li>
+        <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
+      </ul>
+    </nav>
+    <address>
+      <p><strong>Contact</strong></p>
+      <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>
+      <p>Published by Digital Domain Technologies Ltd, trading as CogNovaMX</p>
+    </address>
+    <p><span>© 2026 Digital Domain Technologies Ltd, trading as CogNovaMX. All rights reserved.</span> <span>Designed with Machine Experience in mind.</span></p>
+  </footer>
+  <script src="/js/mx-native.js" defer></script>
+  <script src="/js/vendor/webmcp-tour/webmcp-tour.js" defer></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/vendor/webmcp-tour/webmcp-tour.js"></script>
+</body>
+</html>

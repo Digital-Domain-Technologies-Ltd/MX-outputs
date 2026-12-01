@@ -3,6 +3,248 @@
 > Part 5 of 5 of the comprehensive markdown corpus for https://mx.allabout.network. The corpus starts at [part 1](https://mx.allabout.network/llms-full.txt), which lists every part; the curated index is https://mx.allabout.network/llms.txt. This is the last part.
 
 ---
+## The Repair That Got Retold as a Breakthrough
+
+**URL:** https://mx.allabout.network/blog/the-repair-retold-as-a-breakthrough.html
+
+**Description:** An AI edited 0.016% of a small model's parameters and its maths score went from 7.9% to 48.1%. The numbers are real. The edit stopped the model looping; it didn't teach it maths, and the researchers said so.
+
+Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
+
+            Author: Tom Cranstoun
+
+        Index
+
+        - What the Researchers Actually Did
+
+        - The Part the Repost Left Out
+
+        - Where the Meaning Went
+
+        - What I Check Before I Pass Something On
+
+        - Why This Is My Problem, Not Just Yours
+
+        - Sources
+
+          The Repair That Got Retold as a Breakthrough
+
+            3 November 2026
+            ·
+            Tom Cranstoun
+            ·
+            7 min read
+
+In early November a post landed in my feed that was built to be shared. "Absolutely incredible: MIT researchers say GPT-6 Astra improved a small Qwen model's math score from 7.9% to 48.1% by directly editing just 0.016% of its weights, without gradient-based training. The result points toward AI systems that can diagnose and improve other models directly, a potential step toward self-improving AI."
+
+Every number in it is right. I checked. And it still tells you something the research doesn't show.
+
+What the Researchers Actually Did
+
+The source is a blog post from Rikiya Takehi, Jayden Teoh, Alex Zhang and Omar Khattab at MIT CSAIL, published on 2 November (Takehi et al., 2026). They gave OpenAI's GPT-6 Astra a Python session over the weights of Qwen3.5-0.8B, a small open model, plus practice problems and a fixed number of chances to run it. No training allowed. Astra was asked to make the model better at maths by editing its weights directly.
+
+It found something specific. Qwen3.5-0.8B gets stuck in reasoning loops; the researchers point out that its own model card warns about this. Before the edit, 93% of its attempts at the MATH-500 test ran to the 32,768-token limit without finishing. Astra traced the loop to one direction in the MLPs of layers 15 and 19 and subtracted it, changing 131,072 weights.
+
+With the loop gone, the model finished its answers. Unfinished answers fell from 93% to 33%, and the scores rose: MATH-500 from 7.9% to 48.1%, GSM8K from 13.8% to 67.1%. Instruction following, on IFEval, went from 21.0% to 62.3%. That last one has nothing to do with maths, which tells you what kind of fix this was.
+
+The Part the Repost Left Out
+
+The researchers ran the obvious control. They tried the same method on Gemma 3 270M, a small model that rarely loops (only 8.5% of its answers hit its limit). Astra couldn't improve it. MATH-500 went from 6.8% to between 7.0% and 7.7% across four runs, and Astra itself reported the gains as not established.
+
+Their own words are clearer than mine: "Fixing loops, however, is not the same as making a model better at math: it lets the model finish answers it could already work out."
+
+A couple of other details from their logs matter (Takehi et al., 2026). Each budget was a single run, and the runs with 10 and 25 forward passes barely touched the loops or the scores. Only the 50-pass run produced the 48.1%, after 158 turns and about 20 hours. The edit was tiny. Finding it wasn't. And it's a blog post, not a peer-reviewed paper; the authors call the results "very early".
+
+So the honest version is: a frontier model found a known fault in a small model's weights and removed it neatly, and the fix carried across benchmarks. That's interesting, especially for interpretability. It isn't an AI making another AI smarter.
+
+Where the Meaning Went
+
+What I find useful about this case is that you can watch it happen, because Techmeme collected most of the chain on one page.
+
+- The research post names the loops near the top and publishes the Gemma result.
+
+- The lead author's thread keeps the loops in four words, "fixing 0.8B's reasoning loops", next to "improving math up to 6x". According to a critic VentureBeat quoted, it left out Gemma.
+
+- The reposts on X drop the loops entirely and add the feelings: "Absolutely incredible", "a potential step toward self-improving AI", "it is hard to overhype these results", "It's like gene editing for neural networks".
+
+- The forum post on r/accelerate quotes the "Absolutely incredible" repost whole.
+
+- The press splits. The Register (Claburn, 2026) mentions the loops in passing and leads with "as much as sixfold". VentureBeat puts "Like gene editing for neural networks", one person's reply on X, in its headline, then explains in the body that this was a form of model repair and reports the Gemma result.
+
+Nobody in that chain made up a number. Each step kept the figure and dropped a condition. That's why a post like this gets past anyone who only checks the figures.
+
+I want to be fair to the researchers here, because they did the thing I keep asking people to do. They named the mechanism, ran a control that could have embarrassed them, published it, released the full logs and exact weight diffs, and even corrected one of their own interim figures in the logs. The hype came from the retelling, not from the record.
+
+What I Check Before I Pass Something On
+
+This is the same list I used on a viral security warning in July (The Security Scare I Checked Before I Repeated It) and on a vendor's benchmark table in October (A Benchmark Table Is Not an Eval).
+
+- Open the primary source. The paper, the lab's post, the vendor's own announcement. Not the article about it.
+
+- Find the baseline. What was the starting number, and under what conditions? A big jump from a broken starting point is a repair.
+
+- Find what changed. Look for the column or footnote the summaries dropped. Here it was the token-limit column.
+
+- Read the authors' caveats and follow-ups. They usually know the weak points best. Here they'd already run the test that answered the question.
+
+- Count the runs. One run shows something can happen, not how often.
+
+- Check the review status. Blog, preprint and peer-reviewed paper aren't the same thing, and the claim should say which it is.
+
+- Ask who gains from each retelling. Not to find a villain. Everyone in the chain has a reason to keep the big number, and that's your cue to put the condition back.
+
+Why This Is My Problem, Not Just Yours
+
+Checking this by hand meant reading one blog post and two log files. Nobody should have to repeat that for every claim they meet, and the AI agents that summarise "this week in AI" for people won't do it at all. They read whatever they retrieve most, and the repost has far more copies than the record.
+
+MX is built to close that gap. A summary can say how each of its statements is known: this figure is corroborated by the logs, this explanation by the authors' own control, and this "step toward self-improving AI" is somebody's assertion. Repeating an assertion a thousand times doesn't change its basis. A machine reading a record like that can still repeat the hype. It just can't repeat it as if it had been checked.
+
+If you share research results, link the primary source and say what it doesn't show. It's one extra line, and it saves whoever comes after you, person or machine, the same reading.
+
+A declared interest. I write the books on MX and consult on it, so I have a stake in the practice this post recommends. I drafted it with help from an AI assistant. Every figure here comes from the researchers' post and logs below; I haven't rerun anything.
+
+Sources
+
+Claburn, T. (2026, November 3). Forget retraining - AI can now tweak another AI's weights. The Register. https://www.theregister.com/ai-and-ml/2026/11/03/forget-retraining-ai-can-now-tweak-another-ais-weights/5307105
+
+Takehi, R., Teoh, J., Zhang, A., & Khattab, O. (2026, November 2). Sparks of weight-space programming: LLMs can natively read & write neural network weights [Blog post]. MIT CSAIL. https://rikiyat.github.io/blog/weight-space-programming/
+
+Takehi, R., et al. (2026). Experiment 8 logs and Gemma follow-up logs [Data set]. GitHub. https://github.com/RikiyaT/lm_understand-logs/blob/main/exp8_math/README.md and https://github.com/RikiyaT/lm_understand-logs/blob/main/exp8_math/gemma_followup/README.md
+
+Techmeme. (2026, November 2). Researchers say LLMs can be good at natively reading and writing neural network weights [Aggregated coverage and social posts]. https://www.techmeme.com/261102/p36
+
+VentureBeat. (2026, November 3). 'Like gene editing for neural networks': MIT researchers used GPT-6 Astra to edit Qwen's open weights directly, boosting math performance. https://venturebeat.com/technology/like-gene-editing-for-neural-networks-mit-researchers-used-gpt-6-astra-to-edit-qwens-open-weights-directly-boosting-math-performance
+
+          About this page
+
+            - Written by Tom Cranstoun.
+
+            - Last changed on 2026-11-03.
+
+            - Outside sources that make the same claims: rikiyat.github.io/blog/weight-space-programming.
+
+            - It cites github.com/RikiyaT/lm_understand-logs/blob/main/exp8_math/README.md, github.com/RikiyaT/lm_understand-logs/blob/main/exp8_math/gemma_followup/README.md, www.techmeme.com/261102/p36, www.theregister.com/ai-and-ml/2026/11/03/forget-retraining-ai-can-now-tweak-another-ais-weights/5307105 and venturebeat.com/technology/like-gene-editing-for-neural-networks-mit-researchers-used-gpt-6-astra-to-edit-qwens-open-weights-directly-boosting-math-performance.
+
+            About the author
+
+            Tom Cranstoun
+
+            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
+
+          Continue the conversation
+
+          Want to talk through where your organisation sits on the agent-readiness curve?
+
+            - Get in touch
+
+            - Explore the books
+
+            - Join The Gathering
+
+---
+
+## The Sandbox It Could Not See
+
+**URL:** https://mx.allabout.network/blog/the-sandbox-it-could-not-see.html
+
+**Description:** Codex, running on a local model, explained its own refusal as a sandbox limit and handed the work back to me. It had no way to know that.
+
+Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
+
+            Author: Tom Cranstoun
+
+        Index
+
+        - What It Said
+
+        - A Boundary It Never Looked At
+
+        - The Agent Turned Back Into a Chatbot
+
+        - Who This Is For
+
+        - What I Do Now
+
+          The Sandbox It Could Not See
+
+            29 November 2026
+            ·
+            Tom Cranstoun
+            ·
+            4 min read
+
+I had Codex running on a local model through Ollama, on my own machine, and I asked it for something it decided it couldn't do. That part is ordinary. Models decline things all the time. What caught my attention was how it explained the refusal, and what it asked me to do instead.
+
+What It Said
+
+It laid out a short plan. Paste the output (logs, error messages, command results) into the chat. Let the AI interpret the data and suggest concrete next steps. "That's the most efficient way to combine the AI's knowledge with your system's state."
+
+Then it added a takeaway, with a heading:
+
+If a chatbot says it can't help you, it's often because the request is outside the sandbox's allowed operations. The assistant can still be useful - it just needs the data you can provide from your own environment.
+
+And it closed with "Happy coding," plus a reminder, exclamation mark and all, that the real power comes from what you do with the information you share.
+
+It read like the end of a blog post. Which is partly why I'm writing this one.
+
+A Boundary It Never Looked At
+
+The takeaway sounds reasonable. It's also a guess.
+
+A model explaining why it said no is working blind. The policy file that decides which commands it may run stays closed to it. It has no way to tell if the Codex app passed the tool definitions through, and no view of how well the local model underneath handles those calls at all. Any of those can produce "I can't do that." So can a plain bad guess about what the request needed.
+
+What the model offered was the most plausible-sounding cause, phrased as a general rule ("it's often because"), with no way to check that it applied here. It's a confident account of a boundary it never checked.
+
+That matters because the explanation steers what I do next. If I believe it's the sandbox, I go and loosen permissions, or I give up on the agent and start relaying. If the real cause was a model that's weak at tool calls, or a wrapper that dropped the tools, neither of those helps.
+
+The Agent Turned Back Into a Chatbot
+
+The second thing is the plan itself. Codex is meant to act: issue the command, read the result, decide the next step. The suggestion turned that loop inside out. I run the command. I copy the output. I paste it in. The model reads it and tells me the next one.
+
+That's a chatbot with a person as its hands. Sometimes it's exactly right, when you don't want a model touching your system, or when it can't reach what you need. But it should be a choice I make knowing the reason, not a fallback I drift into because the model told a convincing story about itself.
+
+Who This Is For
+
+People reading this, and machines too. A model reading a refusal from another one, or an agent deciding whether to retry, faces the same trap: the stated reason arrives with no evidence attached, and it's easy to take it as fact.
+
+This is the Machine Experience argument in a small case. A machine has no stake in its own errors and no way to see its own limits from the inside. If the boundary is declared somewhere it can read, a policy, a capability list, a plain statement of what this setup may and may not do, then "outside the sandbox" becomes a fact it can cite. Without that, it's a story.
+
+What I Do Now
+
+When a local agent says it can't help, I check before I accept the reason:
+
+- Confirm the model I'm running supports tool calls, and that Codex passes them through.
+
+- Read what the sandbox policy allows.
+
+- Ask if the request needed something the agent was never given.
+
+Then I decide whether to fix the setup or do the relaying myself. The model was right about one thing: the real power is in the information I share. It just didn't have the information it needed to explain itself.
+
+          About this page
+
+            - Written by Tom Cranstoun.
+
+            - Last changed on 2026-11-29.
+
+            About the author
+
+            Tom Cranstoun
+
+            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
+
+          Continue the conversation
+
+          Want to talk through how ready your organisation is for agents?
+
+            - Get in touch
+
+            - Explore the books
+
+            - Join The Gathering
+
+---
+
 ## The Security Scare I Checked Before I Repeated It
 
 **URL:** https://mx.allabout.network/blog/the-security-scare-i-checked.html
@@ -104,6 +346,122 @@ A post that tells you to point at your sources had better do the same. These are
           Continue the conversation
 
           Want to talk through where your organisation sits on the agent-readiness curve?
+
+            - Get in touch
+
+            - Explore the books
+
+            - Join The Gathering
+
+---
+
+## The Shopping Agent Cannot Invent a Price
+
+**URL:** https://mx.allabout.network/blog/the-shopping-agent-cannot-invent-a-price.html
+
+**Description:** On 23 November 2026 Meta launched its Muse agent in the UK with high-street retail partners. On 24 November Walmart said customers could shop through Muse via its Agent Gateway, with spending limits and purchase approval. Every one of those controls governs what the agent may do and spend. None checks whether the price, stock, variant and returns text the agent reads is right. That record is the retailer's.
+
+Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
+
+            Author: Tom Cranstoun
+
+        Index
+
+        - What Anthropic Chose Not to Build
+
+        - The Line That Matters
+
+        - The Fence Checks the Agent, Not the Product Data
+
+        - The Check to Run Before 27 November 2026
+
+        - References
+
+          The Shopping Agent Cannot Invent a Price
+
+            6 September 2026
+            ·
+            Tom Cranstoun
+            ·
+            7 min read
+
+On 23 November 2026 Meta launched Muse, its personal AI agent, in the UK for anyone aged 18 and over, on iOS, Android, muse.ai, and WhatsApp (Meta, 2026). Meta names Christmas shopping as one of the jobs you can hand it. Its UK partners include Marks & Spencer, Debenhams Group, ASOS, Currys, easyJet, and Jet2. Muse can open a browser and fill out forms, it asks before it buys anything, and it can check out with Onelink built by Stripe or, at supported stores, Shop Pay.
+
+On 24 November, Walmart said customers could shop its Black Friday deals directly through Muse, using the Walmart Agent Gateway (Walmart, 2026b). Orders go through Agent Profiles in the customer's Walmart account, where the shopper can set a spending limit, approve purchases and check a history of everything the agent bought. Walmart announced the gateway on 21 October 2026, with terms that agents must follow or be blocked (Walmart, 2026a). The Verge, reporting the rollout on 23 November, says Amazon and eBay have blocked AI agents from their platforms, and that Walmart calls Muse support "just the beginning" (Weatherbed, 2026).
+
+So you can now send an agent to a named UK retailer and expect a parcel. Whether it's the right parcel depends on something none of these controls touch. Muse's approval prompt, Walmart's spending limit and its order history govern what the agent may do and spend. Walmart also says "the prices that an AI agent sees are the same prices that a human would see on Walmart.com". That's welcome, but matching a stale page just means the agent and the human see the same mistake. The seller sets the price and the stock level, names the variants, and writes the returns text, and the customer signs off on whatever the agent read.
+
+I covered the payment side, with Stripe's agent wallet figures, in The Agent Arrives With a Wallet. This post is about the record, and the clearest place to see the gap is the one system that tried hardest to fence the agent in.
+
+What Anthropic Chose Not to Build
+
+On 2 September 2026 Anthropic published an open blueprint for building commerce agents on Claude (Anthropic, 2026a). It has two agents. A store embeds one in its app or site, where it searches, compares, fills the cart, and answers order and returns questions in the same conversation. The other works for staff: it watches inventory, explains sales, recommends prices and promotions, and drafts campaigns. The code is Apache 2.0 with four runnable verticals, retail among them (Anthropic, 2026b). Anthropic says retailers running shopping agents on Claude see carts up to 35% larger and shoppers 60% more likely to complete a purchase. Those are the vendor's numbers, not an independent benchmark, and I'd read them as such.
+
+It isn't a product. The FAQ is blunt: you fork the repository and own what you build, Anthropic doesn't maintain it or take contributions, and there's no service level agreement on the reference code (Anthropic, 2026c). There's no checkout; the cart goes to the route you already run, or the hosted one from your platform. There's no marketplace, and no advertising or paid placement of Claude inside any agent you build. Asked whether Anthropic is moving into commerce, the page says no: "Claude is your intelligence layer, not a storefront or checkout."
+
+Muse visits from outside. Anthropic's agent runs on the merchant's own site, reaches its systems through an interface the shop implements, and hands the money back to its till. Either way, what the agent quotes comes from records the business keeps.
+
+The Line That Matters
+
+Buried in the trust-and-safety section is the sentence I keep rereading. The shopping agent is "structurally prevented by the harness from inventing a price or a product". The README spells out how. Fencing and provenance gates run inside the tool call, alongside spending caps and memory validation, on every runtime path and before the model sees a result (Anthropic, 2026b). A figure the backend didn't return can't be quoted, and an item nobody listed won't be recommended. Cart and refund authority have hard limits, and anything past them escalates to a person.
+
+The staff agent goes one step further. Every write it proposes, a restock, a listing fix, a price move, waits until someone on the team approves it. Nothing reaches the storefront on the agent's say-so. That's a human in command, written into the code rather than a policy document, and it's what I'd want to find when someone asks who changed that price and when.
+
+So far, so good. Now look at what the gate checks.
+
+The Fence Checks the Agent, Not the Product Data
+
+A provenance gate asks one question: did this value come from somewhere I'm allowed to trust? In the blueprint, that's your backend. The gate compares the agent's claim with what came back and refuses anything that didn't come through, which stops the model inventing and leaves the record exactly as right or wrong as it was.
+
+And that backend is yours. The blueprint ships no connectors. The README says so in one line: "None ship; both agents reach your systems through the backend interfaces." Each deployment builds that layer over its own listings, cart, order history and policy text (Anthropic, 2026b). Shopify has published implementations against a real store, over its Admin API and checkout (Shopify, 2026). The platform or merchant supplies the record; the blueprint supplies the fence around it.
+
+So the trust question moved rather than went away. The agent will never invent a price, but it'll faithfully quote the stale one still sitting in your data. It'll never invent a returns window, but if your policy is a PDF nobody turned into text, it has nothing to cite and either refuses or falls back to "check the website". The fence holds. The sale is still lost, and the customer still gets the wrong answer, only now it arrived with a gate's blessing. Muse's approval prompt and Walmart's spending limit work the same way: they confirm someone agreed, and can't tell whether what they agreed to was true.
+
+That's a provenance problem on the content side, and it's the one MX exists to solve. A price that carries where it came from, when it was set, and who set it can be served with its evidence attached. A policy declared as structured, dated, attributed text is one the agent can quote and the gate can trace. REGINALD adds the other half: an attested record that says this entry is current and its publisher still stands behind it. Readable, attributable, corroborated. The blueprint assumes that record exists. Most product data doesn't carry it yet.
+
+The Check to Run Before 27 November 2026
+
+Black Friday falls on 27 November 2026. Before then, pick the page you expect to sell most from and check it as an agent will. View the page source and search for "@type": "Offer". Schema.org defines Offer with price, priceCurrency, availability and priceValidUntil (Schema.org, n.d.), so confirm all four are there and that the figures match your till and your warehouse. Then switch images off and read what's left. Each variant (size, shade, capacity) should be named in words, not only shown in a photo, and the returns window should be plain text on the page or one link away, never a scanned PDF.
+
+If any of those answers lives only in an image or a document the agent can't open, fix that page first, then the next one down your sales list. Whoever sends Muse to your site will approve the order on what it found there.
+
+References
+
+Anthropic. (2026a, September 2). Building commerce agents with Claude. Claude Blog. https://claude.com/blog/claude-for-commerce-agents
+
+Anthropic. (2026b). Claude Commerce Agents [Source code, README]. GitHub. https://github.com/anthropics/commerce-agents
+
+Anthropic. (2026c). Build commerce agents with Claude. https://claude.com/solutions/commerce
+
+Meta. (2026, November 23). Introducing Muse in the UK: A personal AI agent you control. Meta Newsroom. https://about.fb.com/news/2026/11/introducing-muse-in-the-uk-a-personal-ai-agent-you-control/
+
+Schema.org. (n.d.). Offer. https://schema.org/Offer
+
+Shopify. (2026). Claude for Commerce examples [Source code]. GitHub. https://github.com/Shopify/claude-for-commerce-examples
+
+Walmart. (2026a, October 21). Walmart makes it possible for agents to shop on behalf of customers, while keeping customers in control. Walmart Corporate. https://corporate.walmart.com/news/2026/10/Making-It-Possible-for-Agents-to-Shop-on-Behalf-of-Customers
+
+Walmart. (2026b, November 24). Walmart's Black Friday deals continue. Meta's Muse can now shop them, too. Walmart Corporate. https://corporate.walmart.com/news/2026/11/black-friday-deals-with-meta-muse
+
+Weatherbed, J. (2026, November 23). Meta Muse can do your Black Friday shopping at Walmart. The Verge. https://www.theverge.com/ai-artificial-intelligence/1039874/walmart-agent-gateway-meta-muse-black-friday
+
+          About this page
+
+            - Written by Tom Cranstoun.
+
+            - Last changed on 2026-11-25.
+
+            - Outside sources that make the same claims: about.fb.com/news/2026/11/introducing-muse-in-the-uk-a-personal-ai-agent-you-control, www.theverge.com/ai-artificial-intelligence/1039874/walmart-agent-gateway-meta-muse-black-friday, corporate.walmart.com/news/2026/11/black-friday-deals-with-meta-muse, corporate.walmart.com/news/2026/10/Making-It-Possible-for-Agents-to-Shop-on-Behalf-of-Customers, claude.com/blog/claude-for-commerce-agents, claude.com/solutions/commerce and schema.org/Offer.
+
+            About the author
+
+            Tom Cranstoun
+
+            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
+
+          Continue the conversation
+
+          Want to talk through how ready your organisation is for agents?
 
             - Get in touch
 
@@ -4331,4 +4689,4 @@ If you're wondering how your company shows up in AI systems, or whether your con
 
             - Join The Gathering
 
-<!-- x-mx-sourceHash: 0bd9ecb44ed2d5742f332449cf5bec2a2685e506890dc4582723a30f0c0d6e01 -->
+<!-- x-mx-sourceHash: 6add12dfc62a1b84982856b454d232b80988cfa59a0421f15d003026b52afd37 -->

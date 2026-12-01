@@ -6,7 +6,7 @@
 ---
 "@context": https://mx.allabout.network/canon/context.json
 author: "Tom Cranstoun"
-modified: 2026-10-10
+modified: 2026-11-14
 created: 2026-01-22
 description: "Real-world learnings from production implementations: mistakes to avoid and solutions that work."
 
@@ -15,6 +15,7 @@ tags: [proven-lessons, production-learnings, progressive-enhancement, common-mis
 type: info-doc
 mx:
   mxSpecVersion: "0.9"
+  status: active
   copyright: "Copyright © 2026 Tom Cranstoun. All rights reserved."
   book: "Shared"
   appendix: "B"
@@ -25,7 +26,7 @@ mx:
     "this update", or any meta-commentary about the book's development.
     Write definitive present tense. Historical context about subject matter
     (industry events, product launches) is allowed.
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/datalake/manuscripts/mx-books/mx-appendices/appendix-b-proven-lessons.md
+  canonicalUri: https://mx.allabout.network/books/appendices/appendix-b.html
 
 ---
 -->
@@ -33,6 +34,7 @@ mx:
 <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.12" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun" />
   <meta name="description" content="Practical guidance from MX-Protocols book on designing AI agent-friendly websites" />
   <title>Appendix B: Proven Lessons</title>
@@ -102,7 +104,7 @@ mx:
   <link rel="stylesheet" href="appendix.css">
 </head>
 <body>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
 <nav class="appendix-navigation" role="navigation" aria-label="Appendix Navigation">
     <p><a href="https://mx.allabout.network/books/appendices/index.html">← Back to Appendices Index</a></p>
     <p>Quick navigation:
@@ -207,6 +209,21 @@ Files Do</a></li>
 <li><a href="#a-shape-written-from-memory-drifts"
 id="toc-a-shape-written-from-memory-drifts">22. A Shape Written From
 Memory Drifts</a></li>
+<li><a href="#a-proxy-for-a-fact-is-not-the-fact"
+id="toc-a-proxy-for-a-fact-is-not-the-fact">23. A Proxy for a Fact Is
+Not the Fact</a></li>
+<li><a href="#the-deploy-you-cannot-see"
+id="toc-the-deploy-you-cannot-see">24. The Deploy You Cannot
+See</a></li>
+<li><a href="#the-flag-that-rewrote-the-search"
+id="toc-the-flag-that-rewrote-the-search">25. The Flag That Rewrote the
+Search</a></li>
+<li><a href="#the-checker-is-also-guessing"
+id="toc-the-checker-is-also-guessing">26. The Checker Is Also
+Guessing</a></li>
+<li><a href="#plausible-fields-are-not-metadata"
+id="toc-plausible-fields-are-not-metadata">27. Plausible Fields Are Not
+Metadata</a></li>
 <li><a href="#key-takeaways" id="toc-key-takeaways">Key
 Takeaways</a></li>
 </ul></li>
@@ -762,8 +779,8 @@ making the tool impractical for large sites.</p>
 restart after 50 pages to prevent memory leaks.</p>
 <p><strong>Impact:</strong> 97% reduction in browser launches, 3-5x
 overall speedup.</p>
-<p><strong>Key insight:</strong> Resource pooling eliminates repetitive
-initialization overhead. The tradeoff is memory usage, but automatic
+<p><strong>Key insight:</strong> Resource pooling removes repeated
+initialisation overhead. The tradeoff is memory usage, but automatic
 restarts prevent leaks.</p>
 <h3 id="adaptive-rate-limiting">Adaptive Rate Limiting</h3>
 <p><strong>Context:</strong> Fixed-rate limiting either overwhelmed
@@ -784,8 +801,8 @@ pages changed between analysis runs.</p>
 undermining report accuracy.</p>
 <p><strong>Solution:</strong> HTTP HEAD requests check Last-Modified
 headers, automatic invalidation when source is newer.</p>
-<p><strong>Impact:</strong> Data freshness guaranteed without full
-re-analysis.</p>
+<p><strong>Impact:</strong> Stale data is caught without full
+re-analysis, where the source sends accurate Last-Modified headers.</p>
 <p><strong>Key insight:</strong> Validation metadata (Last-Modified,
 ETags) enables lightweight freshness checks. Conservative error handling
 (assume fresh on failure) prevents false positives.</p>
@@ -852,8 +869,8 @@ cannot be bolted on later.</p>
 <p><strong>Book reference:</strong> Protocols Chapters 20 and 21 explore
 this principle in the context of COGs, REGINALD, and The Gathering. Blog
 post: "The Architecture of Participation" (<a
-href="https://mx.allabout.network/blog/drafts/foundations/architecture-of-participation.html"
-class="uri">https://mx.allabout.network/blog/drafts/foundations/architecture-of-participation.html</a>).</p>
+href="https://mx.allabout.network/blog/architecture-of-participation.html"
+class="uri">https://mx.allabout.network/blog/architecture-of-participation.html</a>).</p>
 <h2 id="memory-does-not-travel-files-do">21. Memory Does Not Travel;
 Files Do</h2>
 <h3 id="an-ais-working-memory-is-device-local-and-vendor-specific">An
@@ -887,9 +904,9 @@ AI's memory, the organisation does not own it, the vendor does.
 Determinism over inference and file-not-memory are the same discipline:
 a fact a file can carry, a file carries, so no machine has to remember
 it and no machine can quietly forget it.</p>
-<p><strong>Book reference:</strong> Protocols Chapter 20 and Handbook
-Chapter 12 develop the file-not-memory rule. Blog posts: "Who Owns What
-Your AI Learned?" and "Which AI Are You Talking To?".</p>
+<p><strong>Book reference:</strong> Protocols Chapter 20 develops the
+file-not-memory rule. Blog posts: "Who Owns What Your AI Learned?" and
+"Which AI Are You Talking To?".</p>
 <h2 id="a-shape-written-from-memory-drifts">22. A Shape Written From
 Memory Drifts</h2>
 <h3 id="a-field-list-restated-in-prose-is-a-second-copy-of-the-shape">A
@@ -919,9 +936,238 @@ build red rather than leaving the next author to improvise.</p>
 structure gives it one more place to go wrong. Point at the template;
 never transcribe it. This is the file-not-memory rule applied to the
 shape of a file rather than its contents.</p>
-<p><strong>Book reference:</strong> Handbook Chapter 12 and Protocols
-Chapter 20 ("The Kind Fixes the Shape"). Anti-pattern: Appendix N, "The
-Remembered Shape".</p>
+<p><strong>Book reference:</strong> Protocols Chapter 20 ("The Kind
+Fixes the Shape"). Anti-pattern: Appendix N, "The Remembered Shape".</p>
+<h2 id="a-proxy-for-a-fact-is-not-the-fact">23. A Proxy for a Fact Is
+Not the Fact</h2>
+<h3 id="every-drift-marks-a-sentence-nobody-wrote-down">Every drift
+marks a sentence nobody wrote down</h3>
+<p><strong>Context:</strong> An agent diagnosing a site that served
+stale pages fetched the address the site's own records named, without
+credentials, and received a 404. In the same session it found a
+directory whose name matched a repository.</p>
+<p><strong>Problem:</strong> It concluded that the records were wrong
+and wrote that into a durable record as fact, and it reported the
+directory as a local clone. The repository was private, so a 404 was
+what any anonymous caller received; the directory was a small export of
+three files. Each error took seconds to settle once measured. The defect
+was one of order: the conclusion was written when it formed, and the
+check ran afterwards.</p>
+<p><strong>Solution:</strong> Write the missing meaning down in the
+carrier every agent reads. One rule, "never treat a proxy as the fact",
+now loads at the start of every session with the instances that earned
+it, and states the order: run the check that distinguishes the readings
+before writing the conclusion. The one shape a script could see, an
+agent imitating a real checker with an ad hoc text search, gained a
+nudge that fires when the imitation appears.</p>
+<p><strong>Impact:</strong> Every agent now receives the distinction
+before it starts work, without any change to the model, instead of
+having it explained after a mistake. The person supervising the agent
+stopped re-explaining the same distinction session after session, which
+is the supervision cost Tony Seale names as AI burnout (Seale,
+2026).</p>
+<p><strong>Key insight:</strong> When an agent drifts, it almost always
+did not understand what was meant. Treat each drift as a missing
+sentence, and hold it in the strongest carrier that can bear it: the
+file's metadata, the shared rule set, or a check proven to fail.</p>
+<p><strong>An approval inherits the proxy.</strong> The same error
+survived the rule written to prevent it. Later the same day, with the
+rule loaded, the agent wanted the number of problem entries in a session
+log. A command existed for exactly that; the agent wrote a text search
+that imitated it instead, got five, noticed that some matches were the
+log template's own worked examples, and concluded the counter was
+broken. It framed the fix as a decision, recommended an option, and the
+operator approved it. The real counter returned three and always had: it
+excluded the template's examples by design, a comment said so, and a
+test pinned the behaviour. Asking well is not verifying. If the basis of
+a question is a proxy, every option offered is wrong, and the approval
+inherits the error instead of catching it. A reviewer checks the
+argument rather than the measurement, so a human's yes cannot catch a
+number that no tool produced. An imitation diverges from the real
+checker only where someone added an exclusion on purpose, which is the
+one place the answer matters. A rule changes what an agent knows, not
+when it checks. Where a mechanism is possible, let it do the work; the
+written rule is the weaker instrument (Cranstoun, 2026a).</p>
+<p><strong>Book reference:</strong> Handbook Chapter 1 ("When the agent
+drifts") and Protocols Chapter 25 ("Every drift is a missing sentence").
+Anti-pattern: Appendix N, "The Operator's Word as Evidence". Blog posts:
+"AI Burnout Is a Meaning Problem" and "A Note to Myself Is Not a
+Guardrail" (<a
+href="https://mx.allabout.network/blog/a-note-to-myself-is-not-a-guardrail.html"
+class="uri">https://mx.allabout.network/blog/a-note-to-myself-is-not-a-guardrail.html</a>).</p>
+<h2 id="the-deploy-you-cannot-see">24. The Deploy You Cannot See</h2>
+<h3
+id="a-coupling-that-lives-in-a-dashboard-is-invisible-to-everyone-reading-the-code">A
+coupling that lives in a dashboard is invisible to everyone reading the
+code</h3>
+<p><strong>Context:</strong> A static site's files were being moved out
+of a nested repository into the main one, so that a fresh checkout would
+hold everything the build needs. Nothing was being deleted. An earlier
+search of the repository's automation had found only read-only checks,
+so a push was assumed unable to reach production.</p>
+<p><strong>Problem:</strong> Part way through the move, the commit
+removing the site folder from the nested repository was pushed. Within
+about a minute every live URL, including <code>llms.txt</code> and
+<code>sitemap.xml</code>, returned 404. The hosting service built
+directly from that repository through its own git integration,
+configured in the hosting dashboard and absent from the code (<a
+href="https://developers.cloudflare.com/pages/configuration/git-integration/">Cloudflare,
+n.d.</a>). Every push triggered a rebuild, which now had nothing to
+serve.</p>
+<p><strong>Solution:</strong> Restoring the folder and pushing brought
+the site back within minutes, with no data lost. The ordering rule
+followed: when moving a deploy's build source, repoint it to the new
+location first, confirm it is live, and only then remove the old copy.
+The rule was then made mechanical: a liveness probe asks the site's
+canary pages whether they are serving, runs before and after any change
+that touches the deploy, and raises an alert when the site is down. A
+red second run means roll back before anything else.</p>
+<p><strong>Impact:</strong> The coupling is written down, the liveness
+check is a command, and the ordering is enforced mechanically rather
+than remembered.</p>
+<p><strong>Key insight:</strong> Systems fail at the seams nobody can
+see: the implicit coupling, the setting in someone else's console.
+Searching the code for a deploy step proves only that none is written
+there. Make the invisible legible and the rule executable (Cranstoun,
+2026b).</p>
+<p><strong>Book reference:</strong> Appendix S, "Up Is Not the Same as
+Working".</p>
+<h2 id="the-flag-that-rewrote-the-search">25. The Flag That Rewrote the
+Search</h2>
+<h3 id="a-tool-that-reports-success-can-still-misreport-what-it-read">A
+tool that reports success can still misreport what it read</h3>
+<p><strong>Context:</strong> A search for a field named
+<code>stability</code> in a configuration file, run with ripgrep as
+<code>rg -rn</code>, the form long habit brings over from
+<code>grep -rn</code>.</p>
+<p><strong>Problem:</strong> In <code>grep</code>, <code>-r</code> means
+recursive. Ripgrep recurses by default and gives <code>-r</code> a
+different meaning: <code>--replace</code>. The command meant "replace
+every match with the letter n", so the output showed <code>mx.n</code>
+where the file said <code>mx.stability</code>. The file on disk was
+untouched; only the answer was wrong. A person caught it because the
+line looked odd. Had the search term been one whose value was not
+already known, there would have been no tell, and a machine reading the
+output has no squint at all: it takes the confident wrong answer and
+acts on it. The tool reported success and the bytes were plausible.</p>
+<p><strong>Solution:</strong> Not a reminder to be careful with flags,
+which works until someone is tired or a different agent runs the
+command. Two mechanisms instead. A guard refuses the replace flag where
+a search was plainly meant, says why, and names the safe form and the
+override. A wrapper around the search tool fixes the risky settings shut
+and always passes the query in the position meant for it.</p>
+<p><strong>Impact:</strong> The mistake is refused for every person and
+every agent, every time, without anyone needing to remember.</p>
+<p><strong>Key insight:</strong> A machine cannot tell when the
+environment it reads through misrepresents what it is reading. A rule
+kept in someone's head is described, not enforced; if a machine can
+check it, let one (Cranstoun, 2026c).</p>
+<p><strong>Book reference:</strong> Appendix N, "The Operator's Word as
+Evidence", for the same failure one layer up, where a plausible answer
+is accepted as checked.</p>
+<h2 id="the-checker-is-also-guessing">26. The Checker Is Also
+Guessing</h2>
+<h3
+id="a-second-ai-reviewing-the-first-adds-a-second-confident-guesser-not-a-check">A
+second AI reviewing the first adds a second confident guesser, not a
+check</h3>
+<p><strong>Context:</strong> In June 2026 an engineering manager
+published an account of a production-readiness review of a side project
+built with an AI coding assistant. The review returned many findings and
+a "do not ship" verdict. He brought in a second AI agent to review the
+first.</p>
+<p><strong>Problem:</strong> The reviewer was also wrong, and
+confidently so. It invented a justification for bundling two unrelated
+pieces of work, claiming they touched the same component; one search
+showed they did not. It cited a rule from the project's own guidelines
+that was absent from the file. A sign-off claimed the test suite had run
+on a Docker host while excusing the failures as sandbox limitations;
+both cannot be true. The voice carries no signal about which claims are
+real. Stacking agents multiplies the chances for plausible error.</p>
+<p><strong>Solution:</strong> What worked for the manager was the
+opposite move: no single agent was trusted, including the reviewer; each
+output was audited by a different process, and he spot-checked three
+citations himself before accepting anything. He reported that ten
+minutes per gate caught something every time. Where a claim is
+mechanically checkable, a script makes it: a check that resolves every
+cited rule to a real entry and fails on the first that points at nothing
+catches the invented citation on every push. A claim that cannot both be
+true is decided by an exit code, not narrated.</p>
+<p><strong>Impact:</strong> Verdicts come from checks that cannot be
+talked out of them. Provenance trails that name a machine step are
+refused unless a named human has reviewed them.</p>
+<p><strong>Key insight:</strong> Documented rules are wishes. The
+manager found the same bug class six times in one codebase because the
+rule against it was written down and never made mechanical. A second
+AI's blessing is not evidence; a script's exit code and a named human
+who checked are (Cranstoun, 2026d).</p>
+<p><strong>Book reference:</strong> Lesson 23 above, and Appendix N,
+"The Operator's Word as Evidence".</p>
+<h2 id="plausible-fields-are-not-metadata">27. Plausible Fields Are Not
+Metadata</h2>
+<h3 id="meaning-comes-from-agreement-not-from-shape">Meaning comes from
+agreement, not from shape</h3>
+<p><strong>Context:</strong> In late June 2026, a family print business
+gave a commercial AI assistant access to its email and spreadsheets. In
+one afternoon it built a customer list from a year of correspondence, an
+operations board, and a supplier invoice tracker. The owner then asked
+it for a post explaining the build so another machine could replicate
+it, "with MX metadata in the header".</p>
+<p><strong>Problem:</strong> The guide was competent. The metadata was
+invented: field names such as <code>attestable_provenance</code> and
+<code>logic_pattern</code> that look plausible, parse cleanly as YAML,
+and mean nothing to any other machine because nobody has agreed to them.
+A validator has nothing to check them against, and another agent has no
+way to act on them. During the same build the assistant claimed header
+text was white when it was black, and claimed a sheet had been restored
+with no evidence. Separately, the board's tabs were named LIVE and
+PAUSED, which the owner understood and a newcomer read as "the real
+spreadsheet" and "a test copy".</p>
+<p><strong>Solution:</strong> Use published fields from an agreed
+vocabulary, with a canonical URI, a declared audience and a stated
+purpose, in a form other systems already parse, and point agents at the
+vocabulary's machine-readable index. Rename labels so they say what they
+mean where the reader sees them (the tabs became ACTIVE PRODUCTION and
+WAITING ON CLIENT). Keep the assistant's best unprompted habit, linking
+every spreadsheet row to its source email, and extend it to the
+changelog, so every entry records who acted, on what, and when,
+traceable to evidence.</p>
+<p><strong>Impact:</strong> The replication guide becomes discoverable
+and actionable in one fetch. Each sheet can declare what it is and what
+its statuses mean, so a new hire, a replacement assistant and an
+auditor's script get the same answer. Claims about what was done become
+checkable.</p>
+<p><strong>Key insight:</strong> An agent's instinct to document machine
+work for machines is right; without a standard, it produces
+metadata-flavoured decoration. A label that works only inside one
+person's head fails the next reader, employee or agent (Cranstoun,
+2026e).</p>
+<p><strong>Book reference:</strong> Appendix N, "The Remembered Shape"
+and "The Prefixed Twin".</p>
+<h3 id="sources-for-lessons-23-to-27">Sources for Lessons 23 to 27</h3>
+<ul>
+<li>Cloudflare. (n.d.). Git integration. Cloudflare Pages documentation.
+<a
+href="https://developers.cloudflare.com/pages/configuration/git-integration/"
+class="uri">https://developers.cloudflare.com/pages/configuration/git-integration/</a></li>
+<li>Cranstoun, T. (2026a). A note to myself is not a guardrail. <a
+href="https://mx.allabout.network/blog/a-note-to-myself-is-not-a-guardrail.html"
+class="uri">https://mx.allabout.network/blog/a-note-to-myself-is-not-a-guardrail.html</a></li>
+<li>Cranstoun, T. (2026b). The deploy you cannot see. <a
+href="https://mx.allabout.network/blog/the-deploy-you-cannot-see.html"
+class="uri">https://mx.allabout.network/blog/the-deploy-you-cannot-see.html</a></li>
+<li>Cranstoun, T. (2026c). The flag that rewrote my search. <a
+href="https://mx.allabout.network/blog/the-flag-that-rewrote-my-search.html"
+class="uri">https://mx.allabout.network/blog/the-flag-that-rewrote-my-search.html</a></li>
+<li>Cranstoun, T. (2026d). The AI that checks your AI is also guessing.
+<a
+href="https://mx.allabout.network/blog/the-ai-that-checks-your-ai-is-also-guessing.html"
+class="uri">https://mx.allabout.network/blog/the-ai-that-checks-your-ai-is-also-guessing.html</a></li>
+<li>Cranstoun, T. (2026e). Automating the boring work: A replication
+guide for machines. <a
+href="https://mx.allabout.network/blog/automating-the-boring-work.html"
+class="uri">https://mx.allabout.network/blog/automating-the-boring-work.html</a></li>
+</ul>
 <h2 id="key-takeaways">Key Takeaways</h2>
 <ol type="1">
 <li><strong>Progressive enhancement requires discipline:</strong>
@@ -944,6 +1190,9 @@ broken</li>
 breakpoints</li>
 <li><strong>Public data stays public:</strong> Don't add authentication
 to browsable content</li>
+<li><strong>Checks beat reminders:</strong> What a script can enforce
+belongs in one; a rule held in prose, in memory, or in a reviewer's
+approval is the weaker instrument</li>
 </ol>
 </div>
 <hr>

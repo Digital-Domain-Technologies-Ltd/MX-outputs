@@ -10,9 +10,8 @@ type: "blog-post"
 tags: ["watching-the-machines", "google", "ai-overviews", "passwords", "randomness", "provenance", "determinism", "pal", "machine-experience"]
 mx:
   mxSpecVersion: "0.9"
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/mx-site/blog/drafts/watching-the-machines/random-is-a-claim.md
+  canonicalUri: https://mx.allabout.network/blog/drafts/watching-the-machines/random-is-a-claim.md
   servedAt: https://mx.allabout.network/blog/drafts/watching-the-machines/random-is-a-claim.md
-  derivedFrom: datalake/draft-site/blog/watching-the-machines/random-is-a-claim.md
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "draft"
@@ -20,7 +19,7 @@ mx:
     - "'Randomly generated' is a statement about how something was made, so it is a provenance claim, and a language model cannot back it: it predicts likely characters, and a stored or repeated answer gives everyone the same string."
     - "An answer that claims a process should carry the evidence for it: what made it, where, with what settings, and whether anyone kept a copy."
     - "Where a script can do a job exactly, such as making a random password, the script does it and the answer says so; a model is not asked to imitate it."
-  runbook: "Generated from datalake/draft-site/blog/watching-the-machines/random-is-a-claim.md; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."
+  runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."
   purpose: "The markdown version of https://mx.allabout.network/blog/drafts/watching-the-machines/random-is-a-claim.html, built from its source: the same text as the page, without its navigation or footer."
 ---
 

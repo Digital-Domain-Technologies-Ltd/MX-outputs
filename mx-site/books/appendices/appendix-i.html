@@ -6,7 +6,7 @@
 ---
 "@context": https://mx.allabout.network/canon/context.json
 author: "Tom Cranstoun"
-modified: 2026-10-10
+modified: 2026-11-10
 created: 2026-01-22
 description: "Detailed analysis of the £203,000 cruise pricing error demonstrating why agent creators must build validation layers and confidence scoring."
 
@@ -15,6 +15,7 @@ tags: [pipeline-failure, validation-layers, confidence-scoring, data-extraction-
 type: info-doc
 mx:
   mxSpecVersion: "0.9"
+  status: active
   copyright: "Copyright © 2026 Tom Cranstoun. All rights reserved."
   book: "Shared"
   appendix: "I"
@@ -25,7 +26,7 @@ mx:
     "this update", or any meta-commentary about the book's development.
     Write definitive present tense. Historical context about subject matter
     (industry events, product launches) is allowed.
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/datalake/manuscripts/mx-books/mx-appendices/appendix-i-pipeline-failure-case-study.md
+  canonicalUri: https://mx.allabout.network/books/appendices/appendix-i.html
 
 ---
 -->
@@ -33,6 +34,7 @@ mx:
 <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.12" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun" />
   <meta name="description" content="Practical guidance from MX-Protocols book on designing AI agent-friendly websites" />
   <title>Appendix I: Pipeline Failure Case Study</title>
@@ -102,7 +104,7 @@ mx:
   <link rel="stylesheet" href="appendix.css">
 </head>
 <body>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
 <nav class="appendix-navigation" role="navigation" aria-label="Appendix Navigation">
     <p><a href="https://mx.allabout.network/books/appendices/index.html">← Back to Appendices Index</a></p>
     <p>Quick navigation:
@@ -165,6 +167,14 @@ Learned</a></li>
 <li><a href="#the-44-false-positive-waf-cluster"
 id="toc-the-44-false-positive-waf-cluster">The 44-False-Positive WAF
 Cluster</a></li>
+<li><a href="#the-catch-all-that-ran-first"
+id="toc-the-catch-all-that-ran-first">The Catch-All That Ran
+First</a></li>
+<li><a href="#the-timetable-that-lies"
+id="toc-the-timetable-that-lies">The Timetable That Lies</a></li>
+<li><a href="#the-platform-that-stayed-out-of-the-way"
+id="toc-the-platform-that-stayed-out-of-the-way">The Platform That
+Stayed Out of the Way</a></li>
 </ul></li>
 </ul>
 </nav>
@@ -873,6 +883,220 @@ regulatory inquiry, or a credentialing check. The classifier's
 calibration is itself part of the chain's trustworthiness; an over-eager
 classifier degrades every report the pipeline produces, not just the
 ones where the over-eagerness happens to bite.</p>
+<hr />
+<h2 id="the-catch-all-that-ran-first">The Catch-All That Ran First</h2>
+<p>The report system in the previous case fills its client reports from
+recorded data. Every number, band label and scorecard row comes from the
+run's stored results. The report template carries placeholders that are
+filled from that data, and a language model rewrites prose sections
+without being able to change any figure. Data placement precedes prose
+writing, so a fabricated fact can be caught before it reaches the PDF.
+Two working sessions on that system surfaced six bugs. None was subtle,
+and all were invisible until a rendered PDF made them obvious (<a
+href="https://mx.allabout.network/blog/when-the-catch-all-runs-first.html">Cranstoun,
+2026a</a>).</p>
+<h3 id="symptom-1">Symptom</h3>
+<ul>
+<li>An error-page section rendered its results table but not the
+interpretation sentence that should follow it</li>
+<li>On reports for sites without a shopping cart, the last bullet of one
+list rendered as a large bold heading</li>
+<li>A section titled "Balanced Scorecard" rendered as two sentences and
+no scorecard</li>
+<li>A digital agency was described as an e-commerce or product-catalogue
+business</li>
+<li>Two performance figures showed a dash where a number should be</li>
+<li>A content-consistency paragraph listed specific inconsistencies
+above a table showing every consistency check as a pass</li>
+</ul>
+<h3 id="root-cause-1">Root cause</h3>
+<p>The six bugs fall into two families.</p>
+<p>The first family is ordering and structure. A catch-all that strips
+unresolved conditional patterns ran earlier in the script than the code
+resolving the error-page conditionals, so by the time that handler ran
+there was nothing left to match. A blank line that stops Markdown
+reading the last list item as a Setext heading was placed inside a
+conditional block removed for non-commerce sites, so those reports lost
+it. The scorecard tables had been replaced with prose to avoid repeating
+figures from the executive summary, which dissolved the section's
+contract with its reader.</p>
+<p>The second family is data and grounding. A substring test for "offer"
+in schema type names treated a services site's <code>Offer</code> markup
+as a sign of e-commerce. One figure was derived from a conversion that
+always returned null while the measured value went unused in the run's
+results; another was read from a field on the wrong object. A rewrite
+block instructed the model to write one neutral sentence from the
+injected facts, but no facts were injected, so it invented findings the
+data did not contain.</p>
+<h3 id="fix-1">Fix</h3>
+<ul>
+<li>Exclude the late handler's patterns from the catch-all, so the
+patterns survive until the handler that needs them runs</li>
+<li>Move the structural blank line outside the conditional block, so it
+exists whether or not the block is stripped</li>
+<li>Keep the narrative sentences and add tables generated from values
+already in the run</li>
+<li>Treat <code>Product</code> as decisive for e-commerce, and give
+<code>ProfessionalService</code> and <code>Service</code> precedence
+over <code>Offer</code></li>
+<li>Read measured values directly instead of deriving them</li>
+<li>Inject the check's actual pass and fail results into the rewrite
+block, with a constraint that no inconsistency may be stated unless the
+facts name it</li>
+</ul>
+<h3 id="lessons-1">Lessons</h3>
+<p>In a sequential pipeline, the order of operations is the contract: a
+handler that resolves a pattern must run before anything that might
+strip it. Content inside a conditional block exists only when its
+condition holds, so anything with a structural purpose belongs outside
+it. Avoiding repetition is not a reason to remove structure a section's
+name promises. A rewrite block without facts is a blank canvas, and the
+model will fill it. Both families share one root cause: the intent was
+correct in every case and the verification was absent. The reliable
+check is to read the rendered output rather than the source: code
+describes intent, and what renders is the behaviour. The rendering is
+the test.</p>
+<hr />
+<h2 id="the-timetable-that-lies">The Timetable That Lies</h2>
+<p>This case is drawn from two investigations that reached the same
+diagnosis by different routes (<a
+href="https://mx.allabout.network/blog/when-the-timetable-lies.html">Cranstoun,
+2026b</a>).</p>
+<h3 id="symptom-2">Symptom</h3>
+<p>Asked for a route from Rovinj to Málaga, an AI assistant returned a
+ferry that did not run that day, a bus to the wrong airport, and a
+flight leaving from a third. The connections overlapped; the itinerary
+looked credible and would not have reached Spain.</p>
+<p>In a post published on 29 June 2026, Daniel Serrano described asking
+an assistant to help a student choose where to study Computer
+Engineering in Madrid. The query was made on 19 June. The assistant
+returned cut-off grades, an application window, open days "in April or
+May", and, for one school, a specific date in mid-March. Every date had
+already passed, and the school's actual open day had been in April. The
+cut-off grade came from a third-party aggregator rather than the
+universities. The application deadline depended on which page the
+assistant had read: one source closed it on 26 June, another extended it
+to 3 July. A harder follow-up, about a Colombian student seeking a
+master's place in Spain, produced broadly correct substance dissolved
+into "usually" and "it depends", lead times that changed between
+paragraphs, and costs stated as fixed figures with no validity date.</p>
+<h3 id="root-cause-2">Root cause</h3>
+<p>The model invented nothing. It stitched together fragments it found,
+and the fragments carried no signal about whether they were still true.
+Serrano reviewed seven university websites in Spain and Latin America
+and found the same failure on four. One page gave three different April
+open-day dates (in the body, the meta description and a faculty
+section), all past and all presented as current. Another advertised a
+master's open day in the future tense, with a "register now" call to
+action, three months after registration closed. A third published
+admissions information for a period that had closed in December
+2024.</p>
+<p>The institutions knew the real status. Their content management
+systems held review dates, expiry dates, owners and publication states.
+That knowledge stayed inside the tool. The date was typed in as free
+text inside a paragraph, with no status or expiry field, which is also
+how a single page could contradict itself.</p>
+<h3 id="fix-2">Fix</h3>
+<p>Serrano's framing separates the standard from the environment. MX,
+the standard, is the <em>what</em>: metadata that records origin,
+context and intended use and travels with the content. Machine
+Experience, in his usage, is the <em>where</em>: the editing environment
+in which that declaration is made or lost. The fix is to design that
+environment so a date enters the system as data with a declared status
+and a machine-readable expiry from the moment someone creates it. When
+the event passes, the page stops announcing open registration without
+anyone remembering to correct it. An agent then reads what the
+institution declared, checks whether the declaration is still current,
+and reasons from there.</p>
+<h3 id="lessons-2">Lessons</h3>
+<p>A more capable model does not fix the web the models read. Larger
+models and better retrieval help, but if facts are implicit,
+inconsistent or never declared, the system still has to infer, and the
+customer journey breaks in the inference. The result is plausible
+nonsense, which looks like a complete and correct answer. The failure is
+decided upstream, in the editing environment, before any machine
+arrives. The anti-pattern "Service Outlived, No Expiry Declared" in
+Appendix N records the same failure at page level.</p>
+<hr />
+<h2 id="the-platform-that-stayed-out-of-the-way">The Platform That
+Stayed Out of the Way</h2>
+<p>Not every case study is a failure. In 2026 an audit of an enterprise
+TYPO3 site belonging to a multilingual specialist publisher, 14,264 URLs
+across ten locales, found it most of the way to machine readiness, with
+a short remediation list (<a
+href="https://mx.allabout.network/blog/typo3-and-mx-readiness.html">Cranstoun,
+2026c</a>).</p>
+<h3 id="symptom-3">Symptom</h3>
+<p>The baseline was strong. Served and rendered HTML were practically
+identical, with no JavaScript wall between agent and content. JSON-LD
+was in the document head. HTTPS, HSTS, Content-Security-Policy,
+X-Frame-Options and X-Content-Type-Options were present on every audited
+page. A valid <code>BreadcrumbList</code>, hreflang across the ten
+locales, one H1 per page with no level jumps, and content-heavy pages
+completed the picture. The site also had almost none of the furniture
+that blocks automated readers: no animations gating content, no banners
+intercepting first paint, no sections that resolve only when a cursor
+moves.</p>
+<p>The gaps were narrow. Every sampled page declared the generic
+<code>WebPage</code> type, including long-form articles that should
+carry <code>TechArticle</code> or <code>LearningResource</code>. The
+required <code>name</code> property was missing from the JSON-LD despite
+the same string appearing in <code>&lt;title&gt;</code>, and the
+articles lacked <code>author</code>, <code>datePublished</code> and
+<code>about</code>. <code>/llms.txt</code>, <code>/llms-full.txt</code>
+and <code>/ai.txt</code> returned 404, and <code>robots.txt</code> named
+no AI crawlers, although all eight AI user agents tested received HTTP
+200. The audit recorded 117 WCAG AA issues across the five-page sample,
+sixty-four of them tracing to fifteen recurring template patterns.</p>
+<h3 id="root-cause-3">Root cause</h3>
+<p>The gap was in the markup, not the content or the data model. Every
+long-form article already had a title, an author or editor, a creation
+date and a content category in TYPO3's Table Configuration Array (TCA)
+as part of the normal editorial workflow. The metadata was captured and
+never surfaced in the bytes an agent reads.</p>
+<h3 id="fix-3">Fix</h3>
+<p>In the audit's priority order: branch the JSON-LD template on page
+type to emit <code>TechArticle</code> for long-form articles; populate
+<code>name</code>, <code>author</code>, <code>datePublished</code> and
+<code>about</code> from existing TCA columns; add <code>name</code> to
+<code>WebPage</code> entities site-wide in the layout; set
+<code>og:type</code> to <code>article</code> with
+<code>article:author</code> and <code>article:published_time</code>;
+generate <code>llms.txt</code> from the page tree in the same way the
+existing sitemap generator does; name the AI crawlers in
+<code>robots.txt</code> even where the policy is <code>Allow: /</code>;
+and make three template-level accessibility fixes that are also
+agent-readability fixes (a skip link, <code>&lt;title&gt;</code> and
+<code>&lt;desc&gt;</code> in the inline SVG icon sprite, and an
+<code>&lt;article&gt;</code> wrapper around article bodies). Taken
+together, this is about half a day of templating and a staging deploy,
+with the data layer and the editorial workflow untouched.</p>
+<h3 id="lessons-3">Lessons</h3>
+<p>The site's readiness was mostly the editorial team's doing: rendering
+server-side, capturing structured metadata, and working through the
+template layer rather than around it. The platform's contribution was
+supporting. It defaults to server-side rendering, holds editorial fields
+in a structured model built for reuse, and exposes a configuration layer
+designed to change without touching content. Sites that struggle tend to
+show the opposite combination: structure delegated to the client side,
+metadata treated as an afterthought, a template layer worked around.
+Where structured metadata already exists, the remaining work is to
+surface it, and one template fix reaches every page built from it.</p>
+<hr />
+<p><strong>Case study sources</strong></p>
+<ul>
+<li>Cranstoun, T. (2026a). When the catch-all runs first. <a
+href="https://mx.allabout.network/blog/when-the-catch-all-runs-first.html"
+class="uri">https://mx.allabout.network/blog/when-the-catch-all-runs-first.html</a></li>
+<li>Cranstoun, T. (2026b). When the timetable lies (including a
+translation of Daniel Serrano's post of 29 June 2026). <a
+href="https://mx.allabout.network/blog/when-the-timetable-lies.html"
+class="uri">https://mx.allabout.network/blog/when-the-timetable-lies.html</a></li>
+<li>Cranstoun, T. (2026c). TYPO3 and MX: Editorial discipline, and a
+platform that supports it. <a
+href="https://mx.allabout.network/blog/typo3-and-mx-readiness.html"
+class="uri">https://mx.allabout.network/blog/typo3-and-mx-readiness.html</a></li>
+</ul>
 <hr />
 <p><strong>Cross-reference</strong>: See Chapter 13 for implementation
 patterns based on this case study.</p>

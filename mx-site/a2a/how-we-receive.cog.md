@@ -18,7 +18,7 @@ type: info-doc
 tags: [a2a, security, intake, jev, human-in-command, privacy]
 mx:
   mxSpecVersion: "0.9"
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/mx-site/a2a/how-we-receive.cog.md
+  canonicalUri: https://mx.allabout.network/a2a/how-we-receive.cog.md
   servedAt: https://mx.allabout.network/a2a/how-we-receive.cog.md
   maintainer: info@cognovamx.com
   license: CC-BY-4.0

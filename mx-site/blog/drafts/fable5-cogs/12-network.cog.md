@@ -18,7 +18,7 @@ type: info-doc
 tags: [network, configuration, access, restrictions, fable5, example]
 mx:
   mxSpecVersion: "0.9"
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/mx-site/blog/drafts/fable5-cogs/12-network.cog.md
+  canonicalUri: https://mx.allabout.network/blog/drafts/fable5-cogs/12-network.cog.md
   status: active
   partOf: site-domaincog
   audience: [machines]

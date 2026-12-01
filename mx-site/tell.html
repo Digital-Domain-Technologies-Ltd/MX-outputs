@@ -16,7 +16,7 @@ mx:
   status: active
   contentType: tool
   audience: [humans, machines]
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/mx-site/tell.html
+  canonicalUri: https://mx.allabout.network/tell
   servedAt: https://mx.allabout.network/tell
   runbook: "Landing page for the QR code on the last page of https://mx.allabout.network/mx-explained.pdf (source mx-site/mx-explained.md, mx.x-mx-pdfQrUrl). It offers two links and does nothing on load: download the PDF, or open the MX Inspector's ?inspect= mode with that PDF preloaded. No separate markdown source exists."
 ---
@@ -24,6 +24,7 @@ mx:
   <!-- MX-SOURCE-FRONTMATTER:END -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>Download or Inspect MX Explained | CogNovaMX</title>
   <meta name="description" content="Short URL behind the QR code in the MX Explained PDF. Explains why MX matters, then lets the reader choose to download the PDF or inspect it in the MX Inspector.">
   <meta name="author" content="Tom Cranstoun">
@@ -44,7 +45,7 @@ mx:
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
 
   <header class="site-header">
     <div class="header-inner">
@@ -80,7 +81,7 @@ mx:
     <h2>Small models get it right when the file says so</h2>
     <p>The machine reading your file next may well be a small, cheap one. A decision model such as TypeSafe's Jev never writes a sentence. It answers a typed question about a file, such as "is this current?" or "who stands behind it?", with a probability across the answers it was offered. On a small local model, one decision takes about a tenth of a second and costs nothing, so it can run on every file, every time.</p>
     <p>Fast and cheap is not the same as right. We rebuilt a Jev-style classifier on a 3B model running on a laptop and asked it those two questions about a set of PDFs. On the bare files it guessed: it judged currency correctly for two documents in ten, and named an owner for nine files in ten that name nobody. On the same PDFs with an MX packet embedded, it scored 100% on both questions, at a median of 102 ms a decision. A hosted model such as Claude also got them right, at about five seconds a decision and a cost on each one.</p>
-    <p>The labelled fields did the work, more than the plain-language summary. A small model cannot infer what a document never says, but it reads what the metadata declares. So the cheapest machines in the chain reach the right answer about your content, because you told them. The sample is small, so treat the figures as indicative. The method and every table are in <a href="https://mx.allabout.network/blog/agent-web/i-built-a-decider-and-measured-it.html">I Built a Decider and Measured It</a>, and why cheap decisions multiply is in <a href="https://mx.allabout.network/blog/industry/nobody-got-fired-for-using-geo.html">Nobody Got Fired for Using GEO</a>.</p>
+    <p>The labelled fields did the work, more than the plain-language summary. A small model cannot infer what a document never says, but it reads what the metadata declares. As a result, the cheapest machines in the chain reach the right answer about your content, because you told them. The sample is small, so treat the figures as indicative. The method and every table are in <a href="https://mx.allabout.network/blog/agent-web/i-built-a-decider-and-measured-it.html">I Built a Decider and Measured It</a>, and why cheap decisions multiply is in <a href="https://mx.allabout.network/blog/industry/nobody-got-fired-for-using-geo.html">Nobody Got Fired for Using GEO</a>.</p>
     <h2>What inspect does</h2>
     <p>Inspect opens the <a href="/tools/mx-inspector.html">MX Inspector</a> and fetches the PDF into your browser, where it is read locally and never uploaded. You see the MX metadata embedded in the file and whether the PDF is tagged for assistive technology. You also see the fingerprint of the source it was built from and the provenance records that travel beside it, which you can follow as an evidence chain.</p>
   </main>

@@ -19,7 +19,7 @@ type: info-doc
 tags: [domaincog, ubercog-family, mx-site, served]
 mx:
   mxSpecVersion: "0.9"
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/mx-site/site-domaincog.cog.md
+  canonicalUri: https://mx.allabout.network/site-domaincog.cog.md
   status: active
   x-mx-cogRole: domaincog
   x-mx-aliases:

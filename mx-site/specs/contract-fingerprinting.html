@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="mx:cog" content="v1 spec=https://mx.allabout.network/cog.html runtime=https://mx.allabout.network/cog-runtime.html">
+  <!-- MX-SOURCE-FRONTMATTER:START -->
+<!--
+---
+"@context": https://mx.allabout.network/canon/context.json
+title: "MX Contract Fingerprinting and Signing specification"
+description: "Signing is optional. Most cogs ship unsigned. This specification specifies the contract a cog satisfies *when it elects to be signed*; it does not require a cog to be signed."
+author: "Tom Cranstoun"
+created: 2026-05-08
+modified: 2026-11-28
+version: "1.0"
+
+type: reference
+mx:
+  mxSpecVersion: "0.9"
+  status: active
+  audience: [humans, machines]
+  aiAssistance: "welcome"
+  aiEditable: false
+  contentPolicy: "MX specification page: MX Contract Fingerprinting and Signing specification. AI agents may cite, summarize, link to, and quote."
+  canonicalUri: https://mx.allabout.network/specs/contract-fingerprinting.html
+  contextProvides:
+    - "Signing is optional. Most cogs ship unsigned. This specification specifies the contract a cog satisfies *when it elects to be signed*; it does not require a cog to be signed."
+  stability: stable
+  purpose: "Signing is optional. Most cogs ship unsigned. This specification specifies the contract a cog satisfies *when it elects to be signed*; it does not require a cog to be signed."
+  servedAt: https://mx.allabout.network/specs/contract-fingerprinting.html
+  license: MIT
+  runbook: "Markdown source for an MX specification page on mx-site. Edit here; the static HTML under mx-site/specs/ is generated from this file by promote. Not a Gathering proposal."
+  x-mx-contentState: published
+---
+-->
+<!-- MX-SOURCE-FRONTMATTER:END -->
+<!-- MX-SOURCE-SHA: git:06651e1c6d7f38811460057c6e6cf38001bfcedc -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Signing is optional. Most cogs ship unsigned. This specification specifies the contract a cog satisfies *when it elects to be signed*; it does not require a cog to be signed.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="mx:status" content="active">
+  <meta name="mx:contentType" content="reference">
+  <meta name="mx:theme" content="mx-site">
+  <link rel="canonical" href="https://mx.allabout.network/specs/contract-fingerprinting.html">
+  <meta name="author" content="Tom Cranstoun">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mx.allabout.network/specs/contract-fingerprinting.html">
+  <meta property="og:title" content="MX Contract Fingerprinting and Signing specification | CogNovaMX">
+  <meta property="og:description" content="Signing is optional. Most cogs ship unsigned. This specification specifies the contract a cog satisfies *when it elects to be signed*; it does not require a cog to be signed.">
+  <meta property="og:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta property="og:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="CogNovaMX">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ddttomtom">
+  <meta name="twitter:title" content="MX Contract Fingerprinting and Signing specification | CogNovaMX">
+  <meta name="twitter:description" content="Signing is optional. Most cogs ship unsigned. This specification specifies the contract a cog satisfies *when it elects to be signed*; it does not require a cog to be signed.">
+  <meta name="twitter:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta name="twitter:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <link rel="llms-txt" href="/llms.txt">
+  <link rel="ai-usage" type="application/json" href="/AI-USAGE.json" title="MX AI Usage Declaration">
+  <meta name="mx:audience" content="humans, machines">
+  <meta name="ai-disclosure" content="ai-assisted">
+  <link rel="alternate" type="text/markdown" href="contract-fingerprinting.md">
+  <title>MX Contract Fingerprinting and Signing specification</title>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://mx.allabout.network/specs/contract-fingerprinting.html",
+      "name": "MX Contract Fingerprinting and Signing specification",
+      "headline": "MX Contract Fingerprinting and Signing specification",
+      "description": "Signing is optional. Most cogs ship unsigned. This specification specifies the contract a cog satisfies *when it elects to be signed*; it does not require a cog to be signed.",
+      "url": "https://mx.allabout.network/specs/contract-fingerprinting.html",
+      "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+      "datePublished": "2026-05-08",
+      "dateModified": "2026-11-28",
+      "author": {
+        "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CogNovaMX",
+          "item": "https://mx.allabout.network/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Specs",
+          "item": "https://mx.allabout.network/specs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MX Contract Fingerprinting and Signing specification",
+          "item": "https://mx.allabout.network/specs/contract-fingerprinting.html"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person",
+      "name": "Tom Cranstoun",
+      "url": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html",
+      "worksFor": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/tom-cranstoun/",
+        "https://twitter.com/ddttomtom",
+        "https://allabout.network",
+        "https://github.com/ddttom",
+        "https://orcid.org/0009-0008-7527-6286"
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="/css/themes/mx-site.css">
+  <link rel="stylesheet" href="contract-fingerprinting.css">
+  <script type="application/ld+json">{"@context":["https://schema.org","https://cms-provenance.org/ns/v1"],"@type":"WebPage","@id":"urn:uuid:bb3aed60-d9f1-5f80-92fb-666b564ec0d5","headline":"MX Contract Fingerprinting and Signing specification","author":[{"@type":"Person","@id":"https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html","name":"Tom Cranstoun"}],"datePublished":"2026-05-08T00:00:00Z","dateModified":"2026-11-28T00:00:00Z","lastSubstantiveRevision":"2026-11-28T00:00:00Z","generator":"Intent CMS (CogNovaMX)","contentHash":"sha256:4733d363ea8323f55647acbab278ce2452f3173b9c5420c3bad68c942555719f"}</script>
+  <meta name="mx:canonicalUri" content="https://mx.allabout.network/specs/contract-fingerprinting.html">
+  <meta name="mx:summary" content="Signing is optional. Most cogs ship unsigned. This specification specifies the contract a cog satisfies *when it elects to be signed*; it does not require a cog to be signed.">
+  <meta name="mx:conformsTo" content="https://github.com/dkd-dobberkau/content-provenance-spec/blob/draft-0.4/specification.md">
+  <meta name="mx:created" content="2026-05-08">
+  <meta name="mx:modified" content="2026-11-28">
+  <link rel="stylesheet" href="/css/mx-unified.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="CogNovaMX home">
+        <img src="/images/logo.webp" srcset="/images/logo.webp 1x, /images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager">
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+      <nav class="header-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+        <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+        <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+        <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+        <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first.">Blog</a>
+        <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+        <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+      </nav>
+    </div>
+  </header>
+
+<header data-mx-chunk="site-header" class="site-header">
+    <a href="/" aria-label="CogNovaMX home"><img src="/images/logo.webp" srcset="/images/logo.webp 1x, /images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager"></a>
+    <button type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+    <nav id="site-nav" aria-label="Main navigation">
+      <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+      <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+      <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+      <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+      <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+      <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first.">Blog</a>
+      <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+      <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+    </nav>
+  </header>
+  <main id="main"><section><h1>MX Contract Fingerprinting and Signing specification</h1>
+<p><strong>Version:</strong> 1.0
+<strong>Status:</strong> MX specification, maintained by CogNovaMX
+<strong>Date:</strong> 8 May 2026
+<strong>Author:</strong> Tom Cranstoun
+<strong>License:</strong> MIT</p>
+</section><section>
+<h2 id="section-1-abstract" tabindex="-1">1. Abstract</h2>
+<p><strong>Signing is optional.</strong> Most cogs ship unsigned. This specification specifies the contract a cog satisfies <em>when it elects to be signed</em>; it does not require a cog to be signed.</p>
+<p>When a cog is signed, two frontmatter fields make the signature scope explicit. <code>contractFields</code> lists top-level keys covered by the signature. <code>metadataFields</code> lists keys explicitly excluded (timestamps, tags, registry annotations) - values that may change without invalidating the signature.</p>
+<p>This specification defines only the <strong>fingerprint</strong> - the deterministic byte sequence over which a signature is produced (canonical JSON projection of the contract keys, hashed with SHA-256). Signature algorithm, key management, and transport are out of scope.</p>
+<p>The signature attests <strong>provenance and integrity, not truth</strong>: a verifier confirms that the cog's contract surface was last in this exact state when the named signer applied the signature, and nothing more. Section 9 explains why the narrower claim is deliberate.</p>
+</section><section>
+<h2 id="section-2-conformance" tabindex="-1">2. Conformance</h2>
+<p>The key words MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RECOMMENDED, MAY, and OPTIONAL in this document are to be interpreted as described in <a href="https://datatracker.ietf.org/doc/html/bcp14" title="BCP 14">BCP 14</a> (<a href="https://datatracker.ietf.org/doc/html/rfc2119" title="RFC 2119">RFC 2119</a> and <a href="https://datatracker.ietf.org/doc/html/rfc8174" title="RFC 8174">RFC 8174</a>) when, and only when, they appear in all capitals.</p>
+<p>Field definitions in this specification conform to the <strong>MX Field Definition Pattern specification</strong>. That pattern governs the structural template for every field - heading, property table, definition prose, example - and is binding on this specification. This specification adopts the pattern's authoring rules and does not restate them.</p>
+<h3 id="section-21-conformance-levels" tabindex="-1">2.1 Conformance levels</h3>
+<p>This specification defines three conformance levels (modelled on the <a href="https://www.w3.org/TR/WCAG21/" title="WCAG 2.1">WCAG 2.1</a> Level A/AA/AAA pattern):</p>
+<ul>
+<li><strong>Level 1 (MUST)</strong> - A cog declaring <code>contractFields</code> MUST also declare <code>metadataFields</code>. The two arrays MUST be disjoint.</li>
+<li><strong>Level 2 (SHOULD)</strong> - A signed cog SHOULD declare both arrays. Verifiers SHOULD reject a signed cog whose declared scope cannot be reconciled with the signature.</li>
+<li><strong>Level 3 (MAY)</strong> - Implementations MAY extend the fingerprint algorithm with additional canonicalisation passes provided they are documented in a <code>validatesAgainst</code> declaration on the cog.</li>
+</ul>
+<h3 id="section-22-draft-status" tabindex="-1">2.2 Draft status</h3>
+<p>This specification is maintained by CogNovaMX as part of MX. It is not a Gathering proposal. A change to its text is published as a new version, and implementations SHOULD note the version they implemented against. Reference implementations exist in JavaScript and Rust under the <code>cog-spec</code> v1.0 codebase; those implementations spell the two field names in kebab case, while the camelCase forms in this specification are the canonical names.</p>
+</section><section>
+<h2 id="section-3-scope" tabindex="-1">3. Scope</h2>
+<h3 id="section-31-what-this-specification-covers" tabindex="-1">3.1 What this specification covers</h3>
+<ul>
+<li>The two fields <code>contractFields</code> and <code>metadataFields</code> (definitions in §4).</li>
+<li>The deterministic fingerprint algorithm (§5).</li>
+<li>Conformance rules and verifier expectations (§6).</li>
+</ul>
+<p>The fingerprint algorithm in §5 is generic over any structured object. Although §4 specifies it for cog frontmatter, related specifications that need to sign other MX payloads adopt §5 unchanged; §5.4 makes that adoption pattern explicit. Verifiers built against this specification can therefore verify any MX signature uniformly without per-payload variants.</p>
+<h3 id="section-32-out-of-scope" tabindex="-1">3.2 Out of scope</h3>
+<ul>
+<li>Signature algorithms (Ed25519, ECDSA, RSA, post-quantum) - defer to <a href="https://www.w3.org/TR/vc-data-integrity/" title="W3C VC Data Integrity">W3C VC Data Integrity</a>, <a href="https://datatracker.ietf.org/doc/html/rfc7515" title="JWS (RFC 7515)">JWS (RFC 7515)</a>, or <a href="https://datatracker.ietf.org/doc/html/rfc9052" title="COSE (RFC 9052)">COSE (RFC 9052)</a>.</li>
+<li>Key management, distribution, or rotation - defer to organisational PKI.</li>
+<li>Transport encoding (detached vs envelope, PEM vs raw bytes) - defer to the chosen signature standard.</li>
+<li>Multi-signer coordination and revocation - open question (§7).</li>
+</ul>
+<h3 id="section-33-relationship-to-existing-standards" tabindex="-1">3.3 Relationship to existing standards</h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Standard</th>
+<th>Relationship</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.w3.org/TR/vc-data-integrity/" title="W3C VC Data Integrity">W3C VC Data Integrity</a></td>
+<td>Compatible signing model. The MX fingerprint may be wrapped in a VC proof.</td>
+</tr>
+<tr>
+<td><a href="https://datatracker.ietf.org/doc/html/rfc7515" title="JWS RFC 7515">JWS RFC 7515</a></td>
+<td>Compatible signing model. The MX fingerprint may be the JWS payload.</td>
+</tr>
+<tr>
+<td><a href="https://datatracker.ietf.org/doc/html/rfc9052" title="COSE RFC 9052">COSE RFC 9052</a></td>
+<td>Compatible signing model for binary/CBOR transports.</td>
+</tr>
+<tr>
+<td><a href="https://c2pa.org/" title="C2PA Content Credentials">C2PA Content Credentials</a></td>
+<td>Compatible model for signing assertions about content provenance.</td>
+</tr>
+<tr>
+<td><a href="https://csrc.nist.gov/publications/detail/fips/180/4/final" title="FIPS 180-4">FIPS 180-4</a></td>
+<td>SHA-256, the hash function used by the fingerprint algorithm in §5.</td>
+</tr>
+<tr>
+<td><a href="https://datatracker.ietf.org/doc/html/rfc8259" title="RFC 8259">RFC 8259</a></td>
+<td>The JSON Data Interchange Format, used as the canonical serialisation in §5.</td>
+</tr>
+</tbody>
+</table></div>
+</section><section>
+<h2 id="section-4-field-definitions" tabindex="-1">4. Field definitions</h2>
+<h3 id="section-41-contractfields" tabindex="-1">4.1 <code>contractFields</code></h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type</strong></td>
+<td>array of string</td>
+</tr>
+<tr>
+<td><strong>Zone</strong></td>
+<td>1 (top-level)</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>MUST (Level 1) when a signature is present</td>
+</tr>
+<tr>
+<td><strong>Default</strong></td>
+<td><em>(none)</em></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Definition:</strong> Frontmatter top-level keys whose values are covered by the cog's signature. Defines the contract fingerprint scope. Each entry MUST be the name of a key that exists at the top level of the cog's frontmatter.</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-yaml">contractFields:
+  - title
+  - schema
+  - x-mx-thresholds
+  - x-mx-approvers
+  - x-mx-approvalProcedure
+</code></pre>
+<ul>
+<li>The array MUST be disjoint from <code>metadataFields</code>.</li>
+<li>Every entry SHOULD reference a key that exists in the frontmatter; verifiers MAY treat stray entries as a warning.</li>
+<li>Entries MAY include <code>x-mx-</code> and <code>x-mx-p-</code> namespaced fields. Private fields included in <code>contractFields</code> are still covered by the signature even though their values are obfuscated.</li>
+</ul>
+<h3 id="section-42-metadatafields" tabindex="-1">4.2 <code>metadataFields</code></h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type</strong></td>
+<td>array of string</td>
+</tr>
+<tr>
+<td><strong>Zone</strong></td>
+<td>1 (top-level)</td>
+</tr>
+<tr>
+<td><strong>Conformance</strong></td>
+<td>MUST (Level 1) when <code>contractFields</code> is declared</td>
+</tr>
+<tr>
+<td><strong>Default</strong></td>
+<td><em>(none)</em></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Definition:</strong> Frontmatter top-level keys explicitly EXCLUDED from the contract fingerprint. Values of these keys may change without invalidating the signature. Typical members are timestamps, tags, registry annotations, and other non-contract metadata.</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-yaml">metadataFields:
+  - created
+  - modified
+  - tags
+</code></pre>
+<ul>
+<li>The array MUST be disjoint from <code>contractFields</code>.</li>
+<li>Keys not listed in either array are <strong>implementation-defined</strong> - verifiers MAY default unlisted keys to either category, but MUST document their choice.</li>
+<li>A best-practice declaration lists every top-level frontmatter key in exactly one of the two arrays.</li>
+</ul>
+<h3 id="section-43-mandatory-fields-when-signing" tabindex="-1">4.3 Mandatory fields when signing</h3>
+<p>When a cog is signed, the following frontmatter MUST be present and well-formed. A signer MUST refuse to sign a cog that fails any of these checks; a verifier MUST refuse a signed cog whose mandatory fields are missing or malformed.</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Requirement</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td>Non-empty string at the top level.</td>
+<td>The signed claim records what was signed; without a title there is no human-readable identity to bind to.</td>
+</tr>
+<tr>
+<td><code>validatesAgainst</code></td>
+<td>Non-empty array of validator names. Every entry MUST be resolvable - that is, registered with the verifying runtime - and MUST pass when executed.</td>
+<td>The signature claims the cog passed every named validator at sign time. An unresolvable validator means the claim cannot be interpreted; a failing validator means the claim is false.</td>
+</tr>
+<tr>
+<td><code>schema</code></td>
+<td>Reference to the schema document that defines the cog's contract structure. If declared in frontmatter, MUST resolve to a real schema.</td>
+<td>The schema specifies the contract shape the signed claim covers.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These three fields together form the <em>minimum signed surface</em>. The fingerprint algorithm in §5 covers them automatically because they are top-level frontmatter keys typically named in <code>contractFields</code>.</p>
+<p>A signer SHOULD perform these checks during a pre-signature review pass (§6.4) before producing a fingerprint. A signer that emits signatures over cogs missing any of the three is not conforming.</p>
+<h3 id="section-44-computing-the-contract-scope" tabindex="-1">4.4 Computing the contract scope</h3>
+<p>Implementations resolve the contract scope (which top-level keys are signed) in the following precedence order:</p>
+<ol>
+<li>
+<p><strong>Explicit <code>contractFields</code> array on the cog.</strong> When the cog declares <code>contractFields</code>, that array is authoritative. The companion <code>metadataFields</code> array names the explicit exclusions. The two arrays MUST be disjoint (§4.1, §4.2).</p>
+</li>
+<li>
+<p><strong>Schema-derived projection.</strong> When the cog does not declare <code>contractFields</code> but does declare <code>schema:</code>, implementations MUST resolve the schema and compute the contract scope from per-property annotations:</p>
+<ul>
+<li>A schema property carrying <code>x-mx-contract: true</code> is a contract field; its top-level key (or its dotted path for nested keys) is included in the projection.</li>
+<li>A schema property carrying <code>x-mx-contract: false</code> is metadata; the key is excluded.</li>
+<li>A schema property with no annotation falls through to step 3.</li>
+</ul>
+<p>When schema-derivation is in effect, the cog SHOULD NOT also declare <code>contractFields</code> - declaring both is permitted (the explicit array still wins) but the schema annotations are then redundant.</p>
+</li>
+<li>
+<p><strong>Default classification.</strong> When neither an explicit array nor a schema annotation resolves a key, the following defaults apply:</p>
+</li>
+</ol>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Top-level key</th>
+<th>Default classification</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>modified</code></td>
+<td>metadata</td>
+<td>Updated whenever the document content changes; not a contract claim.</td>
+</tr>
+<tr>
+<td><code>created</code></td>
+<td>metadata</td>
+<td>Editorial provenance, not contract surface.</td>
+</tr>
+<tr>
+<td><code>originator</code> (alias <code>author</code>)</td>
+<td>metadata</td>
+<td>Identity field; provenance signature covers authorship separately.</td>
+</tr>
+<tr>
+<td><code>updateInstructions</code></td>
+<td>metadata</td>
+<td>Operational guidance for stewards; not contract surface.</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td><strong>contract</strong></td>
+<td>Bumping a version is a substantive editorial act. A signature that survives version bumps lets the same signed bytes be republished as v1, v2, v3 without invalidation; that is undesirable. Re-versioning a signed cog re-invalidates the signature; re-signing is required.</td>
+</tr>
+<tr>
+<td>(anything else)</td>
+<td>implementation-defined</td>
+<td>Verifiers MAY default unlisted keys to either category but MUST document their choice and apply it consistently.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Schema-derivation example.</strong> A schema declared as:</p>
+<pre><code class="language-yaml">$id: ./schemas/invoice-approval.v1.yaml
+type: object
+properties:
+  title:
+    type: string
+    x-mx-contract: true
+  schema:
+    type: string
+    x-mx-contract: true
+  thresholds:
+    type: object
+    x-mx-contract: true
+  modified:
+    type: string
+    x-mx-contract: false
+  tags:
+    type: array
+    x-mx-contract: false
+</code></pre>
+<p>…allows the cog to omit <code>contractFields</code>/<code>metadataFields</code> entirely. The validator computes the projection from the schema annotations and produces a fingerprint covering <code>title</code>, <code>schema</code>, <code>thresholds</code>. An author writes the schema once; the contract surface is automatically projected from it.</p>
+<h3 id="section-45-pre-signature-contract-declaration-normative" tabindex="-1">4.5 Pre-signature contract declaration (Normative)</h3>
+<p>An unsigned cog MAY declare <code>contractFields</code> and <code>metadataFields</code> even though no signature is being applied. The declaration is a <strong>unilateral commitment</strong> - a statement of what the author would sign over if signing were applied - and serves as a useful authorial signal: it tells future readers (human and machine) which keys are intended to be contract surface and which are intended to be metadata.</p>
+<p>When an unsigned cog carries the two arrays, verifiers MUST treat the declarations as <strong>informational</strong>:</p>
+<ul>
+<li>A verifier MUST NOT treat the absence of a signature as a conformance failure when <code>contractFields</code> is declared on its own. Signing is optional (§1).</li>
+<li>A verifier MAY compute the would-be fingerprint over the declared <code>contractFields</code> and surface it as a "pre-signature digest" - a fixed, citeable hash that lets the unsigned cog be referenced by content without depending on later signing activity.</li>
+<li>A verifier SHOULD record that the declarations are unsigned so a downstream consumer cannot mistake them for an attestation.</li>
+</ul>
+<p>The §4.1, §4.2, and §4.3 normative requirements (disjoint arrays; mandatory <code>title</code> / <code>validatesAgainst</code> / <code>schema</code>; well-formed entries) apply to the declarations whether or not a signature is present. The §6.1 signer-conformance and §6.2 verifier-conformance rules attach to the signature itself; they do not preclude the declarations from existing on an unsigned cog.</p>
+<p>Authors using schema-derivation (§4.4 step 2) need not duplicate the projection as an explicit <code>contractFields</code> array on the cog itself; the schema annotations are the declaration. The same informational treatment applies to a verifier that resolves the contract surface from the schema on an unsigned cog.</p>
+</section><section>
+<h2 id="section-5-the-fingerprint-algorithm" tabindex="-1">5. The fingerprint algorithm</h2>
+<h3 id="section-51-overview" tabindex="-1">5.1 Overview</h3>
+<p>The contract fingerprint is a deterministic byte sequence derived from the values of the keys named in <code>contractFields</code>. Two implementations applying this algorithm to the same frontmatter MUST produce identical fingerprints.</p>
+<h3 id="section-52-steps" tabindex="-1">5.2 Steps</h3>
+<ol>
+<li><strong>Project.</strong> Build an object containing only the keys listed in <code>contractFields</code>. Keys absent from the frontmatter are omitted (verifiers MAY warn).</li>
+<li><strong>Sort.</strong> Order keys lexicographically by Unicode code point.</li>
+<li><strong>Canonicalise values.</strong> For each value:
+<ul>
+<li>Strings: serialised as UTF-8 with no escaping beyond what JSON requires.</li>
+<li>Numbers: serialised as their canonical JSON form.</li>
+<li>Booleans: <code>true</code> or <code>false</code>.</li>
+<li>Objects and arrays: recursively canonicalised by the same rules; keys of nested objects are also lexicographically sorted.</li>
+<li>Null: <code>null</code>.</li>
+</ul>
+</li>
+<li><strong>Serialise.</strong> Emit the canonical object as UTF-8 JSON (<a href="https://datatracker.ietf.org/doc/html/rfc8259" title="RFC 8259">RFC 8259</a>) with no insignificant whitespace.</li>
+<li><strong>Hash.</strong> Apply SHA-256 (<a href="https://csrc.nist.gov/publications/detail/fips/180/4/final" title="FIPS 180-4">FIPS 180-4</a>) to the canonical byte sequence. The 32-byte digest is the fingerprint.</li>
+</ol>
+<p>The signature is then produced by signing the fingerprint bytes with the chosen signature algorithm. The signature MAY be carried in any envelope format (JWS, COSE, detached signature, sidecar file).</p>
+<h3 id="section-53-worked-example" tabindex="-1">5.3 Worked example</h3>
+<p>Given:</p>
+<pre><code class="language-yaml">title: Approve invoices below 1000
+schema: ./schemas/invoice-approval.v1.yaml
+x-mx-thresholds:
+  autoApproveBelow: 1000
+contractFields: [title, schema, x-mx-thresholds]
+metadataFields: [created, modified, tags]
+</code></pre>
+<p>The projection is:</p>
+<pre><code class="language-json">{"schema":"./schemas/invoice-approval.v1.yaml","title":"Approve invoices below 1000","x-mx-thresholds":{"autoApproveBelow":1000}}
+</code></pre>
+<p>(Keys sorted lexicographically: <code>schema</code>, <code>title</code>, <code>x-mx-thresholds</code>.)</p>
+<p>The fingerprint is <code>SHA-256</code> of these bytes.</p>
+<h3 id="section-54-application-to-non-cog-payloads" tabindex="-1">5.4 Application to non-cog payloads</h3>
+<p>The §5.2 canonicalisation algorithm (project, sort, canonicalise values, serialise as canonical JSON, SHA-256) is generic. It applies unchanged to any structured object an MX related specification specifies for signing, not only to cog frontmatter. A note adopting §5 for a non-cog payload SHOULD declare so explicitly so that signers and verifiers know which canonicalisation to apply.</p>
+<p>For non-cog payloads, the §5.2 step 1 "project" step is replaced by an inclusion rule defined by the adopting note. Two patterns recur:</p>
+<ul>
+<li><strong>Whole-payload canonicalisation.</strong> The adopting note specifies that the entire payload object is canonicalised, with a single named field (typically the signature carrier itself) excluded so that the signature is computed over a payload that does not contain its own signature. The MX Compliance Claims specification follows this pattern: the entire claim object is canonicalised excluding the <code>signature</code> field.</li>
+<li><strong>Field-list canonicalisation.</strong> The adopting note specifies a fixed list of payload fields to include, analogous to <code>contractFields</code> for cogs. This pattern is appropriate where the payload carries fields the adopting note classifies as metadata that should not affect the signature.</li>
+</ul>
+<p>Whichever pattern the adopting note chooses, the adopting note MUST be precise about: the inclusion rule, whether unlisted keys are included or excluded, and how the rule interacts with future schema evolution. The §5.2 canonicalisation steps themselves do not vary across adopters; only the projection rule is note-specific.</p>
+<p>A related specification that adopts §5 inherits the conformance properties of the algorithm: deterministic, portable, recoverable from the canonical bytes alone. Verifiers that implement §5 once can therefore verify cog signatures and non-cog signatures uniformly, given the per-note projection rule as input.</p>
+<p>Current adopters:</p>
+<ul>
+<li><strong>MX Compliance Claims specification</strong> - specifies whole-payload canonicalisation for compliance claim signatures, with the <code>signature</code> field excluded.</li>
+</ul>
+<p>A related specification proposing a new adoption SHOULD coordinate with this specification's authors so that the adoption pattern is recorded in the list above and any incompatibility surfaces early.</p>
+</section><section>
+<h2 id="section-6-conformance-signers-and-verifiers" tabindex="-1">6. Conformance: signers and verifiers</h2>
+<h3 id="section-61-signer-conformance" tabindex="-1">6.1 Signer conformance</h3>
+<p>A signer:</p>
+<ul>
+<li>MUST refuse to sign a cog that fails the §4.3 mandatory-fields check (missing <code>title</code>, missing or unresolvable <code>validatesAgainst</code>, missing/invalid <code>schema</code>).</li>
+<li>MUST run every validator listed in <code>validatesAgainst</code> and refuse to sign if any reports failure.</li>
+<li>MUST treat <code>contractFields</code> and <code>metadataFields</code> as authoritative when both are declared.</li>
+<li>MUST treat the §4.4 default-excluded metadata field list as the fallback when neither <code>contractFields</code> nor <code>metadataFields</code> is declared and the schema does not override.</li>
+</ul>
+<h3 id="section-62-verifier-conformance" tabindex="-1">6.2 Verifier conformance</h3>
+<p>A verifier:</p>
+<ul>
+<li>MUST refuse a signed cog whose <code>contractFields</code> and <code>metadataFields</code> overlap.</li>
+<li>MUST refuse a signed cog whose declared <code>contractFields</code> cannot be reconstructed from the frontmatter (missing keys would change the projection).</li>
+<li>MUST refuse a signed cog missing any of the §4.3 mandatory fields, or whose <code>validatesAgainst</code> entries cannot be resolved or fail validation at verification time.</li>
+<li>MUST resolve the contract scope using the precedence in §4.4 (explicit array → schema-derived projection → defaults). A verifier presented with a schema-derived projection MUST resolve the schema and apply the <code>x-mx-contract</code> annotations exactly as the signer would have done.</li>
+<li>SHOULD warn when frontmatter contains top-level keys not listed in either array and not resolvable from the schema.</li>
+<li>SHOULD log the resolved contract set alongside any verification result for transparency, naming the source (explicit array, schema-derived, or default classification).</li>
+<li>MUST NOT silently substitute a fallback scope when the cog declares neither array AND has no <code>schema:</code> reference. In that case, verification falls back to the defaults in §4.4 step 3 and the verifier MUST surface that the projection was defaulted.</li>
+</ul>
+<h3 id="section-63-recommended-pre-signature-review-pipeline-informative" tabindex="-1">6.3 Recommended pre-signature review pipeline (Informative)</h3>
+<p><em>This subsection is informative; it describes recommended practice but is not normative.</em></p>
+<p>A conforming signer SHOULD execute a multi-phase review before producing a signature. A typical pipeline:</p>
+<ol>
+<li><strong>Inventory</strong> - enumerate all sections and top-level fields of the cog.</li>
+<li><strong>Classify</strong> - assign each section a layer (declarative, executable, narrative).</li>
+<li><strong>Lift</strong> - identify the load-bearing body sections that materially affect the contract.</li>
+<li><strong>Declare-Contracts</strong> - audit that <code>schema</code> and <code>validatesAgainst</code> are declared, well-formed, and reference resolvable validators (§4.3 check).</li>
+<li><strong>Validate</strong> - run every validator named in <code>validatesAgainst</code>. All MUST pass.</li>
+<li><strong>Notarise</strong> - only when phases 1-5 succeed, compute the fingerprint per §5 and produce the signature.</li>
+</ol>
+<p>Implementations MAY combine, rename, or extend phases. The MUST is that a signer never produces a signature over an artefact that has not passed an equivalent of phases 4 and 5.</p>
+</section><section>
+<h2 id="section-7-open-questions" tabindex="-1">7. Open questions</h2>
+<p>The following remain open for community discussion:</p>
+<ol>
+<li><strong>Key management</strong> - should this specification reference a default PKI model, or stay agnostic?</li>
+<li><strong>Multi-signer</strong> - when multiple parties sign the same cog, is each signature scoped to the same <code>contractFields</code> or may each declare its own scope?</li>
+<li><strong>Revocation</strong> - how does a verifier discover that a previously valid signature has been revoked? CRL, OCSP, on-chain registry, an MX registry?</li>
+<li><strong>Canonical YAML alternative</strong> - §5 chooses canonical JSON for portability. Should an opt-in canonical-YAML form be standardised for cogs that wish to sign over their authored representation directly?</li>
+</ol>
+<p>(The earlier open question on schema-derived contract is closed by §4.4: the contract is derivable from a <code>schema:</code> reference whose properties carry <code>x-mx-contract</code> annotations, and the explicit <code>contractFields</code> array is the override.)</p>
+</section><section>
+<h2 id="section-8-security-and-privacy-considerations" tabindex="-1">8. Security and privacy considerations</h2>
+<ul>
+<li>A cog whose <code>contractFields</code> does not list every load-bearing field is <strong>silently weakly bound</strong> - values not in the contract may be modified after signing without invalidating the signature. Authors SHOULD list every contract-bearing field explicitly.</li>
+<li>Including <code>x-mx-p-</code> private fields in <code>contractFields</code> makes the signature cover values whose meaning is opaque without the private registry. Verifiers without registry access can still verify the signature but cannot interpret what was signed.</li>
+<li>The fingerprint is NOT encrypted. Anyone with the cog can compute the fingerprint and learn the contract scope. Confidentiality of contract values is the responsibility of the carrier transport.</li>
+</ul>
+</section><section>
+<h2 id="section-9-rationale-attestation-not-verification" tabindex="-1">9. Rationale: attestation, not verification</h2>
+<p><em>This section is informative.</em></p>
+<p>A signed cog makes one narrow claim, and the narrowness is what makes it tractable. The signature attests provenance and integrity, not truth:</p>
+<ul>
+<li>The signature confirms that the cog's contract surface (the keys named in <code>contractFields</code>) was last in this exact state when the named signer applied the signature.</li>
+<li>It does not assert that the values are factually correct, sound, or current. A cog claiming "WWII did not happen" can be perfectly well-signed; the signature only confirms the cog genuinely came from the named signer and has not been altered downstream. Whether the claim is true is a different problem - one no signing format can solve at web scale, and one this specification deliberately does not take on.</li>
+</ul>
+<p>The narrower claim is intentional. The signing model in this specification attests only <em>this is what the owner published, unaltered</em>. That smaller claim is what compounds - it is a question a signature can actually answer, every time, without taking on an editorial truth-curation burden that no human review process could keep current at web scale.</p>
+<p>Implementations and downstream consumers SHOULD be precise in user-facing language: the system has <em>attested</em> a cog, not <em>verified</em> it. "Verified" implies a truth claim that no signer in this model makes.</p>
+</section><section>
+<h2 id="section-10-references" tabindex="-1">10. References</h2>
+<h3 id="section-101-normative-references" tabindex="-1">10.1 Normative references</h3>
+<ul>
+<li><a href="https://datatracker.ietf.org/doc/html/bcp14" title="BCP 14">BCP 14</a> (<a href="https://datatracker.ietf.org/doc/html/rfc2119" title="RFC 2119">RFC 2119</a>, <a href="https://datatracker.ietf.org/doc/html/rfc8174" title="RFC 8174">RFC 8174</a>) - keywords for use in RFCs to indicate requirement levels</li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc8259" title="RFC 8259">RFC 8259</a> - The JSON Data Interchange Format (canonical serialisation in §5)</li>
+<li><a href="https://csrc.nist.gov/publications/detail/fips/180/4/final" title="FIPS 180-4">FIPS 180-4</a> - SHA-256 hash function</li>
+</ul>
+<h3 id="section-102-informative-references" tabindex="-1">10.2 Informative references</h3>
+<ul>
+<li><a href="https://www.w3.org/TR/vc-data-integrity/" title="W3C Verifiable Credentials Data Integrity">W3C Verifiable Credentials Data Integrity</a> - compatible signing model</li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc7515" title="JWS RFC 7515">JWS RFC 7515</a> - JSON Web Signature</li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc9052" title="COSE RFC 9052">COSE RFC 9052</a> - CBOR Object Signing and Encryption</li>
+<li><a href="https://c2pa.org/" title="C2PA Content Credentials">C2PA Content Credentials</a> - provenance signing model</li>
+<li><a href="https://www.w3.org/TR/WCAG21/" title="WCAG 2.1">WCAG 2.1</a> - conformance level model that inspired the Level 1/2/3 framework in §2.1</li>
+</ul>
+</section><section>
+<h2 id="section-11-minimum-viable-signed-cog-informative" tabindex="-1">11. Minimum-viable signed cog (Informative)</h2>
+<p>A complete worked example: schema, cog, projection, fingerprint. An author can copy and adapt this shape for their own contract.</p>
+<h3 id="section-111-the-schema-annotation-driven" tabindex="-1">11.1 The schema (annotation-driven)</h3>
+<p>Saved as <code>./schemas/invoice-approval.v1.yaml</code>:</p>
+<pre><code class="language-yaml">$id: https://example.org/schemas/invoice-approval.v1.yaml
+type: object
+properties:
+  title:
+    type: string
+    x-mx-contract: true
+  thresholds:
+    type: object
+    x-mx-contract: true
+    properties:
+      autoApproveBelow:
+        type: number
+  approvers:
+    type: array
+    x-mx-contract: true
+  modified:
+    type: string
+    x-mx-contract: false
+  tags:
+    type: array
+    x-mx-contract: false
+</code></pre>
+<h3 id="section-112-the-cog-no-explicit-contractfields-schema-derived" tabindex="-1">11.2 The cog (no explicit <code>contractFields</code> - schema-derived)</h3>
+<p>Saved as a markdown file with YAML frontmatter (e.g. <code>approve-invoices.md</code>):</p>
+<pre><code class="language-yaml">---
+title: "Approve invoices below 1000"
+originator: "Tom Cranstoun"
+created: 2026-05-01
+modified: 2026-05-07
+version: "1.0"
+schema: ./schemas/invoice-approval.v1.yaml
+validatesAgainst:
+  - cog.meta.v1
+  - invoice-approval.v1
+thresholds:
+  autoApproveBelow: 1000
+approvers:
+  - finance-lead
+  - cfo
+type: cog
+mx:
+  status: published
+  canonicalUri: https://example.org/cogs/approve-invoices.v1
+  summary: "Approve invoices under 1000 automatically; escalate above."
+  conformsTo: [https://mx.allabout.network/cog.html]
+  trainingDataPolicy: "Permitted with attribution."
+---
+</code></pre>
+<h3 id="section-113-the-resolved-projection-computed-by-signer-and-verifier" tabindex="-1">11.3 The resolved projection (computed by signer and verifier)</h3>
+<p>The signer resolves the schema, applies the <code>x-mx-contract</code> annotations, and projects the cog's frontmatter to:</p>
+<pre><code class="language-json">{
+  "approvers": ["finance-lead", "cfo"],
+  "schema": "./schemas/invoice-approval.v1.yaml",
+  "thresholds": {"autoApproveBelow": 1000},
+  "title": "Approve invoices below 1000",
+  "version": "1.0"
+}
+</code></pre>
+<p>(Keys sorted lexicographically. <code>version</code> is included via the §4.4 default - bumping it requires re-signing.)</p>
+<h3 id="section-114-the-fingerprint" tabindex="-1">11.4 The fingerprint</h3>
+<p><code>SHA-256</code> of the canonical JSON serialisation above. Carry this in any signing envelope (JWS, COSE, VC Data Integrity, or a sidecar <code>*.sig</code> file).</p>
+</section><section>
+<h2 id="section-12-verifier-checklist-informative" tabindex="-1">12. Verifier checklist (Informative)</h2>
+<p>The order a verifier SHOULD process a signed cog:</p>
+<ol>
+<li><strong>Read the cog and any signature envelope.</strong> If the envelope is detached, locate the corresponding cog file.</li>
+<li><strong>Resolve the contract scope</strong> per §4.4 precedence:
+<ul>
+<li>Explicit <code>contractFields</code> on the cog (authoritative when present).</li>
+<li>Otherwise, resolve <code>schema:</code> and apply <code>x-mx-contract</code> annotations.</li>
+<li>Otherwise, apply defaults in §4.4 step 3.
+Surface the resolved scope and its source in any verification log.</li>
+</ul>
+</li>
+<li><strong>Check §4.3 mandatory fields.</strong> <code>title</code>, <code>validatesAgainst</code>, <code>schema</code> MUST all be present and well-formed.</li>
+<li><strong>Run every validator named in <code>validatesAgainst</code>.</strong> All MUST pass at verification time. A validator that no longer resolves is a verification failure.</li>
+<li><strong>Compute the projection.</strong> Build the canonical JSON object containing only the contract-scope keys, sorted lexicographically, with values canonicalised per §5.3.</li>
+<li><strong>Hash the projection with SHA-256.</strong> Compare to the fingerprint the signature was applied over.</li>
+<li><strong>Verify the signature</strong> using the appropriate envelope's verification algorithm (JWS, COSE, VC, etc.).</li>
+<li><strong>Report.</strong> Use the precise word <strong>attested</strong> for a successful verification. Do not say <em>verified</em> - that implies a truth claim no signer makes (§9).</li>
+<li><strong>Fail closed.</strong> Any verification failure (validator, fingerprint mismatch, signature failure) MUST surface as an explicit failure. Verifiers MUST NOT downgrade a failed verification to a warning.</li>
+</ol>
+</section><section>
+<h2 id="section-13-common-authoring-mistakes-informative" tabindex="-1">13. Common authoring mistakes (Informative)</h2>
+<p>Five shapes a fresh author often produces, each with the fix.</p>
+<p><strong>Mistake 1: signing without <code>validatesAgainst</code>.</strong></p>
+<pre><code class="language-yaml"># WRONG — §4.3 mandatory: a signed cog MUST declare validatesAgainst
+title: "Approve invoices below 1000"
+schema: ./schemas/invoice-approval.v1.yaml
+contractFields: [title, schema, thresholds]
+</code></pre>
+<p>A signer MUST refuse to sign this cog. Add a non-empty <code>validatesAgainst</code> array; every entry MUST resolve to a registered validator and MUST pass at sign time.</p>
+<p><strong>Mistake 2: overlapping arrays.</strong></p>
+<pre><code class="language-yaml"># WRONG — `tags` appears in both
+contractFields: [title, schema, tags]
+metadataFields: [created, modified, tags]
+</code></pre>
+<p>The two arrays MUST be disjoint (§4.1, §4.2). Move <code>tags</code> to one or the other and remove it from the other.</p>
+<p><strong>Mistake 3: bumping version expecting the signature to survive.</strong></p>
+<pre><code class="language-yaml"># Original (signed)
+version: "1.0"
+
+# Edited (signature now invalid)
+version: "1.1"
+</code></pre>
+<p><code>version</code> is in the default contract scope (§4.4). Bumping it changes the projection and invalidates the signature. The intended workflow is: edit content → bump version → re-sign. Never expect a single signature to survive a version bump.</p>
+<p><strong>Mistake 4: schema-derivation with no annotations.</strong></p>
+<pre><code class="language-yaml"># Schema with no x-mx-contract annotations
+$id: ./schemas/foo.v1.yaml
+type: object
+properties:
+  title: { type: string }
+  thresholds: { type: object }
+</code></pre>
+<p>Schema-derivation (§4.4 step 2) needs explicit <code>x-mx-contract: true</code> or <code>false</code> annotations on each property the author intends to classify. A schema with no annotations falls through entirely to step 3 (defaults) - the schema is not actually doing any work.</p>
+<p><strong>Mistake 5: claiming the signature <em>verifies</em> the values.</strong></p>
+<pre><code class="language-text">✓ Cog verified — values are correct.
+</code></pre>
+<p>The signature attests provenance and integrity, not truth (§9). The cog came from the named signer unaltered; whether <code>autoApproveBelow: 1000</code> is the right policy is not something a signature can answer. User-facing language SHOULD say <strong>attested</strong>, not <em>verified</em>.</p>
+</section><section>
+<p><em>End of MX Contract Fingerprinting and Signing note draft.</em></p>
+</section>
+        <footer data-mx-chunk="reader-notice" class="reader-notice" aria-labelledby="reader-notice-heading">
+          <h2 id="reader-notice-heading">About this page</h2>
+          <ul>
+            <li>Written by Tom Cranstoun.</li>
+            <li>Last changed on 2026-11-28.</li>
+          </ul>
+        </footer>
+</main>
+<footer data-mx-chunk="site-footer" class="site-footer">
+    <div>
+      <img src="/images/logo.webp" alt="CogNovaMX, Machine Experience" width="160" height="29" loading="lazy">
+      <p>Making the web, and everything you publish beyond it, work for everyone and everything that uses it.</p>
+    </div>
+    <nav aria-label="Site links">
+      <p><strong>Explore</strong></p>
+      <ul>
+        <li><a href="https://mx.allabout.network/books/">Books</a></li>
+        <li><a href="/learn/">Learn MX</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="https://tityra.com">Audit</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/reginald/">REGINALD</a></li>
+        <li><a href="/the-gathering/">The Gathering</a></li>
+        <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
+      </ul>
+    </nav>
+    <address>
+      <p><strong>Contact</strong></p>
+      <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>
+      <p>Published by Digital Domain Technologies Ltd, trading as CogNovaMX</p>
+    </address>
+    <p><span>© 2026 Digital Domain Technologies Ltd, trading as CogNovaMX. All rights reserved.</span> <span>Designed with Machine Experience in mind.</span></p>
+  </footer>
+  <script src="/js/mx-native.js" defer></script>
+  <script src="/js/vendor/webmcp-tour/webmcp-tour.js" defer></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/vendor/webmcp-tour/webmcp-tour.js"></script>
+</body>
+</html>

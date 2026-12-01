@@ -6,7 +6,7 @@
 ---
 "@context": https://mx.allabout.network/canon/context.json
 author: "Tom Cranstoun"
-modified: 2026-10-10
+modified: 2026-11-10
 created: 2026-01-22
 description: "Priority-based implementation roadmap for machine compatibility, from critical quick wins to advanced patterns."
 
@@ -15,6 +15,7 @@ tags: [implementation-roadmap, priorities, quick-wins, structured-data, progress
 type: info-doc
 mx:
   mxSpecVersion: "0.9"
+  status: active
   quotes:
     - "RetailCo sells electronics. AI agents may browse products and complete purchases on behalf of customers with valid delegation tokens."
   copyright: "Copyright © 2026 Tom Cranstoun. All rights reserved."
@@ -27,7 +28,7 @@ mx:
     "this update", or any meta-commentary about the book's development.
     Write definitive present tense. Historical context about subject matter
     (industry events, product launches) is allowed.
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/datalake/manuscripts/mx-books/mx-appendices/appendix-f-implementation-roadmap.md
+  canonicalUri: https://mx.allabout.network/books/appendices/appendix-f.html
 
 ---
 -->
@@ -35,6 +36,7 @@ mx:
 <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.12" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun" />
   <meta name="description" content="Practical guidance from MX-Protocols book on designing AI agent-friendly websites" />
   <title>Appendix F: Implementation Roadmap</title>
@@ -104,7 +106,7 @@ mx:
   <link rel="stylesheet" href="appendix.css">
 </head>
 <body>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
 <nav class="appendix-navigation" role="navigation" aria-label="Appendix Navigation">
     <p><a href="https://mx.allabout.network/books/appendices/index.html">← Back to Appendices Index</a></p>
     <p>Quick navigation:
@@ -297,11 +299,26 @@ class="sourceCode html"><code class="sourceCode html" data-role="code-content"><
 <span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;shippingDestination&quot;</span><span class="op">:</span> {</span>
 <span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;@type&quot;</span><span class="op">:</span> <span class="st">&quot;DefinedRegion&quot;</span><span class="op">,</span></span>
 <span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;addressCountry&quot;</span><span class="op">:</span> <span class="st">&quot;GB&quot;</span></span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>      }</span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span></span></code></pre></div>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>      }<span class="op">,</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;deliveryTime&quot;</span><span class="op">:</span> {</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;@type&quot;</span><span class="op">:</span> <span class="st">&quot;ShippingDeliveryTime&quot;</span><span class="op">,</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;handlingTime&quot;</span><span class="op">:</span> {</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;@type&quot;</span><span class="op">:</span> <span class="st">&quot;QuantitativeValue&quot;</span><span class="op">,</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;minValue&quot;</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;maxValue&quot;</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;unitCode&quot;</span><span class="op">:</span> <span class="st">&quot;DAY&quot;</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>        }<span class="op">,</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;transitTime&quot;</span><span class="op">:</span> {</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;@type&quot;</span><span class="op">:</span> <span class="st">&quot;QuantitativeValue&quot;</span><span class="op">,</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;minValue&quot;</span><span class="op">:</span> <span class="dv">2</span><span class="op">,</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;maxValue&quot;</span><span class="op">:</span> <span class="dv">4</span><span class="op">,</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;unitCode&quot;</span><span class="op">:</span> <span class="st">&quot;DAY&quot;</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span></span></code></pre></div>
 <p><strong>Key points:</strong></p>
 <ul>
 <li>The main <code>price</code> field (£119.00) shows the total cost
@@ -310,8 +327,17 @@ including all fees</li>
 (product, delivery, service)</li>
 <li><code>shippingDetails</code> provides explicit delivery cost and
 destination information</li>
+<li><code>deliveryTime</code> says when the goods arrive:
+<code>handlingTime</code> is the time before dispatch, and
+<code>transitTime</code> is the time in transit. With a cost but no
+delivery time, an agent knows what delivery costs but not whether the
+goods will arrive when its owner needs them</li>
+<li>A merchant with one delivery policy for every product can state it
+once, as a <code>ShippingService</code> on its <code>Organization</code>
+(<code>hasShippingService</code>), instead of repeating it on each
+offer</li>
 <li>This structured data allows machines to understand complete pricing
-before initiating purchases</li>
+and delivery before initiating purchases</li>
 </ul>
 <h3 id="dynamic-content">Dynamic Content</h3>
 <ul class="task-list">
@@ -434,7 +460,7 @@ complexity)</li>
 <li>Large enterprise (£50M+ annual revenue)</li>
 <li>Significant engineering capacity</li>
 <li>Traffic sources are diversified (both Google and OpenAI users)</li>
-<li>Machine-mediated commerce expected to exceed 15% of
+<li>Machine-mediated commerce is a significant share of your
 transactions</li>
 </ul>
 <p><strong>Avoid Microsoft proprietary integration unless:</strong></p>

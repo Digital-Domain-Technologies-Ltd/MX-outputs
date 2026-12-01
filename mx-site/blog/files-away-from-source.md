@@ -8,15 +8,14 @@ modified: "2026-11-23"
 type: "blog-post"
 mx:
   mxSpecVersion: "0.9"
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/mx-site/blog/files-away-from-source.md
+  canonicalUri: https://mx.allabout.network/blog/files-away-from-source.md
   servedAt: https://mx.allabout.network/blog/files-away-from-source.md
-  derivedFrom: datalake/draft-site/blog/cogs-and-metadata/files-away-from-source.md
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
   contextProvides:
     - "Google's Universal Cart is for the web. MX is for files: anything an organisation publishes that needs to remain readable, attributable, and trustworthy once it has travelled away from its source."
-  runbook: "Generated from datalake/draft-site/blog/cogs-and-metadata/files-away-from-source.md; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."
+  runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."
   purpose: "The markdown version of https://mx.allabout.network/blog/files-away-from-source.html, built from its source: the same text as the page, without its navigation or footer."
 ---
 
@@ -145,7 +144,7 @@ This is the convergence principle made literal. A solicitor writes a letter once
 
 The implications are substantial. A printed contract with a QR resolving to its canonical COG is a stronger evidentiary artefact than a printout that lacks one. The signed paper is the legal instrument, but the QR provides a verifiable link to the canonical machine-readable version. A QR on a drug label resolves to the current MHRA-approved patient information with attestation, and the expiry field tells any reader when that copy ceases to be canonical. A QR on a planning notice on a lamppost resolves to the full application COG. A QR on a receipt resolves to the canonical record of the sale, with the terms that applied at the time.
 
-**Note:** This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, organisation type, and use case. Consult qualified legal specialists for guidance specific to your situation.
+**Note:** This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, type of business, and use case. Consult qualified legal specialists for guidance specific to your situation.
 
 There's one case where the QR link stops being optional and becomes essential: printed artefacts containing AI-generated or AI-assisted content. A reader holding a printed document drafted by an AI has no way to verify what the AI produced, which facts it relied on, which model produced it, or whether a person reviewed it. They can't tell when the content was generated, or whether the printed version matches what was attested at publication. Without a QR resolving to a canonical record, specifically a decision-COG with AI provenance fields, the artefact is an unverifiable assertion. The EU AI Act's transparency obligations, the UK ICO's AI code, and equivalent sector regulators are all moving toward requirements that AI-generated content be identifiable and verifiable. A QR linked to a decision-COG is the cleanest route to meeting those obligations. For solicitors sending AI-drafted letters, for pharmaceutical companies producing AI-assisted regulatory submissions, and for government departments issuing AI-assisted decision letters, the QR is no longer an optional feature. It's the mechanism by which the publisher remains compliant and the recipient remains protected.
 

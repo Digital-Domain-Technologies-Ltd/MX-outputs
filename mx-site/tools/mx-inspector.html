@@ -20,7 +20,7 @@ mx:
   audience: [humans, machines]
   aiAssistance: "welcome"
   displayMode: expanded
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/mx-site/tools/mx-inspector.html
+  canonicalUri: https://mx.allabout.network/tools/mx-inspector.html
   servedAt: https://mx.allabout.network/tools/mx-inspector.html
   runbook: "Lander/page on mx-site. The HTML is the canonical source for this YAML frontmatter; no separate markdown source exists. The page is an object inspector in the sense of the MX Component Standard: it renders the dropped file as an object card, a provenance badge, a verification panel, relationship lines, signal bars, and an inspector view through mx-site/js/component-mx.js, each field mirrored as a data-mx-* attribute."
 ---
@@ -30,6 +30,7 @@ mx:
   <meta name="ai-disclosure" content="ai-assisted">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>MX Inspector | CogNovaMX</title>
   <meta name="description" content="Drop any file on this page and inspect the MX metadata it carries. The browser reads it locally and bytes never leave your machine. PDFs are classified for tagged structure, MX metadata, and AI-governance provenance; images, SVG, HTML, and other carriers report the MX fields they embed.">
   <meta name="author" content="Tom Cranstoun">
@@ -95,19 +96,73 @@ mx:
         "priceCurrency": "GBP",
         "availability": "https://schema.org/InStock",
         "itemCondition": "https://schema.org/NewCondition",
-        "seller": { "@id": "https://mx.allabout.network/about/about.html#organization" },
+        "seller": {
+          "@id": "https://mx.allabout.network/#organization"
+        },
         "url": "https://mx.allabout.network/tools/mx-inspector.html"
       },
-      "publisher": { "@id": "https://mx.allabout.network/about/about.html#organization" },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
       "inLanguage": "en-GB"
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mx.allabout.network/" },
-        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://mx.allabout.network/tools/" },
-        { "@type": "ListItem", "position": 3, "name": "MX Inspector", "item": "https://mx.allabout.network/tools/mx-inspector.html" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mx.allabout.network/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://mx.allabout.network/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MX Inspector",
+          "item": "https://mx.allabout.network/tools/mx-inspector.html"
+        }
       ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
     }
   ]
 }
@@ -116,7 +171,7 @@ mx:
 
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
 
   <header class="site-header">
     <div class="header-inner">
@@ -174,7 +229,7 @@ mx:
 
           <p><strong>This inspector reads any file in your browser. There is no upload. We have no server-side record of which files you inspect. The parser itself ships from this site, with no third-party CDN call and no remote dependency at inspection time. The inspection is entirely a conversation between the file and your browser.</strong></p>
 
-          <p>Drop a file above. The inspector reads the MX metadata in the file and reports what a machine sees. A PDF is read for its tagged structure tree, its XMP metadata packet, and the AI-governance provenance record if one is embedded, then classified MX Compatible, tagged only (no MX metadata), or plain, with every MX field listed in a table: status, audience, canonical URL, the source file and its content hash, licence, lifecycle dates, and the rest. Any other format, a raster image, an SVG, an HTML page, a markdown file, or a .mx.yaml sidecar, is read for the MX metadata embedded in it and classified MX or plain, with every field listed the same way. When the file has an embedded provenance chain, the evidence-chain view opens so you can walk it. You can download the inspection as machine-readable JSON, and for a PDF a markdown report and the extracted provenance record too.</p>
+          <p>Drop a file above. The inspector reads the MX metadata in the file and reports what a machine sees. A PDF is read for its tagged structure tree, its XMP metadata packet, and the AI-governance provenance record if one is embedded, then classified MX Compatible, tagged only (no MX fields), or plain, with every MX field listed in a table: status, audience, canonical URL, the source file and its content hash, licence, lifecycle dates, and the rest. Any other format, a raster image, an SVG, an HTML page, a markdown file, or a .mx.yaml sidecar, is read for the MX metadata embedded in it and classified MX or plain, with every field listed the same way. When the file has an embedded provenance chain, the evidence-chain view opens so you can walk it. You can download the inspection as machine-readable JSON, and for a PDF a markdown report and the extracted provenance record too.</p>
 
           <p>For the conceptual background on PDFs, what each artefact is, the regulatory context (the European Accessibility Act, in force since 28 June 2025, and the EU AI Act), and how to verify any claim with three command-line tools, read the explainer: <a href="/learn/mx-for-pdfs.html">MX for PDFs</a>. The inspector is the interactive companion; the explainer is the walk-through.</p>
 
@@ -207,11 +262,11 @@ mx:
 
           <h3 id="check-approval">Recorded decision</h3>
 
-          <p>A PDF approved with the <a href="/tools/pdf-auditor.html">PDF Auditor</a> records who decided, what they decided, when, their notes, and the SHA-256 and length of the bytes they reviewed. The inspector shows the decision and checks it: it hashes the first <code>ApprovedLength</code> bytes of the file you dropped and compares them with <code>ApprovedSha256</code>, and it says when more was added to the file after the decision. A recorded decision is a statement tied to the bytes by their hash, not a cryptographic signature.</p>
+          <p>A PDF approved with the <a href="/tools/pdf-auditor.html">PDF Auditor</a> records who decided, what they decided, when, their notes, and the SHA-256 and length of the bytes they reviewed. The inspector shows the decision and checks it: it hashes the first <code>ApprovedLength</code> bytes of the file you dropped, compares them with <code>ApprovedSha256</code>, and says when bytes were appended after approval. A recorded decision is a statement tied to the bytes by their hash, not a cryptographic signature.</p>
 
           <h3 id="check-responsible-person">Responsible Person Identifier</h3>
 
-          <p>The responsible person block names the human accountable for the file's audit chain: name, email, identifier URL, role, organisation, and country. The inspector reads it from the XMP packet (or from the embedded provenance payload as a fallback). The block is what regulators ask for under EU AI Act Article 4, the UK ICO accountability principle, and the NIST AI Risk Management Framework.</p>
+          <p>The responsible person block names the human accountable for the file's audit chain: name, email, identifier URL, role, affiliation, and country. The inspector reads it from the XMP packet (or from the embedded provenance payload as a fallback). The block is what regulators ask for under EU AI Act Article 4, the UK ICO accountability principle, and the NIST AI Risk Management Framework.</p>
 
           <h2 id="what-the-three-tiers-mean">What the three tiers mean</h2>
 
@@ -256,7 +311,7 @@ mx:
             <tbody>
               <tr>
                 <td><code>Tagged PDF</code></td>
-                <td>The document carries a logical structure tree, so a screen reader can walk it in reading order.</td>
+                <td>The document has a logical structure tree, so a screen reader can walk it in reading order.</td>
                 <td>International</td>
               </tr>
               <tr>

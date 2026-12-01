@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="mx:cog" content="v1 spec=https://mx.allabout.network/cog.html runtime=https://mx.allabout.network/cog-runtime.html">
+  <!-- MX-SOURCE-FRONTMATTER:START -->
+<!--
+---
+"@context": https://mx.allabout.network/canon/context.json
+title: "Three Questions for the Agent We Build"
+description: "Peter Borner set three audit-committee questions about AI agents. I put them to the agent we're building and wrote down what we changed, and what it still can't prove."
+created: 2026-11-23
+modified: 2026-11-23
+author: Tom Cranstoun
+type: blog-post
+tags: [agents, accountability, provenance, audit, agent-identity]
+mx:
+  mxSpecVersion: "0.9"
+  canonicalUri: https://mx.allabout.network/blog/drafts/three-questions-for-the-agent-we-build.html
+  purpose: "Answer Peter Borner's three audit-committee questions about agent actions from the builder's side, using the agent we build as the worked example, and say plainly where the answer stops."
+  contextProvides:
+    - "Why an agent's permissions are policy and its record is evidence"
+    - "A builder's answer to reconstructing an agent's action step by step"
+    - "How an agent can say it's an agent without inviting a site to show it a different page"
+    - "Who holds an agent's record, and what a record still can't prove"
+  corroboratedBy:
+    - https://www.linkedin.com/pulse/action-agent-took-peter-borner-kg43e
+    - https://www.americanbar.org/groups/litigation/resources/newsletters/privacy-data-security/ninth-circuit-holds-human-user-not-developer-ai-agent-responsible-websites-accessed/
+    - https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/10/ico-secures-changes-from-leading-ai-developers-as-scrutiny-extends-to-ai-agents/
+    - https://complexdiscovery.com/nist-nsa-and-cisa-guidance-asks-ai-developers-to-preserve-agent-evidence-for-investigation-but-sets-no-retention-clock/
+  audience: [humans, machines]
+  stability: "stable"
+  runbook: "Markdown source for the mx-site blog post. Edit here; the static HTML under mx-site/blog is generated from this file by the Intent CMS generator."
+  servedAt: https://mx.allabout.network/blog/drafts/three-questions-for-the-agent-we-build.html
+  x-mx-contentState: draft
+---
+-->
+<!-- MX-SOURCE-FRONTMATTER:END -->
+  <script type="application/json" id="mx-provenance">{"$schema":"https://mx.allabout.network/schemas/provenance-ai/v2","schemaVersion":"2.0","mx":{"@context":"https://mx.allabout.network/canon/context.json","title":"AI provenance record for three-questions-for-the-agent-we-build.md","description":"Evidence chain of the non-deterministic steps (model calls, agent work, human-committed actions) behind three-questions-for-the-agent-we-build.md.","author":"Tom Cranstoun","created":"2026-11-23","modified":"2026-11-23","version":"1","type":"provenance-record","tags":["provenance","ai-evidence-chain","reginald"],"status":"active","purpose":"Let a reader (human, agent, or regulator) walk every non-deterministic step behind three-questions-for-the-agent-we-build.md and find the accountable party for each. An evidence vehicle, not a compliance grant.","audience":["machines","humans"],"inLanguage":"en","isGenerated":true,"generatedBy":"mx-reginald/lib/provenance.js","canonicalUri":"https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/datalake/draft-site/blog/three-questions-for-the-agent-we-build.provenance.ai.json","refersTo":["datalake/draft-site/blog/three-questions-for-the-agent-we-build.md"]},"_description":"AI evidence chain. One entry per non-deterministic pipeline step (LLM call, multi-agent collector, human-committed action). Designed as evidence for AI-governance regimes (EU AI Act, UK ICO AI guidance, NIST AI RMF, Colorado AI Act, and adjacent regimes enumerated in frameworks[]). The companion .provenance.deterministic.json carries rule-driven steps separately. The artefact frontmatter carries a pointer to THIS file; the AI stream is the regulator-relevant one.","auditId":null,"runRevision":1,"lastWriteAt":"2026-11-23T09:48:30.761Z","operator":"Tom Cranstoun","parties":[{"role":"auditOperator","name":"Tom Cranstoun","email":"info@cognovamx.com","identifier":"https://allabout.network","organisation":"Digital Domain Technologies Ltd (trading as CogNovaMX)","country":"GB"}],"responsiblePerson":{"name":"Tom Cranstoun","email":"info@cognovamx.com","identifier":"https://allabout.network","role":"auditOperator","organisation":"Digital Domain Technologies Ltd (trading as CogNovaMX)","country":"GB"},"target":null,"workflowId":"blog-post","workflowRecord":null,"residualRisk":null,"startedAt":"2026-11-23T09:48:26.631Z","frameworks":[{"id":"EU-AI-Act","title":"Regulation (EU) 2024/1689 — Artificial Intelligence Act","version":"2024/1689","jurisdiction":"EU","appliesTo":"all-steps","claim":"evidence-vehicle","x-eu-ai-act":{}},{"id":"EU-GDPR","title":"Regulation (EU) 2016/679 — General Data Protection Regulation","version":"2016/679","jurisdiction":"EU","appliesTo":"data-handling-steps","claim":"evidence-vehicle","x-eu-gdpr":{}},{"id":"Council-of-Europe-AI-Convention","title":"Framework Convention on Artificial Intelligence and Human Rights, Democracy and the Rule of Law","version":"2024-05","jurisdiction":"Council of Europe (open for ratification)","appliesTo":"all-steps","claim":"evidence-vehicle","x-coe-ai":{}},{"id":"UK-ICO-AI-guidance","title":"UK ICO Guidance on AI and Data Protection","version":"2024-09","jurisdiction":"UK","appliesTo":"all-steps","claim":"evidence-vehicle","x-uk-ico":{}},{"id":"UK-Data-Protection-Act-2018","title":"Data Protection Act 2018","version":"2018","jurisdiction":"UK","appliesTo":"data-handling-steps","claim":"evidence-vehicle","x-uk-dpa":{}},{"id":"US-NIST-AI-RMF","title":"NIST AI Risk Management Framework","version":"1.0","jurisdiction":"US (voluntary federal framework)","appliesTo":"all-steps","claim":"evidence-vehicle","x-us-nist-ai-rmf":{}},{"id":"US-Colorado-AI-Act","title":"Colorado SB 26-189 — Consumer Protections in Interactions with Artificial Intelligence Systems (repeals and replaces SB 24-205)","version":"SB-26-189","jurisdiction":"US-CO","appliesTo":"consequential-decision-steps","claim":"evidence-vehicle","x-us-colorado-ai-act":{}},{"id":"US-Texas-TRAIGA","title":"Texas Responsible AI Governance Act (HB 149)","version":"2025-HB-149","jurisdiction":"US-TX","appliesTo":"high-risk-steps","claim":"evidence-vehicle","x-us-texas-traiga":{}},{"id":"US-California-AB-2013","title":"California AB 2013 — Generative AI Training Data Transparency","version":"2024","jurisdiction":"US-CA","appliesTo":"training-data-steps","claim":"evidence-vehicle","x-us-ca-ab-2013":{}},{"id":"US-California-AB-2655","title":"California AB 2655 — Election Deepfake Disclosure","version":"2024","jurisdiction":"US-CA","appliesTo":"election-content-steps","claim":"evidence-vehicle","x-us-ca-ab-2655":{}},{"id":"US-Utah-AI-Policy-Act","title":"Utah AI Policy Act (SB 149)","version":"2024-SB-149","jurisdiction":"US-UT","appliesTo":"consumer-facing-steps","claim":"evidence-vehicle","x-us-utah-ai":{}},{"id":"US-NYC-Local-Law-144","title":"NYC Local Law 144 of 2021 — Automated Employment Decision Tools","version":"2023-07-effective","jurisdiction":"US-NY-NYC","appliesTo":"employment-decision-steps","claim":"evidence-vehicle","x-us-nyc-ll144":{}},{"id":"US-Illinois-HB-3773","title":"Illinois HB 3773 — Artificial Intelligence in Employment Decisions","version":"2024","jurisdiction":"US-IL","appliesTo":"employment-decision-steps","claim":"evidence-vehicle","x-us-illinois-hb-3773":{}},{"id":"China-Generative-AI-Interim-Measures","title":"Interim Measures for the Administration of Generative AI Services","version":"2023-08","jurisdiction":"CN","appliesTo":"generative-output-steps","claim":"evidence-vehicle","x-china-generative-ai":{}},{"id":"China-Algorithmic-Recommendation","title":"Provisions on the Administration of Algorithmic Recommendations","version":"2022-03","jurisdiction":"CN","appliesTo":"recommender-steps","claim":"evidence-vehicle","x-china-algo-rec":{}},{"id":"China-Deep-Synthesis","title":"Provisions on the Administration of Deep Synthesis Internet Information Services","version":"2023-01","jurisdiction":"CN","appliesTo":"synthetic-media-steps","claim":"evidence-vehicle","x-china-deep-synthesis":{}},{"id":"South-Korea-AI-Basic-Act","title":"Act on the Development of Artificial Intelligence and Establishment of Trust","version":"2025-01","jurisdiction":"KR","appliesTo":"all-steps","claim":"evidence-vehicle","x-kr-ai-basic":{}},{"id":"Brazil-PL-2338","title":"Marco Legal da Inteligência Artificial (PL 2338/2023)","version":"2023","jurisdiction":"BR","appliesTo":"all-steps","claim":"evidence-vehicle","x-br-pl-2338":{}},{"id":"Canada-AIDA","title":"Artificial Intelligence and Data Act (Bill C-27 part)","version":"2022-Bill-C-27","jurisdiction":"CA","appliesTo":"high-impact-steps","claim":"evidence-vehicle","x-ca-aida":{}},{"id":"Japan-METI-AI-Guidelines","title":"AI Guidelines for Business (METI / MIC)","version":"2024","jurisdiction":"JP","appliesTo":"all-steps","claim":"evidence-vehicle","x-jp-meti-ai":{}},{"id":"Singapore-Model-AI-Governance","title":"Model AI Governance Framework","version":"2024","jurisdiction":"SG","appliesTo":"all-steps","claim":"evidence-vehicle","x-sg-model-ai":{}},{"id":"Australia-AI-Ethics","title":"AI Ethics Framework","version":"2019","jurisdiction":"AU","appliesTo":"all-steps","claim":"evidence-vehicle","x-au-ai-ethics":{}},{"id":"India-Digital-India-Act-draft","title":"Digital India Act (draft)","version":"2024-draft","jurisdiction":"IN","appliesTo":"all-steps","claim":"evidence-vehicle","x-in-digital-india":{}},{"id":"OECD-AI-Principles","title":"OECD AI Principles","version":"2019-rev-2024","jurisdiction":"OECD (multilateral baseline)","appliesTo":"all-steps","claim":"evidence-vehicle","x-oecd-ai":{}},{"id":"G7-Hiroshima-AI-Code","title":"G7 Hiroshima AI Process Code of Conduct","version":"2023","jurisdiction":"G7 (voluntary)","appliesTo":"all-steps","claim":"evidence-vehicle","x-g7-hiroshima":{}},{"id":"ISO-42001","title":"ISO/IEC 42001 — Artificial Intelligence Management Systems","version":"2023","jurisdiction":"ISO (international standard)","appliesTo":"management-system","claim":"evidence-vehicle","x-iso-42001":{}},{"id":"ISO-23894","title":"ISO/IEC 23894 — Artificial Intelligence Risk Management","version":"2023","jurisdiction":"ISO (international standard)","appliesTo":"risk-management","claim":"evidence-vehicle","x-iso-23894":{}},{"id":"ISO-42005","title":"ISO/IEC 42005 — AI System Impact Assessment","version":"2025","jurisdiction":"ISO (international standard)","appliesTo":"impact-assessment","claim":"evidence-vehicle","x-iso-42005":{}},{"id":"prEN-18286","title":"EN 18286:2026 - Artificial intelligence - Quality management system for EU AI Act regulatory purposes (harmonised European standard, CEN-CENELEC JTC 21)","version":"2026","jurisdiction":"EU (CEN-CENELEC, harmonised under Regulation (EU) 2024/1689)","appliesTo":"management-system","claim":"evidence-vehicle","x-pren-18286":{}},{"id":"ISO-IEC-27001","title":"ISO/IEC 27001 — Information Security Management Systems","version":"2022","jurisdiction":"ISO (international standard)","appliesTo":"information-security","claim":"evidence-vehicle","x-iso-27001":{}},{"id":"EU-DSA","title":"Regulation (EU) 2022/2065 — Digital Services Act","version":"2022/2065","jurisdiction":"EU","appliesTo":"recommender-platform-steps","claim":"evidence-vehicle","x-eu-dsa":{}},{"id":"EU-DORA","title":"Regulation (EU) 2022/2554 — Digital Operational Resilience Act","version":"2022/2554","jurisdiction":"EU","appliesTo":"operational-resilience-steps","claim":"evidence-vehicle","x-eu-dora":{}}],"frameworksCited":["EU-AI-Act","UK-ICO-AI-guidance","NIST-AI-RMF","Colorado-AI-Act"],"companion":"three-questions-for-the-agent-we-build.provenance.deterministic.json","provenance":{"repo":"Digital-Domain-Technologies-Ltd/MX-hub","commit":{"sha":"30353db46d53727ccc0ef37fe4dd21637e97dd2a","shortSha":"30353db"},"branch":"worktree-pal-agent-signed-header","dirty":true,"nodeVersion":"v22.23.5","host":"vm","platform":"linux","arch":"x64","osRelease":"6.18.44-fc-v726","defaults":{"humanIntervention":"none","frameworks":["EU-AI-Act","UK-ICO-AI-guidance","NIST-AI-RMF","Colorado-AI-Act"]}},"monitoring":{"aiLog":{"enabled":true,"available":true,"root":"~/ai-log","days":["2026-11-23"],"header":"provenance.ai.json","steps":"provenance.steps.jsonl","index":"hash.index.csv","summary":{}}},"steps":[{"timestamp":"2026-11-23T09:48:29.707Z","stepId":"author-brief","agent":"human-committed","intent":"Author shared screenshots of Peter Borner's article 'The action the agent took.' and said: 'It then accept suggestions, blog post not linked in'. Chose: Lead with Borner's questions; I, founder voice; Behaviour only.","outcome":"pass"},{"timestamp":"2026-11-23T09:48:30.761Z","stepId":"draft","agent":"claude-code","intent":"Drafted the markdown source from the article screenshots and the Pal at Work changes in this branch, then ran the prose scanners and fixed their hits; awaiting the author's rewrite.","outcome":"pass"}]}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Tom Cranstoun">
+  <meta name="description" content="Peter Borner set three audit-committee questions about AI agents. I put them to the agent we're building and wrote down what we changed, and what it still can't prove.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://mx.allabout.network/blog/drafts/three-questions-for-the-agent-we-build.html">
+  <link rel="alternate" type="text/markdown" href="three-questions-for-the-agent-we-build.md">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mx.allabout.network/blog/drafts/three-questions-for-the-agent-we-build.html">
+  <meta property="og:title" content="Three Questions for the Agent We Build | CogNovaMX">
+  <meta property="og:description" content="Peter Borner set three audit-committee questions about AI agents. I put them to the agent we're building and wrote down what we changed, and what it still can't prove.">
+  <meta property="og:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta property="og:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="CogNovaMX">
+  <meta property="og:locale" content="en_GB">
+  <meta property="article:published_time" content="2026-11-23">
+  <meta property="article:author" content="Tom Cranstoun">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Three Questions for the Agent We Build | CogNovaMX">
+  <meta name="twitter:description" content="Peter Borner set three audit-committee questions about AI agents. I put them to the agent we're building and wrote down what we changed, and what it still can't prove.">
+  <meta name="twitter:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta name="twitter:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta name="twitter:site" content="@ddttomtom">
+
+  <!-- Discovery -->
+  <link rel="llms-txt" href="/llms.txt">
+  <link rel="ai-usage" type="application/json" href="/AI-USAGE.json" title="MX AI Usage Declaration">
+
+  <!-- MX Carrier -->
+  <meta name="mx:status" content="draft">
+  <meta name="mx:contentType" content="blog-post">
+  <meta name="mx:audience" content="humans, machines">
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
+       never emitted here; a served page says what the document is, not how this
+       estate is organised. Stewardship lives in the markdown source. -->
+  <meta name="mx:name" content="Three Questions for the Agent We Build">
+  <meta name="mx:type" content="blog-post">
+  <meta name="mx:version" content="1.0">
+  <meta name="mx:author" content="Tom Cranstoun">
+  <link rel="mx" href="https://mx.allabout.network/blog/drafts/three-questions-for-the-agent-we-build.html">
+  <!-- WICG AI Content Disclosure (https://github.com/WICG/proposals/issues/261) - derived from /AI-USAGE.json per the MX AI Usage Declaration draft §4.7 -->
+  <meta name="ai-disclosure" content="ai-assisted">
+
+  <title>Three Questions for the Agent We Build | CogNovaMX</title>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "name": "Three Questions for the Agent We Build",
+      "headline": "Three Questions for the Agent We Build",
+      "description": "Peter Borner set three audit-committee questions about AI agents. I put them to the agent we're building and wrote down what we changed, and what it still can't prove.",
+      "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+      "datePublished": "2026-11-23",
+      "dateModified": "2026-11-23",
+      "author": {
+        "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mx.allabout.network/blog/drafts/three-questions-for-the-agent-we-build.html"
+      },
+      "articleSection": "Machine Experience",
+      "keywords": [
+        "machine-experience",
+        "ai-agents"
+      ],
+      "wordCount": 1452,
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mx.allabout.network/blog/drafts/three-questions-for-the-agent-we-build.html",
+      "name": "Three Questions for the Agent We Build",
+      "url": "https://mx.allabout.network/blog/drafts/three-questions-for-the-agent-we-build.html",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person",
+      "name": "Tom Cranstoun",
+      "url": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html",
+      "worksFor": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/tom-cranstoun/",
+        "https://twitter.com/ddttomtom",
+        "https://allabout.network",
+        "https://github.com/ddttom",
+        "https://orcid.org/0009-0008-7527-6286"
+      ],
+      "email": "tom@digitaldomaintechnologies.com",
+      "image": "https://mx.allabout.network/images/avatars/tom-avatar.png"
+    }
+  ]
+}
+  </script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../../css/mx-unified.css">
+  <link rel="stylesheet" href="../../css/mx-blog.css">
+</head>
+<body>
+  <!-- Skip to Content Link (WCAG Accessibility) -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="CogNovaMX home">
+        <img src="../../images/logo.webp" srcset="../../images/logo.webp 1x, ../../images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager">
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+      <nav class="header-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+        <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+        <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+        <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+        <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first." aria-current="page">Blog</a>
+        <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+        <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="blog-page" aria-label="Article">
+
+      <!-- Blog Introduction -->
+      <aside class="blog-introduction" aria-label="Blog introduction" data-component="blog-header">
+        <div class="introduction-content" role="presentation">
+          <a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html" aria-label="View Tom Cranstoun's profile">
+            <img src="../../images/avatars/tom-avatar.png"
+                 alt="Tom Cranstoun profile picture"
+                 class="author-image" width="80" height="80" loading="lazy">
+          </a>
+          <div class="introduction-text" role="presentation">
+            <p class="introduction-message">Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.</p>
+            <address class="author-name">Author: <strong>Tom Cranstoun</strong></address>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Collapsible Index (TOC) - Pre-collapsed -->
+      <details id="index" class="table-of-contents" data-state="initially-collapsed">
+        <summary data-tour-id="post-contents" data-tour-description="The article's index: jump to any section of this post.">Index</summary>
+        <nav aria-label="Table of contents">
+          <ul>
+        <li><a href="#could-we-rebuild-the-action-step-by-step">Could We Rebuild the Action Step by Step?</a></li>
+        <li><a href="#does-the-agent-say-its-an-agent">Does the Agent Say It's an Agent?</a></li>
+        <li><a href="#who-holds-the-record-and-for-how-long">Who Holds the Record, and for How Long?</a></li>
+        <li><a href="#what-this-still-doesnt-prove">What This Still Doesn't Prove</a></li>
+        <li><a href="#proof-not-policy">Proof, Not Policy</a></li>
+        <li><a href="#references">References</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <!-- Article -->
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="1452">
+        <header class="article-header">
+          <h1>Three Questions for the Agent We Build</h1>
+          <div class="article-meta"
+               data-published="2026-11-23"
+               data-modified="2026-11-23"
+               data-reading-time="8 min">
+            <time datetime="2026-11-23">23 November 2026</time>
+            <span>·</span>
+            <span>Tom Cranstoun</span>
+            <span>·</span>
+            <span>8 min read</span>
+          </div>
+        </header>
+
+
+<p>Peter Borner published a short piece on 23 November 2026 called <a href="https://www.linkedin.com/pulse/action-agent-took-peter-borner-kg43e">The action the agent took</a> (Borner, 2026). His line is simple. When an AI agent buys, books or sends something for someone, the policy says what it's allowed to do. The question that matters afterwards is what anyone can show about what it did.</p>
+<p>He hangs that on a US court case. Amazon sued Perplexity over Comet, a browser with a built-in AI helper that can shop on Amazon for its user. On 4 August 2026 the Ninth Circuit vacated the injunction Amazon had won. It held that the user is the one who accesses Amazon's computers, and that the helper, &quot;however advanced,&quot; is &quot;a tool, not a person for statutory purposes&quot; (<a href="https://www.americanbar.org/groups/litigation/resources/newsletters/privacy-data-security/ninth-circuit-holds-human-user-not-developer-ai-agent-responsible-websites-accessed/">American Bar Association</a>, 2026). As Borner reports it, the court also noted where the fight came from: Perplexity's decision not to use a user-agent string, the label that tells a website what software is calling. Amazon couldn't tell the agent's visits from the person's.</p>
+<p>He then turns to the people now asking how agent actions are logged and traced. The UK Information Commissioner's Office opened a call for evidence on AI agents on 8 October 2026, with accountability among its themes (<a href="https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/10/ico-secures-changes-from-leading-ai-developers-as-scrutiny-extends-to-ai-agents/">ICO</a>, 2026). In the same month NIST, the NSA and CISA asked developers of highly capable agents to keep tamper-resistant logs good enough to reconstruct what an agent did, and set no retention period (<a href="https://complexdiscovery.com/nist-nsa-and-cisa-guidance-asks-ai-developers-to-preserve-agent-evidence-for-investigation-but-sets-no-retention-clock/">ComplexDiscovery</a>, 2026). He ends with three questions for an audit committee.</p>
+<blockquote>
+<p><strong>Note:</strong> This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, organisation type, and use case. Consult qualified legal specialists for guidance specific to your situation.</p>
+</blockquote>
+<p>I build an agent. Pal works on websites for its owner, inside the owner's own signed-in browser tab. So I took his three questions and put them to Pal rather than to someone else's board. Here's what I found, what we changed the same day, and where the answer still runs out.</p>
+<h2 id="could-we-rebuild-the-action-step-by-step" tabindex="-1">Could We Rebuild the Action Step by Step?</h2>
+<p>Borner's first question takes an action an agent took weeks ago and asks whether you could reconstruct the instruction, each tool call, what was sent and who approved it. Or could you only describe what the agent was permitted to do?</p>
+<p>Pal was in reasonable shape here, and the reason is a design choice rather than luck. Every action is held until the owner approves the exact call: the site, the tool and every value it'll send. The approval is sealed, so what runs is exactly what the owner saw, and anything changed afterwards doesn't run at all. Each decision lands in a record on the owner's own device: when, which site, what kind of step, a short summary, and who decided.</p>
+<p>Two things were missing. First, the record didn't say how Pal presented itself to the site. The Comet case turned on exactly that point. Second, nothing showed whether a line had been changed or quietly removed afterwards. The US agencies asked for logs you can't tamper with and can use to rebuild what an agent did. A plain list of lines isn't that.</p>
+<p>Both now exist. Each line of the record is now chained to the one before it, so an edit, a deletion or a change of order breaks the chain at that point. The owner can export the whole thing together with the result of that check.</p>
+<h2 id="does-the-agent-say-its-an-agent" tabindex="-1">Does the Agent Say It's an Agent?</h2>
+<p>This was the question that made me stop. Pal didn't say it was an agent, and that was on purpose.</p>
+<p>Pal sends the same identity as an ordinary Chrome browser. The reason is a real attack called cloaking. A site that can spot an agent can serve it one page and the person another: planted instructions for the machine, and a clean version for the human who checks. An agent that announces itself on every request hands the site the switch.</p>
+<p>But &quot;we didn't say, for a good reason&quot; is still the Comet fact pattern. I've argued before that <a href="https://mx.allabout.network/blog/the-cheapest-bot-is-an-honest-one.html">the cheapest bot is an honest one</a>, and that <a href="https://mx.allabout.network/blog/block-the-machine-it-walks-around-you.html">a wall only sorts the machines</a> rather than keeping them out. An agent I build has to meet the same bar. So I asked myself what an honest visitor looks like when honesty can be used against it. The answer we settled on has four parts:</p>
+<ul>
+<li><strong>It still looks like a normal browser.</strong> Pal keeps the ordinary Chrome identity, so the owner's own browsing looks like anyone's.</li>
+<li><strong>It declares itself only while acting.</strong> While Pal carries out one of the owner's steps, its requests to that site also say: an agent is acting here for the owner. Nobody else receives it, and it stops when the work stops.</li>
+<li><strong>The declaration is signed, so it can be proved later.</strong> Pal can show afterwards that a declaration was its own, and a page can't fake one.</li>
+<li><strong>The record keeps the exact declaration sent.</strong> So &quot;could we prove what they presented if challenged?&quot; has a yes behind it, for every run.</li>
+</ul>
+<p>The trade-off is plain. During a step, a site can tell an agent is there and could treat it differently. We accept that for the length of a step. We don't accept it for everything the owner does in their browser.</p>
+<h2 id="who-holds-the-record-and-for-how-long" tabindex="-1">Who Holds the Record, and for How Long?</h2>
+<p>Borner's third question asks who holds the record of what an agent did for a customer, for how long, and whether that person could get a copy.</p>
+<p>Pal keeps its record on the owner's own device, where only the owner can read it. That's a deliberate privacy line: nobody else holds a copy of what you asked your agent to do. The new export means the owner can take the record, with its check, and hand it to whoever asks.</p>
+<p>What we haven't settled is how long it's kept. And there's a catch I didn't see until I built the chain. Deleting old lines to meet a retention period breaks the chain, just as tampering does. So retention needs its own design, not a cron job. I'd rather say that than set a number that quietly undoes the point.</p>
+<h2 id="what-this-still-doesnt-prove" tabindex="-1">What This Still Doesn't Prove</h2>
+<p>I want to be careful here, because this is where a post like this usually oversells.</p>
+<ul>
+<li><strong>The signature proves things to the owner, not to the site.</strong> A site can't check it without a key we don't publish. We left that out on purpose: a key that stayed the same for each owner would let sites follow that person across the web. If sites ever need to check it themselves, that's a different design, and its privacy cost would need a case of its own.</li>
+<li><strong>A cut at the end of the record only shows up against a copy kept earlier.</strong> The chain catches changes in the middle. It can't see a missing ending without an earlier export to set beside it.</li>
+<li><strong>The record says what Pal did, not whether it was right.</strong> It shows the call, the approval and what was presented. It doesn't judge whether the owner should have approved it.</li>
+</ul>
+<p>I've met that gap before, in publishing: <a href="https://mx.allabout.network/blog/a-cms-can-label-ai-content-it-cannot-prove-the-decision.html">a CMS can label AI content, but it can't prove the decision</a>. It's also where Borner's field notes land. One of his examples is a company whose software recorded an intruder's activity, and nobody read the record for two months. In his words, a log nobody reads records the failure. It doesn't prevent it.</p>
+<h2 id="proof-not-policy" tabindex="-1">Proof, Not Policy</h2>
+<p>His newsletter is called Proof, Not Policy, and that's the same line MX draws as corroboration over assertion. A permission list is an assertion about what an agent may do. A chained, exportable record of what it did, how it showed itself and who approved each step can be corroborated: someone other than the agent's maker can check it.</p>
+<p>If you build agents, his three questions make a good test. Ask them about your own product, not someone else's. Ours turned up two gaps in one afternoon, and one of them was a choice we'd made on purpose for a good reason. Making a choice for a good reason doesn't remove the duty to be able to prove what happened.</p>
+<h2 id="references" tabindex="-1">References</h2>
+<p>American Bar Association. (2026). <em>Ninth Circuit holds human user, not developer of AI agent, responsible for websites accessed.</em> <a href="https://www.americanbar.org/groups/litigation/resources/newsletters/privacy-data-security/ninth-circuit-holds-human-user-not-developer-ai-agent-responsible-websites-accessed/">https://www.americanbar.org/groups/litigation/resources/newsletters/privacy-data-security/ninth-circuit-holds-human-user-not-developer-ai-agent-responsible-websites-accessed/</a></p>
+<p>Borner, P. (2026, November 23). <em>The action the agent took.</em> Proof, Not Policy. <a href="https://www.linkedin.com/pulse/action-agent-took-peter-borner-kg43e">https://www.linkedin.com/pulse/action-agent-took-peter-borner-kg43e</a></p>
+<p>ComplexDiscovery. (2026). <em>NIST, NSA and CISA guidance asks AI developers to preserve agent evidence for investigation but sets no retention clock.</em> <a href="https://complexdiscovery.com/nist-nsa-and-cisa-guidance-asks-ai-developers-to-preserve-agent-evidence-for-investigation-but-sets-no-retention-clock/">https://complexdiscovery.com/nist-nsa-and-cisa-guidance-asks-ai-developers-to-preserve-agent-evidence-for-investigation-but-sets-no-retention-clock/</a></p>
+<p>Information Commissioner's Office. (2026, October). <em>ICO secures changes from leading AI developers as scrutiny extends to AI agents.</em> <a href="https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/10/ico-secures-changes-from-leading-ai-developers-as-scrutiny-extends-to-ai-agents/">https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/10/ico-secures-changes-from-leading-ai-developers-as-scrutiny-extends-to-ai-agents/</a></p>
+
+
+        <footer class="reader-notice" aria-labelledby="reader-notice-heading">
+          <h2 id="reader-notice-heading">About this page</h2>
+          <ul>
+            <li>Written by Tom Cranstoun.</li>
+            <li>Last changed on 2026-11-23.</li>
+            <li>Outside sources that make the same claims: <a href="https://www.linkedin.com/pulse/action-agent-took-peter-borner-kg43e" rel="noopener">www.linkedin.com/pulse/action-agent-took-peter-borner-kg43e</a>, <a href="https://www.americanbar.org/groups/litigation/resources/newsletters/privacy-data-security/ninth-circuit-holds-human-user-not-developer-ai-agent-responsible-websites-accessed/" rel="noopener">www.americanbar.org/groups/litigation/resources/newsletters/privacy-data-security/ninth-circuit-holds-human-user-not-developer-ai-agent-responsible-websites-accessed</a>, <a href="https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/10/ico-secures-changes-from-leading-ai-developers-as-scrutiny-extends-to-ai-agents/" rel="noopener">ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/10/ico-secures-changes-from-leading-ai-developers-as-scrutiny-extends-to-ai-agents</a> and <a href="https://complexdiscovery.com/nist-nsa-and-cisa-guidance-asks-ai-developers-to-preserve-agent-evidence-for-investigation-but-sets-no-retention-clock/" rel="noopener">complexdiscovery.com/nist-nsa-and-cisa-guidance-asks-ai-developers-to-preserve-agent-evidence-for-investigation-but-sets-no-retention-clock</a>.</li>
+          </ul>
+        </footer>
+
+      </article>
+
+
+      <!-- Post Conclusion: author + CTA + onward links -->
+      <aside class="post-conclusion" aria-label="About the author and next steps" data-tour-id="post-next-steps" data-tour-description="About the author, and where to go next from this article.">
+        <div class="post-conclusion-author">
+          <img src="../../images/avatars/tom-avatar.png" alt="" class="post-conclusion-avatar" width="72" height="72" loading="lazy">
+          <div class="post-conclusion-author-text">
+            <p class="post-conclusion-eyebrow">About the author</p>
+            <p class="post-conclusion-author-name"><a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html">Tom Cranstoun</a></p>
+            <p class="post-conclusion-author-bio">Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.</p>
+          </div>
+        </div>
+        <div class="post-conclusion-cta">
+          <p class="post-conclusion-eyebrow">Continue the conversation</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
+          <ul class="post-conclusion-links">
+            <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
+            <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>
+            <li><a class="post-conclusion-link" href="https://tg.community" rel="noopener">Join The Gathering</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="../../images/logo.webp" alt="CogNovaMX, Machine Experience" width="160" height="29" loading="lazy">
+        <p>Making the web, and everything you publish beyond it, work for everyone and everything that uses it.</p>
+      </div>
+      <nav class="footer-links" aria-label="Site links">
+        <p class="footer-heading"><strong>Explore</strong></p>
+        <ul>
+          <li><a href="https://mx.allabout.network/books/">Books</a></li>
+          <li><a href="/learn/">Learn MX</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="https://tityra.com">Audit</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/reginald/">REGINALD</a></li>
+          <li><a href="/the-gathering/">The Gathering</a></li>
+          <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
+        </ul>
+      </nav>
+      <address class="footer-contact">
+        <p class="footer-heading"><strong>Contact</strong></p>
+        <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>
+        <p>Published by Digital Domain Technologies Ltd, trading as CogNovaMX</p>
+      </address>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Digital Domain Technologies Ltd, trading as CogNovaMX. All rights reserved.</span>
+      <span>Designed with Machine Experience in mind.</span>
+    </div>
+  </footer>
+
+  <script src="../../js/app.js"></script>
+  <script src="../../js/vendor/webmcp-tour/webmcp-tour.js"></script>
+  <script type="module" src="../../js/mx-provenance-demo.js"></script>
+</body>
+</html>

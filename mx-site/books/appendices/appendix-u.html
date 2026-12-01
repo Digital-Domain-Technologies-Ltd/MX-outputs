@@ -7,13 +7,14 @@
 "@context": https://mx.allabout.network/canon/context.json
 author: "Tom Cranstoun"
 created: "2026-04-16"
-modified: 2026-10-10
-description: "A short companion appendix preview of Chapter 21 - the architecture of the proposed MX standards family, the principle of deferring to existing standards, and pointers to the public canon."
+modified: 2026-11-10
+description: "A short companion appendix preview of Chapter 21 - the architecture of the proposed MX standards family, the principle of deferring to existing standards, the field mapping onto Google's Open Knowledge Format, and pointers to the public canon."
 title: "Appendix U: A Standard That Knows What It Isn't"
 tags: [mx, standards, the-gathering, architecture, preview, protocols, cog, canon]
 type: info-doc
 mx:
   mxSpecVersion: "0.9"
+  status: active
   copyright: "Copyright © 2026 Tom Cranstoun. All rights reserved."
   runbook: |
     This document is copyrighted material. No part may be reproduced without permission.
@@ -22,7 +23,7 @@ mx:
     dates about the appendix itself, "we added", "new section", "this update", or any
     meta-commentary about the document's development. Write definitive present tense.
     Historical context about subject matter is allowed.
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/datalake/manuscripts/mx-books/mx-appendices/appendix-u-a-standard-that-knows-what-it-isnt.md
+  canonicalUri: https://mx.allabout.network/books/appendices/appendix-u.html
 
 ---
 -->
@@ -30,6 +31,7 @@ mx:
 <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.12" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun" />
   <meta name="description" content="Practical guidance from MX-Protocols book on designing AI agent-friendly websites" />
   <title>Appendix U: A Standard That Knows What It Isn't</title>
@@ -98,7 +100,7 @@ mx:
   <link rel="stylesheet" href="appendix.css">
 </head>
 <body>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
 <nav class="appendix-navigation" role="navigation" aria-label="Appendix Navigation">
     <p><a href="https://mx.allabout.network/books/appendices/index.html">← Back to Appendices Index</a></p>
     <p>Quick navigation:
@@ -151,6 +153,9 @@ notes</a></li>
 three-file canon</a></li>
 <li><a href="#what-mx-defers-to" id="toc-what-mx-defers-to">What MX
 defers to</a></li>
+<li><a href="#riding-on-the-open-knowledge-format"
+id="toc-riding-on-the-open-knowledge-format">Riding on the Open
+Knowledge Format</a></li>
 <li><a href="#why-this-matters" id="toc-why-this-matters">Why this
 matters</a></li>
 <li><a href="#what-cognovamx-does-not-own"
@@ -215,13 +220,14 @@ about governance: identity, provenance, machine-readable instructions,
 conformance, the rules for extending the standard without polluting it.
 That is the scope of the draft notes that went into public review.</p>
 <h2 id="the-draft-notes">The draft notes</h2>
-<p>The Gathering, the independent, community-governed body behind MX,
-has a set of draft notes authored by Tom Cranstoun and offered for
-community ratification via Stream. None is final. All are stable enough
-to build against, and all will evolve through public review. Each note
-stands alone: it defines its own conformance level framework inline and
-refers only to published external standards (RFC, ISO, W3C, Schema.org,
-Dublin Core, SPDX), not to its sibling drafts.</p>
+<p>The Gathering, the independent, community-governed body that reviews
+proposals to MX in the open, has a set of draft notes authored by Tom
+Cranstoun and offered for community ratification via Stream. None is
+final. All are stable enough to build against, and all will evolve
+through public review. Each note stands alone: it defines its own
+conformance level framework inline and refers only to published external
+standards (RFC, ISO, W3C, Schema.org, Dublin Core, SPDX), not to its
+sibling drafts.</p>
 <p><strong>The MX Core Metadata note.</strong> The identity vocabulary
 every MX-aware document carries: title, author, created, modified,
 version, description, tags, audience, status, licence, maintainer. The
@@ -273,10 +279,11 @@ fingerprint algorithm and the two scope-declaration fields,
 specifies the mandatory-when-signed fields (<code>title</code>,
 <code>validatesAgainst</code> with resolvable validators,
 <code>schema</code>). Compatible with W3C VC Data Integrity, JWS (RFC
-7515), COSE (RFC 9052), and C2PA. REGINALD (Digital Domain Technologies
-Ltd's implementation) is the machine-trustworthiness pillar that builds
-on this standard: the public registry where signed cogs are registered,
-discovered, and verified by any machine on earth.</p>
+7515), COSE (RFC 9052), and C2PA. REGINALD (proprietary, owned by
+CogNovaMX, with its public service in productisation) is the
+machine-trustworthiness pillar that builds on this standard: the public
+registry where signed cogs are registered, discovered, and verified by
+any machine on earth.</p>
 <p>That is the active family. Two earlier drafts are deferred. An
 AI/Agent Policy note was shelved because adjacent efforts at W3C, NIST,
 and IEEE are still converging, and standardising an MX-specific AI
@@ -380,6 +387,10 @@ equivalents</td>
 <td>What "open source AI" means</td>
 <td>Open Source Initiative (OSAID)</td>
 </tr>
+<tr>
+<td>Knowledge-catalogue concept documents (reserved frontmatter)</td>
+<td>Google's Open Knowledge Format (OKF)</td>
+</tr>
 </tbody>
 </table>
 <p>A cog describing a dataset declares its MX identity fields (title,
@@ -439,6 +450,90 @@ that floor does not fail, because a link is only a short string of
 characters. Whether MX declares such a context is a live decision with a
 real cost: borrowing a vocabulary means inheriting its release
 schedule.</p>
+<h2 id="riding-on-the-open-knowledge-format">Riding on the Open
+Knowledge Format</h2>
+<p>Google's Open Knowledge Format (OKF) shows the deferral at the level
+of a single file. OKF turns a directory of markdown files into a
+knowledge graph: each file is a concept document, a small set of
+frontmatter fields is reserved, everything else is left to the producer,
+and consumers are asked to preserve keys they do not recognise (<a
+href="https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing/"
+class="uri">https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing/</a>).
+Rather than compete with the reserved fields, MX adopts them under OKF's
+own names and adds what OKF leaves out (Cranstoun, 2026, <a
+href="https://mx.allabout.network/blog/cog-to-okf-field-mapping.html"
+class="uri">https://mx.allabout.network/blog/cog-to-okf-field-mapping.html</a>).</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>OKF reserved field</th>
+<th>MX field</th>
+<th>How they meet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td><code>type</code></td>
+<td>The same field at the top level, answering the same question: what
+is this. A cog may also declare its cog kind.</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td><code>title</code></td>
+<td>Direct.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><code>description</code></td>
+<td>Direct.</td>
+</tr>
+<tr>
+<td><code>resource</code></td>
+<td><code>resource</code></td>
+<td>The same field at the top level: one optional URI for the asset the
+concept describes, absent for abstract concepts such as a playbook. It
+is not <code>refersToExternal</code>, which lists the sources a document
+cites. <code>resource</code> says what the document is about and
+<code>refersToExternal</code> says what it draws on, so a document never
+gives both the same value.</td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td><code>tags</code></td>
+<td>Direct, at the top level, as a plain array.</td>
+</tr>
+<tr>
+<td><code>timestamp</code></td>
+<td><code>created</code> and <code>modified</code></td>
+<td>OKF carries one timestamp; MX separates first authored from last
+modified. An OKF view derives <code>timestamp</code> from
+<code>modified</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>A cog with these fields is already a valid OKF concept. OKF's graph
+is ordinary markdown links in the body. MX keeps those links and also
+records each edge as a typed frontmatter field (<code>refersTo</code>,
+<code>buildsOn</code>, <code>relatedTo</code>). An OKF consumer still
+follows the links, and an MX reader also knows what kind of edge each
+one is.</p>
+<p>The useful part is what remains after the mapping.
+<code>canonicalUri</code> and <code>author</code> are mild gaps that an
+OKF producer can add outside the reserved set. The genuineness family
+(<code>proofOfAuthorship</code>, <code>integritySignature</code>,
+<code>provenancePedigree</code>) has no OKF counterpart under any name,
+because OKF chose not to reach into the trust question. OKF tells an
+agent what to read; the genuineness fields tell it whether to believe
+what it read. In practice, OKF-compatible means emitting the reserved
+fields and adding the rest. Authority divides along the same line:
+Google defines the reserved set, and The Gathering defines what the
+added fields mean.</p>
 <h2 id="why-this-matters">Why this matters</h2>
 <p>The discipline looks austere. A standard this small feels
 suspiciously incomplete. It is scoped, not incomplete.</p>
@@ -481,15 +576,15 @@ another. Both lines matter for a buyer trying to work out what they are
 committing to when they adopt MX.</p>
 <p>The open standard covers the field shapes, the carrier conventions,
 the conformance levels, and the proposed patterns awaiting ratification.
-MX is a private protocol, created for the MX books and stewarded by
-CogNovaMX while it runs live as a test. It is published under the MIT
-licence, so anyone may implement it, and it will be donated to The
-Gathering as an open standard. No vendor can rescind the conformance
+MX is a public protocol, created for the book MX: The Protocols.
+CogNovaMX stewards the common MX vocabulary today and dogfoods it first,
+on its own estate; ownership and governance pass to the Gathering after
+donation. Anyone may implement MX. No vendor can rescind the conformance
 rule against which a buyer's content was authored. No vendor can charge
-for the right to use the vocabulary. The boundary holds because the MIT
-licence lets anyone implement the standard, and because The Gathering,
-which governs it after the donation, is structurally independent of
-every operator running on top of the standard.</p>
+for the right to use the vocabulary. The boundary holds because anyone
+may implement the standard, and because The Gathering, to which
+ownership and governance pass after donation, is designed to be
+independent of every operator running on top of the standard.</p>
 <p>CogNovaMX owns the rules around its own commercial offerings: the
 registry methodology, the accreditation programme, the audit
 methodology, the operator-network rulebook. The boundary between the
@@ -502,7 +597,7 @@ the operator's intellectual property.</p>
 agencies and practitioners who use its tools. The commercial model
 follows from this: the accreditation programme licenses the people who
 deliver MX work, and the tools are the deliverable. An organisation that
-certifies with CogNovaMX runs its own MX engagements without CogNovaMX
+is accredited by CogNovaMX runs its own MX engagements without CogNovaMX
 in the delivery.</p>
 <p>Four delivery routes serve different buyer contexts. CogNovaMX runs
 the audit as a partner service, producing a signed report for a client
@@ -522,12 +617,13 @@ procurement officer.</p>
 <p>Other operators can run on the same standard. Other registries can
 index the same signed cogs. Other audit methodologies can score against
 the same conformance levels. The standard's neutrality is preserved by
-its governance, not by any one operator's good behaviour. A reader
-walking from a cog to the rule it conforms to walks to The Gathering,
-not to any operator's website. That separation is the boundary the rest
-of this appendix returns to from a different angle each time, and it is
-what makes the standard worth adopting before any one operator's
-commercial offer is on the table.</p>
+its open licence and its open review, not by any one operator's good
+behaviour, and ownership and governance pass to the Gathering after
+donation. A reader walking from a cog to the rule it conforms to walks
+to the published specification, not to any operator's website. That
+separation is the boundary the rest of this appendix returns to from a
+different angle each time, and it is what makes the standard worth
+adopting before any one operator's commercial offer is on the table.</p>
 <blockquote>
 <p><strong>Note:</strong> This page describes regulatory frameworks in
 general terms only. Nothing here is legal advice. Requirements vary by

@@ -21,7 +21,7 @@ cogHeader:
 type: info-doc
 mx:
   mxSpecVersion: "0.9"
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/mx-site/drafts/cog-spec.v1.md
+  canonicalUri: https://mx.allabout.network/drafts/cog-spec.v1.md
   x-mx-createdHash: 10d4104d
   purpose: "The cog file format, artefact model, and verification algorithm."
   audience: [humans, machines]

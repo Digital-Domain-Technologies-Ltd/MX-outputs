@@ -18,7 +18,7 @@ type: info-doc
 tags: [identity, product, self-description, claude, fable5, mythos, example]
 mx:
   mxSpecVersion: "0.9"
-  canonicalUri: https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main/mx-site/blog/drafts/fable5-cogs/01-identity.cog.md
+  canonicalUri: https://mx.allabout.network/blog/drafts/fable5-cogs/01-identity.cog.md
   status: active
   partOf: site-domaincog
   audience: [machines]

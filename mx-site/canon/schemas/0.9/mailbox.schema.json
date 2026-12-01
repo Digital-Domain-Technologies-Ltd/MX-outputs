@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://mx.allabout.network/canon/schemas/0.9/mailbox.schema.json",
   "title": "MX mailbox profile, specification 0.9",
-  "description": "A message in a digital mailbox: a letter, notice, bill or decision from one sender to one reader, or a message between agents, that may ask its reader to act by a date. The profile keeps what the message asks, by when, from whom and with what standing attached to the message in every carrier, so it survives being downloaded, forwarded or read by the reader's own assistant. Addressing (who receives it) is the transport's job and is not a profile field, so the published carriers never hold a recipient's personal data. Built for national digital mailboxes (the Danish MeMo format, the Scottish Digital Mailbox) and for MX-A2A. Experimental; dogfooded before any Gathering review.",
+  "description": "A message in a digital mailbox: a letter, notice, bill, or decision from one sender to one reader, or an exchange between agents, that may ask its reader to act by a date. The profile keeps what the message asks, by when, from whom and with what standing attached to the message in every carrier, so it survives being downloaded, forwarded or read by the reader's own assistant. Addressing (who receives it) is the transport's job and is not a profile field, so the published carriers never hold a recipient's personal data. Built for national digital mailboxes (the Danish MeMo format, the Scottish Digital Mailbox) and for MX-A2A. Experimental; dogfooded before any Gathering review.",
   "type": "object",
   "properties": {
     "author": {
@@ -253,6 +253,9 @@
         "aimsScope": {
           "type": "string"
         },
+        "altText": {
+          "type": "string"
+        },
         "alternateFormats": {
           "type": "array"
         },
@@ -372,6 +375,9 @@
         "canonicalUri": {
           "type": "string"
         },
+        "caption": {
+          "type": "string"
+        },
         "chapter": {
           "type": "number"
         },
@@ -440,6 +446,12 @@
         "conformsTo": {
           "type": "array"
         },
+        "containsCredential": {
+          "type": "boolean"
+        },
+        "contentHash": {
+          "type": "string"
+        },
         "contentPolicy": {
           "type": "string"
         },
@@ -504,6 +516,9 @@
         },
         "corroboratedBy": {
           "type": "array"
+        },
+        "creditText": {
+          "type": "string"
         },
         "cue": {
           "type": "string"
@@ -636,6 +651,9 @@
         "finalConfidence": {
           "type": "number"
         },
+        "focalPoint": {
+          "type": "object"
+        },
         "folderType": {
           "type": "string",
           "enum": [
@@ -756,9 +774,6 @@
           "type": "array"
         },
         "lastContact": {},
-        "lastReviewed": {
-          "type": "string"
-        },
         "layoutConstraints": {
           "type": "array"
         },
@@ -1188,6 +1203,9 @@
         "rights": {
           "type": "string"
         },
+        "rightsExpires": {
+          "type": "string"
+        },
         "riskTreatment": {
           "type": "object"
         },
@@ -1480,7 +1498,8 @@
         "workflowRecord": {
           "type": "string"
         },
-        "x-mx-contentState": {}
+        "x-mx-contentState": {},
+        "x-mx-liveCopy": {}
       },
       "additionalProperties": true,
       "required": [
