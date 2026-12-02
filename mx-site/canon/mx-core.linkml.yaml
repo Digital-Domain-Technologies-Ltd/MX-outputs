@@ -7,7 +7,7 @@ description: >-
   identity, provenance, context and intended use. Generated from the dictionary The Gathering governs
   (fields-data.yaml); MX defers to Dublin Core, Schema.org, PROV-O and FOAF wherever they already have a term, and each
   such field carries that term as its slot_uri.
-version: '6.79'
+version: '6.82'
 license: MIT
 see_also:
   - https://mx.allabout.network/canon/fields-data.yaml
@@ -60,6 +60,103 @@ classes:
         range: ActionsWithheldFromEnum
         multivalued: true
         status: mx:canonical
+  AgentIncentives:
+    description: Structured value of the MX field agentIncentives.
+    attributes:
+      fundedBy:
+        description: The parties whose money pays for the agent's work.
+        slot_uri: mx:fundedBy
+        range: AgentIncentivesFundedByEnum
+        multivalued: true
+        status: mx:experimental
+      acceptsCommission:
+        description: >-
+          Whether the agent or its provider accepts a commission, referral fee or placement payment on a purchase it
+          recommends or completes.
+        slot_uri: mx:acceptsCommission
+        range: boolean
+        examples:
+          - value: 'false'
+        status: mx:experimental
+      rankingBasis:
+        description: The factors that order the agent's recommendations, most heavily weighted first.
+        slot_uri: mx:rankingBasis
+        range: string
+        multivalued: true
+        status: mx:experimental
+      disclosureUri:
+        description: The address of the human-readable statement of how the agent is paid and how it ranks.
+        slot_uri: mx:disclosureUri
+        range: string
+        examples:
+          - value: https://agents.example.com/shopping-assistant/incentives
+        status: mx:experimental
+  AgentOfferTerms:
+    description: Structured value of the MX field agentOfferTerms.
+    attributes:
+      directPurchase:
+        description: >-
+          The address on the seller's own surface where an agent completes a purchase for its principal, such as an
+          agent checkout, an API or a Model Context Protocol server.
+        slot_uri: mx:directPurchase
+        range: string
+        examples:
+          - value: https://shop.example.com/agent-checkout
+        status: mx:experimental
+      agentCommission:
+        description: >-
+          What the seller pays an agent or its provider on a sale the agent sends, as a percentage of the price, an
+          amount with its ISO 4217 code, or none.
+        slot_uri: mx:agentCommission
+        range: string
+        examples:
+          - value: none
+        status: mx:experimental
+      priceParity:
+        description: >-
+          How the price an agent pays on the direct route compares with the same offer on the seller's platform
+          listings.
+        slot_uri: mx:priceParity
+        range: AgentOfferTermsPriceParityEnum
+        examples:
+          - value: lower-direct
+        status: mx:experimental
+      platformListings:
+        description: >-
+          The platforms and marketplaces where the seller also lists the offer, each with whether placement there is
+          paid.
+        slot_uri: mx:platformListings
+        range: AgentOfferTermsPlatformListings
+        multivalued: true
+        status: mx:experimental
+        inlined: true
+        inlined_as_list: true
+      termsUrl:
+        description: The address of the full terms the block summarises.
+        slot_uri: mx:termsUrl
+        range: string
+        examples:
+          - value: https://shop.example.com/agent-terms
+        status: mx:experimental
+  AgentOfferTermsPlatformListings:
+    description: Structured value of the MX field agentOfferTerms.platformListings.
+    attributes:
+      platform:
+        description: The address of the platform or marketplace listing the offer.
+        slot_uri: mx:platform
+        range: string
+        examples:
+          - value: https://marketplace.example.net/
+        status: mx:experimental
+      paidPlacement:
+        description: >-
+          Whether the seller pays, or funds through its platform fees, for the offer's placement or for agent commission
+          on that platform.
+        slot_uri: mx:paidPlacement
+        range: boolean
+        examples:
+          - value: 'true'
+        status: mx:experimental
   AlternateFormats:
     description: Structured value of the MX field alternateFormats.
     attributes:
@@ -652,7 +749,9 @@ classes:
       - agentAccess
       - agentActions
       - agentId
+      - agentIncentives
       - agentInterface
+      - agentOfferTerms
       - agentPermissions
       - agentType
       - agentVersion
@@ -749,6 +848,7 @@ classes:
       - displayName
       - doNotIndex
       - domain
+      - domainTerms
       - duration
       - effect
       - entities
@@ -1236,6 +1336,14 @@ slots:
     examples:
       - value: https://agents.example.com/travel-assistant
     status: mx:experimental
+  agentIncentives:
+    description: >-
+      Who pays the agent, whether it takes a commission on what it recommends or buys, and what orders its
+      recommendations, so a principal, a seller or another agent can tell advice from a paid placement.
+    slot_uri: mx:agentIncentives
+    range: AgentIncentives
+    status: mx:experimental
+    inlined: true
   agentInterface:
     description: >-
       The interface a publishing point offers agents in place of its human interface (an API, a Model Context Protocol
@@ -1245,6 +1353,15 @@ slots:
     examples:
       - value: https://cms.example.com/api/agents
     status: mx:experimental
+  agentOfferTerms:
+    description: >-
+      The terms a seller offers an agent buying for its principal: where the agent can buy directly from the seller,
+      what the seller pays agents, where else the offer is listed and whether placement there is paid, and how the
+      direct price compares, so an agent can choose the route that serves its principal.
+    slot_uri: mx:agentOfferTerms
+    range: AgentOfferTerms
+    status: mx:experimental
+    inlined: true
   agentPermissions:
     description: >-
       The URL of the agent permission manifest that governs how an AI agent may act on this resource: an
@@ -2012,6 +2129,14 @@ slots:
     examples:
       - value: machine-experience
     status: mx:canonical
+  domainTerms:
+    description: >-
+      The document's central vocabulary: terms of art a prose-quality scanner exempts from overused-word and
+      distinctive-word detection, each entry a single content word matched case-insensitively.
+    slot_uri: mx:domainTerms
+    range: string
+    multivalued: true
+    status: mx:experimental
   duration:
     description: Time length in ISO 8601 duration format (PT1H30M). Aligns with Schema.org duration.
     slot_uri: schema:duration
@@ -3615,6 +3740,22 @@ enums:
       delete: {}
       message: {}
       pay: {}
+  AgentIncentivesFundedByEnum:
+    description: Allowed values of the MX field agentIncentives.fundedBy.
+    permissible_values:
+      principal: {}
+      subscription: {}
+      seller: {}
+      platform: {}
+      advertiser: {}
+      none: {}
+  AgentOfferTermsPriceParityEnum:
+    description: Allowed values of the MX field agentOfferTerms.priceParity.
+    permissible_values:
+      same: {}
+      lower-direct: {}
+      higher-direct: {}
+      varies: {}
   AgentTypeEnum:
     description: Allowed values of the MX field agentType.
     permissible_values:
@@ -3979,6 +4120,7 @@ enums:
       consent: {}
       dietary: {}
       health: {}
+      identities: {}
       interests: {}
       memberships: {}
       persona: {}

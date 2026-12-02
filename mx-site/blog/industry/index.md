@@ -1,7 +1,7 @@
 ---
 "@context": https://mx.allabout.network/canon/context.json
 title: "Industry moves, Machine Experience"
-description: "Commentary on the decisions Adobe, Google, Microsoft, Salesforce, the CMA, and standards bodies are making about how content is discovered, cited, and governed by AI. Each post names what the move reveals and what it leaves open."
+description: "What Adobe, Google, Microsoft, Salesforce, the CMA and standards bodies decide about how AI discovers and cites content. Read what each move reveals."
 author: "Tom Cranstoun"
 created: "2026-06-15"
 modified: "2026-10-31"

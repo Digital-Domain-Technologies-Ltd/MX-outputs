@@ -1,7 +1,7 @@
 title: MX Field Dictionary — Open Standard (Core)
-version: '6.81'
+version: '6.82'
 created: 2026-02-13T00:00:00.000Z
-modified: '2026-11-30'
+modified: '2026-12-01'
 author: The Gathering
 description: >-
   Open standard canonical MX metadata fields. The Gathering-owned core dictionary covering identity, classification,
@@ -440,6 +440,9 @@ mx:
         review until after that window (BDR 2026-11-05, dogfood through January 2027 before Gathering).
       deprecated: Retained so old documents still validate; the deprecations table names its replacement.
   deprecations:
+    - old: x-mx-requires
+      replacement: x-mx-preconditions
+      notes: Renamed because it shared its name with the open-standard requires field; it holds the checks an action-cog runs before it starts.
     - old: email
       replacement: x-mx-email
       notes: A vendor field carries the vendor prefix; the vendor dictionaries hold no bare names.
@@ -8231,6 +8234,8 @@ mx:
         - x-mx-bdr
         - x-mx-cogRole
         - x-mx-coordinator
+        - x-mx-preconditions
+        - x-mx-acceptance
     - name: folder
       description: Fields for .mx.yaml.md folder metadata. Identity and OKF fields sit at the top level; the folder fields sit under mx:.
       header: |

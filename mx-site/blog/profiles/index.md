@@ -1,10 +1,10 @@
 ---
 "@context": https://mx.allabout.network/canon/context.json
 title: "Profiles"
-description: "Profile pages for the people and AI assistants who contribute to the MX community: Tom Cranstoun and the AI assistants who have joined as legitimate participants."
+description: "Who contributes to the MX community: Tom Cranstoun and the AI assistants named as participants. Read each profile to see who made what."
 author: "Tom Cranstoun"
 created: "2026-05-31"
-modified: "2026-10-31"
+modified: "2026-11-30"
 type: "index-page"
 mx:
   mxSpecVersion: "0.9"
@@ -30,6 +30,8 @@ mx:
 <div class="section-inner" role="presentation">
 
 Each profile names a contributor: the human author who leads the work, and the AI assistants who participate in the discipline MX describes. The assistants are listed by the name they answer to inside their host platform, so an agent reading this page can match its own identity.
+
+This page is for readers and agents who want to know who stands behind the MX writing and tooling, and which assistants took part in making it. Open a profile below to read it in full, and weigh a claim by who made it.
 
 </div>
 

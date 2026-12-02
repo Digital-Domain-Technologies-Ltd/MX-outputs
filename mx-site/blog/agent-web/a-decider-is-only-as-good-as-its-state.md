@@ -4,7 +4,7 @@ title: "A Decider Is Only as Good as Its State"
 description: "TypeSafe's Jev, launched on 15 September 2026, is a model that never writes text and only answers typed questions about a state with a calibrated probability. It's a good idea. It also moves the whole burden onto the state, and the state is what MX declares."
 author: "Tom Cranstoun"
 created: "2026-09-19"
-modified: "2026-10-31"
+modified: "2026-11-30"
 type: "blog-post"
 tags: ["agents", "agentic-web", "decision-models", "typesafe", "jev", "calibration", "human-in-command", "provenance", "mx", "machine-experience"]
 mx:
@@ -37,7 +37,7 @@ Jev is what TypeSafe calls a System One model, after Kahneman's fast, intuitive 
 
 A question takes one of a few shapes. A Choice picks one option from a list you supplied. A Score rates the state on an ordered scale you defined. A Noul returns the probability that a statement is true. Every answer arrives with a probability distribution and a single confidence number. TypeSafe's docs put the constraint plainly: "The model returns a probability distribution over your options or levels, never a value outside them." That's what the company means when it says Jev can't hallucinate: it can't invent an option, though it can still pick the wrong one.
 
-The launch post claims the model reaches similar intelligence to leading LLMs on this class of task while running between forty and two hundred times faster, priced at $0.042 per million input tokens, in early access from day one. Those are TypeSafe's own numbers from launch week. The evaluation method, by the company's account, uses "the predictions of the largest, smartest, and most expensive external models as reference probabilities", so "as good as a frontier model" means agreement with those models, not with the world.
+The launch post claims the model reaches similar intelligence to leading LLMs on this class of task while running between forty and two hundred times faster, priced at $0.042 per million input tokens, in early access from day one. Those are TypeSafe's own numbers from launch week. The evaluation method, by the company's account, uses "the predictions of the largest, smartest, most expensive external models as reference probabilities", so "as good as a frontier model" means agreement with those models, not with the world.
 
 ## What's Right About It
 
@@ -53,13 +53,13 @@ The breathless guide did get one thing right. Every Jev workflow runs through th
 
 Ask "is this offer still valid?" about a web page that never says when it was published, and Jev gives you an honest probability about a document that didn't say. The number is calibrated, but what it measures is a guess. The docs even anticipate the gap in their own way, advising you to add "an other or none of the above option when the list might not cover every input". That's sound practice. It also tells you the model is only as complete as the state and the options you gave it.
 
-This is the point I keep making in this series, and Jev sharpens it. A [small model needs your metadata more than a big one does](https://mx.allabout.network/blog/agent-web/small-models-need-your-metadata-more.html), because it can't read its way around a page that says nothing about itself. A decider that never reads around anything, that judges exactly what it's given and no more, needs the state to be honest even more.
+Jev sharpens a point I keep making in this series. A small model needs your metadata more than a big one does, because it can't read its way around a page that says nothing about itself. A decider that never reads around anything, that judges exactly what it's given and no more, needs the state to be true even more.
 
 ## Every MX Field Is a Question You Don't Have to Ask
 
 MX, short for machine experience, is the practice of making a file explain itself to an agent that meets it in isolation, which is exactly how a decider works. The questions a decider asks about a document are mostly questions MX asks a publisher to answer up front. Who wrote this. When. Has it been changed since. Is it the current version. What may an agent do with it. Where does the evidence for its claims live. Each of those is a Noul, a yes-or-no with a probability attached, when a model has to work it out from the prose. Each is a plain comparison when the page declares the answer in a field a machine can read.
 
-A signature with an expiry date answers "should I still trust this?" by comparing two dates. No model, no probability, no latency, and no bill. A declared content policy answers "may I quote this?" the same way. A declared fact is a decision at probability one, and it costs nothing to compute. The decider's job shrinks to the questions the page genuinely can't answer about itself, which is where a calibrated probability earns its keep.
+A signature with an expiry date answers "should I still trust this?" by comparing two dates. No model, no probability, no latency, and no bill. A declared content policy answers "may I quote this?" the same way. A declared fact is a decision at probability one, and it costs nothing to compute. The decider's job shrinks to the questions the page can't answer about itself, which is where a calibrated probability earns its keep.
 
 The guide's closing rule was: code computes, LLMs create, Jev decides. Add a fourth: metadata declares. The fourth makes the other three safer and less expensive, and it shrinks the cheapest of them, the decision, further still. TypeSafe charges very little per token, and a question you never ask costs nothing at all.
 
@@ -77,7 +77,7 @@ We keep that kind of record already, and you can open one. Every AI step in a fi
 
 We cover the decider too. Each decision goes into the same record as its own step: the state by hash, what was asked and the labels allowed, the probabilities, the bar and the kind of action it was set for, what happened next, and who confirmed it. The record also hashes the prompt and the label set, because adding one answer shifts every probability, and the thresholds you tuned on the old set stop meaning what they did. Nobody writes the verdict by hand. It's worked out from those facts, and our pre-push check recomputes it, so a record claiming a clean act over a below-bar call doesn't get through.
 
-To see one, go to [mx.allabout.network/tell](https://mx.allabout.network/tell). It loads our MX Explained PDF into the MX Inspector, which reads the file in your browser and walks the chain step by step: the build environment, the accountable people, and every recorded action. Drop in one of your files and it never leaves your machine. The Inspector also reports each trust signal separately (who published it, how current it is, whether the publisher still stands behind it, and what corroborates it) instead of folding them into one score.
+To see one, go to [mx.allabout.network/tell](https://mx.allabout.network/tell.html). It loads our MX Explained PDF into the MX Inspector, which reads the file in your browser and walks the chain step by step: the build environment, the accountable people, and every recorded action. Drop in one of your files and it never leaves your machine. The Inspector also reports each trust signal separately (who published it, how current it is, whether the publisher still stands behind it, and what corroborates it) instead of folding them into one score.
 
 ## When the Decider Becomes the Router
 
@@ -89,7 +89,7 @@ Where the argument overreaches is the conclusion that frontier spend shrinks. Ch
 
 What does grow, and those posts skip it, is the number of automated choices nobody recorded. A router is a decider making thousands of quick calls per task: this one to the small model, that context dropped, this answer good enough not to escalate. Each is a decision about what a person eventually sees. When a routed answer turns out wrong, the questions are the same ones as before. What state did the router judge? What did it decide, and with what confidence? What bar applied, and who owns it? A router's calibration has the same limit as any decider's too. It's honest about the inputs it was trained on, and a router whose confidence drifts on unfamiliar traffic keeps routing with no alarm and a number that looks right.
 
-The router is the decider problem at volume, and the same two answers apply. Declared metadata shrinks its work, because a page that states its date, owner, and permitted use has already answered the questions the router would otherwise pay to ask. The log makes it accountable: which model each task went to, why, what it cost, and what the router saw at the time. Our provenance record takes a router's calls the same way it takes any decider's, and rolls them up into the figures the Jevons paradox makes you need: how many decisions, the spend by model, how often it escalated, and how many calls it acted on below the bar.
+The router is the decider problem at volume, and the same two answers apply. Declared metadata shrinks its work, because a page that states its date, its owner and the use it permits has already answered the questions the router would otherwise pay to ask. The log makes it accountable: which model each task went to, why, what it cost, and what the router saw at the time. Our provenance record takes a router's calls the same way it takes any decider's, and rolls them up into the figures the Jevons paradox makes you need: how many decisions, the spend by model, how often it escalated, and how many calls it acted on below the bar.
 
 ## What to Do
 
@@ -107,7 +107,7 @@ I've since rebuilt a decider on a local model and [measured it](https://mx.allab
 
 - TypeSafe AI, 15 September 2026: [Introducing System One Models and Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev), by Diogo Almeida.
 - TypeSafe AI docs: [Confidence](https://docs.typesafe.ai/confidence), how confidence is derived and when to escalate.
-- TypeSafe AI docs: [Primitives](https://docs.typesafe.ai/primitives), the Choice, Score, and Noul question types.
+- TypeSafe AI docs: [Primitives](https://docs.typesafe.ai/primitives), the question types Choice and Score, and Noul.
 - The ten-step guide that prompted this post circulated on LinkedIn, summarising a longer working note titled "Jev Engineering". It was the prompt, not a source for any claim here.
 
 ## Related

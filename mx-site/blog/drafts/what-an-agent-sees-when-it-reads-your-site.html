@@ -10,7 +10,7 @@ title: "What an Agent Sees When It Reads Your Site"
 description: "An AI agent reads your site every day and reaches its own verdict. Our audit shows you exactly what it sees, with a team of agents that measure first and never make the facts up. Up to 10 pages free."
 author: Tom Cranstoun
 created: "2026-06-19"
-modified: 2026-10-29
+modified: 2026-11-28
 version: "1.0"
 category: mx-content
 type: blog-post
@@ -35,6 +35,7 @@ mx:
 <!-- MX-SOURCE-FRONTMATTER:END -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun">
   <meta name="description" content="An AI agent reads your site every day and reaches its own verdict. Our audit shows you exactly what it sees, with a team of agents that measure first and never make the facts up. Up to 10 pages free.">
@@ -71,7 +72,7 @@ mx:
   <meta name="mx:status" content="draft">
   <meta name="mx:contentType" content="blog-post">
   <meta name="mx:audience" content="humans, machines">
-  <!-- MX carrier tags. Vendor-namespaced fields are internal (ADR 63) and are
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
        never emitted here; a served page says what the document is, not how this
        estate is organised. Stewardship lives in the markdown source. -->
   <meta name="mx:name" content="What an Agent Sees When It Reads Your Site">
@@ -111,7 +112,7 @@ mx:
         "machine-experience",
         "ai-agents"
       ],
-      "wordCount": 1255,
+      "wordCount": 1219,
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://mx.allabout.network/#website"
@@ -148,8 +149,7 @@ mx:
       },
       "sameAs": [
         "https://find-and-update.company-information.service.gov.uk/company/03651124"
-      ],
-      "alternateName": "CogNovaMX Ltd"
+      ]
     },
     {
       "@type": "WebSite",
@@ -250,7 +250,7 @@ mx:
       </details>
 
       <!-- Article -->
-      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="1255">
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="1219">
         <header class="article-header">
           <h1>What an Agent Sees When It Reads Your Site</h1>
           <div class="article-meta"
@@ -267,38 +267,38 @@ mx:
 
 
 <p>Right now, while you read this, an AI agent is reading your site. Maybe a model answering a customer's question. Maybe a buying agent sizing you up against a competitor. Maybe a crawler feeding the next training run. It arrives, it reads, it reaches a verdict, and it leaves. You never see the verdict. You just live with its consequences.</p>
-<p>The hard part is that the agent sees your site nothing like you do. It skips your JavaScript, ignores your lovely layout, and gives you no benefit of the doubt. It reads what is actually there at fetch time and works with that. If the price is hidden behind a render step, it is not there. If the meaning lives in an image, it is not there. The agent moves on, and you never find out why.</p>
-<p>Our audit exists to show you the verdict before it costs you anything. And the way we run it is worth explaining, because how it is built is the reason you can trust what it tells you.</p>
+<p>The hard part is that the agent sees your site nothing like you do. It skips your JavaScript, ignores your lovely layout, and gives you no benefit of the doubt. It reads what's there at fetch time and works with that. If the price is hidden behind a render step, it isn't there. If the meaning is locked in an image, it isn't there. The agent moves on, and you never find out why.</p>
+<p>Our audit exists to show you the verdict before it costs you anything. And the way we run the audit is worth explaining, because how it's built is the reason you can trust what it tells you.</p>
 <h2 id="a-team-of-agents-and-the-first-ones-never-guess" tabindex="-1">A team of agents, and the first ones never guess</h2>
-<p>The audit is not one clever model having an opinion about your site. It is a team of agents, each with a narrow job, and the order they work in is the whole point.</p>
-<p>The first agents do not write a word of prose. They measure. They fetch your pages the way real machine readers do, and record what is there: what survives before any script runs, whether your structured data is present and correct, if the facts a buyer needs sit in the HTML or stay hidden, what your discovery files declare, how the page holds up under the byte caps and timeouts a live crawler imposes. These checks are deterministic. Run them on the same page twice and you get the same answer both times. There is no mood, no inference, no good day or bad day. Whatever a machine can measure precisely, it measures the same way every single run. That is where every number in your report comes from.</p>
+<p>Rather than one clever model having an opinion about your site, the audit is a team of agents, each with a narrow job, and the order they work in is the whole point.</p>
+<p>The first agents don't write a word of prose. They measure. They fetch your pages the way real machine readers do, and record what's there. That means what survives before any script runs, whether your structured data is present and correct, and if the facts a buyer needs are in the HTML or hidden. It also means what your discovery files declare and how the page holds up under the byte caps and timeouts a live crawler imposes. These checks are deterministic. Run them on the same page twice and you get the same answer both times. There's no mood, no inference, no good day or bad day. Whatever a machine can measure precisely, it measures the same way every single run. Every number in your report starts there.</p>
 <p>This matters more than it sounds. Most &quot;AI audits&quot; are a model glancing at your site and free-associating. Ours fixes the facts first, in a form you can reproduce, before any language model is allowed near them.</p>
 <h2 id="the-model-writes-the-report-it-does-not-invent-the-findings" tabindex="-1">The model writes the report, it does not invent the findings</h2>
-<p>Once the facts are measured, you still need a report a human can read. That is where a language model comes in, and this is the part most people get backwards.</p>
-<p>The model does not go and look at your site and decide what is wrong. The findings are already fixed by the measurement step. The model's only job is to turn those settled facts into clear prose, to explain a problem and why it matters, to rank what to fix first. The facts are fenced in. The language is generated around them, never the other way round. If a fact was not measured, it does not get written, because there is nothing for the model to dress up.</p>
-<p>There is a second reason this is built the way it is, and for some of you it is the one that matters most. The model that writes your report runs locally and air-gapped, on hardware we own. Your pages, your content, your commercial facts are not shipped off to someone else's cloud to be read by a third-party service and quietly retained. For a bank, a law firm, a healthcare provider, anyone who cannot let client material wander, that is not a nice-to-have. It is the difference between being able to run the audit at all and not. The whole thing can run inside your own network.</p>
+<p>Once the facts are measured, you still need a report a human can read. That's where a language model comes in, and this is the part most people get backwards.</p>
+<p>The model doesn't go and look at your site and decide what's wrong. The findings are already fixed by the measurement step. The model's only job is to turn those settled facts into clear prose, to explain a problem and why it matters, to rank what to fix first. The facts are fenced in. The language is generated around them, never the other way round. If a fact wasn't measured, it doesn't get written, because there's nothing for the model to dress up.</p>
+<p>There's a second reason this is built the way it is, and for some of you it's the one that matters most. The model that writes your report runs locally and air-gapped, on hardware we own. Your pages, your content, your commercial facts aren't shipped off to someone else's cloud to be read by a third-party service and quietly retained. For a bank, a law firm, a healthcare provider, anyone who can't let client material wander, that's not a nice-to-have. It's the difference between being able to run the audit at all and not. The whole thing can run inside your own network.</p>
 <h2 id="every-action-is-recorded-dated-and-attributable" tabindex="-1">Every action is recorded, dated, and attributable</h2>
 <p>While the audit runs, every step it takes is written to a central record. Not a marketing flourish, an actual log: what was checked, what was found, which agent did it, what the model was asked, what it answered, and when. Each artefact we hand you carries its own evidence trail alongside it.</p>
-<p>So the report is not &quot;trust us, we looked&quot;. It is a dated, verifiable account you can hand to a colleague, a regulator, or a buyer doing due diligence, and they can walk it themselves. In a world where more and more of what organisations do is done by machines acting on their behalf, a tamper-evident record of what was checked and what was decided is exactly the kind of documentation you are increasingly expected to be able to produce. We do not grant you compliance with anything; that stays your legal duty. What we give you is the documentation that duty asks for, structured so a machine can read it and verify it.</p>
+<p>So the report isn't &quot;trust us, we looked&quot;. It's a dated, verifiable account you can hand to a colleague, a regulator, or a buyer doing due diligence, and they can walk it themselves. More and more of what businesses do is done by machines acting on their behalf. A tamper-evident record of what was checked and what was decided is exactly the kind of documentation you're increasingly expected to be able to produce. We don't grant you compliance with anything; that stays your legal duty. What we give you is the documentation that duty asks for, structured so a machine can read it and verify it.</p>
 <blockquote>
-<p><strong>Note:</strong> This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, organisation type, and use case. Consult qualified legal specialists for guidance specific to your situation.</p>
+<p><strong>Note:</strong> This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, type of business, and use case. Consult qualified legal specialists for guidance specific to your situation.</p>
 </blockquote>
 <h2 id="accessibility-is-the-same-problem-seen-from-the-other-side" tabindex="-1">Accessibility is the same problem, seen from the other side</h2>
-<p>Here is the part that surprises people. The work that makes your site readable to an AI agent is almost exactly what makes it legible to a person using a screen reader.</p>
-<p>There is no single kind of machine visitor. A small on-device model with a tight memory budget, a large one with browsing tools, a plain scraper, a converter that flattens your page to text: each reads a different, narrower projection of it, and not one of them sees the visual layout. A screen reader is in exactly the same position. It consumes the structure underneath the design, the same tree of names and roles and relationships, and it is blind to anything you expressed only with colour, position, or a picture.</p>
-<p>So when our audit flags a button that is really a styled box with no role, a link named nothing but &quot;read more&quot;, a form field labelled only by a fading grey placeholder, a fact locked inside an image, it is naming a failure that hits the agent and the human at once. Fix it once and you serve both. And because these failures tend to repeat across pages built from the same template, we report them as one fix to make, not a hundred copies to wade through. Accessibility and machine-readiness are not two projects. They are one, and you have been quietly paying for the gap in both.</p>
+<p>The work that makes your site readable to an AI agent is, to many people's surprise, almost exactly what makes it legible to a person using a screen reader.</p>
+<p>There's no single kind of machine visitor. A small on-device model with a tight memory budget, a large one with browsing tools, a plain scraper, a converter that flattens your page to text: each reads a different, narrower projection of it, and not one of them sees the visual layout. A screen reader is in exactly the same position. It consumes the structure underneath the design, the same tree of names and roles and relationships, and it's blind to anything you expressed only with hue, position, or a picture.</p>
+<p>Take what our audit flags: a button that's really a styled box with no role, a link named nothing but &quot;read more&quot;, a form field named only by faint placeholder text, a fact locked inside an image. Each is a failure that hits the agent and the human at once. Fix it once and you serve both. And because these failures tend to repeat across pages built from the same template, we report them as one fix to make, not a hundred copies to wade through. Accessibility and machine-readiness aren't two projects. They're one, and you have been quietly paying for the gap in both.</p>
 <h2 id="see-the-verdict-before-it-costs-you" tabindex="-1">See the verdict before it costs you</h2>
-<p>Nobody can improve what they cannot see, and right now the machine's verdict on your site is invisible to you and visible to everyone the machine talks to. The audit makes it visible. You will know what an agent actually sees when it reads your pages, which findings matter most, and what changes the verdict fastest, all of it backed by a dated record you can show anyone.</p>
-<p>So let me make it easy to start. <strong>Send us your site and we will audit up to 10 pages for free.</strong> No tool to install, no commitment, just the report and a short conversation about what it found. If it is useful, we talk about the rest of the estate. If it is not, you have lost nothing and learned exactly what the machines see.</p>
+<p>Nobody can improve what they can't see, and right now the machine's verdict on your site is invisible to you and visible to everyone the machine answers. The audit makes it visible. You'll know what an agent sees when it reads your pages, which findings matter most, and what changes the verdict fastest, all of it backed by a dated record you can show anyone.</p>
+<p>So let me make it easy to start. <strong>Send us your site and we'll audit up to 10 pages for free.</strong> No tool to install, no commitment, just the report and a short conversation about what it found. If it's useful, we talk about the rest of the estate. If it isn't, you have lost nothing and learned exactly what the machines see.</p>
 <p>The machines are already reading your site and reaching their conclusions. The only question is whether you get to read along.</p>
-<p>Request the free AX (Agent Experience) Audit on <a href="https://tityra.com">Tityra</a>, or send your domain to <a href="mailto:info@tityra.com">info@tityra.com</a>, and we will get started.</p>
+<p>Request the free AX (Agent Experience) Audit on <a href="https://tityra.com">Tityra</a>, or send your domain to <a href="mailto:tom@tityra.com">tom@tityra.com</a>, and the Tityra team will get started.</p>
 
 
         <footer class="reader-notice" aria-labelledby="reader-notice-heading">
           <h2 id="reader-notice-heading">About this page</h2>
           <ul>
             <li>Written by Tom Cranstoun.</li>
-            <li>Last changed on 2026-10-29.</li>
+            <li>Last changed on 2026-11-28.</li>
           </ul>
         </footer>
 
@@ -317,7 +317,7 @@ mx:
         </div>
         <div class="post-conclusion-cta">
           <p class="post-conclusion-eyebrow">Continue the conversation</p>
-          <p class="post-conclusion-prompt">Want to talk through where your organisation sits on the agent-readiness curve?</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
           <ul class="post-conclusion-links">
             <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
             <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>

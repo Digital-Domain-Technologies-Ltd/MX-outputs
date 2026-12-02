@@ -90,4 +90,4 @@ And if you want what Google's guide can't reach, the part that survives the next
 
 Google named GEO and debunked most of it in the same breath. The unglamorous floor it left standing is real, and MX builds on top of it. The provenance layer it left untouched is the part worth owning. Found, cited, used: Google confirmed the floor under the first, debunked the retainer sold for the second, and stayed quiet on the third.
 
-If you want the longer argument, it's in [GEO is a tactic, MX is the specification](https://mx.allabout.network/blog/geo-is-a-tactic-mx-is-the-specification.html), and the standard itself is debated in the open at <a href="https://tg.community" rel="noopener">tg.community</a>.
+If you want the longer argument, it's in [GEO is a tactic, MX is the specification](https://mx.allabout.network/blog/industry/geo-is-a-tactic-mx-is-the-specification.html), and the standard itself is debated in the open at <a href="https://tg.community" rel="noopener">tg.community</a>.

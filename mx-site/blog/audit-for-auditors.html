@@ -10,7 +10,7 @@ title: "How an AX Audit Proves Itself"
 description: "What an auditor reading one of our deliverables can verify without trusting our word for it: the evidence chain inside the PDF, the paired provenance files, the consistency check every report passes, and the public tools that read all of it."
 author: "Tom Cranstoun"
 created: 2026-05-28
-modified: 2026-10-29
+modified: 2026-11-23
 version: "2.0"
 
 type: blog-post
@@ -23,7 +23,7 @@ mx:
   contextProvides:
     - "What an auditor reading one of our deliverables can verify without trusting our word for it: the evidence chain inside the PDF, the paired provenance files, the consistency check every report passes, and the public tools that read all of it."
   stability: stable
-  purpose: "What an auditor reading one of our deliverables can verify without trusting our word for it: the evidence chain inside the PDF, the paired provenance files, the consistency check every report passes, and the public tools that read all of it."
+  purpose: "Show an auditor what they can verify in an AX audit without taking the publisher's word for it."
   servedAt: https://mx.allabout.network/blog/audit-for-auditors.html
   runbook: "Markdown source for the mx-site blog post. Edit here; the static HTML under mx-site/blog is generated from this file by the Intent CMS generator."
 
@@ -32,6 +32,7 @@ mx:
 <!-- MX-SOURCE-FRONTMATTER:END -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun">
   <meta name="description" content="What an auditor reading one of our deliverables can verify without trusting our word for it: the evidence chain inside the PDF, the paired provenance files, the consistency check every report passes, and the public tools that read all of it.">
@@ -69,7 +70,7 @@ mx:
   <meta name="mx:status" content="published">
   <meta name="mx:contentType" content="blog-post">
   <meta name="mx:audience" content="humans, machines">
-  <!-- MX carrier tags. Vendor-namespaced fields are internal (ADR 63) and are
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
        never emitted here; a served page says what the document is, not how this
        estate is organised. Stewardship lives in the markdown source. -->
   <meta name="mx:name" content="How an AX Audit Proves Itself">
@@ -146,8 +147,7 @@ mx:
       },
       "sameAs": [
         "https://find-and-update.company-information.service.gov.uk/company/03651124"
-      ],
-      "alternateName": "CogNovaMX Ltd"
+      ]
     },
     {
       "@type": "WebSite",
@@ -193,7 +193,7 @@ mx:
 <body>
   <!-- Skip to Content Link (WCAG Accessibility) -->
   <a href="#main" class="skip-link">Skip to main content</a>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
 
   <!-- Site Header -->
   <header class="site-header">
@@ -288,15 +288,15 @@ mx:
 <h2 id="what-an-auditor-can-do-with-this" tabindex="-1">What an auditor can do with this</h2>
 <p>An AX audit report can be verified without leaving the document. <code>exiftool -b -XMP-mx:ProvenanceAiPayload &lt;file&gt;.pdf | jq .</code> returns the full chain on the command line, and the deterministic companion is named in the same packet under <code>XMP-mx:ProvenanceCompanion</code>. The frameworks each step is recorded against are named in the chain itself, so an auditor working through a regulatory clause can find the steps the report cites for it.</p>
 <p>An auditor who prefers a browser to a terminal can use the interactive inspector at <a href="https://mx.allabout.network/tools/pdf-inspector.html">/tools/pdf-inspector.html</a>. It accepts any MX PDF and walks the full evidence chain in the browser. A reader who wants the short version of what each signal means, and which standard it cites, can read the explainer at <a href="https://mx.allabout.network/learn/mx-for-pdfs.html">/learn/mx-for-pdfs.html</a>.</p>
-<p><strong>Note:</strong> This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, organisation type, and use case. Consult qualified legal specialists for guidance specific to your situation.</p>
-<p>None of this constitutes a compliance claim against any specific regulation. Conformance with the EAA or the EU AI Act, and accountability to the ICO, remain legal duties of the publishing organisation. What MX provides is the evidence vehicle: the structured, tamper-evident, machine-readable trail that the organisation needs to produce when asked. An auditor walking that trail can lean on the PDF, the inspector, the explainer, the provenance files, the scope statement and the framework citations. That's the contract.</p>
+<p><strong>Note:</strong> This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, type of business, and use case. Consult qualified legal specialists for guidance specific to your situation.</p>
+<p>None of this constitutes a compliance claim against any specific regulation. Conformance with the EAA or the EU AI Act, and accountability to the ICO, remain legal duties of the publisher. What MX provides is the evidence vehicle: the structured, tamper-evident, machine-readable trail that the publisher needs to produce when asked. An auditor walking that trail can lean on the PDF, the inspector, the explainer, the provenance files, the scope statement and the framework citations. That's the contract.</p>
 
 
         <footer class="reader-notice" aria-labelledby="reader-notice-heading">
           <h2 id="reader-notice-heading">About this page</h2>
           <ul>
             <li>Written by Tom Cranstoun.</li>
-            <li>Last changed on 2026-10-29.</li>
+            <li>Last changed on 2026-11-23.</li>
           </ul>
         </footer>
 
@@ -315,7 +315,7 @@ mx:
         </div>
         <div class="post-conclusion-cta">
           <p class="post-conclusion-eyebrow">Continue the conversation</p>
-          <p class="post-conclusion-prompt">Want to talk through where your organisation sits on the agent-readiness curve?</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
           <ul class="post-conclusion-links">
             <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
             <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>

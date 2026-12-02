@@ -4,7 +4,7 @@ title: "Blog, Machine Experience"
 description: "Thoughts on machine experience, AI agents, and the semantic web from Tom Cranstoun and CogNovaMX, the trading name of Digital Domain Technologies Ltd."
 author: "Tom Cranstoun"
 created: "2026-05-31"
-modified: "2026-11-30"
+modified: "2026-12-02"
 type: "index-page"
 mx:
   mxSpecVersion: "0.9"
@@ -57,17 +57,6 @@ Google Analytics 4 now reports an AI Assistant channel alongside Organic Search,
 - AI agents
 - Business case
 
-<a href="cms-vocabulary-war.html" class="proposition-card" data-tags="cms,business-case"></a>
-
-## The CMS Vocabulary War Has Started
-
-Sanity, Adobe, Contentful, Notion: every major CMS has rebranded as an "AI operating system". The label is the easy part. What an agent runs against decides who survives.
-
-9 May 2026
-
-- CMS
-- Business case
-
 <a href="the-new-web-agentic-era-infrastructure.html" class="proposition-card" data-tags="mx-foundations,cogs,ai-agents"></a>
 
 ## The new web: why the agentic era needs infrastructure, not just intelligence
@@ -102,39 +91,24 @@ Google and Microsoft use Schema.org markup for generative AI features. Seven typ
 
 <div class="section-inner tag-filter" role="presentation">
 
-Filter by tag (multi-select, a post must match every selected tag):
-
+<p class="tag-filter-label">Filter by tag (multi-select, a post must match every selected tag):</p>
 <div class="tag-filter-chips">
-
-<span class="clear-x" aria-hidden="true">×</span> Clear all
-
-MX foundations
-
-AI agents
-
-Provenance
-
-COGs
-
-SEO / GEO / AEO
-
-CMS
-
-Standards
-
-Accessibility
-
-Practitioner
-
-Business case
-
-Commentary
-
-Blockchain
-
-Announcements
-
+<button type="button" class="tag-chip tag-chip--clear" data-tag-clear aria-pressed="false" aria-label="Clear all filters"><span class="clear-x" aria-hidden="true">&times;</span> Clear all</button>
+<button type="button" class="tag-chip" data-tag="mx-foundations" aria-pressed="false">MX foundations</button>
+<button type="button" class="tag-chip" data-tag="ai-agents" aria-pressed="false">AI agents</button>
+<button type="button" class="tag-chip" data-tag="provenance" aria-pressed="false">Provenance</button>
+<button type="button" class="tag-chip" data-tag="cogs" aria-pressed="false">COGs</button>
+<button type="button" class="tag-chip" data-tag="seo-geo-aeo" aria-pressed="false">SEO / GEO / AEO</button>
+<button type="button" class="tag-chip" data-tag="cms" aria-pressed="false">CMS</button>
+<button type="button" class="tag-chip" data-tag="standards" aria-pressed="false">Standards</button>
+<button type="button" class="tag-chip" data-tag="accessibility" aria-pressed="false">Accessibility</button>
+<button type="button" class="tag-chip" data-tag="practitioner" aria-pressed="false">Practitioner</button>
+<button type="button" class="tag-chip" data-tag="business-case" aria-pressed="false">Business case</button>
+<button type="button" class="tag-chip" data-tag="commentary" aria-pressed="false">Commentary</button>
+<button type="button" class="tag-chip" data-tag="blockchain" aria-pressed="false">Blockchain</button>
+<button type="button" class="tag-chip" data-tag="announcements" aria-pressed="false">Announcements</button>
 </div>
+<p class="tag-filter-status" aria-live="polite" data-tag-status></p>
 
 </div>
 
@@ -145,6 +119,545 @@ Announcements
 <div class="section-inner" role="presentation">
 
 <div class="proposition-grid">
+
+<a href="https://mx.allabout.network/blog/who-answers-when-the-machine-decides.html" class="proposition-card" data-tags="provenance,ai-agents,standards"></a>
+
+## Who Answers When the Machine Decides?
+
+Browsers and assistants increasingly classify, gate and condense the web by inference - decisions made about a site, in private, with no accountable author. Set against where AI regulation is heading, the case for declared, attested signals over hidden judgement.
+
+1 June 2026
+
+- Provenance
+- AI agents
+- Standards
+
+<a href="https://mx.allabout.network/blog/use-cases/proving-what-you-published.html" class="proposition-card" data-tags="provenance,accessibility"></a>
+
+## Proving What You Published, with MX as Compliance Evidence and RAG as the Reader
+
+How regulated publishers can use MX to create durable, attested records of their own compliance posture, and where Retrieval-Augmented Generation fits as the reading layer.
+
+21 May 2026
+
+- Provenance
+- Accessibility
+
+<a href="https://mx.allabout.network/blog/the-tier-question-has-a-simpler-answer.html" class="proposition-card" data-tags="business-case,ai-agents,provenance"></a>
+
+## The Tier Question Has a Simpler Answer
+
+Firms handling confidential work keep asking which AI tier is safe to use. The tier question is real, but it is the hard version of a simpler one: does the privileged material need to leave the building at all? We build the tooling to keep it on the machine or run connected, with a provenance trail either way, and we have used it every day for seven months.
+
+1 July 2026
+
+- Business case
+- AI agents
+- Provenance
+
+<a href="https://mx.allabout.network/blog/why-an-mx-audit-pays-for-itself.html" class="proposition-card" data-tags="provenance,business-case"></a>
+
+## Why an AX Audit Pays for Itself
+
+Machines now read most published content before humans do. An AX audit tells you precisely where your site fails the machines that decide whether to cite you, summarize you, recommend you, or ignore you. The work pays for itself the first time an agent reads correctly what it would have guessed.
+
+30 April 2026
+
+- Provenance
+- Business case
+
+<a href="https://mx.allabout.network/blog/who-checked-gutenberg.html" class="proposition-card" data-tags="provenance,standards,commentary"></a>
+
+## Nobody Asked Gutenberg for His Sources
+
+Nobody asked Gutenberg who wrote it, who checked it, or who was liable. AI brought the questions back. A playful take on EU rules versus free-speech absolutism.
+
+25 May 2026
+
+- Provenance
+- Standards
+- Commentary
+
+<a href="https://mx.allabout.network/blog/the-provenance-gap.html" class="proposition-card" data-tags="provenance,seo-geo-aeo"></a>
+
+## The provenance gap, and why Google keeps closing it the hard way
+
+SEO, GEO and AEO are now standard items on every content team's checklist. The mistake is treating them as ingredients to add to a page without considering whether the page is worth ranking, quoting, or citing in the first place. MX closes the provenance gap underneath.
+
+13 May 2026
+
+- Provenance
+- SEO / GEO / AEO
+
+<a href="https://mx.allabout.network/blog/provenance/the-padlock-and-the-page.html" class="proposition-card" data-tags="provenance,mx-foundations,practitioner"></a>
+
+## The Padlock Attests the Pipe, Not the Page
+
+The TLS padlock has been the web's most-misread icon for twenty years. It says the connection is encrypted; it has never said the page is true. Closing the gap takes content that carries its own evidence and a verification step that runs on the reader's side.
+
+26 May 2026
+
+- Provenance
+- MX foundations
+- Practitioner
+
+<a href="https://mx.allabout.network/blog/provenance/the-inspector-you-can-audit-yourself.html" class="proposition-card" data-tags="provenance,mx-foundations"></a>
+
+## The Inspector You Can Audit Yourself
+
+The public PDF inspector at mx.allabout.network checks one file at a time for free. The same detection core is now available as a command-line tool for accredited operators, and as a hard gate in our own publishing pipeline. Four surfaces, one source of truth, all readable in the open.
+
+28 May 2026
+
+- Provenance
+- MX foundations
+
+<a href="https://mx.allabout.network/blog/provenance/software-agreed-the-deal.html" class="proposition-card" data-tags="provenance,commentary,ai-agents"></a>
+
+## Software Agreed the Deal. Who Is Accountable?
+
+Software is starting to negotiate contracts with other software, no human in the exchange. The answer is not a human in the loop but a human in command: a signed mandate the agent executes under, and the decision, policy and attestation COGs that prove it.
+
+3 June 2026
+
+- Provenance
+- Commentary
+- AI agents
+
+<a href="https://mx.allabout.network/blog/provenance-you-can-see.html" class="proposition-card" data-tags="provenance,standards,practitioner"></a>
+
+## Provenance You Can See - Why Content Should Carry Its Own Evidence
+
+Trust on the web has always been a guess. This is how content can carry checkable evidence of where it came from - and why both readers and AI agents need it now.
+
+25 May 2026
+
+- Provenance
+- Standards
+- Practitioner
+
+<a href="https://mx.allabout.network/blog/audit-for-auditors.html" class="proposition-card" data-tags="practitioner,provenance"></a>
+
+## How an AX Audit Proves Itself
+
+What an auditor reading one of our deliverables can verify without trusting our word for it: the evidence chain inside the PDF, the paired provenance files, the consistency check every report passes, and the public tools that read all of it.
+
+28 May 2026
+
+- Practitioner
+- Provenance
+
+<a href="https://mx.allabout.network/blog/provenance/a-pdf-that-can-prove-itself.html" class="proposition-card" data-tags="practitioner,provenance,mx-foundations"></a>
+
+## A PDF That Can Prove Itself
+
+Every PDF this site produces now carries its own evidence chain inside its XMP packet. Open the file with no network and no source repo and an inspector can still read who made it, when, what it was rendered from, and what the chain is silent about. The honest absence matters as much as the present steps.
+
+26 May 2026
+
+- Practitioner
+- Provenance
+- MX foundations
+
+<a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html" class="proposition-card" data-tags="mx-foundations"></a>
+
+## Tom Cranstoun | Professional Profile
+
+Professional profile highlighting content systems architecture since 1977, Adobe AEM expertise, and Machine Experience (MX) strategic advisory
+
+2 April 2026
+
+- MX foundations
+
+<a href="https://mx.allabout.network/blog/when-the-ai-world-realised-it-needed-standards.html" class="proposition-card" data-tags="cogs,commentary,ai-agents"></a>
+
+## When the AI world realised it needed standards
+
+Two years ago, Tom Cranstoun wrote that AI's real impact on the web is as a content consumer. Vancouver in March 2026 confirmed it. The Gathering is the answer.
+
+21 May 2026
+
+- COGs
+- Commentary
+- AI agents
+
+<a href="https://mx.allabout.network/blog/salesforce-contentful-not-an-mx-strategy.html" class="proposition-card" data-tags="open-standards,commentary,ai-agents"></a>
+
+## Salesforce Bought Contentful, but They Didn't Buy an MX Strategy
+
+Salesforce bought Contentful, but a headless CMS is plumbing, not a Machine Experience strategy. Provenance, machine boundaries, and verifiable evidence.
+
+6 June 2026
+
+- Open standards
+- Commentary
+- AI agents
+
+<a href="https://mx.allabout.network/blog/industry/microsoft-frontier-tuning-and-the-unsigned-trace.html" class="proposition-card" data-tags="provenance,commentary,ai-agents"></a>
+
+## Microsoft made the trace valuable. It left it unsigned
+
+Microsoft AI's Frontier Tuning turns the record of an agent's work - its steps, decisions and actions - into training data an organisation owns. That same record is the evidence of what the agent decided. Microsoft makes the trace valuable; it says nothing about how anyone establishes what is in it, who made it, or whether it has been altered. That gap is where MX sits.
+
+3 June 2026
+
+- Provenance
+- Commentary
+- AI agents
+
+<a href="https://mx.allabout.network/blog/industry/google-named-geo-then-debunked-it.html" class="proposition-card" data-tags="seo-geo-aeo,commentary,provenance,mx-foundations"></a>
+
+## Google Named GEO, Then Debunked Most of It
+
+In May 2026 Google's Search Central docs named generative engine optimization as a real thing, and in the same update told you most of what is sold under that name does nothing. The tactics it crossed out were never the MX claim. What survives is the floor MX builds on, plus the one layer Google Search is not in the business of giving you: provenance.
+
+13 June 2026
+
+- SEO / GEO / AEO
+- Commentary
+- Provenance
+- MX foundations
+
+<a href="https://mx.allabout.network/blog/industry/geo-is-a-tactic-mx-is-the-specification.html" class="proposition-card" data-tags="seo-geo-aeo"></a>
+
+## GEO is a tactic. MX is the specification
+
+Generative Engine Optimization has been around for years. It tells you to chase citations. Machine Experience tells you to build content that earns them, across every machine context, on any platform.
+
+30 April 2026
+
+- SEO / GEO / AEO
+
+<a href="https://mx.allabout.network/blog/cms-vocabulary-war.html" class="proposition-card" data-tags="cms,business-case"></a>
+
+## The CMS Vocabulary War Has Started
+
+Every major CMS has rebranded as an 'AI operating system'. The label is the easy part. What an agent runs against decides who survives.
+
+9 May 2026
+
+- CMS
+- Business case
+
+<a href="https://mx.allabout.network/blog/cms-summit-26-frankfurt-write-up.html" class="proposition-card" data-tags="cms,commentary"></a>
+
+## CMS Summit 26 Frankfurt, a Write-Up
+
+A speaker's-eye write-up of CMS Summit 26 in Frankfurt: thanks to host Janus Boye, MC Matt Garrepy, and every speaker, with a self-contained note on MX versus GEO.
+
+13 May 2026
+
+- CMS
+- Commentary
+
+<a href="https://mx.allabout.network/blog/adobe-just-bought-the-dashboard.html" class="proposition-card" data-tags="cms,business-case"></a>
+
+## Adobe just bought the dashboard. The work is upstream
+
+Adobe paid \$1.9bn for Semrush to put AI search visibility on the marketing dashboard. People already doing the upstream work just got a market signal.
+
+28 April 2026
+
+- CMS
+- Business case
+
+<a href="https://mx.allabout.network/blog/governance/when-the-law-points-at-your-standard.html" class="proposition-card" data-tags="open-standards"></a>
+
+## When the Law Points at Your Standard
+
+The tenth post in the standards-governance series. The moment a regulator names a standard as the route to compliance, the body that holds it begins, in effect, to write the law - and the standard becomes a capture target. The EU AI Act's harmonised standards, which grant a presumption of conformity and have delayed the Act's own deadlines, show both the power and the hazard. For MX, being pointed at by law would be a responsibility, not a prize, and the reason its neutrality has to hold before anyone leans on it.
+
+3 June 2026
+
+- Open standards
+
+<a href="https://mx.allabout.network/blog/governance/the-badge-and-the-body.html" class="proposition-card" data-tags="open-standards"></a>
+
+## The Badge and the Body
+
+The sixth post in the standards-governance series. The moment someone says &quot;compliant,&quot; two powers are in play: the definition of what passing means, and the business of selling the pass. Keep them in the same hands and the badge stops meaning anything. The Open Source Initiative's failure to trademark the words &quot;open source,&quot; the certification marks behind Wi-Fi and USB, and the certification mills that sell ISO badges show why MX keeps the scoring definition with The Gathering and the audit with REGINALD.
+
+3 June 2026
+
+- Open standards
+
+<a href="https://mx.allabout.network/blog/governance-gap-regulators-discovered.html" class="proposition-card" data-tags="commentary,business-case,ai-agents"></a>
+
+## The Governance Gap Regulators Just Discovered
+
+Why the Trump administration's partial AI ban lift reveals a systemic problem - and what solving it means for AI governance
+
+29 June 2026
+
+- Commentary
+- Business case
+- AI agents
+
+<a href="https://mx.allabout.network/blog/your-site-is-already-training-ai.html" class="proposition-card" data-tags="ai-agents,practitioner,mx-foundations"></a>
+
+## Your Site Is Already Training AI Models
+
+Your pages are harvested every month by Common Crawl, the archive nearly every large language model trains on. Being in it is not the same as being well represented in it. Here is what decides whether a model learns your content or drops it.
+
+10 June 2026
+
+- AI agents
+- Practitioner
+- MX foundations
+
+<a href="https://mx.allabout.network/blog/what-i-do-helping-organisations-move-from-found-to-used.html" class="proposition-card" data-tags="business-case"></a>
+
+## Build Content Systems That Machines Can Trust
+
+Most organisations optimise for visibility. The publishing systems underneath still produce content machines cannot reliably read, interpret, or act on. The work I do fixes that.
+
+1 May 2026
+
+- Business case
+
+<a href="https://mx.allabout.network/blog/the-new-web-government-public-sector.html" class="proposition-card" data-tags="mx-foundations,cogs,business-case"></a>
+
+## Building machine-inclusive national digital infrastructure for the new web
+
+AI systems are beginning to read public-sector content at scale, and the web is not ready for them. MX, COGs, and The Gathering form the infrastructure layer that changes this.
+
+28 April 2026
+
+- MX foundations
+- COGs
+- Business case
+
+<a href="https://mx.allabout.network/blog/principles-changed-how-i-build.html" class="proposition-card" data-tags="mx-foundations,practitioner"></a>
+
+## Principles That Changed How I Build for Everyone
+
+A practitioner's guide to Machine Experience principles that make digital products work better for humans, AI agents, and everyone in between.
+
+3 February 2026
+
+- MX foundations
+- Practitioner
+
+<a href="https://mx.allabout.network/blog/pope-leo-ai-encyclical-and-mx.html" class="proposition-card" data-tags="provenance,commentary"></a>
+
+## Oversight Needs Evidence. Pope Leo's AI Encyclical and the Machine-Readable Web
+
+Pope Leo XIV's AI encyclical asks for oversight, informed users, and accountability. Each is a documentation problem before a moral one, and that is where MX fits.
+
+25 May 2026
+
+- Provenance
+- Commentary
+
+<a href="https://mx.allabout.network/blog/foundations/orange-with-pump.html" class="proposition-card" data-tags="commentary,mx-foundations"></a>
+
+## Orange With Pump: A Field Guide to Machine Translation Going Sideways
+
+A phone camera translates a British juice label in Germany as Orange with Pump. Read why a machine reads your language through a culture that is not yours.
+
+8 June 2026
+
+- Commentary
+- MX foundations
+
+<a href="https://mx.allabout.network/blog/mx-manifesto.html" class="proposition-card" data-tags="mx-foundations,commentary"></a>
+
+## The Machine Experience Manifesto
+
+Draft manifesto for Machine Experience (MX) practice, principles, values, and community vision
+
+2 April 2026
+
+- MX foundations
+- Commentary
+
+<a href="https://mx.allabout.network/blog/machines-cannot-build-for-their-own-sessions.html" class="proposition-card" data-tags="mx-foundations,ai-agents,provenance"></a>
+
+## Machines Cannot Build for Their Own Sessions
+
+AI systems are the most sophisticated information processors ever built. They can't remember what they said five minutes ago. That gap compounds with every pipeline you ship.
+
+1 July 2026
+
+- MX foundations
+- AI agents
+- Provenance
+
+<a href="https://mx.allabout.network/blog/ai-mx-and-the-future-of-business.html" class="proposition-card" data-tags="mx-foundations,ai-agents,business-case"></a>
+
+## AI, MX, and the Future of Business
+
+The AI tipping point I called in 2024 has arrived. Strategy, implementation, and community for a web no longer consumed only by people, and how to find out where your site stands.
+
+14 April 2026
+
+- MX foundations
+- AI agents
+- Business case
+
+<a href="https://mx.allabout.network/blog/a-standard-that-knows-what-it-isnt.html" class="proposition-card" data-tags="standards,cogs"></a>
+
+## A Standard That Knows What It Isn't
+
+A preview of Chapter 21 of MX: The Protocols, why the MX standard stays small, defers to DCAT, Schema.org, EXIF, and IETF, and why that restraint is the architecture, not a limitation.
+
+19 April 2026
+
+- Standards
+- COGs
+
+<a href="https://mx.allabout.network/blog/employment-agency-ai-letters.html" class="proposition-card" data-tags="provenance,accessibility,ai-agents,business-case,standards"></a>
+
+## The Letter the Law Says You Have to Send
+
+Employment agencies in New York must notify candidates when an automated tool influenced a hiring decision. Most of those letters are inaccessible PDFs with no provenance record. MX closes both gaps in one artefact.
+
+17 June 2026
+
+- Provenance
+- Accessibility
+- AI agents
+- Business case
+- Standards
+
+<a href="https://mx.allabout.network/blog/document-os-vs-content-os.html" class="proposition-card" data-tags="cms,cogs,standards,commentary"></a>
+
+## Document OS vs Content OS: Why the Distinction Matters More Than You Think
+
+Sanity made a smart move when they stopped calling themselves a headless CMS and started calling themselves a Content Operating System. They're right that the language needed to change. They're wrong about what the operating system actually is.
+
+15 June 2026
+
+- CMS
+- COGs
+- Standards
+- Commentary
+
+<a href="https://mx.allabout.network/blog/tagged-pdfs-are-mx.html" class="proposition-card" data-tags="accessibility,mx-foundations"></a>
+
+## Tagged PDFs Are MX
+
+The same structure tree that makes a PDF accessible to screen-reader users makes it understandable to machines. Accessibility law and machine readability converge on the same technical artefact. MX is not just HTML.
+
+29 April 2026
+
+- Accessibility
+- MX foundations
+
+<a href="https://mx.allabout.network/blog/machine-experience-adding-metadata.html" class="proposition-card" data-tags="mx-foundations,ai-agents,practitioner"></a>
+
+## MX: Adding Metadata So AI Agents Don't Think
+
+Machine Experience (MX) enables AI agents to discover, cite, compare, understand pricing, and complete goals on your website. Miss any stage and the entire chain breaks.
+
+2 April 2026
+
+- MX foundations
+- AI agents
+- Practitioner
+
+<a href="https://mx.allabout.network/blog/files-away-from-source.html" class="proposition-card" data-tags="practitioner,mx-foundations,commentary"></a>
+
+## Files Away From Their Source, and What Universal Cart Reveals About MX
+
+Google's Universal Cart is for the web. MX is for files: anything an organisation publishes that needs to remain readable, attributable, and trustworthy once it has travelled away from its source.
+
+25 May 2026
+
+- Practitioner
+- MX foundations
+- Commentary
+
+<a href="https://mx.allabout.network/blog/declare-once-work-everywhere.html" class="proposition-card" data-tags="mx-foundations,cogs"></a>
+
+## Declare Once, Work Everywhere
+
+Every machine reading your content is guessing what it means and how to treat it. We end that. One attested record, written once, readable by any system that encounters the file.
+
+2 June 2026
+
+- MX foundations
+- COGs
+
+<a href="https://mx.allabout.network/blog/why-llms-dont-execute-javascript.html" class="proposition-card" data-tags="ai-agents,practitioner"></a>
+
+## Why LLMs Do Not Execute JavaScript (But Google Does)
+
+LLMs train on Common Crawl, which never executes JavaScript. Google indexes current state, which does. The difference reshapes how you write for machines.
+
+13 May 2026
+
+- AI agents
+- Practitioner
+
+<a href="https://mx.allabout.network/blog/agent-web/what-googles-web-dev-agent-guidance-does-not-touch.html" class="proposition-card" data-tags="commentary,mx-foundations,ai-agents"></a>
+
+## What Google's web.dev agent guidance does not touch
+
+Google's 1 May 2026 web.dev guide tells developers to make their pages agent-friendly. The advice is sound. It also stops at the rendered HTML page. Provenance, authentication, rights, lifecycle, and off-web carriers are not in scope. MX is.
+
+8 May 2026
+
+- Commentary
+- MX foundations
+- AI agents
+
+<a href="https://mx.allabout.network/blog/fat-clones-thin-clones-and-the-strawberry-problem.html" class="proposition-card" data-tags="ai-agents"></a>
+
+## Full Copies, Partial Copies, and the Strawberry Problem
+
+The same repository is met by different environments - a full local checkout, an ephemeral cloud one, and different AI models reading the same files - and they quietly diverge. MX keeps them consistent with shared cogs that travel with the repo, checks that know which environment they are in, and memory that carries what was learned into the next session on any machine.
+
+19 June 2026
+
+- AI agents
+
+<a href="https://mx.allabout.network/blog/agent-web/a-decider-is-only-as-good-as-its-state.html" class="proposition-card" data-tags="ai-agents,provenance,commentary"></a>
+
+## A Decider Is Only as Good as Its State
+
+TypeSafe's Jev, launched on 15 September 2026, is a model that never writes text and only answers typed questions about a state with a calibrated probability. It's a good idea. It also moves the whole burden onto the state, and the state is what MX declares.
+
+19 September 2026
+
+- AI agents
+- Provenance
+- Commentary
+
+<a href="https://mx.allabout.network/blog/a-cms-can-label-ai-content-it-cannot-prove-the-decision.html" class="proposition-card" data-tags="provenance,cms"></a>
+
+## A CMS Can Label AI Content. It Cannot Prove the Decision
+
+AI content labels are useful, but the real governance problem is proving the policy, review, accountability and provenance decision behind them across every carrier.
+
+12 August 2026
+
+- Provenance
+- CMS
+
+<a href="https://mx.allabout.network/blog/2-august-2026-article-50-reginald.html" class="proposition-card" data-tags="provenance,cms,standards,business-case"></a>
+
+## €15 Million. Does Your CMS Know What It Published?
+
+EU AI Act Article 50 transparency obligations are now in force. Most enterprise CMS platforms struggle to prove where content came from. See how REGINALD helps.
+
+15 June 2026
+
+- Provenance
+- CMS
+- Standards
+- Business case
+
+<a href="https://mx.allabout.network/blog/an-approved-definition-should-travel.html" class="proposition-card" data-tags="standards,commentary"></a>
+
+## An Approved Definition Should Travel
+
+Snowflake's Business Ontology gives every business term an owner, an approval status and a link to where it's calculated, so agents inside the platform stop guessing. The same discipline belongs on the pages a company publishes, and open formats such as Apache Ossie and RDF are how the meaning gets there.
+
+6 November 2026
+
+- Standards
+- Commentary
 
 <a href="https://mx.allabout.network/blog/the-sandbox-it-could-not-see.html" class="proposition-card" data-tags="commentary"></a>
 
@@ -180,18 +693,6 @@ Stripe says agent spending through its Link wallet is up nearly 80-fold since Se
 - Practitioner
 - Business case
 
-<a href="https://mx.allabout.network/blog/files-away-from-source.html" class="proposition-card" data-tags="practitioner,mx-foundations,commentary"></a>
-
-## Files Away From Their Source, and What Universal Cart Reveals About MX
-
-Google's Universal Cart is for the web. MX is for files: anything an organisation publishes that needs to remain readable, attributable, and trustworthy once it has travelled away from its source.
-
-25 May 2026
-
-- Practitioner
-- MX foundations
-- Commentary
-
 <a href="https://mx.allabout.network/blog/let-the-agent-point-not-click.html" class="proposition-card" data-tags="ai-agents,accessibility,cms"></a>
 
 ## Let the Agent Point, Not Click
@@ -215,29 +716,6 @@ Common Crawl's AI Visibility Audit confirms that reachability decides whether a 
 - Provenance
 - Commentary
 
-<a href="https://mx.allabout.network/blog/your-site-is-already-training-ai.html" class="proposition-card" data-tags="ai-agents,practitioner,mx-foundations"></a>
-
-## Your Site Is Already Training AI Models
-
-Your pages are harvested every month by Common Crawl, the archive behind the training of nearly every large language model. Being in it isn't the same as being well represented in it. Here is what decides whether a model learns your content or drops it.
-
-10 June 2026
-
-- AI agents
-- Practitioner
-- MX foundations
-
-<a href="https://mx.allabout.network/blog/why-llms-dont-execute-javascript.html" class="proposition-card" data-tags="ai-agents,practitioner"></a>
-
-## Why LLMs Do Not Execute JavaScript (But Google Does)
-
-LLMs train on Common Crawl, which never executes JavaScript. Google indexes current state, which does. The difference reshapes how you write for machines.
-
-13 May 2026
-
-- AI agents
-- Practitioner
-
 <a href="https://mx.allabout.network/blog/tom-cranstoun-launches-mx-handbook.html" class="proposition-card" data-tags="announcements,mx-foundations"></a>
 
 ## Tom Cranstoun Launches MX: The Handbook
@@ -259,19 +737,6 @@ Most llms.txt implementations have two structural problems that stop agents reac
 
 - Practitioner
 
-<a href="https://mx.allabout.network/blog/industry/google-named-geo-then-debunked-it.html" class="proposition-card" data-tags="seo-geo-aeo,commentary,provenance,mx-foundations"></a>
-
-## Google Named GEO, Then Debunked Most of It
-
-In May 2026 Google's Search Central docs named GEO as a real thing, and in the same update told you most of what's sold under that name does nothing. The tactics it crossed out were never the MX claim. What survives is the floor MX builds on, plus the one layer Google Search isn't in the business of giving you: provenance.
-
-13 June 2026
-
-- SEO / GEO / AEO
-- Commentary
-- Provenance
-- MX foundations
-
 <a href="https://mx.allabout.network/blog/mx-handbook-is-here.html" class="proposition-card" data-tags="announcements"></a>
 
 ## MX: The Handbook Is Here
@@ -281,17 +746,6 @@ The practical self-check guide to Machine Experience: what AI agents, screen rea
 10 April 2026
 
 - Announcements
-
-<a href="https://mx.allabout.network/blog/adobe-just-bought-the-dashboard.html" class="proposition-card" data-tags="cms,business-case"></a>
-
-## Adobe just bought the dashboard. The work is upstream
-
-Adobe paid \$1.9bn for Semrush to put AI search visibility on the marketing dashboard. People already doing the upstream work just got a market signal.
-
-28 April 2026
-
-- CMS
-- Business case
 
 <a href="https://mx.allabout.network/blog/block-the-machine-it-walks-around-you.html" class="proposition-card" data-tags="ai-agents,mx-foundations,provenance,commentary"></a>
 
@@ -370,16 +824,6 @@ Records provenance is too important to belong to vendors whose products generate
 
 - Open standards
 
-<a href="https://mx.allabout.network/blog/governance/when-the-law-points-at-your-standard.html" class="proposition-card" data-tags="open-standards"></a>
-
-## When the Law Points at Your Standard
-
-The tenth post in the standards-governance series. Once a regulator names a standard as the route to compliance, it becomes a capture target: the body that holds it begins, in effect, to write the law. The EU AI Act's harmonised standards, which grant a presumption of conformity and have delayed the Act's own deadlines, show both the power and the hazard. For MX, being pointed at by law would be a responsibility, not a prize, and the reason its neutrality has to hold before anyone leans on it.
-
-3 June 2026
-
-- Open standards
-
 <a href="https://mx.allabout.network/blog/governance/two-implementations-or-it-isnt-a-standard.html" class="proposition-card" data-tags="open-standards"></a>
 
 ## Two Implementations or It Isn't a Standard
@@ -395,16 +839,6 @@ The eighth post in the standards-governance series. A specification with one imp
 ## The Spec Was Never the Fragile Part
 
 The fourth post in the standards-governance series. JPEG has been threatened twice across thirty years while the specification never changed: first by a patent underneath it, then by a browser that switched off its successor. The fragile parts of a standard are the patents below it and the distribution above it, and keeping both out of any one party's hands is the work.
-
-3 June 2026
-
-- Open standards
-
-<a href="https://mx.allabout.network/blog/governance/the-badge-and-the-body.html" class="proposition-card" data-tags="open-standards"></a>
-
-## The Badge and the Body
-
-The sixth post in the standards-governance series. The moment someone says "compliant," two powers are in play: the definition of what passing means, and the business of selling the pass. Keep them in the same hands and the badge stops meaning anything. The post looks at the Open Source Initiative's failure to trademark the words "open source," the certification marks behind Wi-Fi and USB, and the mills that sell ISO badges. Together they show why MX keeps the scoring definition with The Gathering and the audit with REGINALD.
 
 3 June 2026
 
@@ -461,30 +895,6 @@ The third post in the standards-governance series. A rule written by the company
 
 - Open standards
 
-<a href="https://mx.allabout.network/blog/employment-agency-ai-letters.html" class="proposition-card" data-tags="provenance,accessibility,ai-agents,business-case,standards"></a>
-
-## The Letter the Law Says You Have to Send
-
-Employment agencies in New York must notify candidates when an automated tool influenced a hiring decision. Most of those letters are inaccessible PDFs with no provenance record. MX closes both gaps in one artefact.
-
-17 June 2026
-
-- Provenance
-- Accessibility
-- AI agents
-- Business case
-- Standards
-
-<a href="https://mx.allabout.network/blog/fat-clones-thin-clones-and-the-strawberry-problem.html" class="proposition-card" data-tags="ai-agents"></a>
-
-## Full Copies, Partial Copies, and the Strawberry Problem
-
-The same repository is met by different environments - a full local checkout, an ephemeral cloud one, and several AI models reading the same files - and they quietly diverge. MX keeps them consistent with shared cogs that travel with the repo, checks that know which environment they're in, and memory that carries what was learned into the next session on any machine.
-
-19 June 2026
-
-- AI agents
-
 <a href="https://mx.allabout.network/blog/without-cogs-no-machine-moves.html" class="proposition-card" data-tags="cms,cogs,mx-foundations,provenance,ai-agents"></a>
 
 ## Without Cogs, No Machine Moves
@@ -535,18 +945,6 @@ The AI-power debate is all about supply. The overlooked lever is demand: inferen
 - AI agents
 - MX foundations
 
-<a href="salesforce-contentful-not-an-mx-strategy.html" class="proposition-card" data-tags="open-standards,commentary,ai-agents"></a>
-
-## Salesforce Bought Contentful, but They Didn't Buy an MX Strategy
-
-A headless CMS is delivery plumbing, not a Machine Experience strategy. The governance gap, the registry that turns the guess into a lookup, and the machine-readable limits an autonomous agent needs.
-
-6 June 2026
-
-- Open standards
-- Commentary
-- AI agents
-
 <a href="https://mx.allabout.network/blog/industry/nobody-got-fired-for-using-geo.html" class="proposition-card" data-tags="seo-geo-aeo,business-case,ai-agents,commentary"></a>
 
 ## Nobody Got Fired for Using GEO
@@ -572,18 +970,6 @@ The holding companies are spending fortunes on proprietary AI platforms. None of
 - Commentary
 - AI agents
 
-<a href="https://mx.allabout.network/blog/industry/microsoft-frontier-tuning-and-the-unsigned-trace.html" class="proposition-card" data-tags="provenance,commentary,ai-agents"></a>
-
-## Microsoft Made the Trace Valuable. It Left It Unsigned
-
-Frontier Tuning turns the record of an agent's work into training data a company owns. That same record is the evidence of what the agent decided. Microsoft makes the trace valuable; it says nothing about how anyone establishes what's in it, who made it, or whether it has been altered.
-
-3 June 2026
-
-- Provenance
-- Commentary
-- AI agents
-
 <a href="https://mx.allabout.network/blog/industry/humans-take-journeys-agents-take-one-fetch.html" class="proposition-card" data-tags="seo-geo-aeo,ai-agents,mx-foundations"></a>
 
 ## Humans Take Journeys, Agents Take One Fetch
@@ -595,18 +981,6 @@ Google's September 2026 spam update prompted a common reading in the SEO communi
 - SEO / GEO / AEO
 - AI agents
 - MX foundations
-
-<a href="https://mx.allabout.network/blog/provenance/software-agreed-the-deal.html" class="proposition-card" data-tags="provenance,commentary,ai-agents"></a>
-
-## Software Agreed the Deal. Who Is Accountable?
-
-Software is starting to negotiate contracts with other software, no human in the exchange. The answer isn't a human in the loop but one in command: a signed mandate the agent executes under, and the records that prove it.
-
-3 June 2026
-
-- Provenance
-- Commentary
-- AI agents
 
 <a href="https://mx.allabout.network/blog/agent-web/the-crawl-still-speaks-english.html" class="proposition-card" data-tags="provenance,commentary"></a>
 
@@ -666,18 +1040,6 @@ English speakers drop accents out of habit, and in English it rarely matters. In
 - Provenance
 - Commentary
 
-<a href="who-answers-when-the-machine-decides.html" class="proposition-card" data-tags="ai-agents,provenance,commentary"></a>
-
-## Who answers when the machine decides?
-
-Browsers and assistants increasingly classify, gate and summarise the web by inference - decisions made about a site, in private, with no accountable author. Set against where AI regulation is heading, the case for declared, attested signals over hidden judgement.
-
-1 June 2026
-
-- AI agents
-- Provenance
-- Commentary
-
 <a href="https://mx.allabout.network/blog/google-shipped-a-knowledge-format.html" class="proposition-card" data-tags="standards,mx-foundations,announcements"></a>
 
 ## Google Shipped a Knowledge Format, and Left the Hard Half Open
@@ -702,30 +1064,6 @@ You can't know which kind of machine will read your page: a small model on a pho
 - Accessibility
 - Practitioner
 
-<a href="declare-once-work-everywhere.html" class="proposition-card" data-tags="open-standards,mx-foundations,practitioner"></a>
-
-## Declare Once, Work Everywhere
-
-Every machine reading your content is guessing what it means and how to treat it. One attested record ends that: written once, and readable by any system that meets the file. This is what we do and why it matters now.
-
-2 June 2026
-
-- Open standards
-- MX foundations
-- Practitioner
-
-<a href="https://mx.allabout.network/blog/provenance/the-inspector-you-can-audit-yourself.html" class="proposition-card" data-tags="provenance,mx-foundations,accredited-operators"></a>
-
-## The Inspector You Can Audit Yourself
-
-The public PDF inspector at mx.allabout.network checks one file at a time for free. The same detection core is now available as a command-line tool for accredited operators, and as a hard gate in our own publishing pipeline. Four surfaces, one source of truth, all readable in the open.
-
-28 May 2026
-
-- Provenance
-- MX foundations
-- Accredited operators
-
 <a href="audit-for-engineers.html" class="proposition-card" data-tags="practitioner,provenance,mx-foundations"></a>
 
 ## An AX Audit, Read by an Engineer
@@ -749,96 +1087,6 @@ How an AX audit report is shaped around the conversation it's meant to have with
 - Practitioner
 - MX foundations
 
-<a href="audit-for-auditors.html" class="proposition-card" data-tags="provenance,mx-foundations,commentary"></a>
-
-## How an AX Audit Proves Itself
-
-What an auditor reading an MX deliverable can verify without trusting our word for it: the evidence chain inside the PDF and its companion files, and the regression test that proves the contract on every render. An interactive inspector walks that chain end-to-end in a browser.
-
-28 May 2026
-
-- Provenance
-- MX foundations
-- Commentary
-
-<a href="https://mx.allabout.network/blog/provenance/a-pdf-that-can-prove-itself.html" class="proposition-card" data-tags="practitioner,provenance,mx-foundations"></a>
-
-## A PDF That Can Prove Itself
-
-Every PDF this site produces now carries its own evidence chain inside its XMP packet. Open the file with no network and no source repo; an inspector can still read who made it, when, what it was rendered from, and the gaps the chain openly declares.
-
-26 May 2026
-
-- Practitioner
-- Provenance
-- MX foundations
-
-<a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html" class="proposition-card" data-tags="mx-foundations"></a>
-
-## Tom Cranstoun | Professional Profile
-
-Professional profile highlighting content systems architecture since 1977, Adobe AEM expertise, and Machine Experience (MX) strategic advisory
-
-2 April 2026
-
-- MX foundations
-
-<a href="https://mx.allabout.network/blog/provenance/the-padlock-and-the-page.html" class="proposition-card" data-tags="provenance,mx-foundations,practitioner"></a>
-
-## The Padlock Attests the Pipe, Not the Page
-
-The TLS padlock has been the web's most-misread icon for twenty years. It says the connection is encrypted; it has never said the page is true. Closing the gap takes content that carries its own evidence and a verification step that runs on the reader's side.
-
-26 May 2026
-
-- Provenance
-- MX foundations
-- Practitioner
-
-<a href="pope-leo-ai-encyclical-and-mx.html" class="proposition-card" data-tags="provenance,commentary"></a>
-
-## Oversight Needs Evidence: Pope Leo's AI Encyclical and the Machine-Readable Web
-
-Pope Leo XIV's AI encyclical asks for oversight, informed users, and accountability. Each is a documentation problem before a moral one, and that's where MX fits.
-
-25 May 2026
-
-- Provenance
-- Commentary
-
-<a href="https://mx.allabout.network/blog/foundations/orange-with-pump.html" class="proposition-card" data-tags="commentary,mx-foundations"></a>
-
-## Orange With Pump: A Field Guide to Machine Translation Going Sideways
-
-A British juice brand, sold in Germany, photographed through a phone's translate camera, promises Orange with Pump. Nobody ordered a pump. The joke is instructive: a machine is grounded in a culture, and it isn't yours. It reads German through an English-trained memory, and where your cultural grounding would have started, its guessing runs out.
-
-8 June 2026
-
-- Commentary
-- MX foundations
-
-<a href="provenance-you-can-see.html" class="proposition-card" data-tags="provenance,mx-foundations"></a>
-
-## Provenance You Can See: Why Content Should Carry Its Own Evidence
-
-Trust on the web has always been a guess. This is how content can carry checkable evidence of where it came from, and why both readers and AI agents need it now.
-
-25 May 2026
-
-- Provenance
-- MX foundations
-
-<a href="who-checked-gutenberg.html" class="proposition-card" data-tags="provenance,commentary"></a>
-
-## Nobody Asked Gutenberg for His Sources
-
-Nobody asked Gutenberg who wrote it, who checked it, or who was liable. AI brought the questions back. A playful take on EU rules versus free-speech absolutism.
-
-25 May 2026
-
-- Provenance
-- Commentary
-
 <a href="internet-2031-the-human-view.html" class="proposition-card" data-tags="commentary,ai-agents"></a>
 
 ## The Internet in 2031: What a Human Observer Sees
@@ -861,18 +1109,6 @@ The leaked Fable 5 system prompt is 1,585 lines of flat markdown. I asked an AI 
 - COGs
 - AI agents
 - Provenance
-
-<a href="when-the-ai-world-realised-it-needed-standards.html" class="proposition-card" data-tags="cogs,commentary,ai-agents"></a>
-
-## When the AI world realised it needed standards
-
-Two years ago, Tom Cranstoun wrote that AI's real impact on the web is as a content consumer. Vancouver in March 2026 confirmed it. The Gathering is the answer.
-
-21 May 2026
-
-- COGs
-- Commentary
-- AI agents
 
 <a href="use-cases/mx-and-cryptocurrency-drawing-the-line.html" class="proposition-card" data-tags="blockchain,mx-foundations"></a>
 
@@ -939,28 +1175,6 @@ Every new agent platform rebuilds the same context-discovery layer from scratch.
 - AI agents
 - MX foundations
 
-<a href="the-provenance-gap.html" class="proposition-card" data-tags="provenance,seo-geo-aeo"></a>
-
-## The provenance gap, and why Google keeps closing it the hard way
-
-SEO, GEO and AEO describe the page. They don't validate it. FAQ markup was deprecated because publishers gamed it, and every high-value schema type will follow the same arc unless something underneath rewards fact-level clarity. MX is that layer.
-
-13 May 2026
-
-- Provenance
-- SEO / GEO / AEO
-
-<a href="cms-summit-26-frankfurt-write-up.html" class="proposition-card" data-tags="cms,commentary"></a>
-
-## CMS Summit 26 Frankfurt: A Write-Up
-
-A speaker's-eye write-up of CMS Summit 26 in Frankfurt: thanks to host Janus Boye, MC Matt Garrepy, and every speaker, with a self-contained note on how MX differs from GEO.
-
-13 May 2026
-
-- CMS
-- Commentary
-
 <a href="https://mx.allabout.network/blog/why-ai-cites-reddit-more-than-your-site.html" class="proposition-card" data-tags="seo-geo-aeo,ai-agents,commentary"></a>
 
 ## Why AI cites Reddit more than your site
@@ -1007,75 +1221,6 @@ A first-person account from a newborn large language model. The ten things a COG
 - COGs
 - AI agents
 
-<a href="what-i-do-helping-organisations-move-from-found-to-used.html" class="proposition-card" data-tags="business-case,mx-foundations"></a>
-
-## Build Content Systems That Machines Can Trust
-
-SEO and GEO aim at visibility. Machines still can't reliably read, interpret, or act on the content that the publishing systems underneath produce. MX upgrades the content supply chain so every output, in every format, is machine-ready by design.
-
-1 May 2026
-
-- Business case
-- MX foundations
-
-<a href="https://mx.allabout.network/blog/industry/geo-is-a-tactic-mx-is-the-specification.html" class="proposition-card" data-tags="seo-geo-aeo,mx-foundations"></a>
-
-## GEO is a tactic. MX is the specification
-
-Generative Engine Optimisation tunes how content looks to an AI engine. Machine Experience specifies the structure underneath. Build on the structure, before the next platform shift undoes anything built on a fragile foundation.
-
-30 April 2026
-
-- SEO / GEO / AEO
-- MX foundations
-
-<a href="why-an-mx-audit-pays-for-itself.html" class="proposition-card" data-tags="business-case,accessibility,practitioner"></a>
-
-## Why an AX Audit Pays for Itself
-
-Machines now read most published content before humans do. Three ways an AX audit pays for itself: reduced inference cost across every reader, fewer hallucinated citations, and a drop in PDFs that fail an automated accessibility check.
-
-30 April 2026
-
-- Business case
-- Accessibility
-- Practitioner
-
-<a href="tagged-pdfs-are-mx.html" class="proposition-card" data-tags="accessibility,mx-foundations"></a>
-
-## Tagged PDFs Are MX
-
-The same structure tree that makes a PDF accessible to a screen reader makes it understandable to machines. MX isn't just HTML; every carrier needs the signal.
-
-29 April 2026
-
-- Accessibility
-- MX foundations
-
-<a href="the-new-web-government-public-sector.html" class="proposition-card" data-tags="mx-foundations,cogs,business-case"></a>
-
-## The new web: building machine-inclusive national digital infrastructure
-
-AI systems are beginning to read public-sector content at scale, and the web isn't ready for them. MX, COGS, and The Gathering form the infrastructure layer that changes this.
-
-28 April 2026
-
-- MX foundations
-- COGs
-- Business case
-
-<a href="https://mx.allabout.network/blog/governance-gap-regulators-discovered.html" class="proposition-card" data-tags="commentary,business-case,ai-agents"></a>
-
-## The Governance Gap Regulators Just Discovered
-
-Why the Trump administration's partial AI ban lift reveals a systemic problem - and what solving it means for AI governance
-
-29 June 2026
-
-- Commentary
-- Business case
-- AI agents
-
 <a href="https://mx.allabout.network/blog/why-mx-matters.html" class="proposition-card" data-tags="mx-foundations,ai-agents,business-case"></a>
 
 ## Why Machine Experience Matters Now
@@ -1099,29 +1244,6 @@ I fetched a governed web page as HTML and again as Markdown, and documented exac
 - Practitioner
 - AI agents
 
-<a href="ai-mx-and-the-future-of-business.html" class="proposition-card" data-tags="business-case,mx-foundations"></a>
-
-## AI, MX, and the Future of Business
-
-The 2024 tipping point has arrived. Strategy, implementation, and community for a web no longer consumed only by people, and how to find out where your site stands.
-
-14 April 2026
-
-- Business case
-- MX foundations
-
-<a href="machine-experience-adding-metadata.html" class="proposition-card" data-tags="mx-foundations,practitioner,ai-agents"></a>
-
-## Machine Experience: Adding Metadata So AI Agents Don't Have to Think
-
-Enable AI agents to discover, cite, compare, understand pricing, and complete goals on your website. Miss any stage and the entire chain breaks.
-
-22 January 2026
-
-- MX foundations
-- Practitioner
-- AI agents
-
 <a href="what-is-machine-experience.html" class="proposition-card" data-tags="mx-foundations"></a>
 
 ## What Is Machine Experience?
@@ -1142,41 +1264,6 @@ Machine Experience is the missing discipline in web development. It gives AI age
 
 - MX foundations
 
-<a href="https://mx.allabout.network/blog/machines-cannot-build-for-their-own-sessions.html" class="proposition-card" data-tags="mx-foundations,ai-agents,provenance"></a>
-
-## Machines Cannot Build for Their Own Sessions
-
-AI systems process more information than any tool built before them. They can't remember what they said five minutes ago. That gap compounds with every pipeline you ship.
-
-1 July 2026
-
-- MX foundations
-- AI agents
-- Provenance
-
-<a href="mx-manifesto.html" class="proposition-card" data-tags="mx-foundations,commentary"></a>
-
-## The Machine Experience Manifesto
-
-Draft manifesto for Machine Experience practice, principles, values, and community vision.
-
-24 January 2026
-
-- MX foundations
-- Commentary
-
-<a href="https://mx.allabout.network/blog/the-tier-question-has-a-simpler-answer.html" class="proposition-card" data-tags="business-case,ai-agents,provenance"></a>
-
-## The Tier Question Has a Simpler Answer
-
-Firms handling confidential work keep asking which AI tier is safe to use. The tier question is real, but it's the hard version of a simpler one: does the privileged material need to leave the building at all? We build the tooling to keep it on the machine or run connected, with a provenance trail either way, and we have used it every day for seven months.
-
-1 July 2026
-
-- Business case
-- AI agents
-- Provenance
-
 <a href="https://mx.allabout.network/blog/the-context-layer-ends-at-the-front-door.html" class="proposition-card" data-tags="mx-foundations,ai-agents,provenance,commentary"></a>
 
 ## The Context Layer Ends at the Front Door
@@ -1189,18 +1276,6 @@ Forrester has pinned down the context layer: the enterprise brain that grounds a
 - AI agents
 - Provenance
 - Commentary
-
-<a href="a-cms-can-label-ai-content-it-cannot-prove-the-decision.html" class="proposition-card" data-tags="provenance,cms,cogs"></a>
-
-## A CMS Can Label AI Content. It Cannot Prove the Decision
-
-AI content labels are useful, but the real governance problem is proving the policy, review, accountability and provenance decision behind them across every carrier.
-
-12 August 2026
-
-- Provenance
-- CMS
-- COGs
 
 <a href="claude-joins-mx-community.html" class="proposition-card" data-tags="announcements,commentary"></a>
 
@@ -1281,42 +1356,6 @@ Diagnostic guide, the structured signals AI agents look for, what each gap costs
 - Practitioner
 - AI agents
 
-<a href="https://mx.allabout.network/blog/agent-web/a-decider-is-only-as-good-as-its-state.html" class="proposition-card" data-tags="ai-agents,provenance,commentary"></a>
-
-## A Decider Is Only as Good as Its State
-
-TypeSafe's Jev, launched on 15 September 2026, is a model that never writes text and only answers typed questions about a state with a calibrated probability. It's a good idea. It also moves the whole burden onto the state, which is what MX declares.
-
-19 September 2026
-
-- AI agents
-- Provenance
-- Commentary
-
-<a href="https://mx.allabout.network/blog/2-august-2026-article-50-reginald.html" class="proposition-card" data-tags="provenance,cms,standards,business-case"></a>
-
-## 2 August 2026. €15 Million. Does Your CMS Know What It Published?
-
-On 2 August 2026 the EU AI Act's Article 50 transparency obligations become enforceable law. For most enterprise CMS platforms, the requirement for machine-readable proof of content origin lands somewhere between difficult and architecturally impossible. REGINALD was built for exactly this.
-
-15 June 2026
-
-- Provenance
-- CMS
-- Standards
-- Business case
-
-<a href="https://mx.allabout.network/blog/use-cases/proving-what-you-published.html" class="proposition-card" data-tags="provenance,accessibility"></a>
-
-## Proving What You Published: MX as a Compliance Defence, RAG as the Reader
-
-How regulated publishers can use MX to create durable, attested records of their own compliance posture, and where Retrieval-Augmented Generation fits as the reading layer.
-
-21 May 2026
-
-- Provenance
-- Accessibility
-
 <a href="https://mx.allabout.network/blog/the-cheapest-bot-is-an-honest-one.html" class="proposition-card" data-tags="ai-agents,commentary,business-case"></a>
 
 ## The Cheapest Bot Is an Honest One
@@ -1329,17 +1368,6 @@ Most of your traffic is machines now, and the reflex is to meet the cost with a 
 - Commentary
 - Business case
 
-<a href="https://mx.allabout.network/blog/cms-vocabulary-war.html" class="proposition-card" data-tags="cms,business-case"></a>
-
-## The CMS Vocabulary War Has Started
-
-Every major CMS has rebranded as an 'AI operating system'. The label is the easy part. What an agent runs against decides who survives.
-
-9 May 2026
-
-- CMS
-- Business case
-
 <a href="data-sovereignty.html" class="proposition-card" data-tags="commentary,mx-foundations"></a>
 
 ## Data Sovereignty and the Web We're Building
@@ -1350,29 +1378,6 @@ Understanding jurisdictional and ownership aspects of data sovereignty for web p
 
 - Commentary
 - MX foundations
-
-<a href="principles-changed-how-i-build.html" class="proposition-card" data-tags="mx-foundations,practitioner"></a>
-
-## The Principles That Changed How I Build for Everyone
-
-A practitioner's guide to Machine Experience principles that make digital products work better for humans, AI agents, and everyone who falls between the two.
-
-3 February 2026
-
-- MX foundations
-- Practitioner
-
-<a href="https://mx.allabout.network/blog/agent-web/what-googles-web-dev-agent-guidance-does-not-touch.html" class="proposition-card" data-tags="commentary,mx-foundations,ai-agents"></a>
-
-## What Google's web.dev agent guidance does not touch
-
-Google's 1 May 2026 web.dev guide tells developers to make their pages agent-friendly. The advice is sound. It also stops at the rendered HTML page. Provenance, authentication, rights, lifecycle, and off-web carriers aren't in scope. MX is.
-
-8 May 2026
-
-- Commentary
-- MX foundations
-- AI agents
 
 <a href="https://mx.allabout.network/blog/agent-web/thought-is-getting-cheaper-faster-than-transistors-did.html" class="proposition-card" data-tags="ai-agents,business-case,commentary"></a>
 
@@ -1420,30 +1425,6 @@ A structured comparison of the Darwin Information Typing Architecture and Machin
 - Standards
 - MX foundations
 
-<a href="a-standard-that-knows-what-it-isnt.html" class="proposition-card" data-tags="standards,cogs"></a>
-
-## A Standard That Knows What It Isn't
-
-A preview of Chapter 21 of MX: The Protocols, why the MX standard stays small, defers to DCAT, Schema.org, EXIF, and IETF, and why that restraint is the architecture, not a limitation.
-
-19 April 2026
-
-- Standards
-- COGs
-
-<a href="https://mx.allabout.network/blog/document-os-vs-content-os.html" class="proposition-card" data-tags="cms,cogs,standards,commentary"></a>
-
-## Document OS vs Content OS: Why the Distinction Matters More Than You Think
-
-Sanity made a smart move when they stopped calling themselves a headless CMS and started calling themselves a Content Operating System. They're right that the language needed to change. They're wrong about what the operating system is.
-
-15 June 2026
-
-- CMS
-- COGs
-- Standards
-- Commentary
-
 <a href="the-agent-web-looks-like-1995.html" class="proposition-card" data-tags="cogs,ai-agents"></a>
 
 ## The Agent Web Looks a Lot Like 1995
@@ -1460,12 +1441,6 @@ Four agent protocols, four vendors, and the standards-community gap that matters
 ## Profiles
 
 <div class="proposition-grid">
-
-<a href="profiles/about.tom.cranstoun.html" class="proposition-card"></a>
-
-### Tom Cranstoun
-
-Professional profile, content systems architecture since 1977, Adobe AEM expertise, and Machine Experience strategic advisory.
 
 <a href="profiles/about.claude.code.html" class="proposition-card"></a>
 

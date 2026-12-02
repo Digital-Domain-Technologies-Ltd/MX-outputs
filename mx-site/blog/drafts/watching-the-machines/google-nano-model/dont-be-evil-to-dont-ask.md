@@ -4,7 +4,7 @@ title: "From \"Don't Be Evil\" to \"Don't Ask\""
 description: "Google's code of conduct opened with the words \"Don't be evil\" for eighteen years, then quietly deleted them in 2018. A company that would later make a habit of writing to your device without asking began by removing the promise not to. A moan, and the only fix that does not depend on anyone choosing to be good."
 author: "Tom Cranstoun"
 created: "2026-05-29"
-modified: 2026-11-26
+modified: "2026-11-26"
 category: "mx-content"
 type: "blog-post"
 tags: ["watching-the-machines", "the-silent-install", "opinion", "corporate-conduct", "attestation", "provenance", "ai-act", "eprivacy"]
@@ -15,6 +15,7 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "draft"
+  partOf: https://mx.allabout.network/blog/drafts/watching-the-machines/google-nano-model/
   contextProvides:
     - "Google's code of conduct opened with the words \"Don't be evil\" for eighteen years, then quietly deleted them in 2018. A company that would later make a habit of writing to your device without asking began by removing the promise not to. A moan, and the only fix that does not depend on anyone choosing to be good."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

@@ -10,7 +10,7 @@ title: "Google Just Added an Agentic Browsing Score to PageSpeed Insights"
 description: "PageSpeed Insights now scores a site's Agentic Browsing alongside Performance and Accessibility, checking whether AI agents can browse it and whether its WebMCP integration is correct. What that means for anyone building machine-readable pages."
 author: Tom Cranstoun
 created: "2026-07-02"
-modified: 2026-10-29
+modified: 2026-11-28
 version: "1.0"
 type: blog-post
 tags:
@@ -29,7 +29,9 @@ mx:
   contextProvides:
     - "PageSpeed Insights now scores a site's Agentic Browsing alongside Performance and Accessibility, checking whether AI agents can browse it and whether its WebMCP integration is correct. What that means for anyone building machine-readable pages."
   stability: stable
-  purpose: "PageSpeed Insights now scores a site's Agentic Browsing alongside Performance and Accessibility, checking whether AI agents can browse it and whether its WebMCP integration is correct. What that means for anyone building machine-readable pages."
+  quotes:
+    - "These checks ensure high-quality, browsable websites for AI agents and validate the correctness of WebMCP integrations. This category is still under development and subject to change."
+  purpose: "Explain to builders what the Agentic Browsing score in PageSpeed Insights checks and how it relates to machine-readable sites."
   servedAt: https://mx.allabout.network/blog/drafts/agent-web/google-scores-agentic-browsing-in-pagespeed-insights.html
   runbook: "Markdown source for the mx-site blog post. Edit here; the static HTML under mx-site/blog is generated from this file by the Intent CMS generator."
 ---
@@ -38,10 +40,12 @@ mx:
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun">
   <meta name="description" content="PageSpeed Insights now scores a site's Agentic Browsing alongside Performance and Accessibility, checking whether AI agents can browse it and whether its WebMCP integration is correct. What that means for anyone building machine-readable pages.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://mx.allabout.network/blog/drafts/agent-web/google-scores-agentic-browsing-in-pagespeed-insights.html">
+  <link rel="alternate" type="text/markdown" href="google-scores-agentic-browsing-in-pagespeed-insights.md">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
@@ -73,7 +77,7 @@ mx:
   <meta name="mx:status" content="draft">
   <meta name="mx:contentType" content="blog-post">
   <meta name="mx:audience" content="humans, machines">
-  <!-- MX carrier tags. Vendor-namespaced fields are internal (ADR 63) and are
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
        never emitted here; a served page says what the document is, not how this
        estate is organised. Stewardship lives in the markdown source. -->
   <meta name="mx:name" content="Google Just Added an Agentic Browsing Score to PageSpeed Insights">
@@ -84,7 +88,7 @@ mx:
   <!-- WICG AI Content Disclosure (https://github.com/WICG/proposals/issues/261) - derived from /AI-USAGE.json per the MX AI Usage Declaration draft §4.7 -->
   <meta name="ai-disclosure" content="ai-assisted">
 
-  <title>Google Just Added an Agentic Browsing Score to PageSpeed Insights | CogNovaMX</title>
+  <title>Google Just Added an Agentic Browsing Score to PageSpeed Insights</title>
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -113,7 +117,7 @@ mx:
         "machine-experience",
         "ai-agents"
       ],
-      "wordCount": 710,
+      "wordCount": 702,
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://mx.allabout.network/#website"
@@ -150,8 +154,7 @@ mx:
       },
       "sameAs": [
         "https://find-and-update.company-information.service.gov.uk/company/03651124"
-      ],
-      "alternateName": "CogNovaMX Ltd"
+      ]
     },
     {
       "@type": "WebSite",
@@ -197,7 +200,7 @@ mx:
 <body>
   <!-- Skip to Content Link (WCAG Accessibility) -->
   <a href="#main" class="skip-link">Skip to main content</a>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
 
   <!-- Site Header -->
   <header class="site-header">
@@ -251,7 +254,7 @@ mx:
       </details>
 
       <!-- Article -->
-      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="710">
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="702">
         <header class="article-header">
           <h1>Google Just Added an Agentic Browsing Score to PageSpeed Insights</h1>
           <div class="article-meta"
@@ -268,26 +271,26 @@ mx:
 
 
 <p>I saw this in a screenshot doing the rounds on LinkedIn in July 2026, so I went and checked it myself. Open PageSpeed Insights on a live URL and, alongside the familiar Performance, Accessibility, Best Practices and SEO scores, there's now a fifth: <strong>Agentic Browsing</strong>.</p>
-<p>The description Google ships with it's blunt about where it stands: &quot;These checks ensure high-quality, browsable websites for AI agents and validate the correctness of WebMCP integrations. This category is still under development and subject to change.&quot; The screenshot I saw showed a site scoring 2 out of 3 on it.</p>
+<p>The description Google ships with it is blunt about where it stands: &quot;These checks ensure high-quality, browsable websites for AI agents and validate the correctness of WebMCP integrations. This category is still under development and subject to change.&quot; The screenshot I saw showed a site scoring 2 out of 3 on it.</p>
 <p>That's a small line of text doing a lot of work.</p>
 <h2 id="why-this-is-not-just-another-score" tabindex="-1">Why this is not just another score</h2>
-<p>Performance told you whether a page loads fast for a human. Accessibility told you whether a screen reader can use it. Agentic Browsing asks a new question of that same page: can an AI agent browse it, understand it, and act on it? Google building that question into its own flagship audit tool, rather than leaving it to third-party checkers, is the clearest signal yet that &quot;readable by an agent&quot; is becoming a first-class property of a well-built page, on the same footing as &quot;fast&quot; and &quot;accessible&quot;.</p>
+<p>Performance told you whether a page loads fast for a human. Accessibility told you whether a screen reader can use it. Agentic Browsing asks a new question of that same page: can an AI agent browse it, understand it, and act on it? Google has built that question into its own flagship audit tool rather than leave it to third-party checkers. It's the clearest signal yet that &quot;readable by an agent&quot; is becoming a first-class property of a well-built page, on the same footing as &quot;fast&quot; and &quot;accessible&quot;.</p>
 <p>That's exactly the question MX exists to answer. MX is to machines what UX is to users: MX asks whether a machine can understand and act on a page, the way UX asks the same of a human. Seeing that question turn up inside PageSpeed Insights, unprompted, from Google, is the kind of external corroboration that's worth more than any amount of us saying it ourselves.</p>
 <h2 id="what-webmcp-actually-is" tabindex="-1">What WebMCP actually is</h2>
-<p>The other half of the description names WebMCP specifically, and it's worth being precise about what that is. WebMCP is a proposal, incubated at W3C with Microsoft's Edge team leading it, that lets a web page act as its own MCP server, exposing a set of tools an agent can call from right there, under the user's existing authenticated session and the browser's existing security model. It's the missing piece in the story I've told before on this blog, the assistant that can read your prescription renewal form perfectly and still can't act on it, because the session belongs to the browser and nobody handed the agent a way to press the button.</p>
-<p>WebMCP is the action layer. It answers &quot;what can an agent <em>do</em> here, and how does it ask permission.&quot; MX sits one layer over from that. MX answers &quot;what <em>is</em> this, where did it come from, and how should it be interpreted.&quot; A page can have a flawless WebMCP integration and still be unreadable if its content carries no provenance, no context, and no signal of who stands behind it. The two are complementary, not competing: WebMCP without MX gives an agent a lever to pull with no idea what it's attached to; MX without WebMCP gives it a trustworthy description of a page it still can't act on.</p>
+<p>The other half of the description names WebMCP, so it helps to be precise about what that is. WebMCP is a proposal incubated at W3C, with Microsoft's Edge team leading it. It lets a web page run its own MCP server and expose tools an agent can call in place, under the user's existing signed-in session and the browser's existing security model. It's the missing piece in a story I've told before on this blog. An assistant can read your prescription renewal form perfectly and still can't submit it, because the session belongs to the browser and nobody gave the agent a way to press the button.</p>
+<p>WebMCP is the action layer. It answers &quot;what can an agent <em>do</em> here, and how does it ask permission.&quot; MX sits one layer over from that. MX answers &quot;what <em>is</em> this, where did it come from, and how should it be interpreted.&quot; A page can have a flawless WebMCP integration and still be unreadable if its content carries no provenance, no context, and no signal of who stands behind it. The two are complementary, not competing: WebMCP without MX gives an agent a lever to pull with no idea what it's attached to; MX without WebMCP gives it a trustworthy description of a page whose controls it still can't reach.</p>
 <h2 id="early-unstable-and-worth-tracking-anyway" tabindex="-1">Early, unstable, and worth tracking anyway</h2>
 <p>I want to be straight about the caveat in Google's own text: this category is still under development and subject to change. A 2 out of 3 score tells you almost nothing about what a 3 out of 3 will require in six months. Whatever checks survive to general availability will most likely become the de facto benchmark for agent-readiness, the same way Core Web Vitals quietly became one for performance. Nobody voted for that outcome either time. It just happened because the tool was already sitting on every developer's desk.</p>
 <p>That's worth building towards now, not after the rubric settles. If your site isn't yet thinking about what an agent sees when it browses your pages, this is as good a prompt as you'll get to start.</p>
 <h2 id="further-reading" tabindex="-1">Further reading</h2>
-<p>This sits alongside the wider story I have been telling in the agent-web series: <a href="https://mx.allabout.network/blog/the-agent-web-looks-like-1995.html">The Agent Web Looks a Lot Like 1995</a> on the standards gap across MCP, A2A, UCP and WebMCP, and <a href="https://mx.allabout.network/blog/server-side-rendering-for-ai.html">What AI Crawlers See When They Can't Run Your JavaScript</a> on the precondition that has to hold before any of this works at all. If you want to see where your own site currently stands, <a href="https://tityra.com">Tityra</a> runs a free AX (Agent Experience) Audit of up to 10 pages.</p>
+<p>This adds to the wider story in the agent-web series. <a href="https://mx.allabout.network/blog/the-agent-web-looks-like-1995.html">The Agent Web Looks a Lot Like 1995</a> covers the standards gap across MCP, A2A, UCP, and WebMCP. <a href="https://mx.allabout.network/blog/server-side-rendering-for-ai.html">What AI Crawlers See When They Can't Run Your JavaScript</a> covers the precondition that has to hold before any of this works at all. If you want to see where your own site currently stands, <a href="https://tityra.com">Tityra</a> runs a free AX (Agent Experience) Audit of up to 10 pages.</p>
 
 
         <footer class="reader-notice" aria-labelledby="reader-notice-heading">
           <h2 id="reader-notice-heading">About this page</h2>
           <ul>
             <li>Written by Tom Cranstoun.</li>
-            <li>Last changed on 2026-10-29.</li>
+            <li>Last changed on 2026-11-28.</li>
           </ul>
         </footer>
 
@@ -306,7 +309,7 @@ mx:
         </div>
         <div class="post-conclusion-cta">
           <p class="post-conclusion-eyebrow">Continue the conversation</p>
-          <p class="post-conclusion-prompt">Want to talk through where your organisation sits on the agent-readiness curve?</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
           <ul class="post-conclusion-links">
             <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
             <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>

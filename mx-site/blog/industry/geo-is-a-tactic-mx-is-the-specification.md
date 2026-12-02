@@ -46,7 +46,7 @@ In May 2026 Google updated its Search Central documentation with an official gui
 
 Read that against the GEO invoices people post online, and a decent share of the line items just got crossed out by the vendor every GEO plan targets. What Google leaves standing is the unglamorous floor: write unique content, ground it in real sources, keep the structure clean, stay crawlable. The advice nobody can build a retainer around.
 
-None of that contradicts MX. It clears the ground for it. The tactics Google torched were never the MX claim, and the floor it left standing is where MX starts building. And the one thing Google's guide doesn't touch, because Google Search isn't in the business of supplying it, is provenance: who published the file, when, and whether it has been altered once it leaves the page. I walk through the whole reversal in [Google named GEO, then debunked most of it](https://mx.allabout.network/blog/google-named-geo-then-debunked-it.html).
+None of that contradicts MX. It clears the ground for it. The tactics Google torched were never the MX claim, and the floor it left standing is where MX starts building. And the one thing Google's guide doesn't touch, because Google Search isn't in the business of supplying it, is provenance: who published the file, when, and whether it has been altered once it leaves the page. I walk through the whole reversal in [Google named GEO, then debunked most of it](https://mx.allabout.network/blog/industry/google-named-geo-then-debunked-it.html).
 
 ## The contexts GEO ignores
 

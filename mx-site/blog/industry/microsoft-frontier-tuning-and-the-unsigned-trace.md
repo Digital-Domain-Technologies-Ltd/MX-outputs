@@ -4,7 +4,7 @@ title: "Microsoft made the trace valuable. It left it unsigned."
 description: "Microsoft AI's Frontier Tuning turns the record of an agent's work - its steps, decisions and actions - into training data an organisation owns. That same record is the evidence of what the agent decided. Microsoft makes the trace valuable; it says nothing about how anyone establishes what is in it, who made it, or whether it has been altered. That gap is where MX sits."
 author: "Tom Cranstoun"
 created: "2026-06-03"
-modified: "2026-11-28"
+modified: "2026-11-30"
 type: "blog-post"
 tags: ["mx", "provenance", "frontier-tuning", "microsoft-mai", "accountability", "reginald", "eu-ai-act"]
 mx:
@@ -72,7 +72,7 @@ Be fair to the effort. Training without distillation and publishing reports is m
 
 Attestation is the other thing, and it's worth saying plainly what the word means, because the rest turns on it. To attest a record is to sign it, so that anyone who receives it can confirm on their own side that it came from the maker it claims to and hasn't been altered since. Assertion asks you to take the maker's word. Attestation hands you something you can test without taking anyone's word at all. It settles origin and integrity: where a thing came from and that it's intact. Truth is outside its reach, and that judgement stays with a person.
 
-MX has held that distinction throughout, in [the padlock that attests the pipe and not the page](https://mx.allabout.network/blog/the-padlock-and-the-page.html) and in [provenance you can see](https://mx.allabout.network/blog/provenance-you-can-see.html). A lab's statement that its data is clean is a claim like any other, and the useful question is never whether to believe it. The question is whether anything lets a third party check it. A published account of one's own practice isn't that. *Models you can trust* is a sentence. An attested record is evidence. Nobody is lying; the point is structural, and it doesn't improve as the models get better.
+MX has held that distinction throughout, in [the padlock that attests the pipe and not the page](https://mx.allabout.network/blog/provenance/the-padlock-and-the-page.html) and in [provenance you can see](https://mx.allabout.network/blog/provenance-you-can-see.html). A lab's statement that its data is clean is a claim like any other, and the useful question is never whether to believe it. The question is whether anything lets a third party check it. A published account of one's own practice isn't that. *Models you can trust* is a sentence. An attested record is evidence. Nobody is lying; the point is structural, and it doesn't improve as the models get better.
 
 ## Everyone now says human in the loop
 
@@ -100,7 +100,7 @@ Microsoft has built an engine for turning a company's work into a model it owns,
 
 The trace is the asset now. Whether it's also accountable is the part no model ships, and it's still ours to build in the open.
 
-In October 2026 Satya Nadella asked for the same thing from the top of the company. He wants every meaningful action an agent takes to leave tamper-proof evidence a person can read, without anyone relying on the model to attest to it. My answer to his essay is [Trust the Model the Least](https://mx.allabout.network/blog/trust-the-model-the-least.html).
+In October 2026 Satya Nadella asked for the same thing from the top of the company. He wants every meaningful action an agent takes to leave tamper-proof evidence a person can read, without anyone relying on the model to attest to it. My answer to his essay is a follow-up post, Trust the Model the Least, which I'll publish next.
 
 ------------------------------------------------------------------------
 

@@ -1,7 +1,7 @@
 title: CogNovaMX Field Extensions
-version: '2.19'
+version: '2.20'
 created: '2026-04-15'
-modified: '2026-11-30'
+modified: '2026-12-01'
 author: Tom Cranstoun
 description: >-
   CogNovaMX vendor extensions to the MX open standard, published as a reference pack for other vendors authoring their
@@ -1380,7 +1380,7 @@ mx:
       type: array
       authoring: authored
       definition: >-
-        The friction classes an action cog knows it can produce when run. Each entry declares id, when (trigger),
+        The friction classes an action-cog knows it can produce when run. Each entry declares id, when (trigger),
         signal (how it is detected), and severity (error, warn, info). Design-time declaration; runtime friction is
         logged to the system-friction-log store.
       example: '[{ id: submodules-absent, when: run in a thin clone, signal: target submodule directory absent, severity: warn }]'
@@ -1794,6 +1794,43 @@ mx:
       status: canonical
       profile: x-mx-public
       context: 'Declared on a coordinator cog.'
+    - name: x-mx-preconditions
+      type: array
+      authoring: authored
+      inPlainWords: 'Before it runs, these checks hold: {value}.'
+      optionalIn: [action]
+      definition: >-
+        Preconditions an action-cog checks before it runs. Each entry names a check: an npm alias
+        written as npm:name, a tracked script path, or the word manual. A manual check carries note,
+        one sentence a person can follow. A named check must resolve to an alias in package.json or
+        to a tracked file.
+      example: '[{check: npm:aisi:watch, note: The institutes watch can be run.}, {check: manual, note: A fat clone on main before any write.}]'
+      notes: >-
+        Read by scripts/metadata/skill-cog-inventory.cjs. Clauses C6 and C8 of
+        scripts/checks/check-exemplar-contract.cjs require the field on an action-cog under
+        scripts/cogs/ and require every check to resolve. The exemplar contract already uses C4 and
+        C5 for review clauses, so these machine clauses continue at C6. Existing gaps sit in the
+        exemplar-contract baseline and shrink as cogs are fixed. Safety stays in the security block.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared on an action-cog.'
+    - name: x-mx-acceptance
+      type: array
+      authoring: authored
+      inPlainWords: 'After it runs, these checks hold: {value}.'
+      optionalIn: [action]
+      definition: >-
+        Checks an action-cog runs after it finishes. Each entry has the same shape as x-mx-preconditions:
+        check is an npm alias (npm:name), a tracked script path, or manual with a note sentence.
+      example: '[{check: manual, note: npm run notes:check passes and nothing under mx-site/ changed.}]'
+      notes: >-
+        Read by scripts/metadata/skill-cog-inventory.cjs. Clause C7 of
+        scripts/checks/check-exemplar-contract.cjs requires the field on an action-cog under
+        scripts/cogs/. Clause C8 requires every check to resolve. Existing gaps sit in the
+        exemplar-contract baseline and shrink as cogs are fixed.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared on an action-cog.'
     - name: x-mx-statechart
       type: object
       authoring: authored

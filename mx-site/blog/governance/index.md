@@ -1,7 +1,7 @@
 ---
 "@context": https://mx.allabout.network/canon/context.json
 title: "Standards governance, Machine Experience"
-description: "Doctrine posts on who owns the standards that decide whose content is trusted. Failure modes, live cases, and the test buyers should apply to any standard that claims to be open."
+description: "Who owns the standards that decide whose content is trusted: failure modes, live cases and a buyer's test for any standard that claims to be open. Read on."
 author: "Tom Cranstoun"
 created: "2026-05-31"
 modified: "2026-10-30"

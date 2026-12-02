@@ -9,21 +9,20 @@
 title: "Common MX Mistakes - Anti-Patterns to Avoid"
 description: "Learn the most common Machine Experience mistakes and anti-patterns. Avoid these pitfalls when implementing MX methodology."
 author: Tom Cranstoun
-modified: 2026-10-01
+modified: 2026-11-10
 created: 2026-06-13
 
 type: blog-post
 tags: []
 mx:
   mxSpecVersion: "0.9"
+  x-mx-contentState: draft
   audience: [humans, machines]
   canonicalUri: https://mx.allabout.network/blog/drafts/foundations/common-mistakes.html
   purpose: "Draft blog post for the mx-site."
   stability: draft
-  runbook: "Draft source for the mx-site blog. Promote via npm run promote to publish."
+  runbook: "Markdown source for the mx-site blog post. Edit here; the static HTML under mx-site/blog is generated from this file by the Intent CMS generator."
   contextProvides: ["Blog post draft: Common MX Mistakes - Anti-Patterns to Avoid"]
-  blogUrl: https://mx.allabout.network/blog/drafts/foundations/common-mistakes.html
-  blogFilename: common-mistakes
   servedAt: https://mx.allabout.network/blog/drafts/foundations/common-mistakes.html
 
 ---
@@ -32,10 +31,12 @@ mx:
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun">
   <meta name="description" content="Learn the most common Machine Experience mistakes and anti-patterns. Avoid these pitfalls when implementing MX methodology.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://mx.allabout.network/blog/drafts/foundations/common-mistakes.html">
+  <link rel="alternate" type="text/markdown" href="common-mistakes.md">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
@@ -67,7 +68,7 @@ mx:
   <meta name="mx:status" content="draft">
   <meta name="mx:contentType" content="blog-post">
   <meta name="mx:audience" content="humans, machines">
-  <!-- MX carrier tags. Vendor-namespaced fields are internal (ADR 63) and are
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
        never emitted here; a served page says what the document is, not how this
        estate is organised. Stewardship lives in the markdown source. -->
   <meta name="mx:name" content="Common MX Mistakes - Anti-Patterns to Avoid">
@@ -107,7 +108,7 @@ mx:
         "machine-experience",
         "ai-agents"
       ],
-      "wordCount": 681,
+      "wordCount": 986,
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://mx.allabout.network/#website"
@@ -144,8 +145,7 @@ mx:
       },
       "sameAs": [
         "https://find-and-update.company-information.service.gov.uk/company/03651124"
-      ],
-      "alternateName": "CogNovaMX Ltd"
+      ]
     },
     {
       "@type": "WebSite",
@@ -191,7 +191,7 @@ mx:
 <body>
   <!-- Skip to Content Link (WCAG Accessibility) -->
   <a href="#main" class="skip-link">Skip to main content</a>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
 
   <!-- Site Header -->
   <header class="site-header">
@@ -205,7 +205,7 @@ mx:
         <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
         <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
         <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
-        <a href="/audit/">Audit</a>
+        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
         <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first." aria-current="page">Blog</a>
         <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
         <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
@@ -246,24 +246,26 @@ mx:
         <li><a href="#section-8-ambiguous-link-text">8. Ambiguous Link Text</a></li>
         <li><a href="#section-9-form-inputs-without-labels">9. Form Inputs Without Labels</a></li>
         <li><a href="#section-10-testing-only-with-humans">10. Testing Only With Humans</a></li>
+        <li><a href="#section-11-an-offer-without-its-products-name">11. An Offer Without Its Product's Name</a></li>
+        <li><a href="#section-12-prices-written-as-html-entities">12. Prices Written as HTML Entities</a></li>
         <li><a href="#the-recovery-checklist">The Recovery Checklist</a></li>
           </ul>
         </nav>
       </details>
 
       <!-- Article -->
-      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="681">
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="986">
         <header class="article-header">
           <h1>Common MX Mistakes - Anti-Patterns to Avoid</h1>
           <div class="article-meta"
                data-published="2026-06-13"
                data-modified="2026-06-13"
-               data-reading-time="4 min">
+               data-reading-time="5 min">
             <time datetime="2026-06-13">13 June 2026</time>
             <span>·</span>
             <span>Tom Cranstoun</span>
             <span>·</span>
-            <span>4 min read</span>
+            <span>5 min read</span>
           </div>
         </header>
 
@@ -375,6 +377,14 @@ mx:
 <li>Use AI shopping agents if applicable</li>
 <li>Run automated accessibility tools</li>
 </ul>
+<h2 id="section-11-an-offer-without-its-products-name" tabindex="-1">11. An Offer Without Its Product's Name</h2>
+<p>Mistake: Putting the price on an <code>Offer</code> node whose <code>name</code> lives one level up, on the <code>Product</code>, and nowhere on the offer itself.</p>
+<p>Why it fails: A machine that flattens the graph into a list of nodes reads an offer with a price and no subject. The nearest name it finds is the page title, so it asks &quot;how much does MX Books | Machine Experience by Tom Cranstoun | CogNovaMX cost?&quot; and attaches every price on the page to that one question. We found this in our own audit tooling: the question was ours, but the page gave it nothing better to use.</p>
+<p>Fix: Name what each price is for on the node holding it, or keep the <code>Offer</code> nested under its named <code>Product</code> and never emit a bare offer at the top level. Where one product has several prices (PDF, paperback, bundle), say which is which on each offer, so a reader can answer &quot;how much is the print edition?&quot; and not only &quot;how much is the book?&quot;.</p>
+<h2 id="section-12-prices-written-as-html-entities" tabindex="-1">12. Prices Written as HTML Entities</h2>
+<p>Mistake: Writing a currency symbol as a named entity in the page body: <code>&amp;pound;99</code>, <code>&amp;euro;120</code>.</p>
+<p>Why it fails: Browsers decode entities; many machine readers do not. A crawler that extracts visible text, a search index built from a fetch, or a model handed the raw body sees the string <code>&amp;pound;99</code>, which matches neither the price as a person writes it nor the number in your structured data. The page says the price and the machine cannot find it.</p>
+<p>Fix: Write the character (<code>£</code>, <code>€</code>) in UTF-8, which every page already declares. Keep entities for the five characters HTML needs them for and nothing else. The same holds for dashes and ellipses: <code>&amp;ndash;</code> and <code>&amp;hellip;</code> are the typographic form of the same problem.</p>
 <h2 id="the-recovery-checklist" tabindex="-1">The Recovery Checklist</h2>
 <p>If you've made these mistakes, here's how to fix them:</p>
 <p>✓ Validate all <a href="https://schema.org">Schema.org</a> markup (Google Rich Results Test)
@@ -393,6 +403,14 @@ mx:
 → Get Professional Audit</p>
 
 
+        <footer class="reader-notice" aria-labelledby="reader-notice-heading">
+          <h2 id="reader-notice-heading">About this page</h2>
+          <ul>
+            <li>Written by Tom Cranstoun.</li>
+            <li>Last changed on 2026-11-10.</li>
+          </ul>
+        </footer>
+
       </article>
 
 
@@ -408,7 +426,7 @@ mx:
         </div>
         <div class="post-conclusion-cta">
           <p class="post-conclusion-eyebrow">Continue the conversation</p>
-          <p class="post-conclusion-prompt">Want to talk through where your organisation sits on the agent-readiness curve?</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
           <ul class="post-conclusion-links">
             <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
             <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>
@@ -433,7 +451,7 @@ mx:
           <li><a href="https://mx.allabout.network/books/">Books</a></li>
           <li><a href="/learn/">Learn MX</a></li>
           <li><a href="/services/">Services</a></li>
-          <li><a href="/audit/">Audit</a></li>
+          <li><a href="https://tityra.com">Audit</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/reginald/">REGINALD</a></li>
           <li><a href="/the-gathering/">The Gathering</a></li>

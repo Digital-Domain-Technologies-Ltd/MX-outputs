@@ -10,8 +10,8 @@ title: "MX for PDFs"
 description: "What an MX Compatible PDF carries that an ordinary PDF does not: tagged structure, AI-governance provenance, and the metadata that lets a regulator, an AI agent, or a screen reader walk the document with the same confidence a sighted reader does."
 author: "Tom Cranstoun"
 created: 2026-05-31
-modified: 2026-10-29
-version: "1.1"
+modified: 2026-11-23
+version: "1.3"
 
 type: article
 mx:
@@ -33,6 +33,7 @@ mx:
 <!-- MX-SOURCE-FRONTMATTER:END -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun">
   <meta name="description" content="What an MX Compatible PDF carries that an ordinary PDF does not: tagged structure, AI-governance provenance, and the metadata that lets a regulator, an AI agent, or a screen reader walk the document with the same confidence a sighted reader does.">
@@ -69,12 +70,12 @@ mx:
   <meta name="mx:status" content="published">
   <meta name="mx:contentType" content="blog-post">
   <meta name="mx:audience" content="humans, machines">
-  <!-- MX carrier tags. Vendor-namespaced fields are internal (ADR 63) and are
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
        never emitted here; a served page says what the document is, not how this
        estate is organised. Stewardship lives in the markdown source. -->
   <meta name="mx:name" content="MX for PDFs">
   <meta name="mx:type" content="blog-post">
-  <meta name="mx:version" content="1.1">
+  <meta name="mx:version" content="1.3">
   <meta name="mx:author" content="Tom Cranstoun">
   <link rel="mx" href="https://mx.allabout.network/learn/mx-for-pdfs.html">
   <!-- WICG AI Content Disclosure (https://github.com/WICG/proposals/issues/261) - derived from /AI-USAGE.json per the MX AI Usage Declaration draft §4.7 -->
@@ -109,7 +110,7 @@ mx:
         "machine-experience",
         "ai-agents"
       ],
-      "wordCount": 2306,
+      "wordCount": 2287,
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://mx.allabout.network/#website"
@@ -146,8 +147,7 @@ mx:
       },
       "sameAs": [
         "https://find-and-update.company-information.service.gov.uk/company/03651124"
-      ],
-      "alternateName": "CogNovaMX Ltd"
+      ]
     },
     {
       "@type": "WebSite",
@@ -249,7 +249,7 @@ mx:
       </details>
 
       <!-- Article -->
-      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="2306">
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="2287">
         <header class="article-header">
           <h1>MX for PDFs</h1>
           <div class="article-meta"
@@ -267,11 +267,11 @@ mx:
 
 <div class="section section section-deep" agent-visible="true">
 <div class="section-inner blog-page" role="presentation">
-<p><strong>An MX Compatible PDF is an ordinary PDF that also carries three things most PDFs do not: a tagged structure tree, an AI-governance provenance record, and the metadata that ties both to a published canon. The badge on the cover is the visible index entry for that evidence chain. You can verify every part of it from the file alone.</strong></p>
-<p>This page tells you what is in the file you have, why any regulator, AI agent, or screen reader can walk it the same way wherever it lands, and how to verify any of the claims yourself. The structure travels with the file: ship it from London, Frankfurt, New York, Sydney, São Paulo, or Bangalore and it carries the same evidence on arrival.</p>
-<p>Which laws bite depends on where the file is read, not where it was written. The sharpest enforcement risk is European, because the European Accessibility Act and the EU AI Act both carry fines large enough to fund the lawyers who chase them; treat those as the floor any publisher serving European readers has to clear. The same evidence answers the United States NIST AI Risk Management Framework, the UK ICO AI guidance, the Colorado AI Act, and the analogous instruments now appearing in other jurisdictions, so a publisher who builds for the European floor inherits the rest for free.</p>
-<p><strong>Note:</strong> This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, organisation type, and use case. Consult qualified legal specialists for guidance specific to your situation.</p>
-<p>The QR code you scanned ends with a fragment of the form <code>#mx:&lt;hash&gt;</code>. That hash is the first eight characters of the source-content SHA recorded inside the document. It identifies which version of the source the PDF was rendered from. Anyone can match it back to the canonical source the PDF declares.</p>
+<p><strong>An MX Compatible PDF is an ordinary PDF that also has three things most PDFs lack: a tagged structure tree, an AI-governance provenance record, and the metadata that ties both to a published canon. The badge on the cover is the visible index entry for that evidence chain. You can verify every part of it from the file alone.</strong></p>
+<p>This page tells you what is in the file you have, why any regulator, AI agent, or screen reader can walk it the same way wherever it lands, and how to verify any of the claims yourself. The structure travels with the file: ship it from London, Frankfurt, New York, Sydney, São Paulo, or Bangalore and it arrives with the same evidence.</p>
+<p>Which laws bite depends on where the file is read, not where it was written. The sharpest enforcement risk is European, because the European Accessibility Act and the EU AI Act both carry fines large enough to fund the lawyers who chase them. Treat those as the floor any publisher serving European readers has to clear. The same evidence answers the United States NIST AI Risk Management Framework, the UK ICO AI guidance, the Colorado AI Act, and the analogous instruments now appearing in other jurisdictions. A publisher who builds for the European floor inherits the rest for free.</p>
+<p><strong>Note:</strong> This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, type of business, and use case. Consult qualified legal specialists for guidance specific to your situation.</p>
+<p>The QR code you scanned ends with a fragment of the form <code>#mx:&lt;hash&gt;</code>. That hash is the first eight characters of the source-content SHA recorded inside the document. It identifies the version of the source that produced the PDF. Anyone can match it back to the canonical source the PDF declares.</p>
 <h2 id="what-this-pdf-carries" tabindex="-1">What this PDF carries</h2>
 <p>Three things, all machine-readable, all open by design.</p>
 <h3 id="a-tagged-structure-tree" tabindex="-1">A tagged structure tree</h3>
@@ -280,9 +280,9 @@ mx:
 <h3 id="ai-governance-provenance" tabindex="-1">AI-governance provenance</h3>
 <p>Adjacent to the PDF on disk, and embedded as a single XMP payload inside the PDF itself, is a pair of provenance records. The AI sidecar (file extension <code>.provenance.ai.json</code>) records every non-deterministic step that touched the document: large-language-model calls, multi-agent collectors, human-committed actions. It serves the AI-governance regimes that ask &quot;what model produced this, on what input, under what prompt, with what audit trail&quot;: the EU AI Act, the UK ICO AI guidance, the United States NIST AI Risk Management Framework, the Colorado AI Act, and the analogous instruments now appearing in other jurisdictions.</p>
 <p>The deterministic sidecar (<code>.provenance.deterministic.json</code>) lives next to it and records the rule-driven steps: gate verdicts, CSV checks, render steps, probe results. It serves the European Accessibility Act, Directive 2019/882, which entered into force on 28 June 2025 and asks &quot;is this document conformant to the relevant accessibility standard, and what evidence supports that conformance&quot;.</p>
-<p>Both sidecars cross-reference each other through a <code>companion</code> field. Together they form an evidence vehicle, not a compliance grant. Compliance with any law stays a legal duty of the organisation that publishes the file. What the records do is make the evidence the organisation must produce structured, machine-readable, tamper-evident, and verifiable on request.</p>
+<p>Both sidecars cross-reference each other through a <code>companion</code> field. Together they form an evidence vehicle, not a compliance grant. Compliance with any law stays a legal duty of the publisher. What the records do is make the evidence the publisher must produce structured, machine-readable, tamper-evident, and verifiable on request.</p>
 <h3 id="responsible-person-identifier" tabindex="-1">Responsible Person Identifier</h3>
-<p>At the top of every sidecar (both the AI stream and the deterministic stream) sits a structured <code>responsiblePerson</code> block. It carries the name, email, identifier URL, role, organisation, and country of the human accountable for the audit chain. Any reader walking from a finding to the person responsible finds the full identifier in one step, without having to cross-reference an external directory or guess from a commit author. The block gives structured evidence of accountability under the UK ICO AI guidance accountability principle, the United States NIST AI Risk Management Framework GOVERN function (roles, responsibilities, and lines of communication), and EAA Directive 2019/882's responsible economic operator requirement. EU AI Act Article 4 asks providers and deployers to support the AI literacy of the staff who operate their AI systems; it does not require a named person, but a named owner is one way to show who answers for that duty.</p>
+<p>Every sidecar (AI and deterministic alike) opens with a structured <code>responsiblePerson</code> block. It records the <code>name</code>, <code>email</code>, <code>identifier</code> URL, <code>role</code>, <code>organisation</code>, and <code>country</code> of the human accountable for the audit chain. Any reader walking from a finding to the person responsible finds the full identifier in one step, without having to cross-reference an external directory or guess from a commit author. The block gives structured evidence for the accountability principle in the UK ICO AI guidance, the United States NIST AI Risk Management Framework GOVERN function (roles, responsibilities, and lines of communication), and EAA Directive 2019/882's responsible economic operator requirement. EU AI Act Article 4 asks providers and deployers to support the AI literacy of the staff who operate their AI systems. It does not require a named person, but a named owner is one way to show who answers for that duty.</p>
 <p>The shape:</p>
 <pre><code class="language-json">{
   &quot;name&quot;: &quot;Tom Cranstoun&quot;,
@@ -295,15 +295,15 @@ mx:
 </code></pre>
 <p>Each field serves a regulator-facing question. <code>name</code> is the legal individual answerable for the audit; <code>email</code> is the direct contact channel. <code>identifier</code> is a stable URL that an auditor can resolve to verify the identity claim against an independent record (in this case the operator's own public-facing biography). <code>role</code> says in plain language what this person did in the audit chain. <code>organisation</code> names the legal entity behind the work, distinguishing the public brand from the registered company where the two differ. <code>country</code> is the two-letter ISO 3166-1 alpha-2 code that determines which jurisdiction's accountability rules apply.</p>
 <p>The identifier travels with the file. A regulator who downloads the PDF, extracts the AI sidecar from the XMP payload, and reads the first six fields knows immediately who is accountable, where to reach them, and which jurisdiction governs the chain. There is no separate identity directory to consult and no email-address-from-commit-history reconstruction to attempt. The audit identifies its own author and stands behind the chain by name.</p>
-<p>One single identifier is enough for the simplest audits. Real-world audits routinely involve more than one accountable party: a provider distinct from a deployer, an authorised representative for non-EU placements, a bias auditor for an employment system. The provenance JSON's v2 shape (from 2026-05-28 onwards) carries these as a <code>parties[]</code> array with a controlled role enum drawn from what regimes actually ask for: <code>auditOperator</code>, <code>provider</code> (EU AI Act Art. 16; Colorado developer), <code>deployer</code> (EU AI Act Art. 26; Colorado deployer), <code>authorisedRepresentative</code> (EU AI Act Art. 22 / Art. 54 for non-EU providers), <code>importer</code>, <code>distributor</code>, <code>auditor</code> (NYC Local Law 144 bias auditor; ISO 42001 internal audit), <code>dataController</code>, <code>dataProcessor</code>, <code>dpo</code>, <code>modelDeveloper</code>, <code>modelEvaluator</code>. The full canonical position on regime compatibility, what compatibility means, what it does not mean, which 30 regulatory regimes the chain currently serves as evidence for, and how an operator extends it for a new regime, is documented at <a href="https://github.com/Digital-Domain-Technologies-Ltd/MX-hub/blob/main/mx-canon/ssot/papers/provenance-regime-compatibility.md">provenance-regime-compatibility.md</a>.</p>
-<h3 id="the-mx-metadata-packet" tabindex="-1">The MX metadata packet</h3>
-<p>The document's XMP metadata carries an MX namespace with twenty-plus fields that record what the file is, who wrote it, when, against what canonical source, with what intended audience, under what status. The fields draw from MX, a protocol published under the MIT licence, so anyone may implement it. The wire schema travels with the file: a tool that opens the PDF without ever visiting a network can still read provenance, intent, audience, and canonical pointers directly from the metadata. The structure survives mirroring, archiving, and re-distribution.</p>
+<p>One single identifier is enough for the simplest audits. Real-world audits routinely involve more than one accountable party: a provider distinct from a deployer, an authorised representative for non-EU placements, a bias auditor for an employment system. The provenance JSON's v2 shape (from 2026-05-28 onwards) carries these as a <code>parties[]</code> array with a controlled role enum drawn from what regimes ask for: <code>auditOperator</code>, <code>provider</code> (EU AI Act Art. 16; Colorado developer), <code>deployer</code> (EU AI Act Art. 26; Colorado deployer), <code>authorisedRepresentative</code> (EU AI Act Art. 22 / Art. 54 for non-EU providers), <code>importer</code>, <code>distributor</code>, <code>auditor</code> (NYC Local Law 144 bias auditor; ISO 42001 internal audit), <code>dataController</code>, <code>dataProcessor</code>, <code>dpo</code>, <code>modelDeveloper</code>, <code>modelEvaluator</code>. The full canonical position is documented at <a href="https://github.com/Digital-Domain-Technologies-Ltd/MX-hub/blob/main/mx-canon/ssot/papers/provenance-regime-compatibility.md">provenance-regime-compatibility.md</a>. It covers what compatibility means and does not mean, which 30 regulatory regimes the chain currently provides evidence for, and how an operator extends it to a new one.</p>
+<h3 id="mx-metadata-packet" tabindex="-1">MX metadata packet</h3>
+<p>The document's XMP metadata includes an MX namespace with twenty-plus fields that record what the file is, who wrote it, when, against what canonical source, with what intended audience, under what status. The fields draw from MX, a protocol published under the MIT licence, so anyone may implement it. The wire schema travels with the file: a tool that opens the PDF without ever visiting a network can still read provenance, intent, audience, and canonical pointers directly from the metadata. The structure survives mirroring, archiving, and re-distribution.</p>
 <h2 id="why-it-matters" tabindex="-1">Why it matters</h2>
-<p>Two halves do the work. MX makes the content machine-readable: any system reading the file gets a complete, structured account of what it contains and how to use it. REGINALD, the registry for which CogNovaMX is the reference operator, makes the content machine-trustworthy: a signed attestation binds the file to a known publisher and a specific source hash, so a verifier can check that the document has not been altered since it was published.</p>
+<p>Two halves do the work. MX makes the content machine-readable: any system reading the file gets a structured account of what it contains and how to use it. REGINALD, the registry for which CogNovaMX is the reference operator, makes the content machine-trustworthy. A signed attestation binds the file to a known publisher and a specific source hash, so a verifier can check that the document has not been altered since it was published.</p>
 <p>The combined effect is that AI agents working from MX Compatible content cite attested facts rather than inferences. Hallucination rates drop. Inference cost drops by orders of magnitude, because the agent walks a tree it does not have to reconstruct. The documentation regulators require (under the EAA for accessibility, under the EU AI Act for high-risk AI systems, under the NIST AI RMF for risk management) becomes a structured by-product of how the file was built rather than a separate compliance artefact that has to be assembled by hand.</p>
-<p>For a publisher, the upside is that the same metadata serves three audiences against the same fabric. Auditors walk from a regulatory clause to every decision that cited it via the policy-reference fields. Operational teams get a tamper-evident log of every action the file went through, sequence-numbered and signature-bound. Regulators verify each link with their own standard libraries: DID resolution, JCS, Ed25519, RFC 6962.</p>
+<p>For a publisher, the upside is that the same metadata serves three audiences against the same fabric. Auditors walk from a regulatory clause to every decision that cited it via the policy-reference fields. Operational teams get a sequence-numbered, signature-bound, tamper-evident log of every action the file went through. Regulators verify each link with their own standard libraries: DID resolution, JCS, Ed25519, RFC 6962.</p>
 <h2 id="how-to-verify-the-claims" tabindex="-1">How to verify the claims</h2>
-<p>Everything in the file is open to inspection. Three commands cover most of the verification surface. Or drop the PDF on the <a href="https://mx.allabout.network/tools/pdf-inspector.html">interactive inspector</a> and read every claim without the commands.</p>
+<p>Everything in the file is open to inspection. Three commands cover most of the verification, or you can drop the PDF on the <a href="https://mx.allabout.network/tools/pdf-inspector.html">interactive inspector</a> and read every claim without them.</p>
 <h3 id="check-the-structure-tree" tabindex="-1">Check the structure tree</h3>
 <p>Confirm the PDF carries ISO 14289-1 tags:</p>
 <pre><code>qpdf --json file.pdf | jq '.objects[] | select(.[&quot;/Type&quot;] == &quot;/StructTreeRoot&quot;)'
@@ -318,12 +318,12 @@ mx:
 <p>The AI provenance payload is embedded in the XMP packet under <code>xmp:ProvenanceAiPayload</code>:</p>
 <pre><code>exiftool -b -XMP-mx:ProvenanceAiPayload file.pdf | jq .
 </code></pre>
-<p>The <code>-b</code> flag is mandatory; without it exiftool prepends a label that breaks JSON parsing. The output is the full AI provenance chain: every step the document went through, the agent that took it, the input hashes, the outcome. The deterministic chain lives in the adjacent <code>.provenance.deterministic.json</code> file on disk, pointed to from the XMP under <code>xmp:ProvenanceCompanion</code>.</p>
+<p>The <code>-b</code> flag is mandatory; without it exiftool prepends a label that breaks JSON parsing. The output is the full AI provenance chain: every step the document went through, the agent that took it, the input hashes, the outcome. The deterministic chain is in the adjacent <code>.provenance.deterministic.json</code> file on disk, which the XMP points to under <code>xmp:ProvenanceCompanion</code>.</p>
 <h2 id="if-you-publish-pdfs" tabindex="-1">If you publish PDFs</h2>
 <p>The standard the badge points to is open. ISO 14289-1 tagged structure, the MX metadata schema, and the provenance pair are all published by The Gathering at <a href="https://tg.community">tg.community</a>, community-governed, and free to implement. Any publisher can adopt the pattern; any tool can produce a file that meets the same technical bar; other tools and registries can exist on the same standard.</p>
 <p>The badge itself is reserved. The right to award and display the MX Compatible badge on a deliverable belongs to accredited MX practitioners, formally Accredited Operators of the CogNovaMX Accreditation Programme. The programme runs in three tiers. Approved Operators self-attest on their own published work. Accredited Operators issue third-party claims after methodology review and a sample-claim audit. Audit-Grade Operators sign regulated-scope claims, backed by professional indemnity insurance, independent peer review, and named-individual signing authorities. Admission is by application and audit, not by course or exam.</p>
 <p>Separating the open standard from the restricted badge keeps two things true at once. The conformance pattern stays free for anyone to implement. The visible mark on a file stays accountable to a named human, a working address, and a registry entry a regulator can resolve. A reader who scans the QR code and walks the evidence chain back to the responsible-person block does not need to trust the publisher's word about who signed for the artefact; the accreditation record says so.</p>
-<p>CogNovaMX operates the accreditation programme, the reference tooling at <a href="https://mx.allabout.network/services/">cognovamx.com</a>, and the registry at <a href="https://reginald.allabout.network">reginald.allabout.network</a>. The programme is built on MX, which CogNovaMX stewards and dogfoods on the repository and site behind MX: The Protocols, and whose future governance is proposed through The Gathering.</p>
+<p>CogNovaMX operates the accreditation programme, the reference tooling at <a href="https://mx.allabout.network/services/">cognovamx.com</a>, and the registry at <a href="https://reginald.allabout.network">reginald.allabout.network</a>. The programme is built on MX, which CogNovaMX stewards and dogfoods on the repository and site behind MX: The Protocols, and whose ownership and governance pass to the Gathering after donation.</p>
 <p>The point of the badge is that the file declares its claim and lets you check it.</p>
 <h2 id="get-a-free-mx-readiness-check-on-your-own-pdf" tabindex="-1">Get a free MX-readiness check on your own PDF</h2>
 <p>Paste a public PDF URL and we will run the AX (Agent Experience) Audit pipeline against it. You will receive a written report covering ISO 14289-1 tagged structure, MX metadata presence, AI-governance provenance, and explicit eligibility for the MX Compatible badge. No payment, no obligation. Reports go out within two working days.</p>
@@ -352,7 +352,7 @@ mx:
 <p>We produce machine-readable publications for print, web, and anywhere else a file has to land. The same evidence chain you read about above ships on every artefact we deliver: tagged structure, signed provenance, and the metadata that travels with the file.</p>
 <p>Start with the free introduction: <a href="https://mx.allabout.network/books/introduction.html">MX: The Introduction</a>. A plain-language primer on what MX is, why machines misread the web, and the five-step framework for fixing it.</p>
 <p>To commission AI-compatible PDFs, websites, or print materials with QR codes that lead back to the machine-readable record, contact MX PrintWorks at <a href="mailto:mx-printworks@cognovamx.com">mx-printworks@cognovamx.com</a>. For everything else, the general inbox is <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>. Cogs for your files.</p>
-<p>If you want to award the badge yourself rather than commission us, the <a href="https://mx.allabout.network/training/certified-operator.html">Accredited Operator programme</a> is the route. Three tiers, application-and-audit admission, indicative pricing on the page. Stage 1 admissions open shortly; the waitlist is live now.</p>
+<p>If you want to award the badge yourself rather than commission us, the <a href="https://mx.allabout.network/training/accredited-operator.html">Accredited Operator programme</a> is the route. Three tiers, application-and-audit admission, indicative pricing on the page. Stage 1 admissions open shortly; the waitlist is live now.</p>
 </div>
 </div>
 
@@ -361,7 +361,7 @@ mx:
           <h2 id="reader-notice-heading">About this page</h2>
           <ul>
             <li>Written by Tom Cranstoun.</li>
-            <li>Last changed on 2026-10-29.</li>
+            <li>Last changed on 2026-11-23.</li>
           </ul>
         </footer>
 
@@ -380,7 +380,7 @@ mx:
         </div>
         <div class="post-conclusion-cta">
           <p class="post-conclusion-eyebrow">Continue the conversation</p>
-          <p class="post-conclusion-prompt">Want to talk through where your organisation sits on the agent-readiness curve?</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
           <ul class="post-conclusion-links">
             <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
             <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>
@@ -425,7 +425,7 @@ mx:
   </footer>
 
   <script src="../js/app.js"></script>
+  <script src="../js/vendor/webmcp-tour/webmcp-tour.js"></script>
   <script type="module" src="../js/mx-provenance-demo.js"></script>
-  <script src="/js/vendor/webmcp-tour/webmcp-tour.js"></script>
 </body>
 </html>

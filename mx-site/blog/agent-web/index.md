@@ -1,7 +1,7 @@
 ---
 "@context": https://mx.allabout.network/canon/context.json
 title: "The agent web, Machine Experience"
-description: "Posts on how AI agents and crawlers read the web: what they see, what they miss, and how to build a site that works for machines that visit once and never come back."
+description: "How AI agents and crawlers read the web: what they see, what they miss, and how to build for machines that visit once. Read the posts."
 author: "Tom Cranstoun"
 created: "2026-06-15"
 modified: "2026-10-31"
