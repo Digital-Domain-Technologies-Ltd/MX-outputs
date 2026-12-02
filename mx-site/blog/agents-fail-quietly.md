@@ -9,18 +9,18 @@ type: "blog-post"
 tags: ["machine-readability", "ai-agents", "reliability", "human-in-command", "mx"]
 mx:
   mxSpecVersion: "0.9"
-  canonicalUri: https://mx.allabout.network/blog/drafts/agents-fail-quietly.md
-  servedAt: https://mx.allabout.network/blog/drafts/agents-fail-quietly.md
+  canonicalUri: https://mx.allabout.network/blog/agents-fail-quietly.md
+  servedAt: https://mx.allabout.network/blog/agents-fail-quietly.md
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "draft"
   contextProvides:
     - "A coding agent that cannot run the real toolchain hands back work it never checked, and the failures that stop it overnight are rarely the model's. A machine has no stake in its own errors, so it needs a definition of done it can run and an environment that tells it the truth."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."
-  purpose: "The markdown version of https://mx.allabout.network/blog/drafts/agents-fail-quietly.html, built from its source: the same text as the page, without its navigation or footer."
+  purpose: "The markdown version of https://mx.allabout.network/blog/agents-fail-quietly.html, built from its source: the same text as the page, without its navigation or footer."
 ---
 
-> This is the markdown version of https://mx.allabout.network/blog/drafts/agents-fail-quietly.html. For the site index, see [llms.txt](https://mx.allabout.network/llms.txt).
+> This is the markdown version of https://mx.allabout.network/blog/agents-fail-quietly.html. For the site index, see [llms.txt](https://mx.allabout.network/llms.txt).
 
 # Agents Fail Quietly
 

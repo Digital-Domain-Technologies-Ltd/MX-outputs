@@ -43,7 +43,7 @@ Querying is asking a specific question and getting a structured answer: is this 
 
 Acting is where the web is furthest behind. An agent that finds a form field by its position breaks when the design changes. A labelled field helps. A named action with a description and typed inputs keeps working however the page looks, and WebMCP exists to provide exactly that.
 
-An AX audit reviews the reading and querying side page by page: what an agent receives, how it's structured, and what context comes with it. Whether an agent can finish a task, such as getting through checkout, needs separate testing, which is a different Tityra service, the AX Journey Audit. What the three verbs give me is a cleaner way to report it: the first page should say which of the three an agent can do on this site, and which it can't, with the evidence behind each.
+An AX audit reviews the reading and querying side page by page: what an agent receives, how it's structured, and what context comes with it. Whether an agent can finish a task, such as getting through checkout, needs separate testing, which is a different Tityra service, the AX Customer Path Audit. What the three verbs give me is a cleaner way to report it: the first page should say which of the three an agent can do on this site, and which it can't, with the evidence behind each.
 
 ## The visitor has to be honest too
 
