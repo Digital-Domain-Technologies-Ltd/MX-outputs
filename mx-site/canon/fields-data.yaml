@@ -1,7 +1,7 @@
 title: MX Field Dictionary — Open Standard (Core)
-version: '6.82'
+version: '6.84'
 created: 2026-02-13T00:00:00.000Z
-modified: '2026-12-01'
+modified: '2026-12-02'
 author: The Gathering
 description: >-
   Open standard canonical MX metadata fields. The Gathering-owned core dictionary covering identity, classification,
@@ -2528,6 +2528,51 @@ mx:
         (who answers for it). Name the funder only when the funding is public or the funder has agreed to be named.
       status: experimental
       profile: core
+    - name: commercialRelationship
+      type: string
+      authoring: authored
+      inPlainWords: 'Its commercial relationship is {value}.'
+      optionalIn: [core]
+      definition: >-
+        Whether anyone paid, gave goods to, or rewards the publisher of this content for publishing it: none, paid,
+        gifted, affiliate or ownProduct.
+      example: paid
+      validValues:
+        - none
+        - paid
+        - gifted
+        - affiliate
+        - ownProduct
+      notes: >-
+        paid is a fee or other consideration for publishing; gifted is goods, services or access given free, whether
+        or not publishing was required; affiliate is a commission on sales the content sends; ownProduct is content
+        that promotes the publisher's own or an employer's product; none states no such relationship. Name the party
+        in sponsor. An absent field says nothing: it never means none. The field is a declaration by the publisher,
+        weighed with claimBasis and corroboratedBy, never proof that the relationship is fully disclosed. Advertising
+        rules in the places where the content is read, such as UK ASA and CMA guidance on labelling paid, gifted and
+        affiliate content with an upfront ad label, may require a visible label to readers as well; declaring the
+        relationship here is not a statement of compliance with them.
+      status: experimental
+      profile: core
+    - name: sponsor
+      type: string-or-array
+      authoring: authored
+      inPlainWords: '{value} sponsored it.'
+      optionalIn: [core]
+      definition: >-
+        The person or organisation that paid for, gave goods for, or pays a commission on this content, named as
+        Schema.org names a sponsor.
+      example: Example Health Inc.
+      alignsWith:
+        - schema:sponsor
+      notes: >-
+        MX defers to Schema.org. The value is the sponsor's name or URI, or a list when several parties are behind the
+        content; it states the relationship that commercialRelationship types. Distinct from funder (who financed the
+        work, including a grant scheme), publisher (who released it) and author (who wrote it). Where an intermediary
+        such as an agency or network arranged the payment, name the party whose product or message the content carries,
+        and the intermediary as well when known. Leave it out when commercialRelationship is none.
+      status: experimental
+      profile: core
     - name: ownership
       type: string-or-object
       authoring: authored
@@ -3364,6 +3409,27 @@ mx:
       profile:
         - folder
         - cog
+    - name: derivedFromRelation
+      type: string
+      authoring: authored
+      inPlainWords: 'It relates to its source as a {value}.'
+      optionalIn: [folder, asset, live-copy]
+      definition: >-
+        How this content relates to the source named in derivedFrom, so a reader knows what survived the derivation
+        and what to check against the source.
+      example: rendering
+      validValues: [rendering, excerpt, summary, adaptation, fork]
+      notes: >-
+        Qualifies derivedFrom and is meaningless without it. rendering: the same content in another carrier (HTML or
+        PDF built from markdown, a table generated from a registry); the source wins on any difference. excerpt: a
+        verbatim subset; what is absent was cut, not denied. summary: shortened in new words; quote the source, never
+        the summary. adaptation: rewritten for another audience or register; facts are the source's, wording is not.
+        fork: an independent copy that now diverges; neither file speaks for the other. A translation is not declared
+        here: it uses translationOfWork. Modelled on the Hugging Face model card base_model_relation field.
+      status: experimental
+      profile:
+        - folder
+        - cog
     # --- Component family: the fields a rendered component carries to its human and machine readers.
     # Defined by the MX Component Standard (mx-canon/ssot/papers/mx-component-standard.md). Every field is
     # optional and Zone 2; a component also carries the root fields (identity, provenance, relationships,
@@ -4101,6 +4167,23 @@ mx:
 
         Default when omitted: medium (cache for up to 1 day).
       status: canonical
+      profile: any
+    - name: knownLimitations
+      type: array
+      authoring: authored
+      inPlainWords: 'Known limits of this document: {value}.'
+      definition: >-
+        The ways this document is known to fall short on its own terms, each written as an instruction to the next
+        reader about what not to rely on it for.
+      example:
+        - Covers only the standards listed in its registry; a standard missing from the table is not evidence MX does not defer to it.
+      notes: >-
+        Technical limits of the document itself (what it does not cover, when it goes stale, where it is approximate),
+        not the harms its use could cause: those are inherentRisk and residualRisk. A stated figure that moves is
+        volatileValues; the date the whole file stops being authoritative is expires. An absent field says nothing
+        about whether limits exist. Modelled on the Limitations part of the Hugging Face model card's Bias, Risks,
+        and Limitations section.
+      status: experimental
       profile: any
     - name: volatileValues
       optionalIn: [seller]
@@ -7983,6 +8066,8 @@ mx:
         - license
         - maintainer
         - funder
+        - commercialRelationship
+        - sponsor
         - ownership
         - domain
         - segment
@@ -8272,6 +8357,7 @@ mx:
         - type
         - resource
         - derivedFrom
+        - derivedFromRelation
         - aiAssistance
         - aiEditable
         - aiTraining
@@ -9887,6 +9973,7 @@ mx:
         - resource
         - license
         - derivedFrom
+        - derivedFromRelation
         - copyright
         - rights
         - caption
@@ -9933,4 +10020,5 @@ mx:
         - type
         - resource
         - derivedFrom
+        - derivedFromRelation
         - inLanguage

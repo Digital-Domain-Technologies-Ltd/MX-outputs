@@ -7,7 +7,7 @@ description: >-
   identity, provenance, context and intended use. Generated from the dictionary The Gathering governs
   (fields-data.yaml); MX defers to Dublin Core, Schema.org, PROV-O and FOAF wherever they already have a term, and each
   such field carries that term as its slot_uri.
-version: '6.82'
+version: '6.83'
 license: MIT
 see_also:
   - https://mx.allabout.network/canon/fields-data.yaml
@@ -804,6 +804,7 @@ classes:
       - cogType
       - cogTypes
       - cogs
+      - commercialRelationship
       - completeness
       - confidenceMethod
       - confidential
@@ -1003,6 +1004,7 @@ classes:
       - sourceOfTruth
       - speakable
       - spendLimit
+      - sponsor
       - stability
       - stack
       - status
@@ -1774,6 +1776,15 @@ slots:
     slot_uri: mx:cogs
     range: string
     status: mx:canonical
+  commercialRelationship:
+    description: >-
+      Whether anyone paid, gave goods to, or rewards the publisher of this content for publishing it: none, paid,
+      gifted, affiliate or ownProduct.
+    slot_uri: mx:commercialRelationship
+    range: CommercialRelationshipEnum
+    examples:
+      - value: paid
+    status: mx:experimental
   completeness:
     description: >-
       Whether the enumeration a document carries is exhaustive, what it covers, and the date that holds, so a reader can
@@ -3340,6 +3351,19 @@ slots:
     slot_uri: mx:spendLimit
     range: Any
     status: mx:experimental
+  sponsor:
+    description: >-
+      The person or organisation that paid for, gave goods for, or pays a commission on this content, named as
+      Schema.org names a sponsor.
+    slot_uri: schema:sponsor
+    range: Any
+    any_of:
+      - range: string
+      - range: string
+        multivalued: true
+    examples:
+      - value: Example Health Inc.
+    status: mx:experimental
   stability:
     description: >-
       Content stability. Values: stable, evolving, experimental, deprecated, archived, draft, final, friable. friable
@@ -3932,6 +3956,14 @@ enums:
       info: {}
       action: {}
       routing: {}
+  CommercialRelationshipEnum:
+    description: Allowed values of the MX field commercialRelationship.
+    permissible_values:
+      none: {}
+      paid: {}
+      gifted: {}
+      affiliate: {}
+      ownProduct: {}
   DateFormatEnum:
     description: Allowed values of the MX field dateFormat.
     permissible_values:
