@@ -3,6 +3,144 @@
 > Part 4 of 7 of the comprehensive markdown corpus for https://mx.allabout.network. The corpus starts at [part 1](https://mx.allabout.network/llms-full.txt), which lists every part; the curated index is https://mx.allabout.network/llms.txt. Next: [part 5 of 7](https://mx.allabout.network/llms-full-5.txt).
 
 ---
+## The CMS Vocabulary War Has Started
+
+**URL:** https://mx.allabout.network/blog/cms-vocabulary-war.html
+
+**Description:** Every major CMS has rebranded as an 'AI operating system'. The label is the easy part. What an agent runs against decides who survives.
+
+Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
+
+            Author: Tom Cranstoun
+
+        Index
+
+        - Everyone is an operating system now
+
+        - We have seen this script before
+
+        - What does an agent actually run against?
+
+        - SaaS with an MCP server bolted on is not an operating system
+
+        - Cog files
+
+        - What to ask your CMS vendor
+
+        - Three ways forward
+
+          The CMS Vocabulary War Has Started
+
+            9 May 2026
+            ·
+            Tom Cranstoun
+            ·
+            10 min read
+
+Every major CMS has picked up a new label in the past six months. The wording varies a little: "AI Content Operating System", "AI-ready content infrastructure", "the platform agents reach for first". The label is the easy part. What sits underneath the label, and how an AI agent executes against it, is the part that decides which of these vendors is still standing in 2027.
+
+Everyone is an operating system now
+
+Sanity has relaunched as an "AI Content Operating System". Adobe is positioning Experience Manager as the AI-ready enterprise platform of choice. Contentful talks about "content infrastructure" rather than a CMS. Notion is quietly becoming the place AI pipelines reach for when they need a working surface for notes, briefs, and intermediate state. Every vendor in the content category has, in the same window, picked up the same vocabulary.
+
+The reason for the rebrand is real. Structured content is the fuel that powers AI agents. Whoever owns the layer the agents read from owns the workflow that follows. Search distribution shifted in the late nineties. Social distribution shifted in the late noughties. Agent distribution is shifting now, and the vendors who run their planning cycle on quarterly earnings can already see the line. They're racing to claim the first-mover position before the customer has finished evaluating the question.
+
+That's fine, as far as it goes. The trouble is that the new label is the easy part. What lies underneath is the difficult part, and in most of these cases it's the same SaaS product the vendor was already selling, with a small adapter glued on the front.
+
+We have seen this script before
+
+In 2015 every B2B software company became a "platform". The word arrived because Salesforce had just taught the market that platform companies traded at higher multiples than product companies, so every SaaS vendor adopted the label. Some of them were real platforms, in the sense that third parties could build self-contained businesses on top of them, and what those businesses ran on belonged to anyone who wrote against the API. Most just added an integrations page and rewrote the homepage.
+
+The platform claims that survived the cycle were the ones where the foundation the customer ran on belonged to them. On the open web that turned out to be an HTML page on a domain the publisher owned. On iOS and Android it was a binary that could be archived, re-signed, and installed elsewhere when the store relationship turned. With Salesforce, it was a schema customers could mostly export and rebuild on other infrastructure. The platform claims that didn't survive the cycle were the ones where, when the vendor relationship ended, the customer was left with nothing they could run anywhere else.
+
+The same line is being drawn in 2026. The "AI Content Operating System" claims that will survive are the ones where what an agent runs against belongs to the publisher. The ones that won't are the ones where the vendor's database is still the only place that content can be read and validated.
+
+What does an agent actually run against?
+
+You can describe every operating system by naming what it runs. On Unix that's a process. On the web that's an HTTP request against a URL. In Schema.org's vocabulary it's a typed thing with properties. Whatever the smallest item of execution turns out to be, the rest of the system is convenience built around it.
+
+If a vendor sells you an "AI Content Operating System", the first question is straightforward: against what, exactly, does an agent execute? Is it a content record in the vendor's CMS? A schema definition stored against the vendor's GraphQL endpoint? A prompt template stored inside the vendor's authoring tool? An MCP tool call that the vendor's server resolves? Each of those choices brings a different commitment, different exit costs, and a different kind of long-term risk.
+
+Three pressures will pull on whichever choice the vendor makes. First, the target has to be portable, because an agent can't guarantee it'll speak only one vendor's protocol throughout a multi-step workflow. Second, it has to be self-describing, because an agent can't afford to round-trip to a remote service every time it needs to know whether a record is current, in scope, or licensed for the use it's about to make. Third, it has to be verifiable on receipt, because an agent that cites a record without checking provenance produces hallucinations the user has no way to audit.
+
+If the vendor's answer can't meet those three tests, the operating-system label is decoration. The customer is still buying a product. They will discover this when they try to take their content to a second agent platform and find that whatever it fetches only resolves inside the vendor's product walls.
+
+SaaS with an MCP server bolted on is not an operating system
+
+The most common pattern in the new wave of "AI Content Operating System" launches is the vendor's existing SaaS CMS, plus an MCP server at the front door. The MCP server lets an AI agent call the vendor's existing API in a slightly more polite way. That's useful work. In many of these announcements it's also the only thing that has changed. The CMS still owns the content. The agent is still a guest. The vendor still owns the database, the auth boundary, and the contractual terms.
+
+An MCP server is an interface, not a runtime. It's the modern equivalent of putting an OAuth-secured REST endpoint in front of a database in 2010 and calling it a platform. The interface is welcome. What runs underneath hasn't changed.
+
+Three smell tests separate marketing from architecture. First, can the customer run whatever the agent fetches offline, against an unrelated one, without the vendor's authentication service in the loop? If not, that content is held in the vendor's database. Second, does it carry its own license terms, scope of use, audience, and status, or are those terms kept in the vendor's admin UI? If the terms are in the admin UI, an agent that retrieves the content downstream has no way to apply them. Third, when the content leaves the vendor's premises, does anything sign it as authentic? If nothing signs it, the agent has the content but can't tell whether it's current or fabricated.
+
+Apply those three tests to most of the recent rebrands and the operating-system claim falls apart. The product is fine. The product was always fine. The "operating system" label is just oversold.
+
+Cog files
+
+I have been working through this question for two years, in conversations with publishers, AI vendors, accessibility regulators, and the AI agents themselves. The answer that keeps surviving contact with reality is the cog file.
+
+A cog file is a portable, machine-readable piece of content that an agent can read, validate, and act on without a human in the loop. It carries its own contract. License terms, audience, status, scope, provenance, and integrity signature are stored inside the file rather than in a remote database the agent has to query. It's delivered as markdown plus YAML frontmatter, a format that every modern AI tool, every static-site engine, and every content pipeline already parses without any vendor-specific software in the path.
+
+Cog files come in two forms that mirror what an agent needs from content. An info-cog describes something: a product page, a policy, a glossary entry, a service description, a knowledge-base article, a manuscript chapter. An action-cog does something: it contains a runbook an agent can execute, a prompt template that names its own model and tools, a workflow with declared inputs and outputs. Both classes are explicit, so the agent doesn't have to infer intent from prose.
+
+That answers the question. An agent runs against a cog file. The interface is markdown plus YAML, which has a thirty-year head start on every proprietary content format. The verification layer is REGINALD, which signs and indexes cog files so an agent can check, before quoting, that the file is current and from the named source.
+
+The rest of the MX work has been pointing to this two-pillar pattern. MX makes content machine-readable. REGINALD makes it machine-trustworthy. The combined effect is fewer hallucinations, because agents cite attested facts rather than inferences. Lower inference cost and energy, because agents don't have to reconstruct meaning from unstructured text. Readiness for the provenance requirements that the EU AI Act, the European Accessibility Act, and emerging digital-records legislation are beginning to write into law.
+
+Note: This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, type of business, and use case. Consult qualified legal specialists for guidance specific to your situation.
+
+None of this requires a vendor relationship. A publisher who writes content as cog files and signs them with REGINALD owns what the agent runs against on day one. If the authoring CMS shuts down, the file keeps working. If your chosen agent platform gets acquired and the API changes, the file keeps working. If a regulator asks who said this and when, the file answers.
+
+What to ask your CMS vendor
+
+Five questions separate the vendors whose architecture will survive the cycle from the vendors who will quietly retire the operating-system label two years from now.
+
+- What exactly does an agent execute against in your AI Content Operating System? Name it.
+
+- Can I read and validate that without your software in the loop? Show me the file.
+
+- Where do the license terms, scope, and provenance live: in the file, or in your database?
+
+- What signs the content once it leaves your premises, so an agent can verify it's genuine and current?
+
+- If your company is acquired and the API changes, what survives in the agent's hands? What needs to be rebuilt?
+
+The answers separate vendors quickly. The ones who can name what an agent runs against, point at the file, and show the signature will still have customers operating their platforms in 2028. The ones who change the subject back to the dashboard, the integrations page, or the partner network are telling you, without meaning to, that they sold a product and called it infrastructure.
+
+The vocabulary war has started. The architecture war comes next. Choose the vendors whose content keeps working when the vendor stops.
+
+Three ways forward
+
+The first is hiring us. If your CMS is on the list above and you want a clear answer to those five questions for your own estate, that's what CogNovaMX does. We run audits that name the gaps where machine readers stumble and miss what you meant, we advise on what to change first, and we train teams to write and ship content that survives the agent layer.
+
+The second is joining the work. I founded The Gathering, the open community building the standards behind all of this. The Gathering is vendor-neutral, run by editors, contributors, content authors, accessibility specialists, and AI engineers who want the agent web to be readable by everyone. If that describes your role, the door is open.
+
+The third is reading the books. There are three: a free introduction, the Handbook, and The Protocols (publishing in January 2027).
+
+          About this page
+
+            - Written by Tom Cranstoun.
+
+            - Last changed on 2026-11-28.
+
+            About the author
+
+            Tom Cranstoun
+
+            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
+
+          Continue the conversation
+
+          Want to talk through how ready your organisation is for agents?
+
+            - Get in touch
+
+            - Explore the books
+
+            - Join The Gathering
+
+---
+
 ## Content That Manages Itself
 
 **URL:** https://mx.allabout.network/blog/content-that-manages-itself.html
@@ -4618,6 +4756,30 @@ Commentary
 Blockchain
 Announcements
 
+            €15 Million. Does Your CMS Know What It Published?
+
+            EU AI Act Article 50 transparency obligations are now in force. Most enterprise CMS platforms struggle to prove where content came from. See how REGINALD helps.
+
+            15 June 2026
+            - Provenance
+
+- CMS
+
+- Standards
+
+- Business case
+
+            Agents Fail Quietly
+
+            A coding agent that cannot run the real toolchain hands back work it never checked, and the failures that stop it overnight are rarely the model's. A machine has no stake in its own errors, so it needs a definition of done it can run and an environment that tells it the truth.
+
+            28 November 2026
+            - AI agents
+
+- Practitioner
+
+- Commentary
+
     Who Answers When the Machine Decides?
 
     Browsers and assistants increasingly classify, gate and condense the web by inference - decisions made about a site, in private, with no accountable author. Set against where AI regulation is heading, the case for declared, attested signals over hidden judgement.
@@ -5107,20 +5269,6 @@ Announcements
     - Provenance
 
     - CMS
-
-    €15 Million. Does Your CMS Know What It Published?
-
-    EU AI Act Article 50 transparency obligations are now in force. Most enterprise CMS platforms struggle to prove where content came from. See how REGINALD helps.
-
-    15 June 2026
-
-    - Provenance
-
-    - CMS
-
-    - Standards
-
-    - Business case
 
     An Approved Definition Should Travel
 
@@ -6478,156 +6626,4 @@ Posts
 
             - Last changed on 2026-10-31.
 
----
-
-## Microsoft made the trace valuable. It left it unsigned.
-
-**URL:** https://mx.allabout.network/blog/industry/microsoft-frontier-tuning-and-the-unsigned-trace.html
-
-**Description:** Microsoft AI's Frontier Tuning turns the record of an agent's work - its steps, decisions and actions - into training data an organisation owns. That same record is the evidence of what the agent decided. Microsoft makes the trace valuable; it says nothing about how anyone establishes what is in it, who made it, or whether it has been altered. That gap is where MX sits.
-
-Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
-
-            Author: Tom Cranstoun
-
-        Index
-
-        - What was announced
-
-        - The trace is the new asset
-
-        - An asset is also a record someone answers for
-
-        - Models you can trust, on whose word?
-
-        - Everyone now says human in the loop
-
-        - The model consolidates; the record stays open
-
-        - The part no model ships
-
-          Microsoft made the trace valuable. It left it unsigned.
-
-            3 June 2026
-            ·
-            Tom Cranstoun
-            ·
-            10 min read
-
-3 June 2026 · Tom Cranstoun · 9 min read
-
-Tags: AI agents · Provenance · Commentary · COGs · Open standards · Frontier Tuning · Microsoft MAI · Accountability · REGINALD · EU AI Act
-
-Index
-
-- What was announced
-
-- The trace is the new asset
-
-- An asset is also a record someone answers for
-
-- Models you can trust, on whose word?
-
-- Everyone now says human in the loop
-
-- The model consolidates; the record stays open
-
-- The part no model ships
-
-What was announced
-
-On 2 June, Mustafa Suleyman set out Microsoft AI's next step: a family of models built in-house across image, voice, transcription, coding and reasoning, trained from scratch rather than distilled from other labs. Alongside the models came a way of adapting them, which Microsoft calls Frontier Tuning, a health model co-built with Mayo Clinic and owned by the hospital, and a framing for the whole programme: Humanist Superintelligence, AI meant to serve people, stay a tool, and remain subordinate to human goals.
-
-The bulk of the piece covers capability and who owns the model. Read it for what it leaves untouched and one part stands out, because it should make that untouched thing matter more than anything else. Frontier Tuning does more than train a model: it changes the purpose of a company's work record.
-
-The trace is the new asset
-
-Frontier Tuning works by letting a model learn inside what Microsoft calls reinforcement-learning environments: training gyms wired to a company's real workflows. The data that matters in that setup, Suleyman says plainly, isn't a public corpus. It's the trace of real work an agent completes inside the company. The sequence of steps. The decisions. The actions taken. Feed those back and the institutional knowledge becomes part of a model the company owns and keeps.
-
-Set that claim down on its own, because it's the new one. For years the record of what an automated system did was treated as exhaust, logged somewhere, rarely read, kept for support tickets and the occasional post-mortem. Frontier Tuning reframes it as the asset. The trace of decisions is now the thing worth capturing, worth protecting, worth building a model around.
-
-I agree with the reframing. It's also incomplete in a way that should be obvious the moment the trace is worth that much.
-
-An asset is also a record someone answers for
-
-The same trace that trains the next model is also the evidence of what the current one did. If an agent approved a refund, declined a claim, rewrote a policy page, or set a price, the trace is where that decision lives. Make it valuable enough to train on and you have also made it the place anyone later asking what did the system decide, and on what basis will have to look.
-
-Microsoft makes the trace valuable. It says nothing about how anyone establishes, after the fact, what the trace contains, who produced it, against which policy, and whether it has been altered since. Those aren't the same question as ownership. A company can own a record completely and still be unable to show a regulator, an auditor, a customer, or its own future self that it holds the one the agent wrote.
-
-That second question needs a different kind of record. Instead of a log entry the company keeps to itself, it needs a data file that travels with the decision. That file is small and structured, written once, and readable by any system that meets it later. It states what was decided, by which agent, against which policy, and with a human in the loop where the stakes call for one. Signed, so that someone who wasn't present when the decision was made can confirm the record is the agent's own and hasn't been altered since. Signed for origin and integrity only, that is, not stamped as correct, because whether a decision was right is a judgement no signature should make.
-
-Machine Experience exists to produce that kind of record. Machine Experience, or MX, is the practice of publishing what you make so the machines reading it - AI agents and the rest - can identify it and know how to treat it without guessing. A person can read and check the very same thing. MX does this with a record format called a COG: a small structured object that briefs a machine on what it's reading and holds the signature that makes it answerable. The name matters less than the form. It's the trace turned into something that can answer for itself.
-
-Without that, Frontier Tuning produces a private store of consequential decisions with no accountable author. It's the same pattern I wrote about on 1 June in Who answers when the machine decides?, where browsers form unsigned judgements about a site that its owner can't see or contest. The difference is only the location. There the deciding happened in a browser binary, pointed outward at the web. Here it happens inside the enterprise, pointed at its own work, and the same absence of an answerable record travels with it.
-
-Models you can trust, on whose word?
-
-The lab section of the announcement makes a virtue of provenance at the training layer: built from scratch, no distillation, datasets described as clean and appropriately licensed, with safety and technical reports published alongside. The line is that these are models you can trust.
-
-Be fair to the effort. Training without distillation and publishing reports is more discipline than much of the field shows, and the reports are a real contribution. But notice the intended source of the trust. It's asserted by the party that benefits from being trusted. The relying party gets an account to read, not a chain to check. That's assertion.
-
-Attestation is the other thing, and it's worth saying plainly what the word means, because the rest turns on it. To attest a record is to sign it, so that anyone who receives it can confirm on their own side that it came from the maker it claims to and hasn't been altered since. Assertion asks you to take the maker's word. Attestation hands you something you can test without taking anyone's word at all. It settles origin and integrity: where a thing came from and that it's intact. Truth is outside its reach, and that judgement stays with a person.
-
-MX has held that distinction throughout, in the padlock that attests the pipe and not the page and in provenance you can see. A lab's statement that its data is clean is a claim like any other, and the useful question is never whether to believe it. The question is whether anything lets a third party check it. A published account of one's own practice isn't that. Models you can trust is a sentence. An attested record is evidence. Nobody is lying; the point is structural, and it doesn't improve as the models get better.
-
-Everyone now says human in the loop
-
-Humanist Superintelligence describes systems shaped by human intent, accountable to human oversight, and, in Suleyman's phrasing, subordinate to human goals. That's the MX first principle arriving in a frontier lab's mission statement, and it deserves a welcome rather than point-scoring.
-
-What it doesn't do is settle anything. Oversight is a documentation problem before it's a moral one, which is the argument I made about Pope Leo's AI encyclical: a person can't oversee what was never recorded in a form they can read. A mission statement commits a company to oversight. It doesn't produce the evidence that oversight needs. The slogan is free. The record is the work.
-
-When every lab adopts the same words, the words stop being a differentiator. What separates one position from the next is who ships the artefact that makes the words checkable. That's the signed, dated, readable record that turns we keep humans in control from a value into something a third party can hold against its maker later.
-
-The model consolidates; the record stays open
-
-Capability is consolidating quickly, and the largest companies will own that layer. A multimodal family, tunable weights, distribution across clouds and developer platforms: this is the model layer, and the announcement is a clear move to hold a large share of it.
-
-None of it answers the cross-vendor question. When some other system reads, replays, or audits your agent's decisions, can it establish what your agent decided and that the record is yours and unaltered? That question can't be answered inside any single vendor's model, because the record's writer and its later reader are separate parties running different software. An auditor can't use a record only one model can read.
-
-So the record that makes agent decisions accountable has to follow a shared, community-led standard, rather than the private convention of whichever model a company happened to tune. A record only one vendor's model can read is no use to the auditor on the other side. This is why the format these records take, and the registry that resolves them, are kept open and governed in common through The Gathering; REGINALD is one implementation, not the standard itself. The rules of accountability can't belong to whoever owns the most-used model, for the same reason I set out when Salesforce bought Contentful: a layer everything depends on shouldn't be a feature you rent.
-
-The Mayo Clinic model sharpens the point rather than softening it. It'll be owned by the hospital and run first inside the hospital's own environment, then offered more widely. That's the regulated setting where a decision's record has to outlive the model that produced it and stay readable by an auditor who never had access to the training gym. Owning the model isn't the same as being able to show, years later, what it decided and why. The first is a licence. The second is a signed record, and that's a different deliverable.
-
-Note: This page describes regulatory frameworks in general terms only. Nothing here is legal advice. The EU AI Act has been in force since August 2024, and its timeline shifted again under the Digital Omnibus provisional agreement in May 2026, deferring the heavier high-risk duties while leaving transparency obligations on course. Requirements vary by jurisdiction, type of business, and use case. Consult qualified legal specialists for guidance specific to your situation.
-
-The part no model ships
-
-Microsoft has built an engine for turning a company's work into a model it owns, and made its trace the valuable input. The missing piece isn't more capability. It's the record that lets anyone establish, afterwards, what the work was: signed by whoever did it, readable by the party that has to check it, and held apart from the model so it survives the next retraining.
-
-The trace is the asset now. Whether it's also accountable is the part no model ships, and it's still ours to build in the open.
-
-In October 2026 Satya Nadella asked for the same thing from the top of the company. He wants every meaningful action an agent takes to leave tamper-proof evidence a person can read, without anyone relying on the model to attest to it. My answer to his essay is a follow-up post, Trust the Model the Least, which I'll publish next.
-
-The announcement referenced here is Microsoft AI's, published by Mustafa Suleyman on 2 June 2026.
-
-New to Machine Experience?
-
-This post assumes only the plain ideas. If you want the grounding, the Learn section starts at what MX is and the principles it builds on. Provenance you can see is the long-form on checkable evidence, and What's a COG? is the short reference for the record format named above.
-
-About the author
-
-Tom Cranstoun is an Agent Experience (AX) audit pioneer and the founder of Machine Experience (MX) and its community, and author of the MX book series. He consults on MX strategy through Digital Domain Technologies Ltd. He started working on computers in 1977 and turned it into his career in 1979.
-
-          About this page
-
-            - Written by Tom Cranstoun.
-
-            - Last changed on 2026-11-30.
-
-            About the author
-
-            Tom Cranstoun
-
-            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
-
-          Continue the conversation
-
-          Want to talk through how ready your organisation is for agents?
-
-            - Get in touch
-
-            - Explore the books
-
-            - Join The Gathering
-
-<!-- x-mx-sourceHash: c2dc365490a7d4e3c9d38c96365b0488b6be9f44fe461170b3358add8773a505 -->
+<!-- x-mx-sourceHash: 95de8d0765299b6bec8ef7488620ca53ed0a8d589ace3baed524fbe0393babec -->

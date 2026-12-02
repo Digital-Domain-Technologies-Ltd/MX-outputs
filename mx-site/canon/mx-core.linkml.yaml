@@ -804,7 +804,6 @@ classes:
       - cogType
       - cogTypes
       - cogs
-      - commercialRelationship
       - completeness
       - confidenceMethod
       - confidential
@@ -841,6 +840,7 @@ classes:
       - declaredBy
       - deliverable
       - derivedFrom
+      - derivedFromRelation
       - description
       - discloseFor
       - disclosesAs
@@ -893,6 +893,7 @@ classes:
       - isGenerated
       - jurisdictionalEvidence
       - keyFields
+      - knownLimitations
       - layoutConstraints
       - ld
       - legalEffect
@@ -1004,7 +1005,6 @@ classes:
       - sourceOfTruth
       - speakable
       - spendLimit
-      - sponsor
       - stability
       - stack
       - status
@@ -1776,15 +1776,6 @@ slots:
     slot_uri: mx:cogs
     range: string
     status: mx:canonical
-  commercialRelationship:
-    description: >-
-      Whether anyone paid, gave goods to, or rewards the publisher of this content for publishing it: none, paid,
-      gifted, affiliate or ownProduct.
-    slot_uri: mx:commercialRelationship
-    range: CommercialRelationshipEnum
-    examples:
-      - value: paid
-    status: mx:experimental
   completeness:
     description: >-
       Whether the enumeration a document carries is exhaustive, what it covers, and the date that holds, so a reader can
@@ -2077,6 +2068,15 @@ slots:
     examples:
       - value: mx-canon/mx-maxine-lives/communications/blogs/md/
     status: mx:canonical
+  derivedFromRelation:
+    description: >-
+      How this content relates to the source named in derivedFrom, so a reader knows what survived the derivation and
+      what to check against the source.
+    slot_uri: mx:derivedFromRelation
+    range: DerivedFromRelationEnum
+    examples:
+      - value: rendering
+    status: mx:experimental
   description:
     description: One-line summary. Max 160 characters. Used by search engines, AI agents, and registry listings.
     slot_uri: dc:description
@@ -2496,6 +2496,14 @@ slots:
     range: string
     multivalued: true
     status: mx:canonical
+  knownLimitations:
+    description: >-
+      The ways this document is known to fall short on its own terms, each written as an instruction to the next reader
+      about what not to rely on it for.
+    slot_uri: mx:knownLimitations
+    range: string
+    multivalued: true
+    status: mx:experimental
   layoutConstraints:
     description: >-
       The declared layout constraints a grid mount places components by, so position carries no meaning the metadata
@@ -3351,19 +3359,6 @@ slots:
     slot_uri: mx:spendLimit
     range: Any
     status: mx:experimental
-  sponsor:
-    description: >-
-      The person or organisation that paid for, gave goods for, or pays a commission on this content, named as
-      Schema.org names a sponsor.
-    slot_uri: schema:sponsor
-    range: Any
-    any_of:
-      - range: string
-      - range: string
-        multivalued: true
-    examples:
-      - value: Example Health Inc.
-    status: mx:experimental
   stability:
     description: >-
       Content stability. Values: stable, evolving, experimental, deprecated, archived, draft, final, friable. friable
@@ -3956,14 +3951,6 @@ enums:
       info: {}
       action: {}
       routing: {}
-  CommercialRelationshipEnum:
-    description: Allowed values of the MX field commercialRelationship.
-    permissible_values:
-      none: {}
-      paid: {}
-      gifted: {}
-      affiliate: {}
-      ownProduct: {}
   DateFormatEnum:
     description: Allowed values of the MX field dateFormat.
     permissible_values:
@@ -3976,6 +3963,14 @@ enums:
     permissible_values:
       - text: self
       - text: delegate
+  DerivedFromRelationEnum:
+    description: Allowed values of the MX field derivedFromRelation.
+    permissible_values:
+      rendering: {}
+      excerpt: {}
+      summary: {}
+      adaptation: {}
+      fork: {}
   DisclosureTierEnum:
     description: Allowed values of the MX field disclosureTier.
     permissible_values:
