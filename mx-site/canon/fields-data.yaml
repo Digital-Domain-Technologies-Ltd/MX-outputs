@@ -1,7 +1,7 @@
 title: MX Field Dictionary — Open Standard (Core)
-version: '6.82'
+version: '6.83'
 created: 2026-02-13T00:00:00.000Z
-modified: '2026-12-01'
+modified: '2026-12-02'
 author: The Gathering
 description: >-
   Open standard canonical MX metadata fields. The Gathering-owned core dictionary covering identity, classification,
@@ -2526,6 +2526,51 @@ mx:
         A grant programme with its own guidelines and mechanisms is a Schema.org FundingScheme (a subtype of
         Organization), so it is a valid funder value. Distinct from publisher (who released the work) and stewardship
         (who answers for it). Name the funder only when the funding is public or the funder has agreed to be named.
+      status: experimental
+      profile: core
+    - name: commercialRelationship
+      type: string
+      authoring: authored
+      inPlainWords: 'Its commercial relationship is {value}.'
+      optionalIn: [core]
+      definition: >-
+        Whether anyone paid, gave goods to, or rewards the publisher of this content for publishing it: none, paid,
+        gifted, affiliate or ownProduct.
+      example: paid
+      validValues:
+        - none
+        - paid
+        - gifted
+        - affiliate
+        - ownProduct
+      notes: >-
+        paid is a fee or other consideration for publishing; gifted is goods, services or access given free, whether
+        or not publishing was required; affiliate is a commission on sales the content sends; ownProduct is content
+        that promotes the publisher's own or an employer's product; none states no such relationship. Name the party
+        in sponsor. An absent field says nothing: it never means none. The field is a declaration by the publisher,
+        weighed with claimBasis and corroboratedBy, never proof that the relationship is fully disclosed. Advertising
+        rules in the places where the content is read, such as UK ASA and CMA guidance on labelling paid, gifted and
+        affiliate content with an upfront ad label, may require a visible label to readers as well; declaring the
+        relationship here is not a statement of compliance with them.
+      status: experimental
+      profile: core
+    - name: sponsor
+      type: string-or-array
+      authoring: authored
+      inPlainWords: '{value} sponsored it.'
+      optionalIn: [core]
+      definition: >-
+        The person or organisation that paid for, gave goods for, or pays a commission on this content, named as
+        Schema.org names a sponsor.
+      example: Example Health Inc.
+      alignsWith:
+        - schema:sponsor
+      notes: >-
+        MX defers to Schema.org. The value is the sponsor's name or URI, or a list when several parties are behind the
+        content; it states the relationship that commercialRelationship types. Distinct from funder (who financed the
+        work, including a grant scheme), publisher (who released it) and author (who wrote it). Where an intermediary
+        such as an agency or network arranged the payment, name the party whose product or message the content carries,
+        and the intermediary as well when known. Leave it out when commercialRelationship is none.
       status: experimental
       profile: core
     - name: ownership
@@ -7983,6 +8028,8 @@ mx:
         - license
         - maintainer
         - funder
+        - commercialRelationship
+        - sponsor
         - ownership
         - domain
         - segment
