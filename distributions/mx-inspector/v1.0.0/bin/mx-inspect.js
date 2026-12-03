@@ -8,7 +8,7 @@
 //
 // Walks a file (or a directory tree) and reports, per file, the MX metadata it
 // carries and the verdict the inspector would assign. PDFs are classified on
-// the flagship tier scale — mx | eaa-tagged | plain — with the evidence rows
+// the flagship tier scale — mx | tagged | plain — with the evidence rows
 // that justify the tier; every other carrier (raster image, SVG, HTML,
 // markdown, shell, sidecar) is classified mx | plain and its extracted MX
 // fields are printed.
@@ -28,9 +28,11 @@ const PDFJS_PATH = path.join(DIST_ROOT, 'vendor/pdfjs/pdf.min.js');
 const PDFJS_WORKER_PATH = path.join(DIST_ROOT, 'vendor/pdfjs/pdf.worker.min.js');
 const CORE_PATH = path.join(DIST_ROOT, 'lib/mx-inspector-core.js');
 
-const TIER_RANK = { unsupported: -1, plain: 0, 'eaa-tagged': 1, mx: 2 };
+// 'eaa-tagged' is the tier's former name; it stays accepted for --min-tier and
+// old reports, and ranks with 'tagged'.
+const TIER_RANK = { unsupported: -1, plain: 0, tagged: 1, 'eaa-tagged': 1, mx: 2 };
 const TIER_LABEL = {
-  mx: 'MX Compatible', 'eaa-tagged': 'EAA Tagged Only', plain: 'Plain', unsupported: 'Unsupported carrier',
+  mx: 'MX Compatible', tagged: 'Tagged only (no MX metadata)', 'eaa-tagged': 'Tagged only (no MX metadata)', plain: 'Plain', unsupported: 'Unsupported carrier',
 };
 const RASTER = new Set(['raster']);
 
@@ -47,13 +49,13 @@ DESCRIPTION
   Carriers: pdf, raster image (png/jpg/webp/gif/avif), svg, html, markdown,
   shell, sidecar (.mx.yaml).
 
-  Tiers: PDFs use plain | eaa-tagged | mx; other carriers use plain | mx
+  Tiers: PDFs use plain | tagged | mx; other carriers use plain | mx
   (mx = carries MX metadata).
 
 OPTIONS
   --recursive, -r       Walk directories recursively (default: top-level only).
   --min-tier <tier>     Treat anything below this tier as failure (default: mx).
-                        One of: plain | eaa-tagged | mx
+                        One of: plain | tagged | mx ('eaa-tagged' is accepted as tagged)
   --json                Output a single JSON report covering every fixture.
   --markdown            Output a human-readable markdown report. (default)
   --quiet               Suppress the per-row detail on pass; keep on fail.
@@ -88,7 +90,7 @@ function parseArgs(argv) {
       case '--min-tier': {
         const v = argv[++i];
         if (!Object.prototype.hasOwnProperty.call(TIER_RANK, v) || v === 'unsupported') {
-          throw new Error(`--min-tier must be one of: plain, eaa-tagged, mx (got: ${v})`);
+          throw new Error(`--min-tier must be one of: plain, tagged, mx (got: ${v})`);
         }
         opts.minTier = v;
         break;
