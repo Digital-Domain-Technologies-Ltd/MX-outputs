@@ -14,7 +14,7 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
+  x-mx-tityraMentioned: true
   contextProvides:
     - "Epoch AI (22 September 2026): the cost of a given level of AI performance fell about 47 percent per quarter, 13 times per year, across five benchmarks since 2023; 66 percent per quarter when a level first becomes state of the art, 32 percent two years later."
     - "Epoch's own comparison: the fall is about six times faster than compute's price fell over 1940 to 2001 (1.51 times per year), in log points; against Moore's two-year doubling it is about seven times."

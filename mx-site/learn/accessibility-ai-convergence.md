@@ -13,7 +13,7 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
+  x-mx-tityraMentioned: true
   contextProvides:
     - "Accessibility and AI agent compatibility converge. WCAG 2.1 AA patterns are the foundation of machine-readable content. Accessible design works for agents."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

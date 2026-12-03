@@ -1069,7 +1069,7 @@ body.cog-overlay-open {
     padding-left: 0.35rem;
     padding-right: 0.35rem;
     overflow-wrap: break-word;
-    hyphens: auto;
+    hyphens: manual;
     min-width: 5.5em;
   }
 
@@ -1080,11 +1080,12 @@ body.cog-overlay-open {
 
   /* In a cell, break-word (not anywhere) leaves the column's minimum width at
      the whole token, so the table widens and scrolls in its box instead of
-     splitting a field name into single letters. hyphens: manual stops code
-     inheriting the cell's hyphens: auto: each hyphenation point counts toward
-     the column's minimum width, so a capped table squeezed camelCase names
-     into syllables ("rel-at-ed-Docs" over three lines), and an inserted
-     hyphen misreads as part of an identifier. */
+     splitting a word into single letters. Cells and their code take
+     hyphens: manual: each automatic hyphenation point counts toward the
+     column's minimum width, so a many-column table squeezed camelCase names
+     ("rel-at-ed-Docs") and prose words ("recom-men-da-tions") into syllables
+     over three lines, and an inserted hyphen misreads as part of an
+     identifier. */
   main td code,
   main th code {
     overflow-wrap: break-word;

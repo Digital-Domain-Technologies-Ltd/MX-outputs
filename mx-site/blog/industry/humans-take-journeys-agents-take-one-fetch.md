@@ -14,7 +14,7 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
+  x-mx-tityraMentioned: true
   contextProvides:
     - "Google released the September 2026 spam update on 24 September 2026; its Search Status Dashboard says it applies globally and to all languages and may take up to two weeks to roll out, and says nothing about what the update targets."
     - "The SEO community's reading of the update, that it evaluates usefulness rather than chasing links, is an interpretation, not a statement from Google."

@@ -13,7 +13,7 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
+  x-mx-tityraMentioned: true
   contextProvides:
     - "The AI tipping point I called in 2024 has arrived. Strategy, implementation, and community for a web no longer consumed only by people, and how to find out where your site stands."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

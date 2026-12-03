@@ -13,7 +13,7 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
+  x-mx-tityraMentioned: true
   contextProvides:
     - "MX Printworks, the publishing arm of CogNovaMX: technical and developer books structured to MX principles, with embedded MX metadata and Schema.org companions, printed through LPC Design & Print. Covers what each title carries, the end-to-end service, who it is for, the five-step production process, and the contact address."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

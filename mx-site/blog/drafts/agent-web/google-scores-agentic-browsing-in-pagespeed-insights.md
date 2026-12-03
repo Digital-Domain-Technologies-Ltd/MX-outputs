@@ -14,7 +14,7 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "draft"
-  x-mx-tityraAdjacent: true
+  x-mx-tityraMentioned: true
   contextProvides:
     - "PageSpeed Insights now scores a site's Agentic Browsing alongside Performance and Accessibility, checking whether AI agents can browse it and whether its WebMCP integration is correct. What that means for anyone building machine-readable pages."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

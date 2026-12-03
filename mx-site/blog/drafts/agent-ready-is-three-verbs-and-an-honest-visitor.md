@@ -15,7 +15,7 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "draft"
-  x-mx-tityraAdjacent: true
+  x-mx-tityraMentioned: true
   contextProvides:
     - "Agent ready as read, query, act, and why reading is mostly accessibility work"
     - "Why an auditor that impersonates a vendor crawler produces a false 'blocks agents' finding, and the honest alternative"

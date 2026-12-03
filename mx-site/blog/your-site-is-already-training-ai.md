@@ -14,7 +14,7 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
+  x-mx-tityraMentioned: true
   partOf: https://mx.allabout.network/blog/
   contextProvides:
     - "How Common Crawl turns published pages into LLM training data, why presence is not the same as good representation, and which structural signals survive training-pipeline quality filters."

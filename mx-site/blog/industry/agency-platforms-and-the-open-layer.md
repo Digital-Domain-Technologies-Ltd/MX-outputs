@@ -14,7 +14,7 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
+  x-mx-tityraMentioned: true
   contextProvides:
     - "The holding companies are spending fortunes on proprietary AI platforms. None of them writes a provenance record into the file, the layer that survives when content leaves the platform. That layer is open, and that is the point."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

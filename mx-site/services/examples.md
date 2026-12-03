@@ -13,7 +13,7 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
+  x-mx-tityraMentioned: true
   contextProvides:
     - "Worked before-and-after examples of the fixes an AX Audit recommends for four common patterns (product card, contact form, navigation menu, loading state), each built on existing standards: Schema.org, semantic HTML and ARIA. MX adds what those standards leave out: provenance, currency and intended use. Next step: the Free AX Audit of 10 pages at https://tityra.com."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

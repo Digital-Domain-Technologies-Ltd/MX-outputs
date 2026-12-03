@@ -13,7 +13,7 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
+  x-mx-tityraMentioned: true
   contextProvides:
     - "The catalogue of every CogNovaMX offer, grouped by need: Audit (Tityra automated audit, expert-reviewed audit, Audit Evidence Pack, Regulated-Sector Audit, Repository Audit, Recommendation Monitor), Evidence (provenance of record, boundary-conformance evidence, REGINALD alpha and the Private REGINALD platform), Accessibility (EAA PDF remediation), Build (owned-AI system), Training and books (workshops, Accredited Operator accreditation, the MX books), and Tools (site check, MX inspector, head snippet)."
     - "Audit route: the Free AX Audit on Tityra (up to 10 pages), then one paid one-off AX Audit, then a tityra.com subscription, with Expert Review, done by people, as the upsell; white-label for agencies. Audits never fix anything; accredited suppliers do the fixing. Pricing is on tityra.com."

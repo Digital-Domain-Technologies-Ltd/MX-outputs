@@ -13,7 +13,7 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
+  x-mx-tityraMentioned: true
   contextProvides:
     - "Most organisations optimise for visibility. The publishing systems underneath still produce content machines cannot reliably read, interpret, or act on. The work I do fixes that."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

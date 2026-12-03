@@ -14,7 +14,7 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
+  x-mx-tityraMentioned: true
   contextProvides:
     - "First-token scoring on a local model reproduces the decision-model interface: one forward pass, a distribution over declared labels, no text."
     - "Measured: decisions repeat across runs while probability vectors drift with prompt-cache state; a reasoning model cannot be scored this way."

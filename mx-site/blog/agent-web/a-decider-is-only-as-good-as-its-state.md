@@ -14,7 +14,7 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
+  x-mx-tityraMentioned: true
   contextProvides:
     - "Jev, TypeSafe's first System One model, answers typed questions (Choice, Score, Noul) about a supplied state with calibrated probabilities and never returns a value outside the schema."
     - "A calibrated probability is honest about the state it was given, not about whether that state is true, current, or complete; the burden moves to the state."

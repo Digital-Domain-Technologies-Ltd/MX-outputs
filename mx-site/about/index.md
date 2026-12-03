@@ -13,7 +13,7 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
+  x-mx-tityraMentioned: true
   contextProvides:
     - "CogNovaMX is the trading name of Digital Domain Technologies Ltd. It builds tools (including Tityra, its automated AX Audit), training, books (published through MX Printworks) and the reference implementation of the MX standard, including the REGINALD registry, which is in alpha. It is not an agency; implementation routes through accredited operators and partner agencies."
     - "Founder Tom Cranstoun has built content systems since 1977, co-authored Superbase, and wrote MX: The Handbook."

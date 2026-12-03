@@ -13,7 +13,7 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
+  x-mx-tityraMentioned: true
   contextProvides:
     - "A speaker's-eye write-up of CMS Summit 26 in Frankfurt: thanks to host Janus Boye, MC Matt Garrepy, and every speaker, with a self-contained note on MX versus GEO."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

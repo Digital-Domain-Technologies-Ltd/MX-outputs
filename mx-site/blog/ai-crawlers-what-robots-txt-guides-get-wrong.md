@@ -14,7 +14,7 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
+  x-mx-tityraMentioned: true
   partOf: https://mx.allabout.network/blog/
   contextProvides:
     - "Why AI crawlers are not a single category, how training, search and user-triggered crawlers differ across the major operators, which ignore robots.txt, how to verify a crawler, and what a robots.txt file should contain."

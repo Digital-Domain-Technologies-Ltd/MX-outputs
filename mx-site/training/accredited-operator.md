@@ -13,7 +13,7 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
+  x-mx-tityraMentioned: true
   contextProvides:
     - "The CogNovaMX Accreditation Programme, the claims authority for the open MX standard and the route for agencies and implementers. Accredited operators issue signed MX Evidence Claims within named predicate vocabularies and award the MX Compatible badge. Three tiers (Approved, Accredited, Audit-Grade), admission by application and audit, fees set on application, the bundled MX PDF Inspector CLI, and the waitlist."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

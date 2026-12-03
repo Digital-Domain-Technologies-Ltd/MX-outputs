@@ -13,7 +13,7 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
+  x-mx-tityraMentioned: true
   contextProvides:
     - "Reddit is the most-cited source in AI answers across multiple large studies, because it is structured and parseable at scale rather than authoritative. Why citation volume is not authority, and how MX makes content citable on purpose while corroboration and attestation close the trust gap."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

@@ -15,7 +15,7 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "draft"
-  x-mx-tityraAdjacent: true
+  x-mx-tityraMentioned: true
   contextProvides:
     - "A running record of how the companies building and shipping AI behave toward the people whose devices, content, and attention they depend on, read through Machine Experience. Where an actor crosses a line worth recording, or a regulator draws one, it goes here, with the evidence attached and the discipline that addresses it."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

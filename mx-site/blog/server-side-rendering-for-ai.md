@@ -14,7 +14,7 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
+  x-mx-tityraMentioned: true
   partOf: https://mx.allabout.network/blog/
   contextProvides:
     - "Why AI crawlers do not run JavaScript and treat the raw HTML response as the page, how to inspect what a crawler receives, where client-side rendering hides content and metadata, what each rendering strategy means for AI, and why server-side rendering is the precondition for machine-readable metadata."

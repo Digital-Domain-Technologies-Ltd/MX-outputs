@@ -14,7 +14,7 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
+  x-mx-tityraMentioned: true
   partOf: https://mx.allabout.network/blog/watching-the-machines/
   contextProvides:
     - "A Google study compared one agent architecture across the open-web index and a schema.org-gated corpus of 90 million dataset records. Precision on fully machine-actionable results rose from 28.0% to 46.4%. Semantic relevance was flat at 60.4% against 60.7%. Coverage fell from 56 of 58 queries answered to 40. The paper's own recommendation is a hybrid architecture, not blanket markup adoption."
