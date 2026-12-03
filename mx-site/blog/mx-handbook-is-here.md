@@ -85,6 +85,6 @@ A well-built MX page is a well-built SEO page and a well-built accessible page, 
 
 [**Buy the book**](https://mx.allabout.network/books/handbook.html)
 
-ISBN 978-1-067638-40-5. Published by Digital Domain Technologies Ltd, trading as CogNovaMX.
+ISBN 978-1-0676384-0-5. Published by Digital Domain Technologies Ltd, trading as CogNovaMX.
 
 New to MX? Start with the free [Introduction](https://mx.allabout.network/books/introduction.html). Want the full strategic picture and the implementation detail? [MX: The Protocols](https://mx.allabout.network/books/protocols.html) is coming soon.

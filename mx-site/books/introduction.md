@@ -66,7 +66,7 @@ Pages
 16
 
 ISBN
-978-1-067638-41-2
+978-1-0676384-1-2
 
 Language
 English (en-GB)
@@ -119,7 +119,7 @@ The five agent tasks covered in the Introduction {.journey-table}
 
 The Introduction is free. Enter your email to download.
 
-ISBN: 978-1-067638-41-2
+ISBN: 978-1-0676384-1-2
 
 <a href="/books/download-intro" class="cta-button">Download PDF</a>
 

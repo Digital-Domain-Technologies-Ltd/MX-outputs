@@ -114,7 +114,7 @@ Everything you need to design the web for AI agents, and everyone else. It pairs
 
 PDF <span itemprop="price" content="25.00">£25</span> · Print £35
 
-ISBN: 978-1-067638-40-5
+ISBN: 978-1-0676384-0-5
 
 <a href="handbook.html" class="btn btn-gold" role="button">Get the Handbook</a>
 
@@ -130,7 +130,7 @@ The starter guide to building a web that works for AI agents and everyone else. 
 
 <span itemprop="price" content="0">Free</span>
 
-ISBN: 978-1-067638-41-2
+ISBN: 978-1-0676384-1-2
 
 <a href="introduction.html" class="btn btn-free" role="button">Download Free</a>
 

@@ -48,7 +48,7 @@ Pages
 320
 
 ISBN
-978-1-067638-40-5
+978-1-0676384-0-5
 
 Language
 English (en-GB)
@@ -140,7 +140,7 @@ PDF and Print editions of MX: The Handbook, UK and Worldwide shipping available 
 
 ## Get the book
 
-ISBN: 978-1-067638-40-5
+ISBN: 978-1-0676384-0-5
 
 PDF: secure download link delivered instantly. Valid for 4 downloads over 14 days. Print: posted paperback, £35 UK, £40 worldwide.
 
