@@ -3,6 +3,1336 @@
 > Part 6 of 7 of the comprehensive markdown corpus for https://mx.allabout.network. The corpus starts at [part 1](https://mx.allabout.network/llms-full.txt), which lists every part; the curated index is https://mx.allabout.network/llms.txt. Next: [part 7 of 7](https://mx.allabout.network/llms-full-7.txt).
 
 ---
+## Read Is Not the Same as Trusted
+
+**URL:** https://mx.allabout.network/blog/provenance/read-is-not-the-same-as-trusted.html
+
+**Description:** Common Crawl's AI Visibility Audit confirms that reachability decides whether a site enters LLM training. It does not address whether the ingested content can prove where it came from. That is the MX layer.
+
+Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
+
+            Author: Tom Cranstoun
+
+        Index
+
+        - What the audit covers
+
+        - Where reachability stops
+
+        - The layer above the floor
+
+          Read Is Not the Same as Trusted
+
+            3 June 2026
+            ·
+            Tom Cranstoun
+            ·
+            4 min read
+
+On 1 June, Common Crawl published The AI Visibility Audit, a field guide by Stephen Burns for SEOs and GEOs. Its argument is one we have been making here for months, now stated by the body whose archive sits underneath most LLM training data. A page can rank in Google and still be missing from ChatGPT, Gemini, Claude and Perplexity, because reachability by the crawlers that feed training sits upstream of every on-page tactic. Burns puts it plainly: the old world was index and rank, the new world is train and retrieve. If you are not in the crawl, you are not in the model.
+
+This is correct, and it is welcome. An independent data body saying it carries more weight than any vendor blog, ours included.
+
+It is also the floor, not the ceiling.
+
+What the audit covers
+
+The guide walks through how CCBot crawls and publishes the archive, how a site's position in the Common Crawl web graph sets its crawl priority, why content-delivery and firewall defaults now quietly block training crawlers, and why the crawl still leans towards English, with English at roughly 41 percent of the most recent crawl. The output is a repeatable check that ends in a one-page scorecard.
+
+We have written about a neighbouring problem already. Why llms.txt Isn't Working, and How to Fix It shows why most llms.txt files never reach the agents that look for them: a rewrite rule or firewall answers with an HTML page instead of the Markdown file. Nothing on the site points to it either. The fixes are to serve it as text and link to it with rel="describedby", not to add it to the sitemap. The reachability problem is real, and most of it is configuration that teams never set.
+
+The infrastructure failures the audit names, firewall defaults, crawl priority, language bias, are not MX's job, and MX does not claim them. They sit upstream of where MX begins.
+
+Where reachability stops
+
+Here is the part the scorecard does not measure. A site can pass every check, sit comfortably in the crawl, and still be anonymous inside the model. The text is ingested. It is paraphrased into an answer. And nothing travels with it that lets the machine say who wrote it, when it was written, whether it has been changed, or whether it can be relied on.
+
+Visibility answers whether the machine can reach you. It does not answer whether the machine can trust what it found. Those are different questions with different fixes. The first is discovery. The second is provenance.
+
+Being in the model without provenance is the position most publishers are now in. Their work feeds answers they are never credited for, with no checkable signal of origin attached to it. You can be as visible as the audit can make you and still have no standing in the result.
+
+The layer above the floor
+
+MX is that second layer. It does not replace the visibility work, it assumes it. Get into the crawl first; the audit is a sound way to check that you have. Then carry signals the machine can read once it arrives: declared authorship, declared dates, declared provenance, attested rather than guessed. The provenance gap sets out why structured-data tactics describe a page but never validate it, and why the validation layer has to sit underneath. Who answers when the machine decides? makes the case for declared, attested signals over judgements a machine makes about you in private.
+
+Trust, once you get there, is not one signal but four, and a machine checks each on its own. Attestation asks who published this and when. Currency asks whether this is the version that still stands, the newer one superseding it while the old one stays queryable. Freshness asks whether the publisher is still behind it - a liveness signal that holds while they keep their registry account current and freezes if they go quiet, so an abandoned page still resolves but reads as unmaintained. And corroboration asks whether an authoritative outside source independently agrees, the one signal the content carries rather than the registry. Visibility gets you read; these four are what let the machine decide whether to trust what it found.
+
+The crawl decides whether you are read. It does not decide whether you are trusted. Run the audit, get into the model, then make sure that what the model ingested can prove where it came from.
+
+Tom Cranstoun is an Agent Experience (AX) audit pioneer and the founder of Machine Experience (MX) and its community, and author of the MX book series. He consults on MX strategy through Digital Domain Technologies Ltd.
+
+          About this page
+
+            - Written by Tom Cranstoun.
+
+            - Last changed on 2026-11-16.
+
+            About the author
+
+            Tom Cranstoun
+
+            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
+
+          Continue the conversation
+
+          Want to talk through how ready your organisation is for agents?
+
+            - Get in touch
+
+            - Explore the books
+
+            - Join The Gathering
+
+---
+
+## Software Agreed the Deal. Who Is Accountable?
+
+**URL:** https://mx.allabout.network/blog/provenance/software-agreed-the-deal.html
+
+**Description:** Software is starting to negotiate contracts with other software, no human in the exchange. The answer is not a human in the loop but a human in command: a signed mandate the agent executes under, and the decision, policy and attestation COGs that prove it.
+
+Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
+
+            Author: Tom Cranstoun
+
+        Index
+
+        - The sibling case to a question already asked
+
+        - Command moves upstream
+
+        - Human in command, not in the loop
+
+        - What the command looks like on disk
+
+        - Where this stops being flattering to MX
+
+        - The direction the law is taking
+
+        - The choice the scenario puts in front of us
+
+        - About the author
+
+          Software Agreed the Deal. Who Is Accountable?
+
+            3 June 2026
+            ·
+            Tom Cranstoun
+            ·
+            13 min read
+
+3 June 2026 · Tom Cranstoun · 12 min read
+
+- Machine Experience
+
+- Agent commerce
+
+- Accountability
+
+- Human in command
+
+- COG
+
+- REGINALD
+
+- Eu Ai Act
+
+- Convergence Principle
+
+The AI-governance strategist Birgul Cotelli posed this question on LinkedIn. A procurement platform negotiates pricing with its counterpart on the supplier's side. Terms are discussed, conditions adjusted, a final agreement reached. A seven-figure contract, settled. No emails, no meetings, no human in the exchange.
+
+Then something goes wrong. Who approved the final terms? Who's accountable for the outcome? What if the agreement broke company policy? What if nobody can explain how the final position was reached?
+
+The framing behind the questions is the one contracts have rested on for as long as there have been contracts. Humans negotiate. Humans agree. Humans are accountable. Software negotiating with software pulls the first two away and leaves the third hanging in the air with nothing under it.
+
+The sibling case to a question already asked
+
+A fortnight ago I wrote about machines deciding about a site. Chrome's hidden lists rule whether an agent may act on your pages, whether you're remembered, and whether you count as a place that trades, with no record you can read and no party you can name. Who answers when the machine decides? made the accountability argument in full: an inference drawn about you can be wrong and answered for by no one, while a signed declaration has someone on the hook. I won't rebuild that argument here. It holds.
+
+This is its sibling. There the machine decides about you. Here the machine transacts for you. The first is a classification problem, settled in private before you ever see it. The second is a transaction problem, and it has a property the classification case doesn't: it leaves a moment where a commitment is made. The question is whether anything is written down at that moment, and in a form anyone can later read.
+
+Command moves upstream
+
+Look again at the four questions, because they aren't four questions. They're one question asked from four angles, and the angle decides the answer.
+
+Start with the one that sounds hardest. What if nobody can explain how the final position was reached? This is the determinism problem I have written about before - why an AI agent gives a different answer every time when you instruct it instead of contracting with it. A negotiation with no record of its path happened once and can't be re-walked. The fix isn't to slow the machine down. It's to make the agent emit a decision COG: the record of the position it took, the inputs it weighed, and the path to the number it agreed. Not a transcript of every token. The declared account of how the deal got where it got, written at the moment it got there.
+
+What if the agreement broke company policy? Then the policy was never given to the agent in a form it had to respect. A policy COG is the mandate the agent negotiates inside: the floor on price, the terms that may never be conceded, the categories it may not buy at all. It's published as a record both the agent and a later auditor can read. Checking whether the deal broke policy stops being forensic. You hold the agreed position against the mandate it was bound by, and the answer is plain.
+
+Who approved the final terms? Approval is the wrong word for it, and reaching for it is what makes the scenario feel ungoverned. In machine-to-machine commerce nobody approves the terms, because the terms are settled in milliseconds with no one watching. What a human does instead is command the mandate: direct the agent on what it may transact, on whose behalf, and inside what limits, before the negotiation runs. Command sits upstream of the deal and stays in force through it. The price is commanded before it's sought rather than approved after it lands. Far from a workaround for the missing human, command is where authority has to live once the exchange itself has none.
+
+Who's accountable for the outcome? The party whose key signed the mandate and the record. An attestation COG has an Ed25519 signature over the canonicalised bytes - a confirmation that this mandate, this agreed position, this account of the path, come from the party they name and haven't been altered since. That gives the outcome an accountable author. Not a guarantee the deal was wise. A name against it that can be questioned, audited, and held to its own record later.
+
+So the four questions resolve into a sequence. A human commands the mandate and signs it. The agent negotiates under that command. The agent records what it agreed and how. Each record is attested. The deal runs at machine speed, and a person can still answer for it afterwards, because it ran under their command and left something behind that carries their name.
+
+Human in command, not in the loop
+
+The LinkedIn framing said: humans negotiate, humans agree, humans are accountable. The instinct that follows is to put a human back into the negotiation, to keep all three bound together by refusing to let the exchange run without one present.
+
+That instinct reaches for the wrong model. Oversight of an automated system comes in distinct strengths, and the difference is substantive. A human in the loop is a checkpoint inside the flow: the machine pauses, the person decides, then it proceeds. A human on the loop watches a running system and can intervene. A human in command directs what the system is for and what it may do, and answers for it, whether or not they witness any single act. The EU's own trustworthy-AI work names all three; the European Economic and Social Committee built its position on the last of them, arguing that people should stay in command of what tasks are transferred to a machine at all.
+
+Machine-speed negotiation rules out the first. There's no point in the loop to stand at - the exchange completes faster than a person can be a checkpoint in it, and a human stationed there would only be a rubber stamp pretending to be a brake. On the loop is little better when a deal closes in milliseconds. In command is the only model that fits, and it fits well, because it never required whoever holds it to be present at the moment of action. It requires that they directed it and own it.
+
+Read the three clauses through that lens and they come apart cleanly. Humans negotiate changes hands - the machine runs the exchange, and that's the point of building it - but the human commands the negotiation it runs. Humans agree narrows to the act that carries weight: a human agreed to the mandate, under their own authority, not to each term struck beneath it. Humans are accountable survives in full, and survives precisely because the first clause became command rather than disappearing. What the scenario feared was accountability with nothing above it. Accountability that flows from a signed command is the thing that was missing.
+
+This is the Convergence Principle in a commercial setting. The record that lets a finance team audit a deal after the fact is the one the counterparty's machine reads to confirm the agreement stayed within mandate. The internal auditor and the external agent want the same artefact. Build it for one and you have built it for both, and neither has to guess.
+
+That record is only as good as its honesty about who was behind each move. So the trail an automated exchange leaves doesn't log the machine's actions alone. It records the human who authorised the mandate and stands behind the result: the AI acts; a person commands and checks. A trail that showed the machine's work with no human accountable for it would be the very gap the scenario feared, dressed as an audit log. In MX's own tooling that's left to an automated check rather than good intention: it refuses any provenance trail that names a machine step and no human.
+
+The MX standard anticipated this case before it arrived. The contract-fingerprinting note exists precisely so that a document a machine commits to has a checkable identity. What the supplier's agent agreed to is then provably what yours proposed, byte for byte, with no quiet substitution between proposal and signature.
+
+What the command looks like on disk
+
+The doctrine stays abstract until you see the artefact, so here is the procurement mandate written as a command rather than a fence. The fields are illustrative and would map to the canonical COG schema, but the structure is the argument.
+
+A fence says only don't exceed two million. A command says who issued the limit, over what authority, to which agent, and for how long:
+
+# policy COG - the mandate, issued as a command
+cog: policy
+issuer:
+  name: A. Buyer
+  role: Head of Procurement
+  key: ed25519:9f2c…           # the key that carries accountability
+commands: agent:procurement-bot-04
+on_behalf_of: Example Trading Ltd
+authority: indirect-spend procurement, IT and facilities categories
+mandate:
+  may_transact: [software-licences, support-contracts]
+  ceiling: 2000000
+  currency: GBP                 # ISO 4217
+  never_concede: [data-processing-outside-UK-EU, auto-renewal-clauses]
+  forbidden_categories: [hardware, professional-services]
+valid_until: 2026-09-30T23:59:59Z
+signature: ed25519:…            # over the canonicalised bytes
+
+The agent negotiates under that command, and at the moment it agrees it emits its own record - the decision COG - that points back at the mandate by fingerprint, so the two are tied and neither can be swapped later:
+
+# decision COG - what the agent agreed, and how
+cog: decision
+under_mandate: sha256:1a4b…     # fingerprint of the policy COG above
+counterparty: agent:supplier-platform-acme
+agreed:
+  item: enterprise-support-contract
+  price: 1840000
+  currency: GBP
+  term_months: 24
+weighed: [list-price, three-year-TCO, two-rival-quotes]
+reached_at: 2026-06-03T14:36:11Z
+signature: ed25519:…
+
+Read the two together and the four questions answer themselves. The path was recorded (weighed, agreed). The mandate is checkable (ceiling, never_concede), and £1.84m is under £2m with no forbidden clause in sight, so the deal was within command. The author is named and signed. And approval was never a thing that happened after the price landed - it was the act of issuing and signing the mandate before the agent ran. The human in command did one thing, once, in advance, and the record carries it forward through every deal struck under it.
+
+The distinction the example makes plain: take the issuer and signature away and you're left with a fence, a constraint with no one behind it. Put them back and the same record becomes a command, with a name on it that answers for whatever the agent does inside the limits.
+
+Where this stops being flattering to MX
+
+Honesty about the limit matters more than the argument winning.
+
+A decision COG records the position the agent took without making the deal a good one. It doesn't improve the agent's judgement, and it'll faithfully log a bad bargain struck badly. Attestation signs the bytes, never the wisdom. A signed mandate that was loosely drawn produces a signed record of a loss. MX makes the deal reconstructable and assigns it an author. It doesn't make the deal sound. That work stays with whoever writes the mandate, which is to say it stays with a human.
+
+And none of the platforms doing the negotiating reads any of this yet. The decision, policy and attestation COGs are the publishing-layer answer; the agents transacting at machine speed would have to choose to write and read them. That's the same parallel-layer point the earlier post made about Chrome's lists, now moved to the transaction. MX isn't the rule the negotiating agents currently follow. It's the argument that a negotiation that commits seven figures should leave a record of equal weight.
+
+The direction the law is taking
+
+The claim has to be made carefully, and the regulatory ground is moving. The EU AI Act's transparency duties - among them telling a person when an automated system is acting - remain on course for August 2026, while the heavier high-risk obligations were deferred under the May 2026 Digital Omnibus agreement. Adjacent regimes, from the data-protection limits on decisions taken by machine alone to the accountability frameworks emerging on both sides of the Atlantic, lean the same way: towards disclosure that a decision was automated, a party responsible for it, and a route to contest it.
+
+The human-in-command model isn't a phrase MX coined for the occasion. It's the language European policy reached for years ago, when the European Economic and Social Committee argued for an approach in which machines remain machines and people stay in command of what's transferred to them. The point of repeating it here is that command without a record is a claim no one can check. A mandate commanded but never written, or a position reached and left unrecorded, leaves the commander asserting authority over a deal they can't produce. Command is the doctrine; the COG is what makes the command provable after the fact.
+
+Note: This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, type of business, and use case. Consult qualified legal specialists for guidance specific to your situation.
+
+A machine-negotiated contract with no readable mandate and no recorded path is built the opposite way to where the law is heading. The fix isn't to forbid the negotiation. It's to make it leave the evidence an accountability regime expects: a declaration with an author, a date, and a record that can be held against its maker later.
+
+The choice the scenario puts in front of us
+
+Software negotiating with software isn't a future worth resisting. It's faster, it's cheaper, and the deals it settles are mostly the dull ones that never needed a human in the first place. The question the scenario asks isn't whether to allow it. It's whether each deal vanishes into an exchange no one can reconstruct, or leaves an attested record with a name against it.
+
+The machines can run the negotiation. What they can't do is hold command of it, and that's what the scenario was missing. A human commands the mandate, the machine executes under it, and the deal leaves an attested record of what it agreed, under whose authority, and how it got there. Humans are accountable outlives humans negotiate - not because a person stood in the loop, but because one stayed in command, and the record proves it.
+
+The negotiation scenario is Birgul Cotelli's, posted on LinkedIn. The decision, policy and attestation COG types are specified in MX: The Protocols and governed through The Gathering.
+
+About the author
+
+Tom Cranstoun is an Agent Experience (AX) audit pioneer and the founder of Machine Experience (MX) and its community, and author of the MX book series. He consults on MX strategy through Digital Domain Technologies Ltd. He started working on computers in 1977 and turned it into his career in 1979.
+
+Continue the conversation:
+
+- Get in touch
+
+- What is a COG?
+
+- REGINALD
+
+- Join The Gathering
+
+          About this page
+
+            - Written by Tom Cranstoun.
+
+            - Last changed on 2026-11-30.
+
+            About the author
+
+            Tom Cranstoun
+
+            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
+
+          Continue the conversation
+
+          Want to talk through how ready your organisation is for agents?
+
+            - Get in touch
+
+            - Explore the books
+
+            - Join The Gathering
+
+---
+
+## The Inspector You Can Audit Yourself
+
+**URL:** https://mx.allabout.network/blog/provenance/the-inspector-you-can-audit-yourself.html
+
+**Description:** The public PDF inspector at mx.allabout.network checks one file at a time for free. The same detection core is now available as a command-line tool for accredited operators, and as a hard gate in our own publishing pipeline. Four surfaces, one source of truth, all readable in the open.
+
+Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
+
+            Author: Tom Cranstoun
+
+        Index
+
+        - The free version
+
+        - What an operator actually needs
+
+        - Four surfaces, one detection core
+
+        - Why a CLI and not a hosted service
+
+        - Why accreditation is the qualifier
+
+        - Three audiences
+
+        - Credibility by mechanism, not by claim
+
+        - Get the CLI
+
+          The Inspector You Can Audit Yourself
+
+            28 May 2026
+            ·
+            Tom Cranstoun
+            ·
+            7 min read
+
+The free version
+
+The PDF inspector at mx.allabout.network/tools/pdf-inspector.html takes one file at a time. Drop a PDF on the page and a browser-side parser reads its tagged structure tree, its XMP metadata packet, and its embedded AI-governance provenance record if one is present. It then classifies the file into one of three tiers: MX Compatible, Tagged only (no MX metadata), or Plain. The PDF never leaves your machine; the parser ships from the same site that hosts the page; the inspection is a conversation between the file and your browser.
+
+That covers the single-file case. The operator case is different.
+
+What an operator actually needs
+
+An accredited operator producing PDFs for clients doesn't want a one-at-a-time browser tool. They want the same check running inside their own pipeline, against every artefact, on every build, with a non-zero exit code when something falls below the bar. They want it integrated into their existing CI surface so a misconfigured render breaks the build, not a meeting two weeks later when a client notices the badge claim doesn't match the file.
+
+The MX PDF Inspector CLI is that. The same detection core the public inspector uses, packaged as a command-line tool for accredited operators and their pipelines.
+
+# Single file
+npx mx-pdf-inspect report.pdf
+
+# Directory tree, recursive
+npx mx-pdf-inspect ./deliverables/ --recursive
+
+# CI mode: JSON output to a pipeline log
+npx mx-pdf-inspect ./build/*.pdf --json > inspection.json
+
+# Looser bar (accept tagged files, not just full MX Compatible)
+npx mx-pdf-inspect report.pdf --min-tier tagged
+
+Exit codes are CI-clean. Zero when every file meets the configured minimum tier, one when at least one falls below the bar, two on a fatal error. Drop it into a build step and it does the work the operator would otherwise do by hand on a sample.
+
+Four surfaces, one detection core
+
+The inspector runs in four places, and they all read from one file.
+
+The public page at mx.allabout.network/tools/pdf-inspector.html is where most visitors meet the inspector first. Browser-side parse, no upload, no third-party CDN call at inspection time. The same detection logic runs in this browser as in every other surface.
+
+The production gate in our own PDF build calls the inspection test as a hard step after every canonical render in our own pipeline. If the inspector wouldn't classify the freshly-rendered PDF as MX Compatible, the build fails non-zero and nothing ships. Our outbound work is gated by the same check we tell operators to run.
+
+The test suite runs the inspector against a gold-standard fixture on every npm test. A regression in the detection core fails the test, fails the production gate, and fails the public inspector for every visitor, in the same way and on the same line.
+
+The operator CLI is the same code with a command-line UI, available to accredited operators for their own pipelines.
+
+All four import one detection core, the same file the public page loads. One file. Browser and Node both load it the same way. A change to the core fails every surface in lockstep, and a fix repairs all four the same way. Nothing drifts between the rule we publish and the one we enforce.
+
+Why a CLI and not a hosted service
+
+Two reasons, both deliberate.
+
+The PDFs an operator wants to verify are usually confidential. Draft contracts. Unpublished audit reports. Regulatory submissions. Board papers. A hosted service requires uploading the file to a third party; a CLI runs locally, sees no network, and leaves no trace outside the operator's own environment. That matches the property the public inspector advertises ("the file never leaves your machine") and extends it to the CLI surface.
+
+The verification step also belongs in the operator's pipeline, not in ours. A CI-grade check that runs every time a PDF is built is worth more than a manual one that runs occasionally. Accredited operators integrate the CLI as a hard gate in their build. Enforcement runs on the operator's own infrastructure. We didn't write a service that gives operators an answer; we wrote a tool that lets them produce it themselves.
+
+Why accreditation is the qualifier
+
+The CLI is gated to accredited operators because the value it produces is contextual.
+
+Anyone can run a verifier. What they can't do is sign and stand behind the resulting claim in a way that holds up under inspection. The CLI doesn't issue claims; it inspects. But the phrase "every PDF we ship passed this check" carries weight in proportion to whether the operator running the tool is someone whose accreditation means something. The same way an ISO 17025 lab's instruments are coupled to the lab's accreditation, the inspector's findings carry the weight of the operator standing behind them.
+
+For accredited operators, the CLI is one of the working tools the accreditation buys. For everyone else, the public inspector covers the single-file case for free. The pricing structure for the seed phase bundles CLI access with active accreditation in every tier. Renew the accreditation and the CLI access renews with it. Details on the Accredited Operator page.
+
+Three audiences
+
+Three groups have asked for this, in declining order of immediate demand.
+
+Tier 2 and Tier 3 accredited operators. Consultancies, agencies, and audit firms issuing third-party MX Evidence Claims on behalf of clients. The CLI runs in their CI on every PDF they produce, so the claim text and the published artefact agree by construction. The client can re-verify the same artefact in the public inspector and reach the same conclusion, because the same detection core runs both surfaces.
+
+Tier 1 in-house compliance teams. Publishers, regulated-sector communications teams, government departments running their own publication pipeline. The CLI gates internal releases. The public inspector is the external proof.
+
+Procurement and oversight reviewers. Buyers checking that supplier deliverables meet contracted accessibility and AI-governance standards. The CLI gives them a CI-integrable way to verify supplier claims at intake, before payment, without depending on the supplier's own infrastructure or a hosted third-party service. Same rule, same code, executed on the buyer's side of the boundary.
+
+Credibility by mechanism, not by claim
+
+Three things have to line up before a PDF is what its producer says it is. The page must say so. The pipeline must enforce it. The check must be runnable by anyone with the file. All three exist in the open here.
+
+Note: This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, type of business, and use case. Consult qualified legal specialists for guidance specific to your situation.
+
+The inspector page makes the claim. The production gate enforces it. The test suite proves it. The CLI lets operators do the same in their own pipelines, against their own files, on their own infrastructure. For the AI-governance regimes increasingly requiring evidence-chain documentation (the EU AI Act and the AI risk-management instruments emerging in adjacent jurisdictions), this is what "evidence-vehicle" looks like in working form. Not "trust us, we did this carefully" but "here is the file, here is the rule, here is the check, run any of them yourself, decide for yourself."
+
+The mechanism is the credibility. That's why we run every PDF through this tool and why it runs in your browser on request. It's also why the same tool is now available to operators whose work depends on an answer anyone holding the file can check.
+
+Get the CLI
+
+The CLI is bundled with active accreditation in every tier of the Accredited Operator programme. Join the waitlist for the next admission cohort, or get in touch if you're running a procurement review and want a non-accredited evaluation copy. The pricing schedule on the Accredited Operator page is indicative for the seed phase; the published commercial terms apply at admission time.
+
+For the conceptual background on what the inspector checks, the explainer at MX for PDFs is the walk-through. For the single-file case, the public inspector needs no further setup.
+
+          About this page
+
+            - Written by Tom Cranstoun.
+
+            - Last changed on 2026-11-30.
+
+            - It cites mx.allabout.network/tools/pdf-inspector.html, mx.allabout.network/services/certified-operator.html, mx.allabout.network/learn/mx-for-pdfs.html, www.w3.org/WAI/standards-guidelines/wcag and eur-lex.europa.eu/eli/dir/2019/882/oj.
+
+            About the author
+
+            Tom Cranstoun
+
+            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
+
+          Continue the conversation
+
+          Want to talk through how ready your organisation is for agents?
+
+            - Get in touch
+
+            - Explore the books
+
+            - Join The Gathering
+
+---
+
+## The Padlock Attests the Pipe, Not the Page
+
+**URL:** https://mx.allabout.network/blog/provenance/the-padlock-and-the-page.html
+
+**Description:** The TLS padlock has been the web's most-misread icon for twenty years. It says the connection is encrypted; it has never said the page is true. Closing the gap takes content that carries its own evidence and a verification step that runs on the reader's side.
+
+Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
+
+            Author: Tom Cranstoun
+
+        Index
+
+        - Why machines suffer worse
+
+        - Two problems, one shape
+
+        - What reader-side verification actually looks like
+
+        - What the publisher does
+
+        - What a reader or agent sees
+
+        - Honest limits
+
+        - The byline for the machine age
+
+          The Padlock Attests the Pipe, Not the Page
+
+            26 May 2026
+            ·
+            Tom Cranstoun
+            ·
+            10 min read
+
+There's a small padlock in every browser's address bar, and the web has spent twenty years misreading it. The padlock means that the connection between the device and the server is encrypted. It doesn't mean that the page is true, official, or safe. A fraudster's site can carry exactly the same padlock as a bank, because it was never a statement about the content. It was a statement about the plumbing.
+
+That gap, between what the protocols verify and what a reader wants to know, has shaped the web for its entire life. The TLS layer verifies that bytes arrived unaltered from a server. It doesn't, from the padlock alone, tell anyone who wrote them, when, on what authority, or whether they have been changed since publication. Human readers have always filled that gap with inference: how a page looks, whether the brand is familiar, the confidence of the prose. Inference dressed as knowledge.
+
+For human readers, trust by inference has always been a quiet risk. For machine readers it's the central failure mode.
+
+Why machines suffer worse
+
+When a person reads a page, they bring a lifetime of context to the guess; they notice a clumsy logo, an address that doesn't resolve, a tone that feels off. The inference is unreliable but not naive.
+
+A machine summarising the same page brings far less context. It reads the text and produces an answer, and it has no native way to tell a primary source from a confident copy, an official record from a forum post that paraphrased it three years ago. When it can't tell, it does what these systems do: it fills the gap with something plausible. The output is what the field calls hallucination. The deeper cause is structural. The machine was asked to know something the content never told it, where it came from, and whether to believe it, so it inferred, and sometimes it inferred wrongly.
+
+No amount of prompt engineering lets a model verify a claim that arrives carrying no evidence. The fix has to travel with the content.
+
+Two problems, one shape
+
+The agentic web is talking, in 2026, about two problems that look distinct and share a single root.
+
+The first is the discovery problem. A machine can't use a document it can't find. Self-describing content helps; without indexing and identifiers, the helpfulness stops at the file boundary. An LLM that doesn't know the surgery's website exists can't answer the question "what time does it open on Saturday".
+
+The second is the trust problem. A machine can't rely on a document whose origin it can't check. Even if the LLM finds three plausible Saturday hours, none of them carry evidence the LLM can verify. So it averages, or it picks the most confident-sounding source, or it invents one that fits the pattern of an opening-hours line. Each of those failure modes has been documented in production.
+
+Both problems are gaps in the same place. The discovery problem says the machine can't find the content. The trust problem says the machine can't evaluate the content. Both are answered by attaching a checkable claim to the document it describes, indexing it so it can be found, and giving the reader an open way to verify it on its own side.
+
+That's the architectural job. A registry does it, in a particular shape.
+
+What reader-side verification actually looks like
+
+The temptation, when an industry hits a trust gap, is to nominate a referee. Pick a body, give it the power to bless content, and let everyone else trust it. This is how content moderation, certification schemes, and most professional registers work. It's also how every centralised trust regime fails: the referee gets captured, gets compromised, or gets bored.
+
+The web's TLS infrastructure, by way of comparison, doesn't work this way. Browsers don't trust a certificate authority because it's nice. They trust it because the browser can verify the certificate's chain independently, using open libraries, against an algorithm anyone can audit. If the authority lied or was compromised, the maths wouldn't check out, and the client would say so. The trust is in the verification, not in the vouching.
+
+A modern provenance layer works on the same principle. Three things travel alongside any content. A claim about origin, naming who published it, when, and under what identity. The identity must resolve independently: the W3C's DID Core is the standards-track answer, and the practical equivalent is a public key bound to a domain the reader can look up. A signature over the claim, plus a fingerprint of the bytes, using a well-trodden scheme (RFC 9421 HTTP Message Signatures for the HTTP carrier, JSON Canonicalisation for the static-file case), so any later alteration shows. A way for the reader to fetch the publisher's identity material at verification time. Optionally, a transparency log (RFC 6962) records every claim the registry has ever served, so tampering or back-dating becomes visible to anyone who looks.
+
+None of this is novel cryptography. It's the assembly of standards that already exist into a claim that travels with the content rather than being locked inside one company's database.
+
+The registry's job in this picture is narrower than people assume. It holds and serves signed claims. It indexes them so an agent can find them. It records what it has served so the record itself is auditable. It doesn't arbitrate truth. The reader's client checks the signature itself; the registry could lie, and the maths would say so. That's the inversion that makes the architecture worth doing rather than just another badge.
+
+What the publisher does
+
+If you publish content on the web, none of this lands by accident. The first thing the content needs is an explicit, machine-readable identity: a stable URL, structured metadata describing its type and subject, and an attributable author or publishing body. This is the Machine Experience layer. Schema.org, Dublin Core, and the standards your sector already uses cover the vocabulary thoroughly; what published content lacks is the discipline to emit it, not the words.
+
+The metadata then needs signing. A signing step takes the structured metadata, canonicalises it, hashes it, signs it with the publisher's private key, and binds it to the publisher's resolvable identity. The verification material (the public key, the DID document, whatever the chosen scheme uses) is hosted somewhere stable a reader can fetch independently. The signature is small. The discipline is putting the signing step into the publishing pipeline so it happens by default, not as a one-off.
+
+Last, the attestation has to be discoverable, which is where the registry comes in. The publisher registers the attestation; the registry indexes it; an agent that finds the original content can look it up and verify it. The registry's role here is logistical, not authoritative. If the registry vanished, attestations cached elsewhere would still verify, because the cryptographic chain doesn't depend on its honesty.
+
+Each step pays its own way. Identity alone makes the content findable and parseable. Identity plus signing makes the content verifiable for anyone who already has it. Adding the registry closes the loop with discovery: agents that have never encountered the publisher before can locate the content and its attestation, and decide whether to believe it.
+
+What a reader or agent sees
+
+For human readers, almost nothing visible changes. The cryptography stays out of sight, the way TLS does. What surfaces is a small, honest distinction the reader learns to weight: this fact is attested, that one inferred. Both can appear on the same screen. The reader now knows which is which.
+
+Attested isn't a single yes-or-no, either. It resolves into four signals a machine can check separately. Attestation asks who published this and when. Currency asks whether this is the version that still stands, since a newer one supersedes it and the old one stays queryable. Freshness asks whether the publisher is still standing behind it - a liveness signal that holds while they keep their registry account current and freezes if they go quiet, so an abandoned page still resolves but reads as unmaintained. And corroboration asks whether an authoritative outside source independently agrees, the one signal the content carries rather than the registry. Four questions, four checks, and the reader is shown the result of each rather than asked to guess at it.
+
+For AI agents, the value compounds. An agent that can verify provenance can be built to prefer attested facts over inferred ones, and to say so. Asked for a surgery's opening hours, it returns the hours that arrived signed by the surgery, marked as attested, rather than averaging three contradictory mentions and presenting the average with false confidence. Two things follow. Hallucination drops, because the agent is leaning on facts that carry evidence instead of inventing the missing context. The agent's answer also becomes auditable, because it can show which sources it relied on and which it discarded, with the verification to back the choice. In the use cases where accuracy isn't optional (healthcare, finance, legal, technical documentation), that's the difference between a tool you can stand behind and one that leaves you making excuses.
+
+Honest limits
+
+This isn't a panacea. Three things in particular it doesn't do, and saying them out loud beats letting a buyer assume otherwise.
+
+Lying still works. A publisher can sign content that says something untrue, and the signature will verify. What changes is that the lie now travels with an identity and a fingerprint. The publisher can't retract it without leaving a record. A reader who's being misled has an audit trail that names the source.
+
+Note: This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, type of business, and use case. Consult qualified legal specialists for guidance specific to your situation.
+
+Compliance doesn't come with the architecture either. The EU AI Act, the European Accessibility Act, the UK ICO code, the NIST AI Risk Management Framework, and the regulatory regimes around them remain the legal duty of whoever is subject to them. What the technical work does is narrower and useful: it makes the documentation those duties already require structured, tamper-evident, and verifiable on request. Sold as that, it's honest. Sold as ethics in a box, it collapses on the first inquiry, and rightly so.
+
+A determined adversary still gets in. Nation-states compromise endpoints, steal private keys, and coerce publishers. What the architecture does is raise the cost of subtle, undetectable interference. Signed content with a fingerprint can't be quietly edited after the fact. A compromised key produces signatures that succeed cryptographically and fail a transparency log's gap-detection. The adversary still gets there; the operator and the regulator now see it happen.
+
+The byline for the machine age
+
+For five hundred years, publishers built the accountability layer for the print era one habit at a time. The byline, so a reader knew who wrote it. The masthead and printer's mark, so a reader knew who set the type. Libel law, so there was a name to hold responsible. None of it stopped lying. All of it made lying legible.
+
+The agentic web is at the same moment with the same answer. Provenance doesn't tell the press what to generate. It lets the page say who set the type, when, and on what authority, in a form a machine can read and check. The padlock kept attesting the pipe. The content can now attest the page.
+
+A great deal of the work that follows is structural, dull, and necessary: the metadata fields, the signing chain, the registry that holds the claims, the transparency log that audits it, the client libraries that do the verification on the reader's side. None of it is glamorous. All of it is the difference between an agentic web that knows what it knows and one that confidently invents the rest.
+
+Tom Cranstoun is the Machine Experience Authority and founder of the MX community. He consults on MX strategy through CogNovaMX Ltd.
+
+          About this page
+
+            - Written by Tom Cranstoun.
+
+            - Last changed on 2026-11-28.
+
+            - It cites www.rfc-editor.org/rfc/rfc9421, www.w3.org/TR/did-core and www.rfc-editor.org/rfc/rfc6962.
+
+            About the author
+
+            Tom Cranstoun
+
+            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
+
+          Continue the conversation
+
+          Want to talk through how ready your organisation is for agents?
+
+            - Get in touch
+
+            - Explore the books
+
+            - Join The Gathering
+
+---
+
+## Reduce Inference, Save Energy
+
+**URL:** https://mx.allabout.network/blog/reduce-inference-save-energy.html
+
+**Description:** The AI-power debate is all about supply. The overlooked lever is demand: inference is most of AI's energy use, much of it redundant, and machine-readable content cuts the work per task.
+
+Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
+
+            Author: Tom Cranstoun
+
+        Index
+
+        - Efficiency Alone Won't Save You
+
+        - The Scale Is Not Small
+
+        - Where the Demand-Side Lever Lives
+
+        - Be Honest About the Saving
+
+        - Measurement Boundary
+
+        - The Unglamorous First Move
+
+        - Related
+
+          Reduce Inference, Save Energy
+
+            18 July 2026
+            ·
+            Tom Cranstoun
+            ·
+            6 min read
+
+The debate about AI's energy appetite is almost entirely about supply. Build more generation. Cool the racks more cleverly. Ship a more efficient chip. Every one of those is a real lever, and every one treats the demand as fixed. It isn't fixed, and the cheapest watt is still the one you never spend.
+
+The part that gets missed is that inference, not training, is roughly 90% of AI energy use (aimultiple, MIT News). Training a model is a big one-off bill. Inference is the bill that arrives every time anyone asks the model anything, and it never stops. A large slice of that inference is redundant. Agents re-crawl pages they can't parse. They re-derive facts that were never written down in a form a machine can read. They hallucinate, then spend more compute correcting themselves.
+
+I'll give you one case from our own work. An AI assistant insisted a fully documented command didn't exist. The troubleshooting cascade that followed burned about 40,000 tokens to recover an answer that needed roughly 200. A 200-to-1 waste ratio, on a single question. That waste is electricity and water, and almost nobody is measuring it.
+
+Efficiency Alone Won't Save You
+
+The usual reassurance is that hardware keeps getting more efficient, so this sorts itself out. It doesn't, and the reason has a name: Jevons paradox. When something gets cheaper to do, we do more of it. Cheaper inference invites more of it. Google's own carbon footprint has risen 48% since 2019 despite years of per-query efficiency gains (arXiv). The per-query saving was real; the total went up anyway, because usage grew faster than the efficiency did. TypeSafe named its decision model, Jev, after Jevons and bet its business on the same effect: cheaper machine decisions mean more of them. That effect now has a measured rate: Epoch AI measures the cost of a given level of AI performance falling about 13 times a year since 2023, several times faster than the price of compute ever fell. I've set that beside Moore's law and our own decider.
+
+Cheap decisions will multiply whatever we do. The demand-side answer is that a question a document answers in a declared field needs no model at all. Checking whether an expiry date has passed is a line of code, not an inference.
+
+The lever that scales is doing less inference per task rather than making each call cheaper, and that's a content problem, not a silicon one.
+
+The Scale Is Not Small
+
+None of this is a rounding error. The IEA expects data-centre electricity to more than double to around 945 TWh by 2030, roughly Japan's entire annual demand (MIT News). The water side is just as physical: data-centre cooling drew more than 260 billion gallons in 2025, and a single large site can use 500,000 gallons a day (HyScaler). In the United States, data centres go from about 1% of electricity in 2024 to nearly 5% by 2030 under moderate AI growth (aimultiple). When a town fights a new data centre over its water table, it has a point. The honest answer is two-sided: invest in the grid, and drive down the avoidable demand before pouring the concrete.
+
+Where the Demand-Side Lever Lives
+
+Machine Experience works on that demand. MX is the practice of making content readable and verifiable by a machine, not only by a person: structured, attributed, and pointing at the authoritative source for the claims that matter. When an agent can read a claim and check it, it cites the fact instead of guessing at one. When it can't, it guesses, and guessing is the expensive part.
+
+Structured content removes the work. A page that parses the first time doesn't get re-crawled, and an answer stated outright needs no round-trips to reconstruct. A verified fact to cite breaks the hallucinate-then-correct loop. It's a software lever on a hardware problem, and unlike a new substation it gets cheaper as adoption grows rather than being eaten by it, because it cuts the work per task instead of the price per token.
+
+One of MX's founding principles puts it in a line: "Choose what is better for the planet. Reduce compute, reduce inference, reduce energy." A machine reading a clean, structured file instead of guessing at messy prose pays a smaller energy bill, and that cost, multiplied across every agent that touches your content, adds up.
+
+Be Honest About the Saving
+
+Two caveats, because this argument is easy to oversell. First, the cost saving is real where you're billed per token, and invisible where you're billed per request: if your provider charges a flat rate per call, fewer wasted tokens won't reach your invoice, though the energy behind them is still saved at the infrastructure level. Second, the sharpest numbers here are other people's, sourced and linked above; the 200-to-1 case is our own observation, not a general statistic. The direction of travel isn't in doubt. The precise magnitude, for your estate, is something you measure rather than assume.
+
+Measurement Boundary
+
+Better structured information can remove avoidable retrieval, retries and re-interpretation from a defined workflow. It doesn't establish a universal reduction in tokens, cost, energy use or emissions. Those outcomes depend on the baseline, task, model, retrieval route, hosting and energy-accounting method.
+
+Any customer or product claim needs a named workload and baseline, model/configuration, token and cost capture, success and error criteria, limitations, reviewer and period. That's the minimum evidence I hold any claim of this kind to, including my own.
+
+The Unglamorous First Move
+
+You can't improve what you don't measure. We learned to measure data-centre efficiency with PUE; the content equivalent is measuring how much inference an agent burns to get an answer out of your pages, and how much of that's avoidable. Treat machine-readable, verifiable content as efficiency infrastructure, because that's what it is.
+
+If you want to see where your own content forces an agent to guess, that's exactly what an AX (agent experience) audit shows. The free check on Tityra covers up to 10 pages, with the first PDF it finds, and points at the places a machine is doing avoidable work. If you'd rather start with the idea, here is what MX is: https://mx.allabout.network/learn/what-is-mx.html
+
+Related
+
+- A Decider Is Only as Good as Its State: what a decision model is, and why its calibration stops at the state it's handed.
+
+- I Built a Decider and Measured It: the local rebuild, and what embedded MX metadata did to its accuracy.
+
+- Nobody Got Fired for Using GEO: why cheap decisions multiply, and why MX is worth promoting before the market asks.
+
+- Thought Is Getting Cheaper Faster Than Transistors Did: Epoch AI's price-of-thought figures set beside Moore's law and our own local decider.
+
+- Humans Take Journeys, Agents Take One Fetch: why most agents read one file in isolation and decide, and why MX designs for both a drip feed and everything at once.
+
+- Why Use MX: why a file needs metadata that travels with it, so the machine that meets it next doesn't have to guess.
+
+          About this page
+
+            - Written by Tom Cranstoun.
+
+            - Last changed on 2026-10-29.
+
+            About the author
+
+            Tom Cranstoun
+
+            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
+
+          Continue the conversation
+
+          Want to talk through where your organisation sits on the agent-readiness curve?
+
+            - Get in touch
+
+            - Explore the books
+
+            - Join The Gathering
+
+---
+
+## Salesforce Bought Contentful, but They Didn't Buy an MX Strategy
+
+**URL:** https://mx.allabout.network/blog/salesforce-contentful-not-an-mx-strategy.html
+
+**Description:** Salesforce bought Contentful, but a headless CMS is plumbing, not a Machine Experience strategy. Provenance, machine boundaries, and verifiable evidence.
+
+Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
+
+            Author: Tom Cranstoun
+
+        Index
+
+        - Plumbing Is Not a Strategy
+
+        - The Governance Gap
+
+        - REGINALD Turns a Guess Into a Lookup
+
+        - Machine Affordances Set the Limits of Autonomy
+
+        - Content Management Becomes Context Management
+
+          Salesforce Bought Contentful, but They Didn't Buy an MX Strategy
+
+            6 June 2026
+            ·
+            Tom Cranstoun
+            ·
+            6 min read
+
+On 1 June 2026, Salesforce signed a definitive agreement to acquire Contentful, with the deal set to close in the third quarter of its 2027 fiscal year, subject to regulatory approval. The market read it as consolidation: the last piece of headless plumbing needed to feed structured content into Agentforce, its agent platform.
+
+That reading is half right. Salesforce has bought a fast pipe for structured text. A pipe isn't a content strategy. Buying a headless CMS doesn't hand you Machine Experience along with it.
+
+A delivery mechanism is one thing and a data strategy another. Buying the bucket tells a machine nothing about what's in it, where it came from, or what it may do with it. To see why that matters, look past the marketing at how an autonomous agent consumes a file.
+
+Plumbing Is Not a Strategy
+
+The business case reads well on paper. A CRM knows who the customer is. It knows nothing about what an agent is allowed to say on the company's behalf. Point a model at an unstructured data lake or a pile of legacy PDFs and you get probabilistic output: guesses, drift, and the occasional confident invention.
+
+A headless CMS narrows that. Instead of parsing a document, an agent pulls validated fragments through an API. Decoupling presentation from content is a prerequisite for serious machine work. It isn't the finish line.
+
+Headless platforms were built to stream components to human-facing screens. They weren't built to govern how a machine understands the wider estate. Contentful gives Salesforce a cleaner bucket. It doesn't answer the harder question: when a machine reads this fragment cold, does it know enough to act safely?
+
+The Governance Gap
+
+An autonomous agent needs more than a clean JSON payload. It needs the context that travels with the asset: what this is, who produced it, when it changed, and how it may be used. Treat a headless platform as the single source of truth for agents, and the gaps open up.
+
+Provenance is unverified. A standard CMS doesn't expose an immutable chain of custody for a fact. Under frameworks such as the EU AI Act, a team can be expected to show where a fact originated and that it hasn't been altered before a system acts on it. A "Published" flag isn't that evidence.
+
+Note: This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, type of business, and use case. Consult qualified legal specialists for guidance specific to your situation.
+
+Lifecycle states are written for people. Draft, Published, and Archived describe an editorial workflow. They don't declare machine boundaries, execution limits, or a machine-readable expiry. An agent can't tell an active policy from a retired one when both are flagged "Published".
+
+The web CMS isn't the whole estate. Contentful is strong on structured web content. Most of what a company holds is whitepapers, financial models, podcasts, spreadsheets, and slide decks. Treat the web CMS as the entire context layer and the rest of that knowledge stays unreadable to the machine.
+
+REGINALD Turns a Guess Into a Lookup
+
+Scraping and inference aren't a neutral default. They're a cost. Every time an agent has to search, parse, and guess, it burns tokens on work the publisher could have stated once, and it leaves the door open to invention.
+
+A registry closes that door. REGINALD (Registry for Genuine Information, Notarised Authentication, and Legitimate Documentation), the registry CogNovaMX operates, turns the guess into a lookup. Instead of scraping a page, an agent queries a signed record and confirms that the text is current, valid, and logged.
+
+This is the two-pillar split. MX makes content machine-readable. REGINALD makes it machine-trustworthy. The format and the registry concept are open: published under the MIT licence and stewarded by CogNovaMX, and ownership and governance pass to the Gathering after donation; REGINALD is the proprietary implementation that runs on it. Neither grants compliance with any regulation. What they produce is queryable, verifiable evidence: the documentation a team must keep anyway, in a structured form anyone can check on request. Salesforce's stack delivers the text. The registry delivers proof of its origin. That's the difference between an agent that guesses and one that knows.
+
+Machine Affordances Set the Limits of Autonomy
+
+Traditional governance protects the human workflow: who may edit the page. It says nothing about what a machine may do with the result. Machine affordances close that gap. They're explicit operational limits written into the data, declaring what an agent is permitted to do with a piece of information.
+
+Affordances turn governance, risk, and compliance policy into rules a machine must obey. The asset itself states whether it may leave the company or approve a transaction, and the date it expires. An agent that tries to act outside those limits is stopped by the rule, not by a model's judgment. The machine never gets the chance to talk itself into a workaround.
+
+Content Management Becomes Context Management
+
+Put the pieces together and the job changes shape. You're no longer managing content delivery. You're securing autonomous operations against a record a machine can verify.
+
+Layer
+Platform
+What it secures
+
+Asset infrastructure
+Contentful
+Consolidates and structures content fragments into one store.
+
+Operational governance
+MX and REGINALD
+Enforces provenance, authenticity, and the limits an agent must obey.
+
+Execution
+Agentforce
+Automates processes and customer engagement against a verified record.
+
+Table 1. What each layer secures, between raw content and autonomous execution.
+
+Composable architecture has stopped being a performance play for the front-end team. It's now infrastructure for enterprise machine work. Reducing the gap doesn't end at vendor consolidation. An autonomous agent is only as safe, capable, and accountable as the Machine Experience designed for it.
+
+Salesforce bought the container. The governance strategy is still yours to design. The question for any team building on this stack is plain: are you building for human eyes, or for the machine that now reads first? Accumulate machine tools without an MX strategy and the estate stays exposed, in unverifiable provenance, regulatory gaps, and a token bill that grows every time an agent has to guess.
+
+          About this page
+
+            - Written by Tom Cranstoun.
+
+            - Last changed on 2026-11-23.
+
+            About the author
+
+            Tom Cranstoun
+
+            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
+
+          Continue the conversation
+
+          Want to talk through how ready your organisation is for agents?
+
+            - Get in touch
+
+            - Explore the books
+
+            - Join The Gathering
+
+---
+
+## Schema.org keeps growing. The provenance layer does not exist yet.
+
+**URL:** https://mx.allabout.network/blog/schema-org-and-the-missing-provenance-layer.html
+
+**Description:** Google and Microsoft use Schema.org markup for generative AI features. Seven types were deprecated for gaming. Both moves point to the same gap: structured data has no provenance layer.
+
+Every Schema.org specification tells a machine what something is. None of them tell a machine whether to believe it.
+
+            Author: Tom Cranstoun
+
+        Index
+
+            - What is happening
+
+            - Why the deprecations matter more than the additions
+
+            - What Schema.org cannot tell you
+
+            - The lifecycle gap Schema.org leaves open
+
+            - Why this matters when AI reads your markup
+
+            - The layer that is missing
+
+          Schema.org keeps growing. The provenance layer does not exist yet.
+
+            8 May 2026
+            ·
+            Tom Cranstoun
+            ·
+            5 min read
+
+        Google is expanding the types of structured data it uses to generate rich results in Search. New schema types support loyalty programs, detailed merchant listings, and interactive event formats. At the same time, Google deprecated seven types, including FAQ and Q&A, that publishers had been using to chase search rankings rather than to describe genuine structure.
+
+        Both movements are significant; the deprecations tell the more interesting story.
+
+        What is happening
+
+        Schema.org markup is the formal vocabulary that lets publishers describe their content in terms machines can read. A product has a price and a rating. An event has a date and a location. A person has a name and an affiliation. By adding this structured vocabulary to a web page, a publisher gives search engines, AI agents, and other software the raw material to understand what it is about without having to infer it from prose.
+
+        Google has used Schema.org markup to generate rich results in Search for more than a decade: the star ratings under a product listing, the event date in a search card, the recipe time in a featured snippet. The direction of travel is consistently towards more types, more properties, and more interactive presentations generated from structured data.
+
+        Google and Microsoft both confirmed publicly that they use Schema.org markup to inform generative AI features. ChatGPT has confirmed that structured data influences which products appear in its results. The machine-readable web isn't a coming development; it's the infrastructure already in use.
+
+        Why the deprecations matter more than the additions
+
+        When Google deprecated FAQ, Q&A, and Practice Problem rich results, the stated reason was low quality and widespread misuse. Publishers were adding FAQ schema to pages that contained no genuine question-and-answer content. The markup was being used to claim formatting space in search results, not to describe anything real.
+
+        This isn't a technical failure but a structural one. Schema.org has no mechanism to distinguish a publisher who genuinely runs a Q&A service from one who added FAQ markup to a landing page for ranking purposes. Both produce identical markup, and the vocabulary has no concept of assertion, authority, or verification.
+
+        Google's response was to withdraw the rich result entirely for most publishers. That's a blunt instrument, and it won't be the last time it's needed.
+
+        What Schema.org cannot tell you
+
+        Schema.org tells a machine what something is: a product, an event, a person, a review. It describes properties and relationships, and it does this well.
+
+        What Schema.org can't tell you is who made the assertion and whether you should believe it.
+
+        A Product schema block on a merchant page says the price is £49. Schema.org has no field for: was this price published by the merchant who owns the product? Was it injected by a third-party script? Has it been modified since publication? Is it a genuine merchant page or a lookalike designed to deceive?
+
+        None of these questions have answers in the Schema.org vocabulary. The vocabulary assumes that the relationship between the markup and the publisher is trustworthy by default. That assumption held when most publishers were businesses with reputations to protect. It's under strain now.
+
+        The lifecycle gap Schema.org leaves open
+
+        There's a second gap beside provenance. Schema.org describes content structure; it doesn't describe the document as a living artefact. A schema.org Article carries datePublished. It carries no successor pointer and no maintainer distinct from the author. It carries no validUntil. A BreadcrumbList carries position; it carries no expiry. A Product carries price; it carries no canonical URI pointing at the durable record of that product.
+
+        Once a machine has resolved the citation, fetched the page, and read the markup, Schema.org is silent on six signals an arriving agent needs:
+
+          - When the page was published: some types have datePublished, most don't.
+
+          - When it expires: no canonical Schema.org property.
+
+          - Who authored it: present on some types, absent on others, never with a stable cross-type field.
+
+          - Who maintains it now: distinct from the author; no Schema.org field for it.
+
+          - What its canonical URI is: HTML carries <link rel="canonical">; Schema.org has no equivalent for the document inside its own vocabulary.
+
+          - Whether it has been superseded: no canonical successor pointer.
+
+        MX carries every one of those as a first-class field every cog has: created, expires, originator (alias author), stewardship.steward (alias maintainer), canonicalUri, and status plus supersedes / supersededBy / replacedBy for supersession. These are the signals a machine needs to act on the page it just landed on, and Schema.org by itself doesn't carry them. Provenance answers can we believe it; lifecycle answers can we act on it now. Both gaps point at the same conclusion.
+
+        Why this matters when AI reads your markup
+
+        When an AI agent retrieves structured data to answer a question or populate a result, it makes a judgment about the content based on the markup. If the markup is wrong, injected, or fabricated, the AI answer reflects that. The error propagates downstream to every system that consumed it.
+
+        The volume of structured data in use is growing, precisely because AI systems have found it useful. The more useful structured data becomes as an input to AI, the more incentive exists to manipulate it. FAQ schema was deprecated because enough publishers gamed it. The same dynamic will appear in every high-value schema type as AI systems place increasing weight on structured data.
+
+        Structured data can be gamed; the question is whether there's a layer that lets a machine verify that a piece of it was published by the entity it claims to represent, at the time it claims, and hasn't been altered since.
+
+        The layer that is missing
+
+        MX and REGINALD are designed to be that layer.
+
+        MX makes content machine-readable: structured, typed, and described in terms machines can interpret without inference. Schema.org does the same, and MX extends it to the full content lifecycle, from first publication through every subsequent change.
+
+        REGINALD adds provenance. A content object signed through REGINALD holds a verifiable record of who published it, when, with what identity, and whether it has been modified. A machine reading a REGINALD-signed piece of markup can verify the assertion, not just read it.
+
+        The verification path inside REGINALD is also deterministic by design. The chain that proves a signed piece of markup is what its publisher published, unaltered, runs on a fixed set of cryptographic steps. There's no language model in the path, and no agent loop deciding what to attest. Two readers checking the same signed markup reach the same yes-or-no verdict, on separate machines, on different days, every time. That property is what makes the attestation worth something to a regulator, an auditor, or an AI agent acting on the result. A trust layer whose answers shift when a model is upgraded is a recommendation engine, not a registry.
+
+        Schema.org and REGINALD aren't in competition. Schema.org describes what content is. REGINALD attests that the description is genuine. The combination is what the machine-readable web needs as AI systems rely on structured data for decisions that carry real consequences: which product to recommend, which source to cite, which answer to trust.
+
+        The expansion of Schema.org is welcome, and each new type gives machines more to read, but the provenance gap grows with it. Without attestation, the growth in machine-readable content means more of it can't be verified. Schema.org wasn't designed to solve that problem; it needs a layer beneath it that can.
+
+            About the author
+
+            Tom Cranstoun
+
+            Founder of the MX community and author of the MX book series, including MX: The Handbook (published 2 April 2026). Building content systems since 1977. Areas of focus: Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
+
+          Continue the conversation
+
+          Want to talk through how provenance and attestation apply to your content operation?
+
+            - Get in touch
+
+            - Explore the books
+
+            - Join The Gathering
+
+---
+
+## What AI Crawlers See When They Can't Run Your JavaScript
+
+**URL:** https://mx.allabout.network/blog/server-side-rendering-for-ai.html
+
+**Description:** Googlebot renders JavaScript. Almost no AI crawler does. For GPTBot, ClaudeBot, CCBot and the rest, your raw HTML response is the whole page, so anything injected by JavaScript after load is invisible to them. Part three of the series: how to see your site the way a crawler does, where content goes missing, and why server-side rendering is the precondition for everything machine-readable.
+
+Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
+
+            Author: Tom Cranstoun
+
+        Index
+
+        - The Asymmetry That Decides Everything
+
+        - See Your Site the Way a Crawler Does
+
+        - Where the Content Goes Missing
+
+        - What Each Rendering Choice Means for AI
+
+        - Do Not Solve It by Cloaking
+
+        - The Accessibility Overlap Is Not a Coincidence
+
+        - The Test That Settles It
+
+        - Where MX Fits
+
+          What AI Crawlers See When They Can't Run Your JavaScript
+
+            10 June 2026
+            ·
+            Tom Cranstoun
+            ·
+            8 min read
+
+In the first two posts of this series I kept arriving at the same fix and then walking past it. The Common Crawl post said the content that survives a training pipeline is the content that is actually in your HTML. The robots.txt post said only Googlebot renders JavaScript, and every other major AI crawler fetches the raw HTML and processes that, and nothing more. Both ended on a version of the same sentence: if it is not in the raw HTML response, it does not exist for the machine.
+
+This post is about that sentence. It is the one that decides whether any of the rest matters.
+
+It closes a three-part series on how AI systems read the web: Your Site Is Already Training AI Models covered the archive most models train on, What Most robots.txt Guides Get Wrong About AI Crawlers covered the live crawlers and what robots.txt controls, and this one covers what those crawlers actually read when they arrive.
+
+The Asymmetry That Decides Everything
+
+Googlebot renders JavaScript. It loads your page, runs your scripts, waits for the DOM to settle, and indexes what a person would see. As far as I know, it is the only major crawler that does.
+
+GPTBot, ClaudeBot, CCBot, OAI-SearchBot, PerplexityBot: none of them run your JavaScript. They make an HTTP request, they get back whatever your server sends in that first response, and that is the page. No script execution, no waiting, no second pass. The raw HTML is not a step on the way to your page. For these crawlers, it is your page.
+
+So the question that matters is simple, and most teams have never asked it: what is in your HTML before a single line of JavaScript runs?
+
+See Your Site the Way a Crawler Does
+
+You do not need special tools. You need to look at the response your server actually sends, not the page your browser assembles from it.
+
+The fastest check is curl:
+
+curl -sL https://example.com/your-page | grep -iE '<h1|<title|application/ld\+json'
+
+If your headline, your title, and your structured data come back, a crawler can see them. If that command returns an empty <title>, no <h1>, and no JSON-LD, then neither can the crawler, no matter how complete the page looks in your browser.
+
+The browser equivalent is View Source, not Inspect. Inspect shows the rendered DOM after JavaScript has run; View Source shows the raw response. If your content is not in View Source, you are looking at what every non-rendering crawler gets.
+
+The starkest test of all: turn JavaScript off in your browser and reload. What remains is, near enough, what GPTBot and ClaudeBot read.
+
+Where the Content Goes Missing
+
+A handful of common patterns hide content from machines that do not render. Each is invisible in normal use, because your browser papers over all of them.
+
+The client-side-rendered shell. A single-page app often ships HTML that is almost empty:
+
+<body>
+  <div id="root"></div>
+  <script src="/static/bundle.js"></script>
+</body>
+
+The text, the headings, the structured data, all of it arrives later, written into that <div> by JavaScript. A person sees a full page. A crawler sees an empty box and a script it will not run.
+
+Here is the same page when the server renders it:
+
+<body>
+  <main>
+    <h1>Analytics for e-commerce teams</h1>
+    <p>A self-contained dashboard that needs no SQL knowledge.</p>
+    <script type="application/ld+json">
+    { "@context": "https://schema.org", "@type": "Product", "name": "Widget Pro" }
+    </script>
+  </main>
+</body>
+
+Same app, same framework, different output. The second version carries its meaning in the first response.
+
+JSON-LD injected by JavaScript. This one catches careful teams. You added complete structured data, you tested it, it passed. But a tag manager or a client-side schema plugin injected it after load. Googlebot renders, so Googlebot sees it; every AI crawler fetches raw HTML, so none of them do. Your structured data is real for search and absent for AI. The Common Crawl post makes the case for complete JSON-LD; this is the catch that quietly cancels it.
+
+Client-set metadata. Title, meta description, canonical link, and Open Graph tags written by JavaScript after load have the same problem. The crawler reads the server's version, which is too often a generic placeholder.
+
+Lazy-loaded and infinite-scroll content. Anything that loads on scroll, on click, or by a fetch after the page settles is content the crawler never triggers. It does not scroll. It does not click. It reads the first response and moves on.
+
+What Each Rendering Choice Means for AI
+
+The fix has a name, but it helps to see where each common approach lands.
+
+Approach
+What the crawler gets
+AI-readable?
+
+Client-side rendering (CSR)
+An empty shell plus a script bundle
+No
+
+Server-side rendering (SSR)
+Complete HTML in the first response
+Yes
+
+Static site generation (SSG)
+Complete HTML, pre-built
+Yes
+
+SSR with hydration
+Complete HTML, then JS enhances it
+Yes, if the server HTML is complete
+
+Streaming or incremental SSR
+Complete HTML, sent in pieces
+Yes, once the meaningful HTML is in the response
+
+Dynamic rendering (bot-only prerender)
+Pre-rendered HTML, but only for detected bots
+Works, with caveats below
+
+The headline is the simple one. If the meaningful content and metadata are in the HTML the server sends, the approach works for AI. The frameworks people reach for, Next.js, Nuxt, Astro, SvelteKit, Remix, all offer an SSR or static mode that produces complete first-response HTML. The framework is not the point. The output is. A static site built by hand passes this test as easily as the newest meta-framework.
+
+Do Not Solve It by Cloaking
+
+There is a tempting shortcut: detect the crawler by its user-agent and serve it a special pre-rendered version while humans keep the client-side app. This is dynamic rendering, and Google describes it as a stopgap, not a recommended long-term setup.
+
+Two problems. First, it is fragile. You are maintaining a second rendering path and a bot list that goes stale the moment a new crawler appears, and the robots.txt post showed how many there now are. Second, it shades into cloaking: serving materially different content to bots than to people, which crosses from workaround into something search guidelines treat as a violation. The line is whether the bot and the human get the same content. Keep them the same and you are fine. Let them drift and you are exposed.
+
+Server-side rendering sidesteps the whole problem. Every crawler, every person, every screen reader gets the same complete HTML. There is no second path to maintain and nothing to keep in sync. The honest fix is also the simpler one.
+
+The Accessibility Overlap Is Not a Coincidence
+
+A page that works without JavaScript is a page that works for a screen reader, for a slow connection, for a browser extension, and for an AI agent. These are the same property seen from different angles: the meaning is in the markup, not locked behind script execution. The first post noted that Google's new Agentic Browsing checks put accessibility-tree integrity alongside llms.txt. This is why. What makes a page legible to an agent is, structurally, what makes it legible to a person using assistive technology. Build for one and you have built for both.
+
+The Test That Settles It
+
+You do not need to audit your whole stack. You need one answer: are the content and metadata you care about present in the raw HTTP response, before any JavaScript runs?
+
+Fetch the page with curl. Read the source. Turn JavaScript off and reload. If your headline, your body text, your structured data, and your meta tags are all there, you are readable. If they appear only after the scripts run, every AI crawler in this series is reading a hollow version of your page, and so is everything trained on it.
+
+Where MX Fits
+
+MX is metadata that travels in the carrier: structured data, explicit meta tags, the source frontmatter embedded in the page itself. All of it lives in the HTML. If your HTML is an empty shell waiting for JavaScript, there is nothing for that metadata to live in, and nothing for a machine to read. Server-side rendering is not an MX feature. It is the precondition for every machine-readable thing MX asks you to add. The page has to exist in the response before its metadata can mean anything.
+
+This is also one of the first things an AX (agent experience) audit checks. It fetches each page the way a non-rendering crawler does, compares that against the rendered version, and tells you exactly which content and which structured data are present for a browser but missing for a machine. It is the gap you cannot see from your own screen, because your own screen runs the JavaScript.
+
+If you want to know what AI actually reads when it visits your site, start with an audit and I will show you the difference between what you publish and what a machine receives.
+
+Once a crawler can read you, the next question is the citation itself: how an assistant chooses one page, and one paragraph, to quote. That's the subject of How ChatGPT Decides Which Page to Cite.
+
+          About this page
+
+            - Written by Tom Cranstoun.
+
+            - Last changed on 2026-10-29.
+
+            About the author
+
+            Tom Cranstoun
+
+            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
+
+          Continue the conversation
+
+          Want to talk through where your organisation sits on the agent-readiness curve?
+
+            - Get in touch
+
+            - Explore the books
+
+            - Join The Gathering
+
+---
+
+## Claude Code Skills Are Static Snapshots, Not Dynamic Subroutines
+
+**URL:** https://mx.allabout.network/blog/skills-static-not-subroutines.html
+
+**Description:** A Claude Code skill captures its source at creation time. It does not re-read on each invocation. Knowing this prevents shipping outdated automation.
+
+A skill that captured its source in January can confidently tell you in May to do something it no longer requires. Treating skills like subroutines is the trap.
+
+            Author: Tom Cranstoun
+
+        Index
+
+            - The static-snapshot model
+
+            - Why this matters
+
+            - Implications for skill maintenance
+
+            - Practices that age well
+
+            - From observed agent to deterministic script
+
+            - When static behaviour is the right answer
+
+            - Conclusion
+
+          Claude Code Skills Are Static Snapshots, Not Dynamic Subroutines
+
+            12 May 2026
+            &middot;
+            Tom Cranstoun
+            &middot;
+            5 min read
+
+Claude Code skills are static snapshots, not dynamic subroutines. Understanding this architectural principle matters when you build skills that need to stay current, and it matters at least as much when the model underneath them is upgraded or the system prompt that runs every session is revised. The skill is the part that stays put. It's the difference between a skill that ages well and one that quietly produces wrong output six months later, and it's also the contract that stops an upstream model release from silently re-shaping your workflow.
+
+The static-snapshot model
+
+When a Claude Code skill is created, here's what actually happens:
+
+  - The skill author reads the authoritative source at creation time.
+
+  - Patterns are extracted from that source.
+
+  - Instructions are hard-coded into the skill file (.claude/skills/*/SKILL.md).
+
+  - The skill is locked into time: it captures the source's state at the moment it was written.
+
+If the authoritative source changes after the skill is created, it doesn't know about it. The skill continues executing with its original instructions, unaware that the underlying patterns or requirements have moved on.
+
+Why this matters
+
+Example: the /create-blog skill
+
+Consider a skill that generates blog posts following a specific HTML template:
+
+# /create-blog skill (created January 2026)
+
+When generating blog HTML:
+1. Use semantic HTML5 structure
+2. Include Schema.org JSON-LD with `@type: "BlogPosting"`
+3. Add WCAG 2.1 AA contrast ratios
+4. Generate SVG social media cards
+
+If the blog template file changes in March to require new metadata fields or a different Schema.org type, the skill still uses the January instructions. It doesn't re-read the template file on each invocation. It uses the hard-coded instructions written into it at creation time.
+
+The subroutine misconception
+
+In traditional programming, a subroutine might look like this:
+
+function generateBlog() {
+  const template = readFile('blog-template.html'); // re-reads EVERY time
+  const requirements = parseTemplate(template);
+  return applyRequirements(requirements);
+}
+
+Claude Code skills don't work this way. They're more like:
+
+// Created once at skill creation time
+const SKILL_INSTRUCTIONS = `
+  Use these requirements from blog-template.html (snapshot from Jan 2026):
+  - Semantic HTML5 structure
+  - Schema.org BlogPosting
+  - WCAG 2.1 AA contrast
+`;
+
+function createBlogSkill() {
+  return SKILL_INSTRUCTIONS; // same instructions every time
+}
+
+Implications for skill maintenance
+
+1. Skills require manual updates
+
+When authoritative sources change, skills must be manually regenerated:
+
+  - Re-read the updated source.
+
+  - Extract new patterns.
+
+  - Update the skill file with current instructions.
+
+  - Test to confirm compatibility.
+
+2. Skills can become outdated
+
+A skill written in January 2026 may be obsolete by June 2026 if:
+
+  - The authoritative source adds new requirements.
+
+  - Practice moves on (for instance, new WCAG guidelines).
+
+  - Templates change structure.
+
+  - APIs introduce new fields.
+
+3. Documentation drift
+
+The worst scenario: the skill's instructions contradict the current authoritative source. A user who follows the skill's guidance ships output that violates current standards, and the skill is the one telling them everything is fine.
+
+Practices that age well
+
+Include version references
+
+Record when the skill was written and which version of the source it captured:
+
+# /audit-site skill
+
+Created: 2026-01-15
+Source: docs/architecture/audit-workflow.md (v2.3.0)
+Last verified: 2026-01-15
+
+Embed source content where you can
+
+Instead of saying "follow the patterns in X document", include the actual patterns in the skill:
+
+Fragile:
+
+  "Follow the HTML validation rules in appendix-d-ai-friendly-html-guide.txt."
+
+Strong:
+
+  "Validate HTML using these rules: 1. All images must have alt text. 2. Form inputs must have associated labels. 3. Links must have descriptive text..."
+
+The embedded version is older the moment the source changes, but at least the skill is honest about what it's doing and the diff is visible. A pointer to a moving target hides the drift.
+
+Audit skills on a schedule
+
+Treat skills like any other code asset:
+
+  - Review quarterly for accuracy.
+
+  - Compare against the current authoritative source.
+
+  - Update when discrepancies show up.
+
+  - Record changes in a skill changelog.
+
+From observed agent to deterministic script
+
+The same logic that makes a static snapshot a virtue points at a practice for getting there. When a task is new and the right shape isn't yet clear, I run an agent on it. The agent is observed, every step is logged, every input and output is instrumented. After a handful of runs, the steady-state shows itself: the parts the agent does the same way every time, and the parts where it drifts.
+
+That steady-state is what becomes the deterministic script. Anything the agent did twice the same way is now code; anything that drifted gets a named decision, not a silent re-run. The skill that ships is the script, not the agent loop, and that's what gives downstream consumers a static snapshot worth trusting.
+
+One detail matters: a small LLM judgement pass at the very end is acceptable when a genuinely qualitative verdict is needed, for example, "is this report readable" or "does this prose match the house voice". That pass is bounded and single-shot, clearly separated from the deterministic core. The bulk of the work is reproducible bytes; the judgement pass is the only part the model is responsible for, and its scope is named in the skill so a reader can see exactly where determinism ends.
+
+This is how a skill earns the right to be a static snapshot. The agent did the exploration once, the script encodes what it learned, and the only live model call is the one part that resists encoding.
+
+When static behaviour is the right answer
+
+Static snapshots aren't always a limitation. They give you stability:
+
+  - Consistent output across skill invocations.
+
+  - No surprise changes from external source updates.
+
+  - Predictable output for testing and validation.
+
+  - Version control of the skill's logic.
+
+For workflows where stability matters most (regulatory compliance, reproducible builds, audit trails), the static output is the feature, not the bug. The trade-off is manual maintenance effort.
+
+Insulation from model and system-prompt churn
+
+The same principle cuts in the other direction. The model and its system prompt can shift underneath the user, and a static skill is the part that doesn't move. When the underlying model is upgraded, or when the system prompt that runs every Claude Code session is revised, every skill the user has written continues to execute its captured instructions. The work invested in writing the skill isn't silently re-interpreted by a model whose defaults have moved on.
+
+In the AI and LLM race this matters more than it sounds, because the release pace is relentless. Anthropic shipped Claude Opus 4.7 on 16 April 2026, less than a month before this post was written, and a public diff of its system prompt against Opus 4.6 shows real changes: the model is less inclined to push for another turn when a user signals they're done, it now prefers calling an available tool to resolve ambiguity rather than asking them to look something up, and the naming for the platform itself was tidied up. None of those changes are wrong; all of them are improvements; every one of them is the kind of upstream shift that would re-shape ad-hoc conduct for any workflow that relied on the model's defaults rather than its own captured instructions.
+
+A skill whose instructions are written down is insulated from that drift, for better or worse. It does the same thing on 4.7 that it did on 4.6, and the user decides when to adopt new defaults by editing the skill, not by living with a silent change. Model and system-prompt revisions of this size are a normal part of the release cycle, not an exception. The skill is the contract between the user and the model. When the model changes underneath, the contract is still legible, and the diff between the old defaults and the new ones is something the user can read on a date of their choosing.
+
+Conclusion
+
+Claude Code skills are useful automation, but they're static snapshots, not dynamic subroutines. When writing one:
+
+  - Accept that you're capturing a moment in time.
+
+  - Record the source version and the creation date.
+
+  - Embed the authoritative content directly when you can.
+
+  - Plan for regular skill maintenance.
+
+  - Test skills against current sources on a schedule.
+
+Skills are locked into time at creation. Accepting the constraint is what stops a skill from quietly producing wrong output long after the source it was written from has moved on, and it's also what keeps the user's work intact when the model or its system prompt is revised underneath. In a race where model releases land every few weeks, that insulation is the point.
+
+            About the author
+
+            Tom Cranstoun
+
+            Founder of the MX community and author of the MX book series, including MX: The Handbook (published 2 April 2026). Building content systems since 1977. Works on Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
+
+          Continue the conversation
+
+          Want to talk through how your team writes skills that stay current with the standards they cite?
+
+            - Get in touch
+
+            - Explore the books
+
+            - Join The Gathering
+
+---
+
 ## The Structured Index Buys Precision, Not Reach
 
 **URL:** https://mx.allabout.network/blog/structured-index-buys-precision-not-reach.html
@@ -3976,1173 +5306,4 @@ Original post by Daniel Serrano, published 29 June 2026. Translated from Spanish
 
             - Join The Gathering
 
----
-
-## Who Answers When the Machine Decides?
-
-**URL:** https://mx.allabout.network/blog/who-answers-when-the-machine-decides.html
-
-**Description:** Browsers and assistants increasingly classify, gate and condense the web by inference - decisions made about a site, in private, with no accountable author. Set against where AI regulation is heading, the case for declared, attested signals over hidden judgement.
-
-Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
-
-            Author: Tom Cranstoun
-
-        Index
-
-        - What the Browser Carries
-
-        - The Cost of Guessing
-
-        - The Cost of Deciding in Private
-
-        - What a Signature Can and Cannot Do
-
-        - Discovery as Membership
-
-        - Where This Stops Being Flattering to MX
-
-        - It Is Not Only Chrome
-
-        - A Classification Is a Decision
-
-        - A Frontier with No Shared Rules
-
-        - The Question the Finding Leaves Open
-
-          Who Answers When the Machine Decides?
-
-            1 June 2026
-            ·
-            Tom Cranstoun
-            ·
-            18 min read
-
-RESONEO, the search-research team publishing at think.resoneo.com, tested more than two million domains against classification data built into Chrome and set out what it found in May 2026. Its central finding is that the browser ships with internal lists, updated quietly alongside it, that decide how Chrome's machine features behave on a given site. The site is the subject of those decisions. It's never a party to them.
-
-What the Browser Carries
-
-One list keeps Gemini-in-Chrome from offering contextual actions - page summaries, form fills, offer comparisons - on around thirty thousand domains. The pattern is banks, payment and credit services, cryptocurrency platforms, tax authorities, central banks, hospitals, and telemedicine. Google's reasoning is plain enough: on pages where a wrong suggestion has real consequences, the safer choice is to keep the model out.
-
-A second list does the opposite for a different population. Around thirty thousand mostly-commerce domains are marked so that, once visited, their pages are turned into vector embeddings on the user's own device. This is the browser's semantic memory: it lets history be searched by meaning rather than by exact words. Pages from sites that aren't on the list don't get this treatment. News and media are almost entirely absent, which suggests Google sees little point vectorising content that goes stale.
-
-A third layer handles commerce. Merchants are segmented by spending category, flagged for instalment-payment eligibility, and flagged where they reject the virtual card numbers Chrome can generate. Alongside the lists sits a live model - reverse-engineered by Dan Petrovic at Dejan - that decides whether what it's reading counts as a shopping page at all. It chops the page into chunks of around a hundred words and truncates each to sixty-four tokens before judging.
-
-What unites these is more telling than any one of them. Each is a judgement about a site, formed outside the site, applied without the site's knowledge, and with nothing the site can publish to change it. Two are membership in registers held inside the browser binary. One is inference run afresh at page load. In every case the browser acts, and the site is its object.
-
-The Cost of Guessing
-
-Take the shopping classifier first, because it's the cleanest example. The site already knows it sells things. The model spends compute rediscovering that fact, page by page, across the install base. The work of chunking and embedding and scoring is energy spent inferring something the site could have stated outright. A declared Product and Offer record, with currency in ISO 4217, says the same thing once and removes the guess. This is the reduce-inference argument in a single case, and it's the Convergence Principle as well: the declaration that saves the machine its guesswork is the same record a person can read and check. The interests line up rather than trade against each other.
-
-There's an irony here, and it's Google's own. Google's guidance to site owners, through Search Central, tells them to mark up products with Schema.org Product and Offer so its systems can read price, currency and availability reliably instead of inferring them. The shopping classifier leans on a hundred words of truncated text more than on that declared markup. The advice says declare; the browser guesses. A site that followed the guidance to the letter is still read by inference - which says something about how much weight a declaration carries when the reader is under no obligation to honour it.
-
-That principle scales past shopping. Every classification a browser infers from page content is work it wouldn't need to do if the site told it plainly. Inference isn't free - not in latency, not in error rate, not in energy. Declaration is cheaper on all three.
-
-The Cost of Deciding in Private
-
-The Gemini block list raises a different point, and it's worth being fair to Google here. Keeping a model away from a banking or medical page is a reasonable instinct. The problem is where the caution lives and who exercises it, rather than the instinct itself.
-
-This is one vendor judging sensitivity on behalf of every site, silently, inside the browser. A sensitive site that isn't on the list gets no caution at all. A listed site that would happily permit some machine actions has no way to say so. There's no mechanism to read the judgement, contest it, or contribute to it. The decision is real and it has consequences, and it sits somewhere the site can't reach.
-
-A policy COG is where that decision could live instead - as a statement the site publishes about which machine actions are permitted against which content, with a human in the loop and the record readable by both sides. Attestation keeps this honest without overreaching: an Ed25519 signature over the canonicalised bytes confirms the statement is the site's own and hasn't been altered. It says nothing about whether the content is editorially safe, because attestation is about provenance and integrity, never editorial truth. So MX wouldn't be certifying a bank's pages as fit for agent action. It would let the bank make a signed, checkable declaration of how it wants machines to behave on its pages - and let the browser, or any other reader, resolve that record rather than consult a list the site never saw.
-
-What a Signature Can and Cannot Do
-
-There's an obvious objection to all of this, and Google has put it on the record. Its May 2026 Search guidance tells site owners not to build machine-readable files for AI - no llms.txt, no special text files. The systems already read the live HTML, it says, and such a file is unverifiable: a field its publisher can fill with anything, with nothing checking what it says against the page. Google has likened it to the old keywords meta tag, which search engines learned to ignore for that reason.
-
-The objection is right, and I should be honest about how far it reaches, because a signature doesn't answer it. An attested COG can say anything, exactly as a web page or an llms.txt can. Attestation signs the bytes; it doesn't inspect the claims. By design it covers provenance and integrity and stops there, leaving the reader to accept the claim or refuse it. That limit is deliberate. No machine should be ruling, on a site's behalf, that a statement is true. The reader decides, with a human in the loop where it matters.
-
-The same discipline runs through the record an agent leaves behind. When a machine produces something, a report, an image, a page, the provenance trail that travels with it doesn't only log the machine's work. It records the human who reviewed it and stood behind it. The AI attaches the trail; a person checks it; the accountable human is named in the record. A trail that records a machine step and no human is treated as incomplete, and our own tooling refuses it outright. Accountability isn't asserted after the fact. It's written into the evidence as the work is done.
-
-What the signature buys, in place of truth, is an accountable author. The keywords meta tag failed because it went unchecked and also because nobody owned it: anyone could fill it, and no one bore the cost. A signed declaration has someone on the hook - a key the origin controls, bytes that can't be altered without breaking the signature, a claim a reader can trace to whoever made it and weigh accordingly. It can still be a lie. But it's a lie with a name against it, one that can be doubted, revoked, audited, and held to its record over time. An anonymous claim can be none of those things.
-
-Now set that beside the other side of the ledger. When Google's classifier decides your page doesn't count as shopping, or a list decides an agent shouldn't act on you, or a model summarises you and gets you wrong - who's accountable for that? The judgement is unsigned. You can't see it, you can't contest it, and no party has put a name to it that you could question or appeal. A declaration you signed can be wrong, and someone answers for it. An inference made about you can be wrong, and no one answers for it. Both can say anything; only one can be held to account.
-
-That's the question the inference model leaves unanswered. A signed declaration places responsibility with the site and hands the reader something to judge. An inference hides the judgement, places responsibility nowhere, and gives the site no say in a verdict it can't even read. Google was right that an unverifiable file is worth little. So ask, in the same breath, what an unaccountable inference is worth - and who answers for it when it's wrong.
-
-Discovery as Membership
-
-The semantic-memory list repeats the pattern more quietly. The richer treatment - being searchable by meaning - is gated by inclusion in a register the site can't see and can't apply to join. Discovery collapses into being known to one vendor. The site publishes nothing that earns it a place; it's either on the list or it isn't.
-
-MX's discovery layer inverts that order. The site publishes its own identity and offer, and being found follows from what has been declared rather than from membership in a private register. The difference isn't cosmetic. One model puts the site at the mercy of a list hidden from it. The other puts the signal in the site's own hands, where it can be read, checked, and corrected.
-
-Where This Stops Being Flattering to MX
-
-Honesty about the limit matters more than the rhetorical win. MX compliance doesn't yet get a site onto Chrome's semantic-memory list or off its Gemini block. These lists belong to the consumption layer, inside the browser, at the point where machine features are switched on or off. MX works at the publishing layer, where a site declares its provenance, context, and usage. The two run in parallel, and Chrome's lists pay no attention to what a site declares.
-
-So this isn't a case of MX answering Chrome's lists. It's a case of Chrome's lists showing, at the scale of two million domains, that the deciding already happens - by inference and by hidden register - and that the site is left out of it. MX is the argument that the site should be in it.
-
-It Is Not Only Chrome
-
-Chrome is the instance that got measured, not the whole of the thing. The same pattern - read the rendered page, infer what it is, decide in private what to do with it - runs through every system that now reads the web on a person's behalf.
-
-Other browser agents keep their own version of it. Perplexity's Comet, built on Chromium, acts inside the page - giving summaries, filling forms, running tasks across it. Microsoft's Copilot in Edge reasons across the open tabs and completes work on the user's behalf. Where it may act can be fenced by rules an administrator sets: its own private register of where an agent may operate, drawn up by another party for other reasons. Brave's Leo condenses pages, videos and documents and can drive the browser from within an isolated profile, working from Brave's own independent search index rather than anyone else's. Each forms its own read of a site and decides on its own terms what to act on, what to condense and what to trust. The criteria vary by vendor, and none are published.
-
-The assistants that fetch and read pages do the same work at the moment of retrieval. When a chatbot pulls a page to answer a question, it judges for itself what it has in hand, whether to trust it, what to quote and what to drop. RESONEO's own studies of ChatGPT Search and Perplexity show how much of this is bespoke heuristics rather than anything a site can see or set. Foundation models that condense content go furthest, because they discard the most: handed a page to compress, a model builds its own representation of what matters, keeps a fraction and drops the rest - often including any sense of a claim's origin. It can't tell a first-party statement the site stands behind from boilerplate scraped on the way past, because nothing in the rendered page carries that distinction in a form the model is obliged to honour.
-
-So a site doesn't face one hidden rulebook. It faces many, each maintained by a different vendor, none compatible with the next, all reconstructing by inference the same facts the site already holds - what it is, whether it trades, whether it's sensitive, whether a given statement is authoritative. The cost of that falls on the site, left trying to stay legible to a crowd of systems it can't see, on terms it can't read, that change without notice. The vendors half-acknowledge the problem themselves: agentic browsing is widely held, including by the companies shipping it, to carry real risk, and a recurring complaint across the field is sites that were never built to be acted upon by an agent at all.
-
-This is where declaration earns its keep across the field rather than against Chrome alone. One attested record is written once and readable by any agent that chooses to read it; inference is paid again by every system that passes through. The energy argument doesn't merely hold as more agents arrive - it compounds. And attestation matters more as their number grows, not less. When many models ingest your content, a signature over the canonicalised bytes is the only way any of them can tell a genuine first-party statement from a scrape or a forgery. The more agents there are guessing, the more a site needs a way to say, once and checkably, this is mine and this is what it means.
-
-None of these systems read MX yet either, so the parallel-layer point holds here as well - now multiplied across the field rather than confined to one browser. Far from counting against a shared standard, that's the argument for one. The alternative to a standard anyone can read is a rulebook per vendor, with the site outside every one of them, rather than an absence of rules.
-
-A Classification Is a Decision
-
-Calling these lists and models "classification" softens what they do. A classification is a decision. The shopping model decides whether you trade. The block list decides whether an agent may act on you. The semantic-memory list decides whether you're remembered by meaning or not remembered at all. Each is a determination an automated system makes about someone, with consequences they bear. That's the category law has started to take an interest in.
-
-Note: This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, type of business, and use case. Consult qualified legal specialists for guidance specific to your situation.
-
-The EU AI Act has been in force since August 2024, the first horizontal statute of its kind, built on the idea that automated systems carry obligations in proportion to what they decide. Its timeline moved in May 2026. A provisionally agreed Digital Omnibus deal deferred the heavier duties for high-risk systems to 2027 and 2028. The transparency obligations, including the duty to tell people when they're dealing with an AI system at all, stayed on course for August 2026. Adjacent regimes lean the same way, from the data-protection limits on decisions taken by machine alone to the risk-management and accountability frameworks emerging on both sides of the Atlantic.
-
-The claim has to be made carefully. A browser's shopping classifier is almost certainly not a high-risk system under the Act, and nothing here says any company is in breach of anything. The point is the direction, not a particular clause. Regulation is moving steadily towards disclosure that a decision was automated, a party responsible for it, and a route to contest it. The classification pattern is built the other way: the decision is undisclosed, the responsible party is unnamed, and there's no route to contest a verdict you can't see. Whatever the law demands of any one system, a web run on opaque automated decisions runs against the direction the law is taking.
-
-MX occupies a narrow and accurate place in this. It doesn't regulate the model; that's the law's job. What it offers belongs to the other side of the relationship - a way for the party being decided about to keep an accountable record of its own. A declaration with an author, a signature and a date is the kind of evidence an accountability regime expects: structured, queryable, checkable, able to be held against its maker later. MX produces that evidence. It confers no compliance, and it doesn't make a model behave. But it means that when the question of who said what, and on what basis, finally has to be answered, the declaring side has something to show. The inferring side, unless the law compels it, still has nothing.
-
-A Frontier with No Shared Rules
-
-Chrome is the rulebook that has been measured, but there's no agreed standard beneath any of these systems. Each writes its own, and Google has written one and shipped it inside Chrome. It doesn't publish it, doesn't explain how a site lands on a list, and offers no route to read or contest the entries. The figures here surfaced through reverse engineering, not disclosure. That's the frontier as it stands: the party that ships the browser writes the rules, writes them for itself, and keeps them to itself.
-
-The fracture runs inside Google as much as between vendors. In the same month, its Search guidance told site owners not to bother making machine-readable files for AI, while its browser tooling began auditing pages for exactly those signals - a summary file for agents, semantic markup, a clean accessibility tree. That last signal is the Convergence Principle in Google's own tooling: the accessibility tree an agent reads is the structure a screen reader reads, so building for one builds for the other. One arm of the company says declarations for machines aren't worth making; another checks whether you have made them. If a single company's own products can't agree on whether to read what a site declares, publishers have no fixed target. The rules aren't only unshared between vendors; they're unsettled within them.
-
-Chunking shows the same split, and resolves it tellingly. The Search guidance tells site owners not to chunk their content for AI, to leave their pages whole. Google's cloud tooling, in the same period, tells developers building on its models to split documents with care - tune the chunk size, set the overlap, run a layout-aware parser so the pieces keep their meaning. Both are Google's advice. The reconciliation is the revealing part: don't chunk your content, because the machine will do it for you, exactly as Chrome's classifier already does when it splits a page into hundred-word pieces. Deciding where your meaning begins and ends is reserved to the reader, not granted to the writer - the inference stance in miniature. The site supplies the text; the machine keeps the right to cut it up and rule on what it meant.
-
-This is the case for community-led standards, and it's why The Gathering exists as an independent body rather than a product feature. A standard a site can read, implement and help shape is the alternative to a register it can't see. The COG format and the registry concept are open and governed in common for that reason; REGINALD is one implementation of them, not the standard itself. The point of holding the two apart is that the rules don't belong to whoever happens to own the most-used implementation.
-
-The alternative is hardly neutral ground. If the community leaves these rules unset, they still get set - by whoever ships the binary, in private, to suit their own ends. Without a shared standard, rules still exist; the ground is claimed by default, and we're watching it be claimed.
-
-The Question the Finding Leaves Open
-
-The open question is whether declared, attested signals will ever feed classifications of this kind, or whether vendors will keep deciding alone - and whether the standard those signals follow is one anyone can read, or one held inside a browser.
-
-The MX position is clear. A site states its identity and how it wishes machines to treat it. The statement is attested so a reader can trust its origin and integrity. The human stays in the loop for editorial judgement, which no signature should ever replace. None of this requires Google to adopt anything. It requires only that we're clear about the choice the research puts in front of us: a web where machines guess and gatekeep in private, or one where sites declare in the open. Chrome has shown us the first at scale. The second is still ours to build.
-
-The Chrome classification research is RESONEO's, published at think.resoneo.com. The shopping-classifier reverse engineering is Dan Petrovic's at Dejan.
-
-          About this page
-
-            - Written by Tom Cranstoun.
-
-            - Last changed on 2026-11-28.
-
-            - It cites think.resoneo.com/chrome-classification, dejan.ai/blog/google-shopping-classifier, developers.google.com/search/docs/appearance/structured-data/product, developers.google.com/search/docs/fundamentals/ai-optimization-guide and docs.cloud.google.com/generative-ai-app-builder/docs/parse-chunk-documents.
-
-            About the author
-
-            Tom Cranstoun
-
-            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
-
-          Continue the conversation
-
-          Want to talk through how ready your organisation is for agents?
-
-            - Get in touch
-
-            - Explore the books
-
-            - Join The Gathering
-
----
-
-## Nobody Asked Gutenberg for His Sources
-
-**URL:** https://mx.allabout.network/blog/who-checked-gutenberg.html
-
-**Description:** Nobody asked Gutenberg who wrote it, who checked it, or who was liable. AI brought the questions back. A playful take on EU rules versus free-speech absolutism.
-
-Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
-
-            Author: Tom Cranstoun
-
-        Index
-
-        - Here we are again
-
-        - So what would Gutenberg have used?
-
-        - The thing he never got
-
-        - The mill has started marking its paper
-
-        - The bit the sixteenth century actually worked out
-
-          Nobody Asked Gutenberg for His Sources
-
-            25 May 2026
-            ·
-            Tom Cranstoun
-            ·
-            9 min read
-
-Tom Cranstoun · The Machine Experience Authority · CogNovaMX Ltd
-
-Picture Mainz, around 1440. Johannes Gutenberg leans on his press, the screw bites, and out comes a page of text faster than any monk could copy it in a week. It's an astonishing moment. In that moment, nobody - not a soul - leans over his shoulder and says: "Lovely, Johannes. Quick question. Where did you get that paragraph? Who checked it? And if it turns out to be wrong, who exactly is getting sued?"
-
-Nobody asked. There was no one to ask, and no vocabulary to ask it in. The press just printed. It had no byline, no masthead, no editor, no fact-check, and no liability. It was the original ungoverned content-generation engine, and we plugged it in and walked away whistling.
-
-What happened next wasn't calm. The press poured out text at a speed institutions couldn't absorb: pamphlets, forged indulgences, anonymous broadsides, propaganda by the cartload. It helped light the Reformation. It got people imprisoned and worse over words nobody could prove they had written. Then, slowly, over about two centuries, Europe built the thing it had skipped: the accountability layer. The byline, so you knew who wrote it. The masthead and the printer's mark - "printed by so-and-so, at such a place, in this year" - so you knew who set the type. Libel law, so there was a name to blame. The Statute of Anne in 1710, so authorship meant something you could hold. None of it shipped with the press. All of it got bolted on afterwards by people mopping up.
-
-Gutenberg, in modern terms, was a startup founder who pushed to production and skipped the compliance review. Move fast and print things.
-
-Here we are again
-
-Generative AI is the press, take two. Infinite text, near-zero marginal cost, no native byline, and the very same three medieval questions standing in the doorway with their arms folded. Who wrote it. Who checked it. Who's responsible for the output. We have better fonts and worse excuses.
-
-This time, helpfully, two camps have formed to argue about the answer, and they're so neatly opposed that you could stage them as a pantomime.
-
-Note: This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, type of business, and use case. Consult qualified legal specialists for guidance specific to your situation.
-
-In one corner: the European Union, hauling a stack of Acts thick enough to stop a crossbow bolt. The AI Act, the European Accessibility Act, the Digital Services Act. Their position, stripped of the recitals, is roughly: "Marvellous press, Johannes. Now label it, log it, and give us the name of a human being who answers for it." It's earnest, it's heavy, and on a bad day it threatens to bury the printer under enough paperwork that he gives up and goes back to copying by hand.
-
-In the other corner: the free-speech absolutist, who tends to own a rocket company and a social network. He holds that any label is censorship, that the marketplace of ideas cleans itself, and that the correct response to bad text is simply more of it. Let the press run. Let the crowd sort it out. Tags are for the timid.
-
-Here is the inconvenient part for both of them. The absolutist is proposing the exact experiment we already ran, and we have the receipts: two centuries of chaos before the accountability layer caught up. The marketplace of ideas did eventually sort it out, but only after it invented the tools for the job: bylines and libel law. The EU, swinging the other way, risks drowning a printer in forms to make him prove what the document could simply state about itself.
-
-So what would Gutenberg have used?
-
-Gutenberg didn't need the EU or the absolutist to invent provenance for him, which should annoy both corners of the stage. The print trade made its own, without banning a single word.
-
-Reach into the early printer's toolkit and you find a working set:
-
-- The colophon - the line at the end of the book naming the printer, the place, and the year. "Printed by Fust and Schöffer, at Mainz, 1457." Who made it, where, when. That's the cleanest answer to what Gutenberg's MX would be: a provenance block, set in the artefact, travelling with it.
-
-- The printer's device - Fust and Schöffer's twin shields, later Aldus Manutius's dolphin and anchor. A mark that said this shop stands behind this book. An identity stamp you could spot across a crowded stall.
-
-- The watermark - and this is the one I would press into his hand. It's in the paper itself, not in the text. Hold the leaf to the light and the mill names itself. It rides on every single sheet, it survives rebinding, and it's bound to the carrier rather than bolted onto the content. That's the entire MX instinct in a fifteenth-century object: the provenance travels in the paper, so it goes wherever the page goes.
-
-- The signature marks and catchwords - the small letters at the foot of the page that told the binder which gathering came next. Dull, necessary, and precisely the "how to navigate this" layer.
-
-- The imprimatur - a named authority printing let it be printed. A human, on the record, saying this was reviewed.
-
-Lay those over a modern page and you have very nearly the whole of MX: a provenance block, an identity mark, carrier-bound metadata, navigation, and a reviewed-by stamp. Gutenberg had the concepts. He just had to cut them in wood and press them in lead.
-
-The thing he never got
-
-Gutenberg's world invented MX and never invented REGINALD.
-
-A colophon asserts. It doesn't prove. Venetian colophons were forged up and down Europe precisely because a reader holding the book had no way to check one: you trusted the name or you didn't, and the forgers knew it. The imprimatur was no better as evidence - it asked you to trust the authority that issued it, not to verify anything yourself. The watermark came closest, because you could at least hold it to the light, but a determined shop could copy a rival's mark too.
-
-So the print era solved provenance through institutions and habit, the only way it could: guilds, the Stationers' register, reputations built over decades, libel law to punish the liars after the fact. It earned trust by vouching. What it never had was a way for the reader to verify, on their own side, without trusting the messenger.
-
-That's the gap five hundred years finally closes. The modern watermark is one you can check rather than merely read: a signed claim, bound to a resolvable identity, that a reader or an agent tests for itself. Gutenberg gets to keep his colophon. We get to make it un-forgeable.
-
-The mill has started marking its paper
-
-As if to prove the metaphor holds, Anthropic announced in August 2026 that Claude's output will carry an invisible watermark: machine-readable, embedded in the text itself, designed to travel when the words are copied and to survive some editing. It applies worldwide, and the stated reason is the transparency duty in Article 50 of the EU AI Act, live since 2 August 2026. The EU corner of the pantomime got its label.
-
-Map it onto the printer's toolkit and it lands exactly where you would expect: it's the watermark, and nothing else in the kit. Hold the page to the light and the mill names itself - this text came off Anthropic's press. That's useful, and it answers the same question the mill-mark answered five centuries ago: which mill made the paper. It says nothing about who wrote the words, who checked them, or who answers for them. The mill-mark never did. Paper from a reputable mill carried forged indulgences all the same.
-
-So the modern watermark is welcome, and it's one mark out of five. The colophon, the printer's device, the imprimatur - who wrote it, who stands behind it, who reviewed it - remain unprinted. A page that can say "a machine set this type" but not "and this named human read it and stood behind it" has answered the easiest of the three medieval questions and left the other two hanging.
-
-The bit the sixteenth century actually worked out
-
-Both camps are arguing about a question the printing era already answered, and the answer wasn't censorship; it was the byline.
-
-A masthead doesn't tell the printer what he may print. A byline doesn't gag the author. "Printed by, at, in the year of" removes not one word from the page. What it does is let readers decide who to trust: a service to them, not a muzzle on the writer. The accountability layer that calmed the print world down was simply a habit of saying who was behind the words.
-
-That's the whole of the MX argument, and it's much less dramatic than either pantomime corner would like. Provenance isn't a content filter but a byline for the machine age. It doesn't tell the press what it may generate; it lets the page say who set the type, when, and on what authority, in a form a machine can read and check. The absolutist can keep his marketplace of ideas - even a free market likes a price tag on the goods. The EU can keep its paperwork - it weighs a great deal less when the document fills in its own provenance instead of making a human swear to it in triplicate.
-
-And the modern byline names two hands, not one. When a machine sets the type now, the record says so, and it also says which human read the result and stood behind it. The AI attaches the provenance; a person checks it; both are named in the trail. A byline that named the machine and left the human out would be the forger's colophon again: an assertion with nobody accountable behind it. So the check isn't a courtesy. A trail that records a machine step and no human is treated as incomplete, and refused.
-
-Nobody ever got to ask Gutenberg who was responsible for the output. There was no mechanism, so the question hung in the air for five hundred years while we improvised one. We finally have the technology to let the page answer the question itself - and we're spending the moment arguing about whether it's rude to ask.
-
-It isn't rude; it's a byline. Print it, Johannes.
-
-Tom Cranstoun is the Machine Experience Authority and founder of the MX community. He consults on MX strategy through CogNovaMX Ltd.
-
-          About this page
-
-            - Written by Tom Cranstoun.
-
-            - Last changed on 2026-11-23.
-
-            - It cites techcrunch.com/2026/08/11/anthropic-says-it-will-watermark-text-generated-by-its-ai-models and fortune.com/2026/08/11/anthropic-claude-watermark-ai-text-police-ai-slop.
-
-            About the author
-
-            Tom Cranstoun
-
-            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
-
-          Continue the conversation
-
-          Want to talk through how ready your organisation is for agents?
-
-            - Get in touch
-
-            - Explore the books
-
-            - Join The Gathering
-
----
-
-## Why your AI agent gives you a different answer every time
-
-**URL:** https://mx.allabout.network/blog/why-ai-agents-need-contracts-not-instructions.html
-
-**Description:** If you treat AI as magic, you get magic's reliability. The fix is to stop writing instructions and start writing contracts.
-
-Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
-
-            Author: Tom Cranstoun
-
-        Index
-
-        - The thing nobody tells you about AI agents
-
-        - The category error
-
-        - From instruction to contract
-
-        - What this looks like in your business
-
-        - Where this is going
-
-          Why your AI agent gives you a different answer every time
-
-            27 April 2026
-            ·
-            Tom Cranstoun
-            ·
-            7 min read
-
-You ask the AI to do the same thing on Monday and on Wednesday. You get two different results. Not wildly different, just different enough that you can't quite trust it. The headings have moved. A field is missing. The tone has shifted. You wonder if you phrased it wrong.
-
-You didn't. The problem is that you wrote an instruction, and the AI read it as a suggestion.
-
-The thing nobody tells you about AI agents
-
-When you write a document that tells an AI what to do, a brief, a checklist, a process guide, the AI does not execute it. It interprets it. Every time. The model reads your words, forms an impression of what you probably meant, and acts on that impression. The impression is shaped by everything else in its context that day: the conversation so far, the examples it happens to recall, the ambient pressure of recent prompts.
-
-This is why your agent feels like a clever new starter who keeps forgetting the house style. It isn't forgetting. It is re-deciding, from scratch, on every run.
-
-For creative work, that's fine. You want a model to bring judgment to a draft. For anything you need to be the same on Monday and Wednesday, a published page, a billing record, a compliance check, interpretation is the enemy.
-
-The category error
-
-Most teams trying to make AI reliable are reaching for the wrong tool. They write longer prompts. They add more rules. They paste the brand guidelines into the system message. They are, in effect, trying to make a human document so detailed that even a machine cannot misread it.
-
-It will still misread it. Prose is not a contract. Prose is an invitation to interpret. You cannot fix interpretation by adding more words to interpret.
-
-And here is the part that catches most people out: this is true even when you give the AI a script. You might think a script is unambiguous: it's code, it's literal, it does what it says. But the AI doesn't run the script. It reads the script. It looks at the source, decides what it thinks the script would do if it ran, and then describes that. The execution is imagined. The output is the model's best guess at what the code means, not what the code does.
-
-The same thing happens with checklists, runbooks, and process documents. The AI reads the steps and produces a plausible-sounding account of having performed them. Sometimes it really did perform them. Sometimes it skipped one and didn't notice. Sometimes it invented a step that wasn't there. You have no way to tell from the output, because the output is prose about the work, not the work itself.
-
-The category error is treating the artefact as if its audience were singular. A document that says "validate the frontmatter, then publish" is written in a register designed for human judgment. A script that says validate() && publish() is written for an interpreter that actually runs it. Hand either of them to an LLM and you get the same thing: a confident narration of what it thinks happened.
-
-From instruction to contract
-
-The shift that makes AI agents reliable is small to describe and large in consequence. You stop writing instructions and start writing contracts. And, this is the part that matters, you stop asking the AI to be the thing that enforces them.
-
-An instruction says do this thing. A contract says here is what done looks like, and here is how to check. An instruction lives in sentences. A contract lives in fields. An instruction can be paraphrased; a contract either matches or it doesn't.
-
-But a contract is only worth the paper it's written on if something other than the AI is checking it. If you ask the AI both to do the work and to confirm it did the work, you are back where you started: a confident narration with nothing underneath. The check has to run somewhere the AI cannot talk its way around: a validator, a schema, a typed function, a test that passes or fails on its own terms. The AI proposes; something else disposes.
-
-In practical terms, this means the parts of your document that need to run the same way every time stop being prose and start being structured data, and the steps that need to actually happen stop being scripts the AI reads and start being functions a runtime calls. A field called status with allowed values draft, ready, published is a contract a validator can enforce. A sentence that says "make sure the status is set correctly" is an instruction the AI will paraphrase. The first cannot drift. The second always will.
-
-This is what Machine Experience calls separating the audiences. The same document can carry narrative for humans and structure for machines, but the machine-actionable parts are not buried in the prose, and they are not executed by the model that reads them. They are declared explicitly, validated independently, and only then accepted as done.
-
-What this looks like in your business
-
-You don't need to learn YAML to act on this. You need to ask one question of every AI workflow you currently rely on: which parts of this need to be the same every time, and which parts benefit from fresh judgment?
-
-The parts that need to be the same, the schema of an invoice, the required fields on a customer record, the allowed values in a dropdown, the steps in a regulated process, should not be written as instructions to an AI. They should be expressed as structure the AI is required to satisfy, with a check that runs before the work is accepted. That check is cheap. It is the difference between an agent that mostly works and an agent you can put your name to.
-
-The parts that benefit from judgment, the wording of a customer reply, the framing of a recommendation, the tone of an internal note, are exactly where AI earns its place. Leave those in prose. Let the model interpret. That's the work it's good at.
-
-The mistake is mixing the two and hoping for the best. The fix is to decide, deliberately, which is which.
-
-Where this is going
-
-The agencies and platforms that are quietly winning with AI right now are not the ones with the cleverest prompts. They are the ones who have understood that an AI agent is a runtime, and a runtime needs contracts. They are building artefacts that carry their own rules, what's required, what's allowed, what counts as done, so that any agent picking up the work has nothing to guess at.
-
-The next twelve months will sort businesses into two groups. One will keep adding words to prompts and wondering why the output drifts. The other will start treating their machine-readable artefacts as first-class assets, designed for the audience that actually consumes them.
-
-There is a further step beyond well-structured artefacts: provenance. A contract that carries no verifiable proof of authorship is still asking the agent to trust a claim. REGINALD closes that gap, the public registry that attests who published a document, that it has not been modified since publication, and whether it was produced by a human, an AI, or an automated system. MX makes the artefact machine-readable. REGINALD makes it machine-trustworthy. The combination is what removes the last class of guesswork from an agent's working day.
-
-If you take one thing from this: the real question is what am I handing the AI, and is it a contract or a suggestion?
-
-          About this page
-
-            - Written by Tom Cranstoun.
-
-            - Last changed on 2026-10-01.
-
-            About the author
-
-            Tom Cranstoun
-
-            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
-
-          Continue the conversation
-
-          Want to talk through where your organisation sits on the agent-readiness curve?
-
-            - Get in touch
-
-            - Explore the books
-
-            - Join The Gathering
-
----
-
-## Why AI cites Reddit more than your site
-
-**URL:** https://mx.allabout.network/blog/why-ai-cites-reddit-more-than-your-site.html
-
-**Description:** Across multiple large studies, Reddit is the single most-cited source in AI answers. Not because it is authoritative, but because it is structured, parseable, and abundant. That distinction is the whole opportunity, and the whole warning.
-
-Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
-
-            Author: Tom Cranstoun
-
-        Index
-
-        - The finding is real, and it is everywhere
-
-        - Why it happens, and why it is not a compliment
-
-        - Citation volume is not authority, and that is the second half of the story
-
-        - Making your content citable on purpose
-
-        - Closing the trust gap Reddit cannot
-
-        - What I would take from the stat
-
-          Why AI cites Reddit more than your site
-
-            25 June 2026
-            ·
-            Tom Cranstoun
-            ·
-            6 min read
-
-A figure's been doing the rounds: someone analysed millions of AI citations across the major answer engines, and Reddit came out on top by a wide margin. It's the kind of stat people share with a shrug, because everyone already half knew it. ChatGPT cites Reddit more than it cites anyone else.
-
-Pause on it anyway, because most people draw the wrong conclusion from it.
-
-The finding is real, and it is everywhere
-
-The exact number depends on whose study you read, and they don't agree on the decimal. A Semrush analysis of 150,000 citations across four engines (ChatGPT, Perplexity, Google's AI Mode and AI Overviews) gave Reddit a citation frequency of around 40%, ahead of Wikipedia and YouTube. The 5WPR AI Platform Citation Source Index found Wikipedia and Reddit together driving over a quarter of ChatGPT citations in the US, with the Wall Street Journal, the New York Times and Bloomberg absent from the top twenty entirely. Search Engine Land reported the same ordering from its own dataset: Reddit, YouTube and LinkedIn at the top.
-
-The studies disagree on the precise share, and no two ran on the same sample or in the same month. What they agree on is the direction, and it's unambiguous. Reddit is the most-cited source on the agent web, and the masthead journalism brands aren't.
-
-When several independent studies point the same way, the direction is the finding. The decimal is noise.
-
-Why it happens, and why it is not a compliment
-
-The instinct is to read "most-cited" as "trusted". It isn't. Answer engines don't cite Reddit for its authority. They cite it because, at scale, nothing on the internet is more legible.
-
-Think about what a Reddit thread is from a machine's point of view. A clear question at the top, stated in plain language. A set of replies underneath, ranked by other humans who voted them up or down. Each reply attributed to an author, stamped with a date, wrapped in consistent markup that looks identical across millions of pages. A vote score a machine can read as confidence. No overlay, no hero carousel, no menu that never reaches the accessibility tree. The machine fetches the page and the structure hands it the answer.
-
-Now think about a typical brand site answering the same question. The answer's there, but it's buried three scrolls down a marketing page, phrased as a benefit rather than a fact, with no date, no named author, and nothing that says "this paragraph answers that question". The machine fetches the page and has to guess. Offered a guess on your page or a clean parse of a Reddit thread, it takes Reddit.
-
-Reddit didn't win on authority. It won on structure, the one thing on that list you can build.
-
-Citation volume is not authority, and that is the second half of the story
-
-Here's the part the celebratory headlines skip. The property that makes Reddit so citable, an enormous volume of structured, dated, attributed human text, says nothing about whether any given thread is correct. A confidently upvoted wrong answer parses exactly as well as a right one. Structure alone can't tell them apart, so a high citation count measures legibility, not truth.
-
-That's the risk under the stat. As answer engines lean harder on the sources that are easiest to read, they inherit those sources' errors and launder them through the authority of a clean citation. The reader sees "according to a discussion on Reddit" and reads it as settled, when all it proves is that the thread is well-formed.
-
-There are two problems on the table, then, and each has a separate fix:
-
-- Being read at all. If machines can't parse your page, you aren't in the running. Reddit is winning this by accident; you can win it on purpose.
-
-- Being worth citing. Legibility gets you quoted. It doesn't make the quote true, and it doesn't prove you're the one who said it. That's a different signal, and a machine has to be able to check it separately.
-
-Making your content citable on purpose
-
-MX was built for the first problem. Machine Experience is the practice of making a page legible to a machine the way UX makes it usable for a human. Where Reddit gets structure for free from its template, MX lets any publisher declare the same things explicitly: this is the question, this is the answer, this is who wrote it, this is when, this is the authority behind it, this is what a machine is allowed to do with it.
-
-What it declares is the page's own meaning, in a form a machine can verify rather than infer, and not surface markup pasted over a thin body. A page that carries it stops being a guess. The answer engine reads who wrote it, when, on what basis, and whether the publisher stands behind the claim inside, without scraping prose and hoping.
-
-That's how you compete with a Reddit thread: not by being louder, but by being at least as legible, on a page you control, with your name attached.
-
-Closing the trust gap Reddit cannot
-
-The second problem, citation volume isn't authority, is where the trust layer comes in, and it's the part Reddit structurally can't solve for you.
-
-Two signals do the work, each settling a separate question. Attestation covers "who published this, and when", with a signature a machine can verify rather than take on faith. It doesn't prove anyone authoritative agrees with you; it proves you said it, on the record, on a date. Corroboration covers the rest: each claim your argument depends on points to an authoritative external source that independently says the same thing, so a machine can check it against something other than your own word.
-
-Put those together and you get what a Reddit citation can never be: content that's readable, attributable, and corroborated. An answer engine can quote it and show its work. That combination turns a citation from "well-formed" into "worth trusting", and it's exactly the gap the most-cited-source stat leaves wide open.
-
-What I would take from the stat
-
-Reddit topping the citation counts tells you less about Reddit than about machines. Across millions of citations, they reward structure, attribution, dates, and a clean parse, available in volume. Reddit stumbled into all four. Posting your answers on Reddit misses the point: what Reddit gets for free, you can give your own pages on purpose, and legibility alone is only half the job.
-
-Get read by being legible. Get trusted by being attributable and corroborated. The publishers who do both will be the ones cited in the answers that hold up, and the page those answers point to will be theirs.
-
-If you want to know what an answer engine sees when it reads your site, that's what an AX (agent experience) audit shows.
-
-          About this page
-
-            - Written by Tom Cranstoun.
-
-            - Last changed on 2026-10-29.
-
-            About the author
-
-            Tom Cranstoun
-
-            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
-
-          Continue the conversation
-
-          Want to talk through where your organisation sits on the agent-readiness curve?
-
-            - Get in touch
-
-            - Explore the books
-
-            - Join The Gathering
-
----
-
-## Why an AX Audit Pays for Itself
-
-**URL:** https://mx.allabout.network/blog/why-an-mx-audit-pays-for-itself.html
-
-**Description:** Machines now read most published content before humans do. An AX audit tells you precisely where your site fails the machines that decide whether to cite you, summarize you, recommend you, or ignore you. The work pays for itself the first time an agent reads correctly what it would have guessed.
-
-Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
-
-            Author: Tom Cranstoun
-
-        Index
-
-        - Machines already arrived
-
-        - What the audit actually checks
-
-        - Three failure modes I find on every site
-
-        - Accessibility compliance multiplier
-
-        - What you get
-
-        - Where the audit pays for itself
-
-        - Why MX rather than ad-hoc fixes
-
-        - Next step
-
-          Why an AX Audit Pays for Itself
-
-            30 April 2026
-            ·
-            Tom Cranstoun
-            ·
-            11 min read
-
-Machines already arrived
-
-Adobe paid $1.9bn for Semrush, a customer-experience analytics company whose dashboard tracks how AI agents read your brand. Cloudflare started blocking unrecognised AI crawlers at the edge by default. ChatGPT and Perplexity now answer the queries that used to land users on your homepage; the user never arrives, and you don't learn what was said about you. Anthropic's Claude can browse the web and quote your pricing in support conversations with prospects unknown to you.
-
-Most published websites weren't built with this in mind. They were built for human visitors. The structure that helps a human skim, the visual hierarchy that signals importance, the carousel that catches the eye, the on-hover detail that opens to reveal the meaning: none of this is visible to a machine. The machine reads the HTML source. If the meaning is in the picture and not the markup, the machine guesses. If the price is in three places and they disagree, the machine picks one and moves on. If the policy is in a PDF without a structure tree, the machine reconstructs the table by vision and quotes whatever its reconstruction produced.
-
-The cost is invisible at first. A search summary you can't see attributes a competitor's pricing to your brand. A booking agent you have never met tells a customer your office is closed when it's open. A research assistant cites a year-old PDF as your current position because the newer PDF carries no canonical-URL declaration that would let it follow the version chain. None of these failures show up in your analytics. None of them generate a support ticket. They surface in conversations the publisher doesn't see. That's the bit that bothers me most: you can't fix what you can't see.
-
-What the audit actually checks
-
-An AX (agent experience) audit reads a published site the way an AI system does: through the served HTML, the structured data, the discovery files, and the metadata that travels with the document. The audit reports specifically where the machine-reader signal is missing or contradicted, page by page. Each finding is a specific defect with a severity an engineering team can prioritise, rather than a generic accessibility checklist or a list of SEO best practices.
-
-The full check covers the three perspectives a publisher needs to satisfy at once: the human-experience layer (UX, accessibility, performance), the structural layer (the HTML the agent reads), and the MX appropriateness layer (the governance metadata that sets what may be done with the content). Each perspective scores the page on dimensions that compose into an overall agent-readiness score, and each finding includes a verification command and a captured output so the engineering team can reproduce the failure on demand.
-
-What the audit reports on, in detail: served HTML quality and the gap between served and rendered DOM (what an agent without a JavaScript runtime sees versus what a browser sees); structured-data coverage and consistency (Schema.org JSON-LD presence, contradictions between Schema and on-page text); MX governance fields (status, audience, content-policy, license, content-state, and the discovery and lifecycle fields covered in the recent core proposal). The rest covers discovery files (sitemap.xml, robots.txt, llms.txt, agent-card.json) and whether the URLs they declare return 200 from the live host; agent access by user-agent (which AI clients are blocked at the edge and what they receive instead); content consistency across pages (entity-level cross-references where the same product, person, or policy appears on multiple URLs); PDF accessibility under ISO 14289-1, the EAA baseline; and the "Div Soup" signal, which detects pages where the visible structure is a flat sequence of unlabelled containers with nothing to navigate semantically.
-
-The output is a single PDF report with the prioritised defects, plus the raw machine-readable data (CSVs and JSONs) so an engineering team can ingest the findings into its own tooling.
-
-Three failure modes I find on every site
-
-Every audit I run surfaces variants of the same three patterns. I have never run a clean one.
-
-The first is visible-but-invisible content. Information that's present on the rendered page but absent from the served HTML. Pricing tables drawn with CSS Grid where each cell is a styled <div> with no semantic role. Product specifications inside accordion components that load on click via JavaScript. Hero images carrying critical text in pixels rather than markup. Each of these renders correctly to a human but is invisible to an agent without a full browser runtime, which most agents don't run because the cost-per-read is prohibitive at scale. The agent reads what your engineers shipped, not what your designers see.
-
-The second is contradictory truth. Structured data that disagrees with on-page text. JSON-LD declares the product is in stock; the visible body says "temporarily unavailable". Schema.org reviews give 4.8 stars; the visible reviews show 3.2. The price field has £19.99; the cart shows £24.99 plus VAT. An agent reading both layers picks one (usually the structured data, because it's easier to parse) and acts on it. The publisher then has a customer who was promised something the publisher's own visible content contradicts. The fix is mechanical: match the two layers. The audit finds where they disagree.
-
-The third is missing governance. The page carries content but no machine-readable instructions about what may be done with it. Without a licence declaration, an agent assumes the most permissive interpretation. Without a canonical-URL claim, an outdated copy in the agent's cache is quoted as if it were current. Without a content-policy declaration, the agent extracts and summarises freely, and without a training-data policy, the artefact ends up in the next training corpus despite the publisher's preference. None of these are visible failures; all of them are leakage points where the publisher's terms are silently overridden by the consumer's defaults.
-
-Accessibility compliance multiplier
-
-There's a regulatory layer on top, and it applies more broadly than many businesses expect. The European Accessibility Act (Directive 2019/882, in force across the EU since 28 June 2025) covers public-facing PDFs, e-books, banking applications, ticket machines, and digital content from in-scope businesses. Equivalent obligations flow from Section 508 of the US Rehabilitation Act (agencies of the federal government and recipients of its funding), the UK Public Sector Bodies Accessibility Regulations 2018, and disability discrimination legislation in Australia and Canada. They mostly point at WCAG rather than at ISO 14289-1 (PDF/UA), the PDF-specific accessibility standard. EN 301 549, the European norm prepared to support the European Accessibility Act, applies WCAG-based requirements to downloadable documents, and the Section 508 standards apply WCAG 2.0 Level AA to electronic documents. A tagged, PDF/UA-structured file, with a structure tree, marked content, declared reading order, alternative text, and a conformance claim, is a common way to meet those requirements in a PDF.
-
-The structure that satisfies the law is also what lets an AI agent read the document without falling back to vision-based reconstruction. The disability argument justifies the work; the machine case multiplies the return. Wherever the legal obligation originates, meeting it delivers compliance with the machine experience. Whatever you do for the human auditor also serves the agent that reads the document later.
-
-Note: This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, type of business, and use case. Consult qualified legal specialists for guidance specific to your situation.
-
-The audit's PDF accessibility check reports per-document conformance against the ISO baseline: which PDFs are tagged, which carry the ISO 14289-1 (PDF/UA-1) XMP declaration, which would fail an enforcement audit on the day one landed. The fix path is clear: regenerate the PDF through a pipeline that produces a tagged output, decline the version that fails the gate from being deployed.
-
-What you get
-
-Each audit delivers four artefacts:
-
-- A client-facing PDF report with prioritised findings, severity ratings, and specific page-level fixes. The report is itself a tagged PDF, validated against ISO 14289-1 (PDF/UA-1) at render, and it holds the PDF/UA-1 identification only when that validation passes.
-
-- The raw machine-readable data: CSV files for every dimension (accessibility issues, image efficiency, link analysis, marker reachability, Pa11y findings, pages audited, structured-data findings) plus JSON files for the verification trail and the LLM-judgment output. You can ingest these into your own tooling without re-parsing the PDF.
-
-- A verification report listing every claim in the human-readable text alongside its source. Every number in the audit, and every statement about how the site responds, is traceable to a specific CSV row, JSON field, or audited page. No hand-waving; no "the audit found" without a citation.
-
-- A two-pass quality gate: mechanical first, then editorial. The mechanical gate verifies every fact in the report against the underlying data. The editorial gate, called the "fierce critic" pass, looks for the kinds of failure mode that defeat the value of the audit even when the facts are right: leaked boilerplate, uncited industry claims, internal contradictions, scope overreach. Both gates must pass before the report ships.
-
-Where the audit pays for itself
-
-The audit's value isn't the report. The report is the proof. The value is the work the audit makes legible: which changes, in which specific files, will cause your content to be read correctly by the next agent that lands on it. Three vectors return the cost of the audit.
-
-The first is reduced inference cost across every reader. An agent that can navigate a tagged PDF by structure does an order of magnitude less compute than one reconstructing the document by vision. An agent that reads structured data does no work to extract the price. The compute differential compounds across every machine read of the document for the rest of its life. Publishers don't pay this compute bill directly, but they pay the consequence: agents that can read your content cheaply read it more often, cite it more often, and recommend it more often than agents that find it expensive to read. The publishers whose content is cheap to read win the citation lottery. I'm not certain anyone has measured this in pounds yet, but the direction is unambiguous.
-
-The second is reduced hallucination, which is reduced loss. Agents that can't reach the truth don't say "I don't know". They guess. The guesses become citations in research summaries, clauses in generated contracts, answers in customer support conversations the publisher doesn't witness. Each of those errors is a small loss the publisher absorbs without ever seeing it. Each fix to a structure-tree or schema contradiction removes a class of error from a kind of conversation the publisher will never witness.
-
-The third is reduced regulatory exposure. Accessibility enforcement windows are open across multiple jurisdictions, the EAA in the EU, Section 508 and ADA Title III in the US, PSBAR in the UK. The fines are non-trivial. The audit's PDF accessibility section identifies which documents fail its automated structural check (tagging, language, PDF/UA declaration) at the time of the audit, which is more useful than discovering a gap from a regulator's letter. It doesn't establish legal conformance either way.
-
-Why MX rather than ad-hoc fixes
-
-One reasonable question is why this kind of work needs a framework at all. Could a publisher not just fix the headings, the schema, the PDF tags, the agent-blocking, item by item, as they come up?
-
-They could, and many do. The cost is paid in the discipline gap that follows: every team that touches the site adds new content, new components, new pages, new pipelines. Without a documented standard for what a machine-readable page or PDF looks like in this company, every new addition becomes a fresh decision. Some additions get the structure right, others don't, and over time the corpus drifts back into the same condition that triggered the first audit. The audit becomes a recurring quarterly cost rather than a one-shot fix.
-
-MX is the discipline layer that prevents the drift. It's a shared vocabulary (the field dictionary), a shared profile (what fields are required at which conformance level), a shared check (the audit and its compliance gates), and a shared reference (the books, the appendices, the cookbook recipes). Once the team has the discipline, every new page, every new PDF, every new feature is built MX-aware on the first commit, not after the next audit catches it.
-
-The framework is open. The standard is published. The dictionary, the audit tool, the cookbook, the books are all in the open. The audit is the entry point. The discipline is what keeps the gain.
-
-Next step
-
-If your business publishes content that machines now read at scale (and in 2026 almost everyone is in this category), the audit is the cheapest way to find out where you stand. It costs less than a single integration project and produces a fix list your engineering team can act on directly, in specific files, against named issues. No vague quarter-long program of work; no consultants returning every month with new framing. The fixes are specific or they aren't fixes.
-
-The result is a published corpus that machines can read correctly, a PDF estate that passes ISO 14289-1 validation, and a discipline layer that prevents the next drift. The audit is the entry point. The work is upstream.
-
-          About this page
-
-            - Written by Tom Cranstoun.
-
-            - Last changed on 2026-11-23.
-
-            About the author
-
-            Tom Cranstoun
-
-            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
-
-          Continue the conversation
-
-          Want to talk through how ready your organisation is for agents?
-
-            - Get in touch
-
-            - Explore the books
-
-            - Join The Gathering
-
----
-
-## Why LLMs Do Not Execute JavaScript (But Google Does)
-
-**URL:** https://mx.allabout.network/blog/why-llms-dont-execute-javascript.html
-
-**Description:** LLMs train on Common Crawl, which never executes JavaScript. Google indexes current state, which does. The difference reshapes how you write for machines.
-
-Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
-
-            Author: Tom Cranstoun
-
-        Index
-
-        - Machines are users too
-
-        - How LLMs actually learn about the web
-
-        - The snapshot problem
-
-        - What Common Crawl actually wants
-
-        - Why Google takes a different approach
-
-        - The Machine Experience angle
-
-        - What matters for AI consumption
-
-        - Learning from accessibility: screen readers face the same problem
-
-        - Common Crawl: how training data actually works
-
-        - The practical outcome
-
-        - The MX perspective: serving machine users
-
-        - Looking forward
-
-          Why LLMs Do Not Execute JavaScript (But Google Does)
-
-            13 May 2026
-            ·
-            Tom Cranstoun
-            ·
-            17 min read
-
-If you have noticed that AI assistants struggle with modern single-page applications, you might assume they just haven't invested in JavaScript rendering yet. That isn't quite right. The real reason reveals something more interesting about how LLMs acquire knowledge versus how search engines index the web.
-
-Purpose drives the difference, not technology. Once you see it, you realise you already have a new class of users visiting your website: machines.
-
-Machines are users too
-
-Your website has always had both human and machine visitors. Search engine crawlers have been users for decades. That population now also includes:
-
-- AI training pipelines (Common Crawl)
-
-- AI browsers (Claude in Chrome, Arc)
-
-- AI agents accomplishing tasks
-
-- Browser extensions extracting data
-
-- Integration tools
-
-These machine users have different constraints from human users:
-
-- They can't execute JavaScript.
-
-- They can't consume updates that happen too rapidly.
-
-- They need explicit context rather than visual cues.
-
-- They visit once and cache what they see.
-
-Machine Experience is treating these users as first-class and designing for them using technology we already have.
-
-How LLMs actually learn about the web
-
-LLMs don't build their knowledge by visiting your website. They train on datasets like Common Crawl, a simple scraper that periodically grabs the raw HTML from billions of pages without running JavaScript or rendering anything.
-
-When Common Crawl encounters your React or Vue application, it gets the skeleton, the bare <div id="app"></div> and your JavaScript bundle references. That's it. No rendered content, no populated data, no information about what your site does.
-
-But here is the thing: Common Crawl isn't trying to capture your current data. It's trying to understand what your site is.
-
-The snapshot problem
-
-Consider a stock-tracking website. If Google visits it, Googlebot renders the JavaScript and indexes the current stock prices. That makes sense for search, someone querying "AAPL stock price" wants today's value, and Google needs to index current state.
-
-But what would an LLM do with that snapshot? Train on Apple's stock being £187.42 on 15 March 2024? That's worthless knowledge. By the time the model is deployed, that price is historical noise.
-
-Even if you server-rendered your stock tracker, you would just be feeding Common Crawl different snapshots. If your prices update every second, you would be generating server-rendered pages continuously, massive effort, no benefit. Common Crawl would catch one snapshot anyway, containing one moment's worth of data that's immediately outdated.
-
-The same applies to weather sites, countdown timers, calendar applications, live sports scores, anything where the specific values change constantly.
-
-What Common Crawl actually wants
-
-Common Crawl wants context and structure. It wants to understand:
-
-- This is a financial website.
-
-- It tracks technology stocks.
-
-- It has company profiles and analysis sections.
-
-- It provides market commentary.
-
-It cares that this site tracks stock prices, not what Apple is trading at right now.
-
-When you server-render your Vue application, you aren't helping Common Crawl capture your dynamic data. You're helping it understand your site's purpose and structure. The content in your HTML provides context: navigation labels, section headings, explanatory text, metadata.
-
-A client-side rendered app gives Common Crawl almost nothing to use. A server-rendered version gives it the information architecture, the content categories, the relationships between sections, the material that actually matters for understanding what the site does.
-
-Why Google takes a different approach
-
-Google visits sites on a schedule. More important sites get crawled more frequently. It renders JavaScript because its business is returning current results for search queries. When someone searches for something, Google needs to show what exists now, not what existed when Common Crawl last passed by.
-
-That's a different goal from building training data. Google indexes current state for retrieval. Common Crawl captures structure and context for understanding.
-
-Google creates snapshots too, public-facing versions of sites without logins or session state, the kind of thing a first-time visitor would see. But those snapshots feed a search index that gets updated regularly, not a language model trained once on historical data.
-
-The Machine Experience angle
-
-This is where Machine Experience becomes relevant. If you want AI systems to understand your site, give them context and structure, not dynamic values.
-
-Server-side rendering helps because it puts your information architecture into the HTML. Your navigation structure, content hierarchy, section purposes, metadata, all the material that helps a scraper understand what your site covers.
-
-But you don't need to server-render every dynamic value. If your countdown timer shows "23 days, 4 hours, 17 minutes", Common Crawl doesn't need that precision. It needs to understand "this site has event-countdown functionality."
-
-If your stock tracker shows live prices, Common Crawl doesn't need those specific numbers. It needs to understand "this is a financial site focused on technology-sector equities."
-
-What matters for AI consumption
-
-For sites that AI systems need to understand, documentation, product information, company websites, technical references, think about what knowledge you want to convey:
-
-Not this: The current price is £187.42
-
-But this: We provide real-time stock market data for technology companies
-
-Not this: Event starts in 23 days, 4 hours
-
-But this: We help people track important dates and deadlines
-
-Not this: Today's temperature is 18°C
-
-But this: We provide weather forecasts and historical climate data
-
-The static content, your explanatory text, navigation labels, product descriptions, documentation, is what needs to be in the HTML. The dynamic values that change constantly aren't useful training data anyway.
-
-Learning from accessibility: screen readers face the same problem
-
-This challenge isn't new. Screen readers have dealt with dynamic content for years, and the accessibility community developed solutions that apply directly to Machine Experience.
-
-A screen reader is a non-visual consumer of content designed for visual, instantaneous perception. An AI system scraping a page is a non-interactive consumer of content designed for interactive, real-time engagement. Both face the same fundamental problem: content that updates too rapidly to consume passively.
-
-How screen readers handle dynamic content
-
-Developers mark sections that update with ARIA live regions:
-
-<div aria-live="polite" aria-atomic="true">
-  23 days, 4 hours, 17 minutes remaining
-</div>
-
-The aria-live attribute has three values:
-
-- off, do not announce updates (the user navigates when they want the current value)
-
-- polite, announce when the user is idle
-
-- assertive, interrupt immediately
-
-The countdown-timer problem
-
-If you set aria-live="polite" on a second-by-second countdown, the screen reader would constantly interrupt: "59 seconds, 58 seconds, 57 seconds". Completely unusable.
-
-The solution: mark it aria-live="off". Let users navigate to the timer when they want the current value, rather than forcing continuous updates on them faster than they can follow.
-
-The parallel is exact
-
-- Screen reader users choose when to check the timer by navigating to it.
-
-- AI systems need to choose when to query live data rather than trusting a snapshot.
-
-Both need signals about what updates too rapidly to consume passively.
-
-This validates the MX approach. We aren't inventing something new. We're applying proven accessibility patterns to machine consumers. The web already has mechanisms for marking dynamic content. MX extends that thinking.
-
-Common Crawl: how training data actually works
-
-There's a lot of folklore about how Common Crawl operates. Getting the reality straight matters for Machine Experience.
-
-What Common Crawl actually does
-
-Common Crawl isn't an AI agent. Its bot, CCBot, is a scraper that visits HTML pages, checks robots.txt first, and only fetches a page if crawling is allowed. The relevant facts for site owners:
-
-- robots.txt is honoured. Add a User-agent: CCBot block with Disallow: / and CCBot will stop crawling the site. It re-checks robots.txt periodically, so the change takes effect on the next pass.
-
-- Crawl-delay is honoured. Raising it slows the crawl rate for your domain.
-
-- Sitemaps are used. CCBot reads any Sitemap URL announced in robots.txt.
-
-- Identification is verifiable. CCBot runs from a published list of IP ranges with reverse DNS under crawl.commoncrawl.org, so you can confirm a request is genuinely from Common Crawl rather than a spoofer.
-
-- ML opt-out signals are observed. Common Crawl treats the Robots Exclusion Protocol as one of the ways website owners can state whether their content should be part of datasets used for machine learning.
-
-- Retrospective removal happens on request. When publishers like the NYT and Danish media groups asked for their content to be removed from past crawls and blocked future access via robots.txt, Common Crawl planned to comply. Its executive director warned, though, that removing archived material threatens the open web.
-
-The MX caveat
-
-robots.txt is a voluntary signalling mechanism, not a means of legal enforcement. It expresses preferences, not permissions. CCBot respects it. Not every bot calling itself a crawler does. For sites you care about, verify the traffic by IP and reverse DNS rather than trusting the user-agent string alone. Assume that any rule designed to keep content out of AI training is honoured by the well-behaved scrapers and ignored by the rest.
-
-The llms.txt problem stands separately
-
-None of the robots.txt behaviour above tells an agent where your llms.txt file is or how to read it. That's a separate problem, and it's the subject of the next section.
-
-The llms.txt problem
-
-The llms.txt file is a proposed convention: a Markdown document at the root of a site that gives language models a short, curated overview of it, with links to the pages that matter (llmstxt.org). It's read when an agent or tool goes looking for it, typically at inference time. It isn't a way to get content into a training crawl, and it doesn't change how Common Crawl behaves.
-
-Two things stop most implementations from working:
-
-- It doesn't answer as Markdown. A rewrite rule, a firewall challenge or a single-page app router returns an HTML page instead of the file.
-
-- Nothing points to it. A file at the root is found only by a reader that already knows to look there.
-
-The Machine Experience solution: serve llms.txt as text, and point to it
-
-Two changes are enough. Leave the file in place and keep to one copy.
-
-1. Serve /llms.txt as the file it is.
-
-Return it with a 200 and Content-Type: text/plain; charset=utf-8 or text/markdown; charset=utf-8. Don't wrap it in an HTML document. Most web servers already send text/plain for a .txt file, so the work is making sure nothing in front of the server alters that. Lighthouse's llms-txt audit fetches the file and checks that it reads as Markdown text, with an H1 and a Markdown link (Lighthouse source).
-
-curl -sI https://example.com/llms.txt | grep -i '^content-type'
-curl -s https://example.com/llms.txt | head -n 1
-
-The first command should show text/plain or text/markdown. The second should print a Markdown H1, not <!DOCTYPE html>.
-
-2. Point to it from every page.
-
-The convention uses rel="describedby" for this, either as an HTTP Link header or as a <link> element in the <head> (llmstxt.org):
-
-<link rel="describedby" href="/llms.txt">
-
-Leave llms.txt out of sitemap.xml. A sitemap lists the pages you want indexed for people; llms.txt is a reading guide for language models, not one of those pages.
-
-The full recipe and checklist are in the companion post: Why llms.txt Isn't Working, and How to Fix It.
-
-Why this matters
-
-This is Machine Experience thinking. Don't assume proposed conventions will work just because they have been proposed. Understand how the readers that use them behave, and design accordingly. Serve the file in the form the convention defines, and make it easy to find.
-
-llms.txt and robots.txt as ephemeral operational files
-
-An important distinction: llms.txt and robots.txt aren't static sovereign data. They're ephemeral operational instructions that change as your site evolves.
-
-llms.txt is ephemeral:
-
-- You update it every time you add a page to your sitemap.
-
-- It changes when you reorganise content.
-
-- It evolves as you refine what machines should know about your site.
-
-- It reflects current site structure, not historical state.
-
-robots.txt is ephemeral:
-
-- You modify it when visitor patterns change.
-
-- You update it when you discover unwanted crawling.
-
-- It changes as you add new sections or retire old ones.
-
-- It reflects current operational needs, not permanent rules.
-
-Both are operational configuration files, not content. A snapshot of robots.txt from January 2025 doesn't tell you about the site's state in January 2026. These files document "how to interact with this site right now". That's ephemeral by definition.
-
-YAML frontmatter for metadata
-
-Machine Experience books practise what they teach. The missing piece with llms.txt is metadata. Machines need context about the file itself. Add YAML frontmatter:
-
----
-title: "LLM Usage Guidelines"
-description: "Instructions for AI systems using this site"
-version: "2.1.0"
-modified: "2026-01-24"
-update-frequency: "weekly"
-ephemeral: true
-reason: "Updated with each sitemap change"
-author: "Tom Cranstoun"
-site: "https://example.com"
----
-
-# Markdown Model
-
-This site is optimised for LLM understanding...
-
-This provides everything machines need:
-
-- What the file is (title, description)
-
-- When it was updated (modified, version)
-
-- How often it changes (update-frequency)
-
-- Whether to trust snapshots (ephemeral: true)
-
-- Why it is ephemeral (reason)
-
-- Who maintains it (author)
-
-- What site it describes (site)
-
-YAML frontmatter is already understood by static site generators, markdown processors, and increasingly by AI systems. It's machine-readable metadata using existing technology.
-
-Don't just create llms.txt and hope machines understand its purpose. Give them the metadata they need to use it correctly.
-
-The implication
-
-If Common Crawl scraped your llms.txt in March and you updated it in April, the training data contains stale instructions. The YAML frontmatter explicitly signals this with ephemeral: true and update-frequency: weekly. Machines know they should check for updates, not cache one version forever.
-
-This is another reason to treat machines as active users, not one-time scrapers. They need current operational instructions, not historical snapshots. And they need metadata telling them how to handle those instructions.
-
-The practical outcome
-
-Client-side rendering isn't inherently bad for AI consumption. A React app with good semantic HTML, clear navigation, descriptive text, and proper metadata can be understood by Common Crawl, if the meaningful content is in the initial HTML.
-
-The problem is when all your content is generated client-side. When the only HTML is <div id="app"></div>, there's nothing for a scraper to find.
-
-Server-side rendering helps not because it captures your dynamic data, but because it puts your structure and context in the HTML that scrapers actually see.
-
-The MX perspective: serving machine users
-
-Machine Experience isn't about inventing new standards. It's about treating machines as users and applying the same UX thinking we use for human users.
-
-Who are your users? Humans and machines.
-
-What are their constraints?
-
-- Humans with screen readers can't consume rapid visual updates.
-
-- Machines scraping pages can't execute JavaScript or consume second-by-second changes.
-
-What technology already exists to serve them?
-
-- ARIA already marks content for non-visual consumption.
-
-- Meta tags already provide page-level context.
-
-- Semantic HTML already structures information.
-
-Use it.
-
-Machine Experience separates two types of dynamic content based on whether snapshots provide meaningful information:
-
-- Sovereign dynamic data: current state that's meaningful (product specifications, documentation versions, policy updates), snapshots are valid knowledge.
-
-- Ephemeral dynamic data: values that change so rapidly snapshots are meaningless (stock prices updating every second, live scores, countdown timers).
-
-For sovereign data, expose the state. For ephemeral data, signal that snapshots can't be trusted.
-
-This matters for every machine user visiting your site right now:
-
-- Training pipelines (Common Crawl), understand the site's purpose but don't train on ephemeral values.
-
-- AI browsers (Claude in Chrome, Arc), know which data to cache versus query fresh.
-
-- Browser extensions, understand what data is reliable versus fleeting.
-
-- AI agents, see when to use live APIs instead of page snapshots.
-
-- Scraping tools, distinguish structural information from time-sensitive data.
-
-- Integration frameworks, know whether cached responses are valid.
-
-Using existing technology to serve machine users
-
-We already have the tools. Screen readers taught us how to mark content for non-visual users. ARIA live regions tell assistive technology which content updates too rapidly to announce continuously. Machine users have the same constraint, they can't consume second-by-second updates.
-
-Use the same technology.
-
-Page-level signal, meta tag (existing technology):
-
-<!-- All content is ephemeral -->
-<meta name="mx:dynamic" content="true"
-      data-reason="Stock prices update every second">
-
-<!-- Mixed content, some ephemeral, some sovereign -->
-<meta name="mx:dynamic" content="partial"
-      data-reason="Live scores update every second">
-
-<!-- All content is sovereign (or omit the tag entirely) -->
-<meta name="mx:dynamic" content="false">
-
-Element-level signal, ARIA (existing technology). When you declare content="partial", ARIA attributes tell machine users exactly what updates:
-
-<head>
-  <meta name="mx:dynamic" content="partial"
-        data-reason="Stock prices update every second">
-</head>
-
-<body>
-  <!-- Sovereign data, no ARIA needed -->
-  <h1>Stock Market Dashboard</h1>
-  <p>Real-time tracking of technology-sector equities</p>
-
-  <!-- Ephemeral data, aria-live marks it -->
-  <div aria-live="off">
-    <span class="ticker">AAPL</span>
-    <span class="price">£187.42</span>
-    <span class="change">+2.3%</span>
-  </div>
-</body>
-
-This serves both classes of non-visual users:
-
-- Screen reader users navigate to the price when they want the current value.
-
-- Machine users know these specific values are ephemeral snapshots.
-
-- Both get context about update frequency from data-reason.
-
-- Both use the same ARIA markup.
-
-This needs no new technology or extra attributes; it applies UX thinking to machine users.
-
-The data-reason attribute matters. It isn't just a boolean flag, it's explicit, human-readable context that reduces the room for AI hallucination.
-
-Without this signal, an AI visiting your stock page might:
-
-- See "AAPL: £187.42" in a cached snapshot.
-
-- User asks "what is Apple's stock price?"
-
-- AI responds "£187.42" based on three-hour-old data.
-
-- That's hallucination, presenting stale information as current.
-
-With the context:
-
-- data-reason="Stock prices update every second"
-
-- The AI knows: this is a stock tracker, these values are ephemeral, don't trust the snapshot.
-
-- Correct reasoning: "I need to query live data, not use this cached page."
-
-This is core MX: give machines the context they need to reason correctly, rather than forcing them to guess. The tag provides sovereign data about the page itself, meta-information that prevents incorrect assumptions about whether its values are still valid.
-
-Don't make AI think. Give it the context.
-
-For a pure stock tracker (all content ephemeral):
-
-<meta name="mx:dynamic" content="true"
-      data-reason="Stock prices update every second">
-
-For a weather site, forecasts are analysis while temperatures are ephemeral. That makes the page mixed.
-
-<meta name="mx:dynamic" content="partial"
-      data-reason="Temperature and conditions update hourly, forecasts updated twice daily">
-
-For a countdown-timer page (the entire purpose is the timer):
-
-<meta name="mx:dynamic" content="true"
-      data-reason="Timer values change continuously based on target date">
-
-For a news article (static once published):
-
-<!-- No tag needed, absence means content="false" -->
-
-Whether browser extensions, AI browsers, training pipelines, or agent frameworks adopt this convention depends on broader take-up of MX principles. The discipline proposes it because it addresses a real need: helping machines tell values they can trust from a snapshot apart from those they need to query live or ignore entirely.
-
-This maintains MX principles while acknowledging that not all dynamic content has the same temporal validity. The page structure, navigation, metadata, and explanatory text remain useful for understanding. The specific numbers at any given moment require different handling.
-
-Looking forward
-
-LLMs don't execute JavaScript because they don't learn about the web by visiting sites. They learn from datasets created by simple scrapers. Those scrapers need HTML that explains what your site is, not what values it happens to show at any given moment.
-
-Google executes JavaScript because its business model requires indexing current state for search results. That's a separate use case with different economics.
-
-This distinction changes how you think about making sites AI-accessible. It isn't about rendering every dynamic value server-side. It's about making sure your site's purpose, structure, and context exist in the HTML, the part that actually gets scraped, archived, and used for training.
-
-Machine Experience is treating you as having a new class of users, machines, and using existing technology to serve them properly.
-
-For pages with sovereign data, make that state visible. For pages with ephemeral values, use meta tags and ARIA to signal what updates too rapidly to trust from snapshots.
-
-The technology already exists. ARIA already marks content for non-visual consumption. Meta tags already provide page-level context. You aren't inventing new standards, you're treating machines as users and applying the same UX thinking you use for humans.
-
-That's Machine Experience: understanding what your machine users need, and using the tools you already have to serve them.
-
-          About this page
-
-            - Written by Tom Cranstoun.
-
-            - Last changed on 2026-11-16.
-
-            About the author
-
-            Tom Cranstoun
-
-            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
-
-          Continue the conversation
-
-          Want to talk through how ready your organisation is for agents?
-
-            - Get in touch
-
-            - Explore the books
-
-            - Join The Gathering
-
-<!-- x-mx-sourceHash: dd648165a7b45766a5ecc15163a74bd47bce2ff309e5c5ddb7c4e3db5ab85b22 -->
+<!-- x-mx-sourceHash: 61195b31a0ff71b25d20ee5412231c09836022ab529610a90a9e2dafd9b5413a -->
