@@ -3,7 +3,7 @@
 Command-line tool that walks a PDF (or a directory tree of PDFs), reads each
 file's tagged structure tree, XMP metadata packet, and embedded AI-governance
 provenance record, and classifies it into one of three tiers: **MX Compatible**,
-**EAA Tagged Only**, or **Plain**. Exit codes are CI-clean. Output is human-
+**Tagged only**, or **Plain**. Exit codes are CI-clean. Output is human-
 readable markdown by default, machine-readable JSON on `--json`.
 
 This is the standalone distribution of the same detect-classify pipeline that
@@ -70,8 +70,8 @@ mx-inspect ./deliverables/ --recursive
 # CI mode — JSON to a log file, exit code drives the build
 mx-inspect ./build/*.pdf --json > inspection.json
 
-# Looser bar — accept EAA-tagged files, not just full MX Compatible
-mx-inspect ./report.pdf --min-tier eaa-tagged
+# Looser bar — accept tagged files, not just full MX Compatible
+mx-inspect ./report.pdf --min-tier tagged
 
 # Quiet mode — one line per file on pass, full table on fail
 mx-inspect ./report.pdf --quiet
@@ -96,7 +96,7 @@ Seven evidence rows per file, contributing to the tier classification:
 A file is classified as:
 
 - **`mx`** (MX Compatible) — every required check passes.
-- **`eaa-tagged`** — only the tagged-structure check passes; no MX evidence.
+- **`tagged`** — only the tagged-structure check passes; no MX evidence. (Formerly `eaa-tagged`, still accepted.)
 - **`plain`** — no tagged structure tree at all.
 
 ## Exit codes
