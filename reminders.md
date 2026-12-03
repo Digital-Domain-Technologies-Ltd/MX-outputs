@@ -104,6 +104,12 @@ held to the same bar we'd hold a client's estate to.
 
 ---
 
+## 2026-12-02 — Inspector core drift check retired
+
+`mx-site/js/mx-inspector-core.js` is the single copy of the inspector core: the MX reader imports it in place, and the reader's publish build copies it into the package. `distributions/mx-inspector/v1.0.0/` is a frozen release and keeps the core it shipped with, so a byte-identity check against the live core could only fail. The check, its test and its session-check step are removed. A new CLI release takes its core from the reader build, not from a hand-kept mirror.
+
+---
+
 ## 2026-06-11 — Inspector core is shared but only half-tested (NEW)
 
 **The audit-site and the PDF inspector share code, so the same tests must run
