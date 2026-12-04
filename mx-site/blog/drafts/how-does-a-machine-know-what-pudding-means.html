@@ -5,32 +5,27 @@
   <!-- MX-SOURCE-FRONTMATTER:START -->
 <!--
 ---
-"@context": https://mx.allabout.network/canon/context.json
 title: "How Does a Machine Know What Pudding Means?"
 description: "A human reads pudding and disambiguates from context without noticing. A machine has no senses, only statistics, so it must infer - and that inference is different in English than in Spanish, and worse in a small model than a large one. This is the exact problem MX is built to remove: stop making the machine guess what the author already knew, and let the meaning travel with the file."
 author: Tom Cranstoun
 created: 2026-06-18
 modified: 2026-06-18
 version: "1.0"
-category: mx-content
 type: blog-post
 tags: [language, etymology, inference, machine-readability, small-models, mx-foundations]
 mx:
-  mxSpecVersion: "0.9"
-  x-mx-contentState: draft
   servedAt: https://mx.allabout.network/blog/drafts/how-does-a-machine-know-what-pudding-means.html
+  generate:
+    script: scripts/generators/generate-content-html.cjs
   audience:
     - humans
     - machines
-  aiAssistance: "welcome"
   canonicalUri: https://mx.allabout.network/blog/drafts/how-does-a-machine-know-what-pudding-means.html
   runbook: "Markdown source for the mx-site blog post. Edit here; the static HTML under mx-site/blog is generated from this file by the Intent CMS generator."
-  contextProvides:
-    - "Why a machine reading an ambiguous word must infer its meaning from a training distribution rather than know it, and why that inference differs by language and by model size."
-    - "The MX argument from a worked example: declaring meaning at source (metadata that travels with the file) removes the inference variance that language and model size introduce."
-    - "Why a small, locally-run model is the worst case for sense disambiguation and the strongest case for source-side metadata."
   stability: stable
   purpose: "Bridge the language series into the MX thesis: use the pudding ambiguity to show that machine understanding is inferred, language-relative, and size-dependent, and that MX removes the guess by declaring meaning at source."
+  blogUrl: https://mx.allabout.network/blog/drafts/how-does-a-machine-know-what-pudding-means.html
+  blogFilename: how-does-a-machine-know-what-pudding-means
 
 ---
 -->
@@ -42,7 +37,6 @@ mx:
   <meta name="description" content="A human reads pudding and disambiguates from context without noticing. A machine has no senses, only statistics, so it must infer - and that inference is different in English than in Spanish, and worse in a small model than a large one. This is the exact problem MX is built to remove: stop making the machine guess what the author already knew, and let the meaning travel with the file.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://mx.allabout.network/blog/drafts/how-does-a-machine-know-what-pudding-means.html">
-  <link rel="alternate" type="text/markdown" href="how-does-a-machine-know-what-pudding-means.md">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
@@ -74,9 +68,11 @@ mx:
   <meta name="mx:status" content="draft">
   <meta name="mx:contentType" content="blog-post">
   <meta name="mx:audience" content="humans, machines">
-  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
-       never emitted here; a served page says what the document is, not how this
-       estate is organised. Stewardship lives in the markdown source. -->
+  <!-- MX compliance + stewardship. x-mx-managedBy names the cog that owns this
+       carrier, so the next revision (human or agent) reads the responsible
+       handler instead of inferring it. mx:type and x-mx-managedBy are constant
+       for the blog template; the resolver at scripts/lib/managed-by.cjs is the
+       single source of truth and check-managed-by.cjs asserts they agree. -->
   <meta name="mx:name" content="How Does a Machine Know What Pudding Means?">
   <meta name="mx:type" content="blog-post">
   <meta name="mx:version" content="1.0">
@@ -151,7 +147,8 @@ mx:
       },
       "sameAs": [
         "https://find-and-update.company-information.service.gov.uk/company/03651124"
-      ]
+      ],
+      "alternateName": "CogNovaMX Ltd"
     },
     {
       "@type": "WebSite",
@@ -197,7 +194,7 @@ mx:
 <body>
   <!-- Skip to Content Link (WCAG Accessibility) -->
   <a href="#main" class="skip-link">Skip to main content</a>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
 
   <!-- Site Header -->
   <header class="site-header">
@@ -211,7 +208,6 @@ mx:
         <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
         <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
         <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
-        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
         <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first." aria-current="page">Blog</a>
         <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
         <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
@@ -237,6 +233,16 @@ mx:
         </div>
       </aside>
 
+      <!-- Collapsible Index (TOC) - Pre-collapsed -->
+      <details id="index" class="table-of-contents" data-state="initially-collapsed">
+        <summary data-tour-id="post-contents" data-tour-description="The article's index: jump to any section of this post.">Index</summary>
+        <nav aria-label="Table of contents">
+          <ul>
+
+          </ul>
+        </nav>
+      </details>
+
       <!-- Article -->
       <article data-agent-visible="true" data-article-type="blog-post" data-word-count="1266">
         <header class="article-header">
@@ -254,12 +260,12 @@ mx:
         </header>
 
 
-<p>I've spent two posts now enjoying the word <em>pudding</em> - how it once meant a sausage, how <a href="https://mx.allabout.network/blog/drafts/the-pudding-that-was-always-a-sausage.html">black pudding is the original and the dessert is the upstart</a>, how the same word froze at different ages in different languages. That was the fun. Here is the part that keeps me up, because it turns out to be the whole of my day job.</p>
+<p>I've spent two posts now enjoying the word <em>pudding</em> - how it once meant a sausage, how <a href="the-pudding-that-was-always-a-sausage.md">black pudding is the original and the dessert is the upstart</a>, how the same word froze at different ages in different languages. That was the fun. Here is the part that keeps me up, because it turns out to be the whole of my day job.</p>
 <p>When I write &quot;pudding&quot;, how does a machine know which one I mean?</p>
 <p>Stop and feel how easily <em>you</em> did it just now. You didn't even pick. The context did it for you, below the level of noticing: a sentence about breakfast and you saw the sausage, a sentence about Christmas and you saw the bowl. You hold both senses at once and the surrounding words tip you, frictionlessly, to the right one. You have no idea you're doing it.</p>
 <p>A machine has none of that. A machine has no senses of the word at all. What it has is statistics - a vast tally of which words tend to sit near which other words, built from whatever text it was trained on. So when it meets &quot;pudding&quot; it does not <em>know</em>; it <strong>infers</strong>. It reaches for the most probable meaning given everything around it and everything it has ever read. And in modern English text, the dessert has so thoroughly won that &quot;pudding&quot;, unqualified, pulls hard toward the sweet bowl. Write &quot;black pudding&quot; and a good large model will lean back toward the sausage, because it has read enough butcher's prose and breakfast menus to have seen the phrase. But the leaning is a guess. A confident, well-calibrated, usually-right guess - and still a guess.</p>
 <p>Now here is the thing that should give everyone pause. <strong>That guess is different in different languages.</strong></p>
-<p>Run the same job through a model steeped in Spanish and the ambiguity isn't reduced, it's <em>absent</em>. As I wrote <a href="https://mx.allabout.network/blog/drafts/the-pudding-that-was-always-a-sausage.html">in the first post</a>, Spanish borrowed <em>budín</em> late, after &quot;pudding&quot; had already become the dessert, so in Spanish the word means the sweet thing and only the sweet thing. The sausage lives under a completely different word, <em>morcilla</em>. A Spanish-leaning model has therefore never seen <em>budín</em> used for a sausage, not once, and so it cannot even consider the reading. It isn't choosing dessert over sausage. Sausage is not on the menu it can see.</p>
+<p>Run the same job through a model steeped in Spanish and the ambiguity isn't reduced, it's <em>absent</em>. As I wrote <a href="the-pudding-that-was-always-a-sausage.md">in the first post</a>, Spanish borrowed <em>budín</em> late, after &quot;pudding&quot; had already become the dessert, so in Spanish the word means the sweet thing and only the sweet thing. The sausage lives under a completely different word, <em>morcilla</em>. A Spanish-leaning model has therefore never seen <em>budín</em> used for a sausage, not once, and so it cannot even consider the reading. It isn't choosing dessert over sausage. Sausage is not on the menu it can see.</p>
 <p>Sit with what that means. The thing in the world - blood, fat, oats, a length of gut, boiled - is identical on both sides of the Pyrenees. But the machine's <em>understanding</em> of it is not a fact about the thing. It is an artefact of which language's text the machine happened to eat. Change the training language and you change what the machine believes the word can possibly mean. The world didn't move. The data did.</p>
 <p>And then make the model small.</p>
 <p>This is not hypothetical for me - the <a href="https://mx.allabout.network/blog/">default for the audits we run is a local model on the operator's own hardware</a>, because client content should not leave the building, and local means small. A small model with limited training is the worst possible reader of an ambiguous word. It has seen fewer examples, so its priors are blunter. It has less room to hold a rare sense alongside a common one, so it tends to collapse the word to its single most frequent meaning and march on. Give a small English model &quot;I fried the black pudding&quot; and there is a real chance it pictures a scorched dessert and quietly builds the rest of its answer on top of that, never flagging a doubt, because nothing in its machinery represents doubt. It doesn't know less <em>loudly</em>. It hallucinates confidence. The small model is not a worse version of the big one's caution; it has no caution to be worse at.</p>
@@ -271,14 +277,6 @@ mx:
 <p>When the word is <em>pudding</em> and the stakes are a breakfast order, a wrong inference is a funny story. But the same machinery, with the same blind spots, reads dosage instructions, allergen lines (&quot;contains blood&quot; is not a small thing to a kosher, halal, or vegetarian reader, or to the agent ordering on their behalf), legal clauses, safety steps. There the language a model was trained in, and the size it was shrunk to, quietly decide whether it understood you - and you have no way of knowing in advance which machine, in which tongue, at which size, will be the one that confidently gets it wrong. That uncertainty is not a problem you can train your way out of, because it lives in the gap between the word and the meaning you didn't send.</p>
 <p>So that is what I actually think about, standing in front of a French menu reading <em>boudin noir</em>. Not just the lovely fossil history of the word. The fact that I know exactly what it means, the French waiter knows, and the moment that word travels to a machine - especially a small one, especially in the wrong language - the knowing falls out and the guessing begins. My whole job is to make the knowing travel with it.</p>
 
-
-        <footer class="reader-notice" aria-labelledby="reader-notice-heading">
-          <h2 id="reader-notice-heading">About this page</h2>
-          <ul>
-            <li>Written by Tom Cranstoun.</li>
-            <li>Last changed on 2026-06-18.</li>
-          </ul>
-        </footer>
 
       </article>
 
@@ -295,7 +293,7 @@ mx:
         </div>
         <div class="post-conclusion-cta">
           <p class="post-conclusion-eyebrow">Continue the conversation</p>
-          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
+          <p class="post-conclusion-prompt">Want to talk through where your organisation sits on the agent-readiness curve?</p>
           <ul class="post-conclusion-links">
             <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
             <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>
@@ -320,10 +318,7 @@ mx:
           <li><a href="https://mx.allabout.network/books/">Books</a></li>
           <li><a href="/learn/">Learn MX</a></li>
           <li><a href="/services/">Services</a></li>
-          <li><a href="https://tityra.com">Audit</a></li>
           <li><a href="/blog/">Blog</a></li>
-          <li><a href="/reginald/">REGINALD</a></li>
-          <li><a href="/the-gathering/">The Gathering</a></li>
           <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
         </ul>
       </nav>

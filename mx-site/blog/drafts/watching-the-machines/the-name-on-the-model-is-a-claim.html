@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="mx:cog" content="v1 spec=https://mx.allabout.network/cog.html runtime=https://mx.allabout.network/cog-runtime.html">
+  <!-- MX-SOURCE-FRONTMATTER:START -->
+<!--
+---
+"@context": https://mx.allabout.network/canon/context.json
+title: "The Name on the Model Is a Claim"
+description: "A post on X says Anthropic routes some requests for a named Claude model to unreleased checkpoints without changing the name in the interface. I couldn't confirm it. The question it raises stands anyway: the model name you see is a label, and nothing in the answer proves which model wrote it."
+author: Tom Cranstoun
+created: 2026-12-04
+modified: 2026-12-04
+version: "1.0"
+category: mx-content
+type: blog-post
+tags: [watching-the-machines, anthropic, claude, model-routing, ab-testing, rumour, provenance, attestation, machine-experience]
+mx:
+  mxSpecVersion: "0.9"
+  x-mx-contentState: draft
+  servedAt: https://mx.allabout.network/blog/drafts/watching-the-machines/the-name-on-the-model-is-a-claim.html
+  partOf: https://mx.allabout.network/blog/drafts/watching-the-machines/
+  audience:
+    - humans
+    - machines
+  aiAssistance: welcome
+  provenanceOrigin: ai-assisted
+  canonicalUri: https://mx.allabout.network/blog/drafts/watching-the-machines/the-name-on-the-model-is-a-claim.html
+  purpose: "Treat an unconfirmed rumour about hidden model testing as a prompt to show that a model name in an interface is an unverified label, and set out what an answer would have to carry for a person or a machine to check which model produced it."
+  contextProvides:
+    - "What the 4 December 2026 post on X claimed about hidden checkpoint testing, and what it did not show"
+    - "Why the claim could not be confirmed on the day"
+    - "Why a model name in an interface is a label, not evidence"
+    - "What an answer would need to carry to prove which model produced it"
+    - "Three habits for teams that depend on a named model"
+  runbook: "Revise if Anthropic or a named, on-the-record source confirms or denies routing named-model requests to unreleased checkpoints, or if any vendor starts attaching a verifiable model identity to responses; keep the rumour and the checked facts in separate sections."
+  stability: stable
+refersTo:
+  - https://mx.allabout.network/blog/drafts/watching-the-machines/
+  - https://mx.allabout.network/blog/the-security-scare-i-checked.html
+  - https://mx.allabout.network/blog/a-benchmark-table-is-not-an-eval.html
+  - https://mx.allabout.network/blog/who-picks-the-model.html
+  - https://mx.allabout.network/blog/a-watermark-answers-the-wrong-question.html
+---
+-->
+<!-- MX-SOURCE-FRONTMATTER:END -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Tom Cranstoun">
+  <meta name="description" content="A post on X says Anthropic routes some requests for a named Claude model to unreleased checkpoints without changing the name in the interface. I couldn't confirm it. The question it raises stands anyway: the model name you see is a label, and nothing in the answer proves which model wrote it.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://mx.allabout.network/blog/drafts/watching-the-machines/the-name-on-the-model-is-a-claim.html">
+  <link rel="alternate" type="text/markdown" href="the-name-on-the-model-is-a-claim.md">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mx.allabout.network/blog/drafts/watching-the-machines/the-name-on-the-model-is-a-claim.html">
+  <meta property="og:title" content="The Name on the Model Is a Claim | CogNovaMX">
+  <meta property="og:description" content="A post on X says Anthropic routes some requests for a named Claude model to unreleased checkpoints without changing the name in the interface. I couldn't confirm it. The question it raises stands anyway: the model name you see is a label, and nothing in the answer proves which model wrote it.">
+  <meta property="og:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta property="og:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="CogNovaMX">
+  <meta property="og:locale" content="en_GB">
+  <meta property="article:published_time" content="2026-12-04">
+  <meta property="article:author" content="Tom Cranstoun">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Name on the Model Is a Claim | CogNovaMX">
+  <meta name="twitter:description" content="A post on X says Anthropic routes some requests for a named Claude model to unreleased checkpoints without changing the name in the interface. I couldn't confirm it. The question it raises stands anyway: the model name you see is a label, and nothing in the answer proves which model wrote it.">
+  <meta name="twitter:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta name="twitter:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta name="twitter:site" content="@ddttomtom">
+
+  <!-- Discovery -->
+  <link rel="llms-txt" href="/llms.txt">
+  <link rel="ai-usage" type="application/json" href="/AI-USAGE.json" title="MX AI Usage Declaration">
+
+  <!-- MX Carrier -->
+  <meta name="mx:status" content="draft">
+  <meta name="mx:contentType" content="blog-post">
+  <meta name="mx:audience" content="humans, machines">
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
+       never emitted here; a served page says what the document is, not how this
+       estate is organised. Stewardship lives in the markdown source. -->
+  <meta name="mx:name" content="The Name on the Model Is a Claim">
+  <meta name="mx:type" content="blog-post">
+  <meta name="mx:version" content="1.0">
+  <meta name="mx:author" content="Tom Cranstoun">
+  <link rel="mx" href="https://mx.allabout.network/blog/drafts/watching-the-machines/the-name-on-the-model-is-a-claim.html">
+  <!-- WICG AI Content Disclosure (https://github.com/WICG/proposals/issues/261) - derived from /AI-USAGE.json per the MX AI Usage Declaration draft §4.7 -->
+  <meta name="ai-disclosure" content="ai-assisted">
+
+  <title>The Name on the Model Is a Claim | CogNovaMX</title>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "name": "The Name on the Model Is a Claim",
+      "headline": "The Name on the Model Is a Claim",
+      "description": "A post on X says Anthropic routes some requests for a named Claude model to unreleased checkpoints without changing the name in the interface. I couldn't confirm it. The question it raises stands anyway: the model name you see is a label, and nothing in the answer proves which model wrote it.",
+      "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mx.allabout.network/blog/drafts/watching-the-machines/the-name-on-the-model-is-a-claim.html"
+      },
+      "articleSection": "Machine Experience",
+      "keywords": [
+        "machine-experience",
+        "ai-agents"
+      ],
+      "wordCount": 1037,
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mx.allabout.network/blog/drafts/watching-the-machines/the-name-on-the-model-is-a-claim.html",
+      "name": "The Name on the Model Is a Claim",
+      "url": "https://mx.allabout.network/blog/drafts/watching-the-machines/the-name-on-the-model-is-a-claim.html",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "33 Merchant Way",
+        "addressLocality": "York",
+        "postalCode": "YO23 3TS",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person",
+      "name": "Tom Cranstoun",
+      "url": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html",
+      "worksFor": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/tom-cranstoun/",
+        "https://twitter.com/ddttomtom",
+        "https://allabout.network",
+        "https://github.com/ddttom",
+        "https://orcid.org/0009-0008-7527-6286"
+      ],
+      "email": "tom@digitaldomaintechnologies.com",
+      "image": "https://mx.allabout.network/images/avatars/tom-avatar.png"
+    }
+  ]
+}
+  </script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../../../css/mx-unified.css">
+  <link rel="stylesheet" href="../../../css/mx-blog.css">
+</head>
+<body>
+  <!-- Skip to Content Link (WCAG Accessibility) -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="CogNovaMX home">
+        <img src="../../../images/logo.webp" srcset="../../../images/logo.webp 1x, ../../../images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager">
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+      <nav class="header-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+        <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+        <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+        <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+        <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first." aria-current="page">Blog</a>
+        <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+        <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="blog-page" aria-label="Article">
+
+      <!-- Blog Introduction -->
+      <aside class="blog-introduction" aria-label="Blog introduction" data-component="blog-header">
+        <div class="introduction-content" role="presentation">
+          <a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html" aria-label="View Tom Cranstoun's profile">
+            <img src="../../../images/avatars/tom-avatar.png"
+                 alt="Tom Cranstoun profile picture"
+                 class="author-image" width="80" height="80" loading="lazy">
+          </a>
+          <div class="introduction-text" role="presentation">
+            <p class="introduction-message">Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.</p>
+            <address class="author-name">Author: <strong>Tom Cranstoun</strong></address>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Collapsible Index (TOC) - Pre-collapsed -->
+      <details id="index" class="table-of-contents" data-state="initially-collapsed">
+        <summary data-tour-id="post-contents" data-tour-description="The article's index: jump to any section of this post.">Index</summary>
+        <nav aria-label="Table of contents">
+          <ul>
+        <li><a href="#what-the-post-said-and-what-it-showed">What the post said, and what it showed</a></li>
+        <li><a href="#what-i-checked">What I checked</a></li>
+        <li><a href="#the-question-that-stands-anyway">The question that stands anyway</a></li>
+        <li><a href="#why-this-is-an-mx-question">Why this is an MX question</a></li>
+        <li><a href="#what-to-do-if-you-depend-on-a-named-model">What to do if you depend on a named model</a></li>
+        <li><a href="#a-declared-interest">A Declared Interest</a></li>
+        <li><a href="#method">Method</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <!-- Article -->
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="1037">
+        <header class="article-header">
+          <h1>The Name on the Model Is a Claim</h1>
+          <div class="article-meta"
+               data-published="2026-12-04"
+               data-modified="2026-12-04"
+               data-reading-time="6 min">
+            <time datetime="2026-12-04">4 December 2026</time>
+            <span>·</span>
+            <span>Tom Cranstoun</span>
+            <span>·</span>
+            <span>6 min read</span>
+          </div>
+        </header>
+
+
+<p>On the morning of 4 December 2026 a post on X turned up in my feed with some &quot;wonderful news&quot; for Claude users. It said Anthropic is testing new model checkpoints in production. Pick a named model, it claimed, and a router may hand your request to the released version or to an unreleased one. The name in the interface stays the same. It named versions: Haiku 5.6, Sonnet 5.6, Opus 5.6 and Fable 5.5. By the time I read it, it had about 34,000 views and 399 likes.</p>
+<p>I couldn't confirm any of it. I still think it's worth writing about, because the question underneath it doesn't depend on the answer.</p>
+<h2 id="what-the-post-said-and-what-it-showed" tabindex="-1">What the post said, and what it showed</h2>
+<p>The post makes four claims:</p>
+<ol>
+<li>Experimental checkpoints are being tested in production, and partners were told in the last 24 hours.</li>
+<li>A request for one named model can be served by a different one, with the interface unchanged.</li>
+<li>That explains the quality differences some users have noticed.</li>
+<li>A new generation of the whole model family is coming soon.</li>
+</ol>
+<p>It gives one source: &quot;private sources.&quot; It names no partner and links to nothing. The author also says, in the post itself, that they haven't confirmed whether the models will ship under those version numbers.</p>
+<p>That's a rumour, and it reads like one. Specific names, a recent date, an exclusive source, and an explanation for something people already suspected. Those are what make a post travel. None of them is evidence.</p>
+<h2 id="what-i-checked" tabindex="-1">What I checked</h2>
+<p>I searched for an Anthropic statement, a partner confirmation, or an independent report on 4 December 2026. I found nothing. No announcement, no on-the-record source, no second outlet repeating it with its own sourcing.</p>
+<p>So I'm not reporting it as fact, and I'd ask you not to either. The checks from <a href="https://mx.allabout.network/blog/the-security-scare-i-checked.html">The Security Scare I Checked Before I Repeated It</a> apply here: look for the primary source, see who's quoted, and wait when there's nothing there.</p>
+<h2 id="the-question-that-stands-anyway" tabindex="-1">The question that stands anyway</h2>
+<p>Set the rumour aside and something real is left. When an interface says you're talking to a particular model, what proves it?</p>
+<p>Nothing in the answer does. The name in the model picker is a label the product puts on the screen. The text that comes back carries no mark of which weights produced it. An API response does name a model, but that's a field the provider fills in, not a proof anyone outside can check.</p>
+<p>None of this is unusual. Software companies test changes behind a stable name all the time. A model provider could run a blind preference test without anyone outside noticing, and a rumour isn't needed for that to be possible. Providers also have ordinary reasons to send a request somewhere other than where it was aimed, such as falling back to another model when one is overloaded. The tools I work in already separate the model a session is set to use from the one that answered the last turn, because the two can differ.</p>
+<p>Whether or not this particular rumour is true, the label and the thing it names can come apart, and from the outside you can't tell.</p>
+<h2 id="why-this-is-an-mx-question" tabindex="-1">Why this is an MX question</h2>
+<p>MX starts from a simple position: a claim about where something came from should travel with it, in a form a machine can check. That's what we ask of web pages, of files, and of anything an agent reads before it acts.</p>
+<p>Model output deserves the same treatment. If an answer is going into a report, a contract draft, a codebase or another agent's context, the reader downstream should be able to see which model produced it, under which version, and when. Ideally they'd also see more than the provider's say-so: a signed record that this output came from that model.</p>
+<p>That isn't a criticism aimed at one company. I'm not aware of any major provider that attaches a verifiable model identity to its responses as of December 2026. It's the same gap <a href="https://mx.allabout.network/blog/a-watermark-answers-the-wrong-question.html">A Watermark Answers the Wrong Question</a> describes for content in general: knowing which tool made something is only the start of knowing whether to trust it.</p>
+<h2 id="what-to-do-if-you-depend-on-a-named-model" tabindex="-1">What to do if you depend on a named model</h2>
+<p>You don't need to know whether the rumour is true to act on it.</p>
+<ol>
+<li><strong>Record the model identifier with every output.</strong> Keep the model string the API returns, the date, and the prompt version, next to the output. If quality changes, you'll have something to compare.</li>
+<li><strong>Run your own evals on a schedule.</strong> A fixed set of your own tasks, run weekly, tells you more about the model you're getting than any announcement or rumour. <a href="https://mx.allabout.network/blog/a-benchmark-table-is-not-an-eval.html">A Benchmark Table Isn't an Eval</a> makes the longer case.</li>
+<li><strong>Treat a quality shift as a signal to check.</strong> If answers suddenly get better or worse, compare your records before deciding why. The explanation may be the model, your prompt, your data, or the day.</li>
+</ol>
+<p>And ask your vendor the question this post raises: when you show me a model name, what would let me check it? <a href="https://mx.allabout.network/blog/who-picks-the-model.html">Who Picks the Model?</a> has more to ask alongside it.</p>
+<h2 id="a-declared-interest" tabindex="-1">A Declared Interest</h2>
+<p>I wrote the MX books and consult on MX through CogNovaMX; Tityra sells AX audits. I stand to gain if readers care about provenance in what machines produce. I use Claude every day, including to help draft this post. I have no inside knowledge of Anthropic's testing, and nothing here should be read as confirming or denying the post on X.</p>
+<h2 id="method" tabindex="-1">Method</h2>
+<ul>
+<li>
+<p><strong>The post.</strong> I read it from two screenshots of the X app taken on 4 December 2026. The screenshots crop the account name, so I haven't named the author. The view and like counts are as the screenshots showed them.</p>
+</li>
+<li>
+<p><strong>The search.</strong> On the same day I searched for an Anthropic statement, a partner confirmation or an independent report on production checkpoint testing under the names the post gave. I found none.</p>
+</li>
+<li>
+<p><strong>What I left out.</strong> I haven't guessed at what Anthropic does or doesn't test, or speculated about the version numbers. The section on the question that stands draws on general practice and on the tools I use, not on the post.</p>
+</li>
+<li>
+<p><a href="https://tg.community">Join The Gathering</a></p>
+</li>
+</ul>
+
+
+        <footer class="reader-notice" aria-labelledby="reader-notice-heading">
+          <h2 id="reader-notice-heading">About this page</h2>
+          <ul>
+            <li>Written by Tom Cranstoun.</li>
+            <li>Last changed on 2026-12-04.</li>
+          </ul>
+        </footer>
+
+      </article>
+
+
+      <!-- Post Conclusion: author + CTA + onward links -->
+      <aside class="post-conclusion" aria-label="About the author and next steps" data-tour-id="post-next-steps" data-tour-description="About the author, and where to go next from this article.">
+        <div class="post-conclusion-author">
+          <img src="../../../images/avatars/tom-avatar.png" alt="" class="post-conclusion-avatar" width="72" height="72" loading="lazy">
+          <div class="post-conclusion-author-text">
+            <p class="post-conclusion-eyebrow">About the author</p>
+            <p class="post-conclusion-author-name"><a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html">Tom Cranstoun</a></p>
+            <p class="post-conclusion-author-bio">Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.</p>
+          </div>
+        </div>
+        <div class="post-conclusion-cta">
+          <p class="post-conclusion-eyebrow">Continue the conversation</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
+          <ul class="post-conclusion-links">
+            <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
+            <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>
+            <li><a class="post-conclusion-link" href="https://tg.community" rel="noopener">Join The Gathering</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="../../../images/logo.webp" alt="CogNovaMX, Machine Experience" width="160" height="29" loading="lazy">
+        <p>Making the web, and everything you publish beyond it, work for everyone and everything that uses it.</p>
+      </div>
+      <nav class="footer-links" aria-label="Site links">
+        <p class="footer-heading"><strong>Explore</strong></p>
+        <ul>
+          <li><a href="https://mx.allabout.network/books/">Books</a></li>
+          <li><a href="/learn/">Learn MX</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="https://tityra.com">Audit</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/reginald/">REGINALD</a></li>
+          <li><a href="/the-gathering/">The Gathering</a></li>
+          <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
+        </ul>
+      </nav>
+      <address class="footer-contact">
+        <p class="footer-heading"><strong>Contact</strong></p>
+        <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>
+        <p>Published by Digital Domain Technologies Ltd, trading as CogNovaMX</p>
+      </address>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Digital Domain Technologies Ltd, trading as CogNovaMX. All rights reserved.</span>
+      <span>Designed with Machine Experience in mind.</span>
+    </div>
+  </footer>
+
+  <script src="../../../js/app.js"></script>
+  <script src="../../../js/vendor/webmcp-tour/webmcp-tour.js"></script>
+  <script type="module" src="../../../js/mx-provenance-demo.js"></script>
+</body>
+</html>

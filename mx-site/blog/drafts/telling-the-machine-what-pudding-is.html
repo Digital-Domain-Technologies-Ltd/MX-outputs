@@ -10,15 +10,16 @@ title: "Telling the Machine What Pudding Is"
 description: "Three posts of word-history end at a practical question: if a machine has to guess what pudding means, what would it look like to simply tell it? A worked MX example - the meaning declared beside the word, carrier-neutral, and corroborated by pointing at a stable cross-lingual entity so an English model, a Spanish model, and a tiny local model all resolve to the same thing."
 author: Tom Cranstoun
 created: 2026-06-18
-modified: 2026-09-29
+modified: 2026-06-18
 version: "1.0"
 category: mx-content
 type: blog-post
 tags: [language, machine-readability, metadata, corroboration, mx-foundations]
 mx:
   mxSpecVersion: "0.9"
-  x-mx-contentState: draft
   servedAt: https://mx.allabout.network/blog/drafts/telling-the-machine-what-pudding-is.html
+  generate:
+    script: scripts/generators/generate-content-html.cjs
   audience:
     - humans
     - machines
@@ -28,9 +29,11 @@ mx:
   contextProvides:
     - "A worked, illustrative MX declaration that disambiguates an ambiguous word at source by attaching the sense, the context, and a corroborating cross-lingual entity link that travels with the file."
     - "Why pointing a load-bearing claim at a stable external entity (corroboration over assertion) makes the meaning language-independent and model-size-independent."
-    - "The readable / attributable / corroborated framing applied to a single word: MX makes it readable, REGINALD makes it attributable, the entity link makes it authoritative."
+    - "The readable / attributable / corroborated framing applied to a single word: MX makes it readable, Reginald makes it attributable, the entity link makes it authoritative."
   stability: stable
   purpose: "Close the language series with a concrete MX demonstration: show what it looks like to declare meaning at source rather than leave a machine to infer it, carrier-neutral and corroborated."
+  blogUrl: https://mx.allabout.network/blog/drafts/telling-the-machine-what-pudding-is.html
+  blogFilename: telling-the-machine-what-pudding-is
 
 ---
 -->
@@ -42,7 +45,6 @@ mx:
   <meta name="description" content="Three posts of word-history end at a practical question: if a machine has to guess what pudding means, what would it look like to simply tell it? A worked MX example - the meaning declared beside the word, carrier-neutral, and corroborated by pointing at a stable cross-lingual entity so an English model, a Spanish model, and a tiny local model all resolve to the same thing.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://mx.allabout.network/blog/drafts/telling-the-machine-what-pudding-is.html">
-  <link rel="alternate" type="text/markdown" href="telling-the-machine-what-pudding-is.md">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
@@ -74,7 +76,7 @@ mx:
   <meta name="mx:status" content="draft">
   <meta name="mx:contentType" content="blog-post">
   <meta name="mx:audience" content="humans, machines">
-  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (ADR 63) and are
        never emitted here; a served page says what the document is, not how this
        estate is organised. Stewardship lives in the markdown source. -->
   <meta name="mx:name" content="Telling the Machine What Pudding Is">
@@ -151,7 +153,8 @@ mx:
       },
       "sameAs": [
         "https://find-and-update.company-information.service.gov.uk/company/03651124"
-      ]
+      ],
+      "alternateName": "CogNovaMX Ltd"
     },
     {
       "@type": "WebSite",
@@ -197,7 +200,7 @@ mx:
 <body>
   <!-- Skip to Content Link (WCAG Accessibility) -->
   <a href="#main" class="skip-link">Skip to main content</a>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
 
   <!-- Site Header -->
   <header class="site-header">
@@ -211,7 +214,6 @@ mx:
         <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
         <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
         <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
-        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
         <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first." aria-current="page">Blog</a>
         <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
         <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
@@ -237,6 +239,16 @@ mx:
         </div>
       </aside>
 
+      <!-- Collapsible Index (TOC) - Pre-collapsed -->
+      <details id="index" class="table-of-contents" data-state="initially-collapsed">
+        <summary data-tour-id="post-contents" data-tour-description="The article's index: jump to any section of this post.">Index</summary>
+        <nav aria-label="Table of contents">
+          <ul>
+
+          </ul>
+        </nav>
+      </details>
+
       <!-- Article -->
       <article data-agent-visible="true" data-article-type="blog-post" data-word-count="1002">
         <header class="article-header">
@@ -254,7 +266,7 @@ mx:
         </header>
 
 
-<p>So I've spent three posts circling one word. <em>Pudding</em> <a href="https://mx.allabout.network/blog/drafts/the-pudding-that-was-always-a-sausage.html">was a sausage before it was a dessert</a>. The French <em>hotel</em> <a href="https://mx.allabout.network/blog/drafts/the-little-hat-on-the-hotel.html">wears a little hat over a dead s</a>. And <a href="https://mx.allabout.network/blog/drafts/how-does-a-machine-know-what-pudding-means.html">a machine reading &quot;pudding&quot; doesn't know which sense I mean - it guesses</a>, and it guesses differently in English than in Spanish, and worst of all in a small model. That's the diagnosis. This post is the cure, and it's almost embarrassingly plain.</p>
+<p>So I've spent three posts circling one word. <em>Pudding</em> <a href="the-pudding-that-was-always-a-sausage.md">was a sausage before it was a dessert</a>. The French <em>hotel</em> <a href="the-little-hat-on-the-hotel.md">wears a little hat over a dead s</a>. And <a href="how-does-a-machine-know-what-pudding-means.md">a machine reading &quot;pudding&quot; doesn't know which sense I mean - it guesses</a>, and it guesses differently in English than in Spanish, and worst of all in a small model. That's the diagnosis. This post is the cure, and it's almost embarrassingly plain.</p>
 <p>If the machine is going to guess, and guess inconsistently, and you already know the answer - then tell it. That's the whole idea. The rest is just <em>how</em>.</p>
 <p>Here is what we ship:</p>
 <pre><code class="language-text">The black pudding was excellent.
@@ -283,14 +295,6 @@ mx:
 <p>So, back to the menu one last time. I'm in France, reading <em>boudin noir</em>, and the whole reason this series happened is that I felt the gap open - the gap between what I effortlessly know that word means and what a machine, especially a small one, in another language, would make of it. Four posts later the conclusion is the least romantic thing imaginable, and I love it for that. The fix for the machine's guessing is not to admire the machine. It's to do the author's last, skipped job: write down what you meant, point at what backs it up, and let both travel with the words. The waiter never had to guess. Neither should the machine.</p>
 
 
-        <footer class="reader-notice" aria-labelledby="reader-notice-heading">
-          <h2 id="reader-notice-heading">About this page</h2>
-          <ul>
-            <li>Written by Tom Cranstoun.</li>
-            <li>Last changed on 2026-09-29.</li>
-          </ul>
-        </footer>
-
       </article>
 
 
@@ -306,7 +310,7 @@ mx:
         </div>
         <div class="post-conclusion-cta">
           <p class="post-conclusion-eyebrow">Continue the conversation</p>
-          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
+          <p class="post-conclusion-prompt">Want to talk through where your organisation sits on the agent-readiness curve?</p>
           <ul class="post-conclusion-links">
             <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
             <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>
@@ -331,10 +335,7 @@ mx:
           <li><a href="https://mx.allabout.network/books/">Books</a></li>
           <li><a href="/learn/">Learn MX</a></li>
           <li><a href="/services/">Services</a></li>
-          <li><a href="https://tityra.com">Audit</a></li>
           <li><a href="/blog/">Blog</a></li>
-          <li><a href="/reginald/">REGINALD</a></li>
-          <li><a href="/the-gathering/">The Gathering</a></li>
           <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
         </ul>
       </nav>
