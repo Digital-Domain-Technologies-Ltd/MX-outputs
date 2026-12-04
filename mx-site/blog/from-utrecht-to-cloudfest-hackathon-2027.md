@@ -14,7 +14,7 @@ mx:
   servedAt: https://mx.allabout.network/blog/from-utrecht-to-cloudfest-hackathon-2027.md
   audience: [humans, machines]
   stability: "stable"
-  x-mx-contentState: "draft"
+  x-mx-contentState: "published"
   x-mx-tityraMentioned: true
   contextProvides:
     - "The origin and shape of CogNovaMX's CloudFest Hackathon 2027 agent comprehension project: page selection by the owner, local processing for unpublished content, WordPress first with CMS-neutral building blocks, and how a sponsor can take part."

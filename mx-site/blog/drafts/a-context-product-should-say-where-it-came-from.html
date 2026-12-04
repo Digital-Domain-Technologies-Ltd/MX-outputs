@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="mx:cog" content="v1 spec=https://mx.allabout.network/cog.html runtime=https://mx.allabout.network/cog-runtime.html">
+  <!-- MX-SOURCE-FRONTMATTER:START -->
+<!--
+---
+"@context": https://mx.allabout.network/canon/context.json
+title: "A Context Product Should Say Where It Came From"
+description: "Context engineering packages data and metadata into reusable context products that agents consume through a semantic layer, conceptual models and orchestration, with governance and security around the edge. The architecture is sound. The gap is what happens when a product is reused away from the platform that built it: the agent holding it cannot check where it came from, who stands behind it, or whether it is current. A cog is a context product that carries that record with it, and REGINALD makes the record verifiable by the reader."
+author: Tom Cranstoun
+created: 2026-11-19
+modified: 2026-12-04
+version: "0.2"
+category: mx-content
+type: blog-post
+tags: [context-engineering, context-products, semantic-layer, ontology, provenance, cogs, mx, reginald, agents]
+mx:
+  mxSpecVersion: "0.9"
+  x-mx-contentState: draft
+  servedAt: https://mx.allabout.network/blog/drafts/a-context-product-should-say-where-it-came-from.html
+  audience:
+    - humans
+    - machines
+  aiAssistance: "welcome"
+  canonicalUri: https://mx.allabout.network/blog/drafts/a-context-product-should-say-where-it-came-from.html
+  runbook: "Markdown source for the mx-site blog post. Edit here; the static HTML under mx-site/blog is generated from this file by the Intent CMS generator. Operator decision 2026-11-19: the source post is described, never named, quoted, or linked; do not add its author, the event, or the companies it mentions. Keep the line that MX does not replace the semantic layer or the catalogue, and keep REGINALD as verification, never as a compliance grant. Paired opener: sales-openers.cog.md, 'a cog is a context product that carries its own provenance'."
+  contextProvides:
+    - "Buyer-facing blog post that adopts the context-engineering term 'context product' (data plus metadata in reusable blocks, built by a semantic layer, conceptual models and orchestration, with governance and security as side rails), agrees with the architecture, and names the gap: a context product's governance lives in the platform that built it, so an agent reusing the product elsewhere cannot check its origin, owner or currency. Positions a cog as a context product that carries its own provenance, context and intended use, and REGINALD as the means for the reader to verify that record (corroboration over assertion). States that MX complements the semantic layer and catalogue rather than replacing them."
+  stability: experimental
+  purpose: "Turn the context-product framing now circulating among data and AI teams into the MX and REGINALD position: build context products the way the architecture describes, and make each one carry a record a machine can check after it leaves the platform."
+
+---
+-->
+<!-- MX-SOURCE-FRONTMATTER:END -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Tom Cranstoun">
+  <meta name="description" content="Context engineering packages data and metadata into reusable context products that agents consume through a semantic layer, conceptual models and orchestration, with governance and security around the edge. The architecture is sound. The gap is what happens when a product is reused away from the platform that built it: the agent holding it cannot check where it came from, who stands behind it, or whether it is current. A cog is a context product that carries that record with it, and REGINALD makes the record verifiable by the reader.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://mx.allabout.network/blog/drafts/a-context-product-should-say-where-it-came-from.html">
+  <link rel="alternate" type="text/markdown" href="a-context-product-should-say-where-it-came-from.md">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mx.allabout.network/blog/drafts/a-context-product-should-say-where-it-came-from.html">
+  <meta property="og:title" content="A Context Product Should Say Where It Came From | CogNovaMX">
+  <meta property="og:description" content="Context engineering packages data and metadata into reusable context products that agents consume through a semantic layer, conceptual models and orchestration, with governance and security around the edge. The architecture is sound. The gap is what happens when a product is reused away from the platform that built it: the agent holding it cannot check where it came from, who stands behind it, or whether it is current. A cog is a context product that carries that record with it, and REGINALD makes the record verifiable by the reader.">
+  <meta property="og:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta property="og:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="CogNovaMX">
+  <meta property="og:locale" content="en_GB">
+  <meta property="article:published_time" content="2026-11-19">
+  <meta property="article:author" content="Tom Cranstoun">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A Context Product Should Say Where It Came From | CogNovaMX">
+  <meta name="twitter:description" content="Context engineering packages data and metadata into reusable context products that agents consume through a semantic layer, conceptual models and orchestration, with governance and security around the edge. The architecture is sound. The gap is what happens when a product is reused away from the platform that built it: the agent holding it cannot check where it came from, who stands behind it, or whether it is current. A cog is a context product that carries that record with it, and REGINALD makes the record verifiable by the reader.">
+  <meta name="twitter:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta name="twitter:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta name="twitter:site" content="@ddttomtom">
+
+  <!-- Discovery -->
+  <link rel="llms-txt" href="/llms.txt">
+  <link rel="ai-usage" type="application/json" href="/AI-USAGE.json" title="MX AI Usage Declaration">
+
+  <!-- MX Carrier -->
+  <meta name="mx:status" content="draft">
+  <meta name="mx:contentType" content="blog-post">
+  <meta name="mx:audience" content="humans, machines">
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
+       never emitted here; a served page says what the document is, not how this
+       estate is organised. Stewardship lives in the markdown source. -->
+  <meta name="mx:name" content="A Context Product Should Say Where It Came From">
+  <meta name="mx:type" content="blog-post">
+  <meta name="mx:version" content="0.2">
+  <meta name="mx:author" content="Tom Cranstoun">
+  <link rel="mx" href="https://mx.allabout.network/blog/drafts/a-context-product-should-say-where-it-came-from.html">
+  <!-- WICG AI Content Disclosure (https://github.com/WICG/proposals/issues/261) - derived from /AI-USAGE.json per the MX AI Usage Declaration draft §4.7 -->
+  <meta name="ai-disclosure" content="ai-assisted">
+
+  <title>A Context Product Should Say Where It Came From | CogNovaMX</title>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "name": "A Context Product Should Say Where It Came From",
+      "headline": "A Context Product Should Say Where It Came From",
+      "description": "Context engineering packages data and metadata into reusable context products that agents consume through a semantic layer, conceptual models and orchestration, with governance and security around the edge. The architecture is sound. The gap is what happens when a product is reused away from the platform that built it: the agent holding it cannot check where it came from, who stands behind it, or whether it is current. A cog is a context product that carries that record with it, and REGINALD makes the record verifiable by the reader.",
+      "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+      "datePublished": "2026-11-19",
+      "dateModified": "2026-11-19",
+      "author": {
+        "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mx.allabout.network/blog/drafts/a-context-product-should-say-where-it-came-from.html"
+      },
+      "articleSection": "Machine Experience",
+      "keywords": [
+        "machine-experience",
+        "ai-agents"
+      ],
+      "wordCount": 805,
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mx.allabout.network/blog/drafts/a-context-product-should-say-where-it-came-from.html",
+      "name": "A Context Product Should Say Where It Came From",
+      "url": "https://mx.allabout.network/blog/drafts/a-context-product-should-say-where-it-came-from.html",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "33 Merchant Way",
+        "addressLocality": "York",
+        "postalCode": "YO23 3TS",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person",
+      "name": "Tom Cranstoun",
+      "url": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html",
+      "worksFor": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/tom-cranstoun/",
+        "https://twitter.com/ddttomtom",
+        "https://allabout.network",
+        "https://github.com/ddttom",
+        "https://orcid.org/0009-0008-7527-6286"
+      ],
+      "email": "tom@digitaldomaintechnologies.com",
+      "image": "https://mx.allabout.network/images/avatars/tom-avatar.png"
+    }
+  ]
+}
+  </script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../../css/mx-unified.css">
+  <link rel="stylesheet" href="../../css/mx-blog.css">
+</head>
+<body>
+  <!-- Skip to Content Link (WCAG Accessibility) -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="CogNovaMX home">
+        <img src="../../images/logo.webp" srcset="../../images/logo.webp 1x, ../../images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager">
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+      <nav class="header-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+        <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+        <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+        <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+        <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first." aria-current="page">Blog</a>
+        <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+        <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="blog-page" aria-label="Article">
+
+      <!-- Blog Introduction -->
+      <aside class="blog-introduction" aria-label="Blog introduction" data-component="blog-header">
+        <div class="introduction-content" role="presentation">
+          <a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html" aria-label="View Tom Cranstoun's profile">
+            <img src="../../images/avatars/tom-avatar.png"
+                 alt="Tom Cranstoun profile picture"
+                 class="author-image" width="80" height="80" loading="lazy">
+          </a>
+          <div class="introduction-text" role="presentation">
+            <p class="introduction-message">Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.</p>
+            <address class="author-name">Author: <strong>Tom Cranstoun</strong></address>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Collapsible Index (TOC) - Pre-collapsed -->
+      <details id="index" class="table-of-contents" data-state="initially-collapsed">
+        <summary data-tour-id="post-contents" data-tour-description="The article's index: jump to any section of this post.">Index</summary>
+        <nav aria-label="Table of contents">
+          <ul>
+        <li><a href="#what-the-architecture-gets-right">What the Architecture Gets Right</a></li>
+        <li><a href="#where-the-governance-stops">Where the Governance Stops</a></li>
+        <li><a href="#a-cog-is-a-context-product-that-carries-its-own-record">A Cog Is a Context Product That Carries Its Own Record</a></li>
+        <li><a href="#present-is-not-the-same-as-provable">Present Is Not the Same as Provable</a></li>
+        <li><a href="#the-short-version">The Short Version</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <!-- Article -->
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="805">
+        <header class="article-header">
+          <h1>A Context Product Should Say Where It Came From</h1>
+          <div class="article-meta"
+               data-published="2026-11-19"
+               data-modified="2026-11-19"
+               data-reading-time="5 min">
+            <time datetime="2026-11-19">19 November 2026</time>
+            <span>·</span>
+            <span>Tom Cranstoun</span>
+            <span>·</span>
+            <span>5 min read</span>
+          </div>
+        </header>
+
+
+<p>A recent post described context products as the next generation of data products, and I think the idea is a good one. Picture bundling selected data and metadata into standard, modular blocks that agents can reuse many times over. A semantic layer builds the basic blocks: database records, annotated documents, labelled images, and business metrics. Conceptual models then build richer ones, so each glossary term, taxonomy category, and ontology entity becomes a unit in its own right. Orchestration schedules and delivers them, keeps the popular ones close at hand, and writes the skills that help agents use them in a consistent way. Governance and security frame all of it, running down both sides of the diagram.</p>
+<p>The analogy offered was interchangeable parts in the industrial revolution, and it's a good one. I'd like to take it one step further, because interchangeable parts only worked once each part carried its specification with it.</p>
+<!-- chunk:toc -->
+<figure>
+  <object type="image/svg+xml"
+          data="a-context-product-should-say-where-it-came-from-how-context-products-are-built-and-delivered-to-ag.svg"
+          width="800"
+          height="400"
+          class="diagram"
+          title="How Context Products Are Built And Delivered To Ag">
+    <p>Diagram not available</p>
+  </object>
+  <figcaption>How Context Products Are Built And Delivered To Ag</figcaption>
+</figure>
+<h2 id="what-the-architecture-gets-right" tabindex="-1">What the Architecture Gets Right</h2>
+<p>Treating context as a product changes how teams work with it, and for the better. It gets an owner, a definition, and a version, and it can be retired when it stops being right. Data engineers, compliance officers, and security teams have fewer unknowns when the thing an agent consumes is a named, bounded unit rather than whatever a retrieval step happened to surface. I agree with all of that, and I've been building the same kind of unit for a while now under a different name.</p>
+<h2 id="where-the-governance-stops" tabindex="-1">Where the Governance Stops</h2>
+<p>In that model, governance belongs to the platform. The controls, the lineage, and the access rules belong to the stack that assembled the block and the orchestration layer that delivers it. Inside that boundary, the platform can answer questions about anything it holds.</p>
+<p>The point of a context product is reuse, and that means it travels. A block gets passed from one agent to another over an agent-to-agent protocol (A2A). It's copied into another team's workflow, cached in a model's memory, exported to a partner, published. Each of those steps takes it a little further from the platform that could vouch for it. The agent at the end of the chain holds the data and some metadata, and has three questions it can't answer alone: where did this come from, who stands behind it, and is it still current?</p>
+<figure>
+  <object type="image/svg+xml"
+          data="a-context-product-should-say-where-it-came-from-a-context-product-moves-away-from-the-platform-tha.svg"
+          width="800"
+          height="400"
+          class="diagram"
+          title="A Context Product Moves Away From The Platform Tha">
+    <p>Diagram not available</p>
+  </object>
+  <figcaption>A Context Product Moves Away From The Platform Tha</figcaption>
+</figure>
+<p>If the only way to answer those questions is to ask the platform, the product is interchangeable in name only. It works in the factory that made it, and hardly anywhere else.</p>
+<h2 id="a-cog-is-a-context-product-that-carries-its-own-record" tabindex="-1">A Cog Is a Context Product That Carries Its Own Record</h2>
+<p>MX was written to close this gap. MX is metadata that records a file's provenance, its context, and its intended use, and it travels with the file. A cog is a file built that way: the content, plus a structured record of what it is, who wrote it, when it changed, what it's meant to do, and how a machine should act on it. In the language of the post, a cog is a context product that carries its provenance with it.</p>
+<figure>
+  <object type="image/svg+xml"
+          data="a-context-product-should-say-where-it-came-from-a-cog-is-one-file-the-content-plus-the-record-that.svg"
+          width="800"
+          height="400"
+          class="diagram"
+          title="A Cog Is One File The Content Plus The Record That">
+    <p>Diagram not available</p>
+  </object>
+  <figcaption>A Cog Is One File The Content Plus The Record That</figcaption>
+</figure>
+<p>That record doesn't replace the semantic layer or the ontology. Those remain the right place to model meaning across an enterprise. MX is the part of each block that leaves with it. Corporate meaning can go in a company's private fields and be stripped on publication; the open record stays on the file and works for an agent that has never seen your ontology.</p>
+<h2 id="present-is-not-the-same-as-provable" tabindex="-1">Present Is Not the Same as Provable</h2>
+<p>A record on the file is only a claim, since anyone can write metadata. What an agent needs to know is whether that claim can be checked. REGINALD answers that. It attests the record, so the reader can verify it with standard tools rather than trusting the producer or the platform. MX makes the content machine-readable; REGINALD makes it machine-trustworthy. The principle behind both is corroboration over assertion.</p>
+<p>Neither of these is a compliance grant. Governance duties stay with the company that owns the data. What MX and REGINALD add is evidence that survives the trip: when someone downstream asks where a block came from, the answer is on the file, and it can be checked.</p>
+<h2 id="the-short-version" tabindex="-1">The Short Version</h2>
+<p>So build context products, and give them a semantic layer, conceptual models, and orchestration, with governance around them. Then let each one carry its own specification, so the agent holding it three hops later can still tell what it is, who made it, and whether to trust it. That's what made parts interchangeable in the factories, and it's what will make context reusable for agents.</p>
+
+
+        <footer class="reader-notice" aria-labelledby="reader-notice-heading">
+          <h2 id="reader-notice-heading">About this page</h2>
+          <ul>
+            <li>Written by Tom Cranstoun.</li>
+            <li>Last changed on 2026-12-04.</li>
+          </ul>
+        </footer>
+
+      </article>
+
+
+      <!-- Post Conclusion: author + CTA + onward links -->
+      <aside class="post-conclusion" aria-label="About the author and next steps" data-tour-id="post-next-steps" data-tour-description="About the author, and where to go next from this article.">
+        <div class="post-conclusion-author">
+          <img src="../../images/avatars/tom-avatar.png" alt="" class="post-conclusion-avatar" width="72" height="72" loading="lazy">
+          <div class="post-conclusion-author-text">
+            <p class="post-conclusion-eyebrow">About the author</p>
+            <p class="post-conclusion-author-name"><a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html">Tom Cranstoun</a></p>
+            <p class="post-conclusion-author-bio">Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.</p>
+          </div>
+        </div>
+        <div class="post-conclusion-cta">
+          <p class="post-conclusion-eyebrow">Continue the conversation</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
+          <ul class="post-conclusion-links">
+            <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
+            <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>
+            <li><a class="post-conclusion-link" href="https://tg.community" rel="noopener">Join The Gathering</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="../../images/logo.webp" alt="CogNovaMX, Machine Experience" width="160" height="29" loading="lazy">
+        <p>Making the web, and everything you publish beyond it, work for everyone and everything that uses it.</p>
+      </div>
+      <nav class="footer-links" aria-label="Site links">
+        <p class="footer-heading"><strong>Explore</strong></p>
+        <ul>
+          <li><a href="https://mx.allabout.network/books/">Books</a></li>
+          <li><a href="/learn/">Learn MX</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="https://tityra.com">Audit</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/reginald/">REGINALD</a></li>
+          <li><a href="/the-gathering/">The Gathering</a></li>
+          <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
+        </ul>
+      </nav>
+      <address class="footer-contact">
+        <p class="footer-heading"><strong>Contact</strong></p>
+        <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>
+        <p>Published by Digital Domain Technologies Ltd, trading as CogNovaMX</p>
+      </address>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Digital Domain Technologies Ltd, trading as CogNovaMX. All rights reserved.</span>
+      <span>Designed with Machine Experience in mind.</span>
+    </div>
+  </footer>
+
+  <script src="../../js/app.js"></script>
+  <script src="../../js/vendor/webmcp-tour/webmcp-tour.js"></script>
+  <script type="module" src="../../js/mx-provenance-demo.js"></script>
+</body>
+</html>
