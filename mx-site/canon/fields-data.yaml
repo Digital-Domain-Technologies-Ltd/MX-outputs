@@ -1,7 +1,7 @@
 title: MX Field Dictionary — Open Standard (Core)
-version: '6.84'
+version: '6.86'
 created: 2026-02-13T00:00:00.000Z
-modified: '2026-12-02'
+modified: '2026-12-04'
 author: The Gathering
 description: >-
   Open standard canonical MX metadata fields. The Gathering-owned core dictionary covering identity, classification,
@@ -3395,6 +3395,8 @@ mx:
       profile: cog
     - name: derivedFrom
       type: string
+      alignsWith:
+        - prov:wasDerivedFrom
       authoring: authored
       optionalIn: [folder, asset, live-copy]
       definition: >-
@@ -3425,7 +3427,9 @@ mx:
         verbatim subset; what is absent was cut, not denied. summary: shortened in new words; quote the source, never
         the summary. adaptation: rewritten for another audience or register; facts are the source's, wording is not.
         fork: an independent copy that now diverges; neither file speaks for the other. A translation is not declared
-        here: it uses translationOfWork. Modelled on the Hugging Face model card base_model_relation field.
+        here: it uses translationOfWork. Modelled on the Hugging Face model card base_model_relation field. Stays in
+        the MX namespace on purpose: the value qualifies a derivation, and PROV expresses that as a choice of
+        sub-property (wasQuotedFrom, wasRevisionOf), not as a property of its own.
       status: experimental
       profile:
         - folder
@@ -4182,7 +4186,8 @@ mx:
         not the harms its use could cause: those are inherentRisk and residualRisk. A stated figure that moves is
         volatileValues; the date the whole file stops being authoritative is expires. An absent field says nothing
         about whether limits exist. Modelled on the Limitations part of the Hugging Face model card's Bias, Risks,
-        and Limitations section.
+        and Limitations section. Stays in the MX namespace on purpose: none of the vocabularies the MX context
+        declares has a term for a document's known limitations.
       status: experimental
       profile: any
     - name: volatileValues
@@ -5199,17 +5204,25 @@ mx:
       notes: >-
         List values: retrieval, training, fineTuning, summarisation, display, decisionSupport, generation. Describes an
         AI system. What a machine may do with a document's content is contentPolicy (inference) and aiTraining or
-        trainingDataPolicy (training).
+        trainingDataPolicy (training). Stays in the MX namespace on purpose, and its list values stay plain MX words
+        rather than IRIs (operator decision, 2026-12-03): DPV purposes describe why personal data is processed, not
+        what an AI system may be used for, so a mapping would claim a meaning the publisher never stated.
       status: canonical
       profile: aims-system-inventory
     - name: dataSources
       type: array
+      valueType: reference
       inPlainWords: 'The system draws on {value}.'
       authoring: authored
       optionalIn: [aims-system-inventory]
       definition: The data an AI system draws on, as references to the COGs that describe each source.
       example:
         - https://example.org/data/product-licences.md
+      notes: >-
+        A reference field: the MX exporter writes each value as a link. The served context keeps reference values as
+        plain text on purpose, because a repository path would otherwise resolve against the document's own folder.
+        Stays in the MX namespace on purpose: prov:wasDerivedFrom and dcterms:source both say the described resource
+        was derived from the source, which is true of training data but not of data an AI system retrieves at run time.
       status: canonical
       profile: aims-system-inventory
     - name: aimsScope
@@ -6423,6 +6436,7 @@ mx:
         - accessibility
         - consent
         - dietary
+        - favourites
         - health
         - identities
         - interests
@@ -6441,7 +6455,13 @@ mx:
         is never matched for ranking. memberships awaits Gathering review as an addition to the approved
         draft-cranstoun-mx-personal-cogs. identities is the person's register of the roles they act in, the
         accounts and sign-ins behind each, and their public profiles; it is private by default in practice, holds no
-        secret (no password, recovery code or two-step seed), and is never matched or sent to a venue. role is a setting rather than a record about the person: it selects the role named in its
+        secret (no password, recovery code or two-step seed), and is never matched or sent to a venue by the reader
+        app. The one exception is a web form the person sends themself: the reader app may fill it from the contact
+        details an identities cog lists under x-mx-formFields, at any disclosureTier, only after the person confirms
+        that fill in a dialog listing every value; the tier still governs every model and venue. favourites is one
+        folder of the person's saved pages, one cog per folder so a folder can belong to an identity; it is private by
+        default in practice, travels to the person's other devices only through their own encrypted sync, and is never
+        matched or sent to a venue. role is a setting rather than a record about the person: it selects the role named in its
         personalRole on the sites its appliesToSites names (everywhere when absent), is never matched, and never
         travels whatever its disclosureTier. persona is also a setting: its body is the person's instructions to
         their own reader app's assistant (voice, manner, working habits), standing in for the app's built-in

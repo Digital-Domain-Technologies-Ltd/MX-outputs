@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="mx:cog" content="v1 spec=https://mx.allabout.network/cog.html runtime=https://mx.allabout.network/cog-runtime.html">
+  <!-- MX-SOURCE-FRONTMATTER:START -->
+<!--
+---
+"@context": https://mx.allabout.network/canon/context.json
+title: "Plain YAML First, Then One Line Makes It RDF"
+description: "An MX block for an AI model, shown first as plain YAML with no JSON-LD, then with one @context line that turns the same block into linked data. What each step gives a machine, and what is still unmapped."
+author: Tom Cranstoun
+created: "2026-12-03"
+modified: 2026-12-03
+version: "1.0"
+category: mx-content
+type: blog-post
+tags:
+  - mx
+  - metadata
+  - yaml
+  - yaml-ld
+  - json-ld
+  - rdf
+  - model-cards
+mx:
+  mxSpecVersion: "0.9"
+  x-mx-contentState: draft
+  audience:
+    - humans
+    - machines
+  aiAssistance: "welcome"
+  canonicalUri: https://mx.allabout.network/blog/drafts/plain-yaml-first-then-one-line-makes-it-rdf.html
+  contextProvides:
+    - "A worked example of an MX block for an AI model, first as plain YAML with no JSON-LD and then with the @context line, with the triples a JSON-LD processor produces from it against the served MX context."
+    - "Which fields map to Dublin Core, DCTERMS and schema.org today, and which model-card fields still fall back to the MX namespace."
+  stability: draft
+  purpose: "Answer the question raised in the Dataworthy discussion: show an MX block that works without JSON-LD, then show what the single @context line adds, honestly stating what is not yet mapped."
+  servedAt: https://mx.allabout.network/blog/drafts/plain-yaml-first-then-one-line-makes-it-rdf.html
+  runbook: "Markdown source for the mx-site blog post. Edit here; the static HTML under mx-site/blog is generated from this file by the Intent CMS generator. The triples in this post were produced by expanding the example against mx-site/canon/context.json; re-run that expansion if the context changes before publishing."
+---
+-->
+<!-- MX-SOURCE-FRONTMATTER:END -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Tom Cranstoun">
+  <meta name="description" content="An MX block for an AI model, shown first as plain YAML with no JSON-LD, then with one @context line that turns the same block into linked data. What each step gives a machine, and what is still unmapped.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://mx.allabout.network/blog/drafts/plain-yaml-first-then-one-line-makes-it-rdf.html">
+  <link rel="alternate" type="text/markdown" href="plain-yaml-first-then-one-line-makes-it-rdf.md">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mx.allabout.network/blog/drafts/plain-yaml-first-then-one-line-makes-it-rdf.html">
+  <meta property="og:title" content="Plain YAML First, Then One Line Makes It RDF | CogNovaMX">
+  <meta property="og:description" content="An MX block for an AI model, shown first as plain YAML with no JSON-LD, then with one @context line that turns the same block into linked data. What each step gives a machine, and what is still unmapped.">
+  <meta property="og:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta property="og:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="CogNovaMX">
+  <meta property="og:locale" content="en_GB">
+  <meta property="article:published_time" content="2026-12-03">
+  <meta property="article:author" content="Tom Cranstoun">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Plain YAML First, Then One Line Makes It RDF | CogNovaMX">
+  <meta name="twitter:description" content="An MX block for an AI model, shown first as plain YAML with no JSON-LD, then with one @context line that turns the same block into linked data. What each step gives a machine, and what is still unmapped.">
+  <meta name="twitter:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta name="twitter:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta name="twitter:site" content="@ddttomtom">
+
+  <!-- Discovery -->
+  <link rel="llms-txt" href="/llms.txt">
+  <link rel="ai-usage" type="application/json" href="/AI-USAGE.json" title="MX AI Usage Declaration">
+
+  <!-- MX Carrier -->
+  <meta name="mx:status" content="draft">
+  <meta name="mx:contentType" content="blog-post">
+  <meta name="mx:audience" content="humans, machines">
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
+       never emitted here; a served page says what the document is, not how this
+       estate is organised. Stewardship lives in the markdown source. -->
+  <meta name="mx:name" content="Plain YAML First, Then One Line Makes It RDF">
+  <meta name="mx:type" content="blog-post">
+  <meta name="mx:version" content="1.0">
+  <meta name="mx:author" content="Tom Cranstoun">
+  <link rel="mx" href="https://mx.allabout.network/blog/drafts/plain-yaml-first-then-one-line-makes-it-rdf.html">
+  <!-- WICG AI Content Disclosure (https://github.com/WICG/proposals/issues/261) - derived from /AI-USAGE.json per the MX AI Usage Declaration draft §4.7 -->
+  <meta name="ai-disclosure" content="ai-assisted">
+
+  <title>Plain YAML First, Then One Line Makes It RDF | CogNovaMX</title>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "name": "Plain YAML First, Then One Line Makes It RDF",
+      "headline": "Plain YAML First, Then One Line Makes It RDF",
+      "description": "An MX block for an AI model, shown first as plain YAML with no JSON-LD, then with one @context line that turns the same block into linked data. What each step gives a machine, and what is still unmapped.",
+      "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mx.allabout.network/blog/drafts/plain-yaml-first-then-one-line-makes-it-rdf.html"
+      },
+      "articleSection": "Machine Experience",
+      "keywords": [
+        "machine-experience",
+        "ai-agents"
+      ],
+      "wordCount": 1262,
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mx.allabout.network/blog/drafts/plain-yaml-first-then-one-line-makes-it-rdf.html",
+      "name": "Plain YAML First, Then One Line Makes It RDF",
+      "url": "https://mx.allabout.network/blog/drafts/plain-yaml-first-then-one-line-makes-it-rdf.html",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "33 Merchant Way",
+        "addressLocality": "York",
+        "postalCode": "YO23 3TS",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person",
+      "name": "Tom Cranstoun",
+      "url": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html",
+      "worksFor": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/tom-cranstoun/",
+        "https://twitter.com/ddttomtom",
+        "https://allabout.network",
+        "https://github.com/ddttom",
+        "https://orcid.org/0009-0008-7527-6286"
+      ],
+      "email": "tom@digitaldomaintechnologies.com",
+      "image": "https://mx.allabout.network/images/avatars/tom-avatar.png"
+    }
+  ]
+}
+  </script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../../css/mx-unified.css">
+  <link rel="stylesheet" href="../../css/mx-blog.css">
+</head>
+<body>
+  <!-- Skip to Content Link (WCAG Accessibility) -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="CogNovaMX home">
+        <img src="../../images/logo.webp" srcset="../../images/logo.webp 1x, ../../images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager">
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+      <nav class="header-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+        <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+        <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+        <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+        <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first." aria-current="page">Blog</a>
+        <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+        <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="blog-page" aria-label="Article">
+
+      <!-- Blog Introduction -->
+      <aside class="blog-introduction" aria-label="Blog introduction" data-component="blog-header">
+        <div class="introduction-content" role="presentation">
+          <a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html" aria-label="View Tom Cranstoun's profile">
+            <img src="../../images/avatars/tom-avatar.png"
+                 alt="Tom Cranstoun profile picture"
+                 class="author-image" width="80" height="80" loading="lazy">
+          </a>
+          <div class="introduction-text" role="presentation">
+            <p class="introduction-message">Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.</p>
+            <address class="author-name">Author: <strong>Tom Cranstoun</strong></address>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Collapsible Index (TOC) - Pre-collapsed -->
+      <details id="index" class="table-of-contents" data-state="initially-collapsed">
+        <summary data-tour-id="post-contents" data-tour-description="The article's index: jump to any section of this post.">Index</summary>
+        <nav aria-label="Table of contents">
+          <ul>
+        <li><a href="#the-block-without-json-ld">The block without JSON-LD</a></li>
+        <li><a href="#the-same-block-with-one-line-added">The same block with one line added</a></li>
+        <li><a href="#what-comes-out">What comes out</a></li>
+        <li><a href="#what-stays-in-the-mx-namespace-and-why">What stays in the MX namespace, and why</a></li>
+        <li><a href="#why-start-without-json-ld">Why start without JSON-LD</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <!-- Article -->
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="1262">
+        <header class="article-header">
+          <h1>Plain YAML First, Then One Line Makes It RDF</h1>
+          <div class="article-meta"
+               data-published="2026-12-03"
+               data-modified="2026-12-03"
+               data-reading-time="7 min">
+            <time datetime="2026-12-03">3 December 2026</time>
+            <span>·</span>
+            <span>Tom Cranstoun</span>
+            <span>·</span>
+            <span>7 min read</span>
+          </div>
+        </header>
+
+
+<p>On 2 December 2026, in a discussion group on data quality, I posted a small piece of metadata for an AI model. Someone pointed out that YAML-LD would make it RDF. I replied that MX already works that way: add one line at the top and the whole thing becomes linked data. Then came the better question. Show me the example without JSON-LD first.</p>
+<p>That's the right order, and this post follows it. First the metadata as plain YAML, as people will write it and as nearly every parser will read it. Then the single addition that turns it into RDF, and the triples that come out. Then what's still unfinished.</p>
+<h2 id="the-block-without-json-ld" tabindex="-1">The block without JSON-LD</h2>
+<p>Here is an MX block for a small classification model. It opens the model's README, between two rows of three dashes, the way a Hugging Face model card does.</p>
+<pre><code class="language-yaml">---
+title: Ticket Classifier
+description: Sorts customer support tickets into five categories.
+author: Example Ltd
+created: &quot;2026-11-01&quot;
+license: Apache-2.0
+type: ai-model
+mx:
+  intendedUse:
+    permitted: [summarisation, retrieval]
+    prohibited: [decisionSupport]
+    notes: English only. Trained on 2024 tickets.
+  dataSources:
+    - https://example.com/dataset
+---
+</code></pre>
+<p>No <code>@context</code>, no IRIs, no prefixes. It's ordinary YAML, and every YAML parser can read it.</p>
+<p>That already does a lot. An agent that opens the file reads the metadata before the prose. Without guessing, it learns what the file describes, who built it, the creation date and the licence. It also learns what matters for an AI system: the permitted uses and the forbidden ones. <code>decisionSupport</code> is on the prohibited list. An agent deciding whether to feed this output into a decision has a stated answer to check. The notes give two facts a reader needs: the classifier handles English only, and its knowledge stops at 2024 tickets.</p>
+<p>The prose below the metadata is still there for people and for machines. Evaluation results, worked examples and caveats that don't fit a field all go in the body, as they do in a model card. Anyone who has filled in a Hugging Face model card has already produced this kind of header.</p>
+<p>What this version doesn't do on its own is say what its words mean outside this file. To a person, <code>author</code> names an author. To a machine, it's a string key that happens to be spelled <code>author</code>. Two publishers who both write <code>author</code> agree only by convention. That's fine inside one system. It's a problem as soon as you want to merge facts from many sources into one graph and be sure that <code>author</code> here means the same as <code>creator</code> there.</p>
+<h2 id="the-same-block-with-one-line-added" tabindex="-1">The same block with one line added</h2>
+<pre><code class="language-yaml">---
+&quot;@context&quot;: https://mx.allabout.network/canon/context.json
+title: Ticket Classifier
+description: Sorts customer support tickets into five categories.
+author: Example Ltd
+created: &quot;2026-11-01&quot;
+license: Apache-2.0
+type: ai-model
+mx:
+  intendedUse:
+    permitted: [summarisation, retrieval]
+    prohibited: [decisionSupport]
+    notes: English only. Trained on 2024 tickets.
+  dataSources:
+    - https://example.com/dataset
+---
+</code></pre>
+<p>Nothing else changes. A reader who ignores <code>@context</code> sees exactly the earlier example and loses nothing. A reader that understands JSON-LD now has a document that's valid YAML-LD, because YAML-LD is JSON-LD written in YAML.</p>
+<p>The context file does three things.</p>
+<ul>
+<li><strong>It ties the fields to vocabularies that already exist.</strong> <code>title</code>, <code>description</code>, and <code>author</code> go to Dublin Core. <code>created</code> and <code>modified</code> go to DCTERMS. <code>license</code> and <code>version</code> go to <a href="https://schema.org">schema.org</a>. Other fields map to W3C PROV for provenance and the W3C Data Privacy Vocabulary (DPV) for personal data. MX reuses an existing standard where one fits and adds a field only where there's a gap.</li>
+<li><strong>It sends every other field to the MX namespace.</strong> The context declares <code>https://allabout.network/ns/mx/1.0/</code> as its default vocabulary, so a field without a dedicated mapping still becomes a proper IRI rather than being dropped.</li>
+<li><strong>It flattens the <code>mx:</code> block.</strong> The nested <code>mx:</code> key is a container for authors, not a separate thing. The context marks it as a nest, so its fields describe the model directly.</li>
+</ul>
+<h2 id="what-comes-out" tabindex="-1">What comes out</h2>
+<p>I expanded the block above with a standard JSON-LD processor against the served context, with <code>https://example.com/models/ticket-classifier</code> as the subject. These are the triples it produced, in N-Quads:</p>
+<pre><code class="language-text">&lt;https://example.com/models/ticket-classifier&gt; &lt;http://purl.org/dc/elements/1.1/creator&gt; &quot;Example Ltd&quot; .
+&lt;https://example.com/models/ticket-classifier&gt; &lt;http://purl.org/dc/elements/1.1/description&gt; &quot;Sorts customer support tickets into five categories.&quot; .
+&lt;https://example.com/models/ticket-classifier&gt; &lt;http://purl.org/dc/elements/1.1/title&gt; &quot;Ticket Classifier&quot; .
+&lt;https://example.com/models/ticket-classifier&gt; &lt;http://purl.org/dc/elements/1.1/type&gt; &quot;ai-model&quot; .
+&lt;https://example.com/models/ticket-classifier&gt; &lt;http://purl.org/dc/terms/created&gt; &quot;2026-11-01&quot; .
+&lt;https://example.com/models/ticket-classifier&gt; &lt;https://allabout.network/ns/mx/1.0/dataSources&gt; &quot;https://example.com/dataset&quot; .
+&lt;https://example.com/models/ticket-classifier&gt; &lt;https://allabout.network/ns/mx/1.0/intendedUse&gt; _:b0 .
+&lt;https://example.com/models/ticket-classifier&gt; &lt;https://schema.org/license&gt; &quot;Apache-2.0&quot; .
+_:b0 &lt;https://allabout.network/ns/mx/1.0/notes&gt; &quot;English only. Trained on 2024 tickets.&quot; .
+_:b0 &lt;https://allabout.network/ns/mx/1.0/permitted&gt; &quot;retrieval&quot; .
+_:b0 &lt;https://allabout.network/ns/mx/1.0/permitted&gt; &quot;summarisation&quot; .
+_:b0 &lt;https://allabout.network/ns/mx/1.0/prohibited&gt; &quot;decisionSupport&quot; .
+</code></pre>
+<p>Twelve triples from a block that a person wrote by hand. The identity fields land in Dublin Core, DCTERMS, and <a href="https://schema.org">schema.org</a>, where any RDF tool already knows what they mean. The <code>mx:</code> wrapper has gone, and its fields hang off the model itself. <code>intendedUse</code> becomes a small node holding the permitted uses, the prohibited ones, and the notes.</p>
+<h2 id="what-stays-in-the-mx-namespace-and-why" tabindex="-1">What stays in the MX namespace, and why</h2>
+<p>The output above also shows where the shared vocabularies stop, and I would rather explain that than have someone find it.</p>
+<p><strong>Most model-card fields stay in the MX namespace on purpose.</strong> <code>intendedUse</code>, <code>permitted</code>, <code>prohibited</code>, <code>notes</code> and <code>dataSources</code> all come out as MX IRIs. That's valid RDF, and a consumer can rely on those IRIs staying stable. I checked each field against the vocabularies the context already uses and mapped only true matches. <code>derivedFrom</code>, the field a model card calls <code>base_model</code>, now maps to PROV's <code>wasDerivedFrom</code>. The rest have no honest match. DPV purposes describe why personal data is processed, not the uses an AI system is permitted. PROV's derivation terms fit a training set but not whatever a system retrieves at run time. A mapping that almost fits would claim a meaning the publisher never stated, so the canon records the reason beside each of these fields instead.</p>
+<p><strong><code>dataSources</code> comes out as text in this expansion, on purpose.</strong> The served context keeps reference fields as text. In a repository, those values are often relative paths, and a JSON-LD processor would resolve a path against the document's folder and point at the wrong place. The MX exporter knows how to resolve them, and it now writes each <code>dataSources</code> value as an IRI for the dataset.</p>
+<p><strong>The use values stay words.</strong> <code>decisionSupport</code> is a fixed MX value from a short list, matched exactly. It stays a plain word rather than an IRI until a purpose vocabulary offers a term with the same meaning.</p>
+<p>None of this changes the plain YAML. A publisher's metadata stays exactly as written when the mappings arrive. The context file is generated from the MX field canon. When a term gains a mapping, every file with the <code>@context</code> line yields the better triples, untouched. That's the point of keeping the mappings in one shared file rather than in each header.</p>
+<h2 id="why-start-without-json-ld" tabindex="-1">Why start without JSON-LD</h2>
+<p>The question I was asked is the right test for any metadata format. If metadata only makes sense to a JSON-LD processor, few of the people who need to write it will, and few of the machines that read it will get its value. Many agents read YAML frontmatter as a key-value list and nothing more.</p>
+<p>So MX is built in layers. The plain YAML has to stand on its own, readable by a person and usable by any parser. The <code>@context</code> declaration is an upgrade for readers that want a graph, and it costs the author one line. Neither layer gets in the other's way.</p>
+<p>The field names and their mappings are being agreed in the open at <a href="https://tg.community">tg.community</a>. If you build with model cards, linked data, or both, the gaps above are open, and your view on which vocabularies fit is welcome there.</p>
+
+
+        <footer class="reader-notice" aria-labelledby="reader-notice-heading">
+          <h2 id="reader-notice-heading">About this page</h2>
+          <ul>
+            <li>Written by Tom Cranstoun.</li>
+            <li>Last changed on 2026-12-03.</li>
+          </ul>
+        </footer>
+
+      </article>
+
+
+      <!-- Post Conclusion: author + CTA + onward links -->
+      <aside class="post-conclusion" aria-label="About the author and next steps" data-tour-id="post-next-steps" data-tour-description="About the author, and where to go next from this article.">
+        <div class="post-conclusion-author">
+          <img src="../../images/avatars/tom-avatar.png" alt="" class="post-conclusion-avatar" width="72" height="72" loading="lazy">
+          <div class="post-conclusion-author-text">
+            <p class="post-conclusion-eyebrow">About the author</p>
+            <p class="post-conclusion-author-name"><a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html">Tom Cranstoun</a></p>
+            <p class="post-conclusion-author-bio">Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.</p>
+          </div>
+        </div>
+        <div class="post-conclusion-cta">
+          <p class="post-conclusion-eyebrow">Continue the conversation</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
+          <ul class="post-conclusion-links">
+            <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
+            <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>
+            <li><a class="post-conclusion-link" href="https://tg.community" rel="noopener">Join The Gathering</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="../../images/logo.webp" alt="CogNovaMX, Machine Experience" width="160" height="29" loading="lazy">
+        <p>Making the web, and everything you publish beyond it, work for everyone and everything that uses it.</p>
+      </div>
+      <nav class="footer-links" aria-label="Site links">
+        <p class="footer-heading"><strong>Explore</strong></p>
+        <ul>
+          <li><a href="https://mx.allabout.network/books/">Books</a></li>
+          <li><a href="/learn/">Learn MX</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="https://tityra.com">Audit</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/reginald/">REGINALD</a></li>
+          <li><a href="/the-gathering/">The Gathering</a></li>
+          <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
+        </ul>
+      </nav>
+      <address class="footer-contact">
+        <p class="footer-heading"><strong>Contact</strong></p>
+        <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>
+        <p>Published by Digital Domain Technologies Ltd, trading as CogNovaMX</p>
+      </address>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Digital Domain Technologies Ltd, trading as CogNovaMX. All rights reserved.</span>
+      <span>Designed with Machine Experience in mind.</span>
+    </div>
+  </footer>
+
+  <script src="../../js/app.js"></script>
+  <script src="../../js/vendor/webmcp-tour/webmcp-tour.js"></script>
+  <script type="module" src="../../js/mx-provenance-demo.js"></script>
+</body>
+</html>

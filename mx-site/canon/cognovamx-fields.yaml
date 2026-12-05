@@ -1,7 +1,7 @@
 title: CogNovaMX Field Extensions
-version: '2.20'
+version: '2.21'
 created: '2026-04-15'
-modified: '2026-12-01'
+modified: '2026-12-04'
 author: Tom Cranstoun
 description: >-
   CogNovaMX vendor extensions to the MX open standard, published as a reference pack for other vendors authoring their
@@ -2576,6 +2576,36 @@ mx:
       status: canonical
       profile:
         - any
+    - name: x-mx-formFields
+      type: array
+      authoring: authored
+      inPlainWords: 'A web form may be filled with {value}.'
+      definition: >-
+        The contact details a personal cog of personalKind identities offers to web forms, as a list of items each
+        naming a standard HTML autocomplete token (autocomplete) and its value (value). Read by
+        joymaker/backend/form-autofill.js, which fills a form only after the person says yes in a dialog listing every
+        value. Never holds a password, card detail or one-time code.
+      example:
+        - autocomplete: given-name
+          value: Sam
+        - autocomplete: email
+          value: sam@example.com
+      status: experimental
+      profile:
+        - personal
+    - name: x-mx-formLearnDeclined
+      type: array
+      authoring: authored
+      inPlainWords: 'Pal does not ask to keep form values from {value}.'
+      definition: >-
+        The sites where the person said not to be asked to update their cogs from what they typed into a form, as a
+        list of hosts, kept in the private form memory cog (base/form-memory.cog.md). Read by
+        joymaker/backend/form-autofill.js.
+      example:
+        - shop.example
+      status: experimental
+      profile:
+        - personal
   profiles:
     # book/blog/contact/report/audit/event profiles intentionally not declared
     # here. fields-data.yaml carries the evidence-grounded versions.
