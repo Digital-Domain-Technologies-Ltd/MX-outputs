@@ -4,7 +4,7 @@ title: "About CogNovaMX | Tools, training and books for MX"
 description: "CogNovaMX, the trading name of Digital Domain Technologies Ltd, builds the AX Audit, tools, training and books for MX. Read who we are and contact us."
 author: "Tom Cranstoun"
 created: "2026-05-31"
-modified: "2026-11-05"
+modified: "2026-12-05"
 type: "landing-page"
 mx:
   mxSpecVersion: "0.9"
@@ -33,7 +33,7 @@ mx:
 
 **CogNovaMX is the trading name of Digital Domain Technologies Ltd. We make the web, and everything you publish beyond it, work for everyone and everything that uses it.**
 
-Machines decide what gets read, cited, recommended and bought. They decide from what they can parse and what they can check, and when they can do neither, they guess. The fix is a better record: content that says what it is, evidence that travels with the file, and a named person who stands behind it.
+Machines decide what gets read, cited, recommended, and bought. They decide from what they can parse and what they can check, and when they can do neither, they guess. The fix is a better record: content that says what it is, evidence that travels with the file, and a named person who stands behind it.
 
 That record is Machine Experience. MX is metadata that travels with your content and tells any machine where it came from, what it is, and how it may be used. MX is to machines what UX is to users.
 
@@ -55,7 +55,7 @@ We are not an agency. We build the things that let you run MX yourself, and we t
 
 ### Tityra, the AX Audit
 
-The automated AX Audit. A Free AX Audit covers your first 10 pages and reports where an agent can and can't find, read and act on your content. For a person reviewing every finding, add [Expert Review](https://tityra.com). Pricing is on [tityra.com](https://tityra.com).
+The automated AX Audit. A Free AX Audit covers your first 10 pages and reports where an agent can and can't find, read, and act on your content. For a person reviewing every finding, add [Expert Review](https://tityra.com). Pricing is on [tityra.com](https://tityra.com).
 
 <a href="/tools/" class="proposition-card"></a>
 
@@ -77,7 +77,7 @@ MX: The Intro is free. MX: The Handbook and MX: The Protocols go deeper. We publ
 
 <a href="/reginald/" class="proposition-card"></a>
 
-### The reference implementation
+### Reference implementation
 
 The working code behind the open MX standard. The registry signs what publishers publish, so each publication becomes a signed record anyone can check arrived unaltered; the signing service is in alpha. Intent CMS, content that manages itself: the site source is written once with its own MX, the platform manages each page from those fields, and publication strips them. The Palimpsest reads the cogs Intent CMS publishes, so a site on Intent CMS is one the Palimpsest can use in full. Maxine is the AI chief of staff that runs our own repository under a human in command. She can manage a partner's own project the same way, and the partner programme is in alpha until late January 2027.
 
@@ -101,13 +101,13 @@ The standard itself is open and governed by [The Gathering](/the-gathering/). Th
 
 ## Tom Cranstoun, founder
 
-Tom has built content systems since 1977. He started in assembler and went on to co-author Superbase, a database and content platform that shipped worldwide before "CMS" was a term. He has led enterprise content programmes for Nissan-Renault, the BBC, Ford, McLaren and EE.
+Tom has built content systems since 1977. He started in assembler and went on to co-author Superbase, a database and content platform that shipped worldwide before "CMS" was a term. He has led enterprise content programmes for Nissan-Renault, the BBC, Ford, McLaren, and EE.
 
-In 2024 his CMS Critic article on the "AI tipping point" argued that designing for machines now matters as much as designing for people. That argument became Machine Experience, and Tom is now The MX Guy. His *MX: The Handbook* was published on 2 April 2026, the free primer [*MX: The Introduction*](https://mx.allabout.network/books/introduction.html) followed, and *MX: The Protocols* publishes in January 2027. He co-founded [The Gathering](https://tg.community) and spoke on MX at the CMS Summit in Frankfurt in May 2026.
+In 2024 his CMS Critic article on the "AI tipping point" argued that designing for machines now matters as much as designing for people. That argument became Machine Experience, and Tom is now The MX Guy. His *MX: The Handbook* was published on 2 April 2026, the free primer [*MX: The Introduction*](https://mx.allabout.network/books/introduction.html) followed, and *MX: The Protocols* publishes in January 2027. He founded [The Gathering](https://tg.community) and spoke on MX at the CMS Summit in Frankfurt in May 2026.
 
 His shorthand for the whole discipline is "Don't make the machine think", Steve Krug's *Don't Make Me Think* applied to the machines that now read the web. MX sits beside Agent Experience (AX), Mathias Biilmann's term for how agents experience products and platforms; MX covers the content and documents those agents read.
 
-<a href="/about/tom-cranstoun.html" class="btn btn-primary">Full bio</a> <a href="/about/contact.html" class="btn btn-secondary">Get in touch</a>
+<a href="/about/contact.html" class="btn btn-secondary">Get in touch</a>
 
 </div>
 
@@ -131,7 +131,7 @@ Semantic HTML, Schema.org, WCAG and Open Graph come first. MX fills the gaps abo
 
 ### Your own findings as the syllabus
 
-We start from what a machine actually sees on your site. Your team then learns from your own pages, not generic examples.
+We start from what a machine sees on your site. Your team then learns from your own pages, not generic examples.
 
 ### Impact before completeness
 
@@ -139,11 +139,9 @@ You do not need to rebuild your site. Fix the forms, checkouts and pages that ma
 
 ### You leave self-sufficient
 
-Every engagement hands over the tools, checklists and training to carry on without us. Dependence on us would mean we did the job badly.
+Every engagement hands over the tools, checklists, and training to carry on without us. Dependence on us would mean we did the job badly.
 
 </div>
-
-<a href="/about/how-we-work.html" class="btn btn-secondary">How we work in detail</a>
 
 </div>
 
@@ -164,8 +162,6 @@ We do not build websites from scratch, run marketing campaigns, host sites, or s
 ### MX Printworks
 
 Our publishing arm. Each book is structured for human readers and for machines.
-
-<a href="/about/how-we-work.html" class="proposition-card"></a>
 
 ### How we work
 
