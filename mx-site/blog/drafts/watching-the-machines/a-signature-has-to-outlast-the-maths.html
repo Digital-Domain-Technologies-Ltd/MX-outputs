@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="mx:cog" content="v1 spec=https://mx.allabout.network/cog.html runtime=https://mx.allabout.network/cog-runtime.html">
+  <!-- MX-SOURCE-FRONTMATTER:START -->
+<!--
+---
+"@context": https://mx.allabout.network/canon/context.json
+title: "A Signature Has to Outlast the Maths"
+description: "Never panic. The post-quantum headlines of 30 November to 5 December 2026 are not a break of MX content, but signatures have to stay trustworthy for years. Official statements urge speed, and also say there is no immediate and widespread threat. What REGINALD signs with, what the code does when the algorithm changes, and the plan."
+author: Tom Cranstoun
+created: "2026-12-03"
+modified: 2026-12-06
+version: "0.18"
+category: mx-content
+type: blog-post
+tags: [watching-the-machines, post-quantum, cryptography, signatures, provenance, attestation, reginald, readiness, machine-experience]
+mx:
+  mxSpecVersion: "0.9"
+  x-mx-contentState: draft
+  servedAt: https://mx.allabout.network/blog/drafts/watching-the-machines/a-signature-has-to-outlast-the-maths.html
+  runbook: "Revise if NIST, the Cryptography Incident Review Group or Anthropic publish anything that changes the assessment of ML-KEM and ML-DSA, and when the REGINALD roadmap item on post-quantum signatures moves section. The REGINALD statements were read from the signing and verification code on 3 December 2026 and describe behaviour only. Public material: describe what REGINALD does, never how it is built."
+  audience:
+    - humans
+    - machines
+  aiAssistance: welcome
+  provenanceOrigin: ai-assisted
+  partOf: https://mx.allabout.network/blog/drafts/watching-the-machines/
+  canonicalUri: https://mx.allabout.network/blog/drafts/watching-the-machines/a-signature-has-to-outlast-the-maths.html
+  contextProvides:
+    - "A quantum computer large enough to run Shor's algorithm threatens the public-key signatures MX provenance and attestation rely on; it does not threaten a page's content or structure, and SHA-256 hashes are not the weak part."
+    - "REGINALD signs with Ed25519, which a large quantum computer could break. A leading cryptographer, Filippo Valsorda, reads the NSA advisory of 2 December 2026 as implying that \"256-bit elliptic curves (P-256 and Curve25519/X25519/Ed25519) are likely broken or significantly weaker than we thought\". That is his inference; the NSA names no algorithm as broken, though its inventory step lists EdDSA. A signature made in 2026 could one day be forged. The plan is a hybrid signature, ML-DSA beside Ed25519, with the Ed25519 keys retired later. REGINALD is not post-quantum ready."
+    - "A record that names its signing algorithm, and a verifier that refuses any algorithm it didn't expect, make a later switch an addition rather than a rewrite."
+    - "After the 30 November lattice papers, a second signature from different mathematics is the point of a hybrid, not an extra."
+    - "On 3 December 2026 Ollie Whitehouse of the NCSC said, as reported by The Record, that a newly confirmed discovery was \"related to other algorithms in use, currently in use,\" and \"not in the same ballpark\" as the research Anthropic published on 30 November 2026. He declined to identify the algorithms affected. The 2 December US statements concern some cryptography in use; they do not say they refer to ML-KEM or ML-DSA."
+    - "On 3 December 2026 NIST wrote: \"NIST has assessed the recent research results reported by Anthropic and remains confident in the security of our post-quantum cryptography standards.\" It also wrote: \"NIST is assessing the adequacy of current quantum-vulnerable encryption standards and will soon release a revised and more aggressive deprecation timeline that emphasizes PQC deployment.\" The 2030 and 2035 dates in NIST IR 8547 may tighten. REGINALD is not post-quantum ready."
+    - "On 4 December 2026 the Cyber Security Agency of Singapore, in advisory AD-2026-020, described Anthropic's lattice papers as \"a theoretical advancement\" that \"does not currently pose a practical threat to the existing PQC standards\". It also wrote: \"CSA's quantum-safe migration recommendations and timelines remain unchanged.\" None of that changes REGINALD's signing algorithm. REGINALD is not post-quantum ready."
+    - "On 4 December 2026 an unverified rumour went round that OpenAI had proved P = BQP. On 5 December 2026, The Decoder and Yahoo Finance both reported it. On 4 December 2026 at 23:33:32 UK time, Dan Roberts, posting as @danintheory, wrote: \"Can confirm we do not have this result.\" On 4 December 2026 at 23:52:40 UK time, Martin Shkreli wrote the later two-story post quoted in the body. His first story is unsourced. It rests on an unnamed CEO, and he gives no evidence. The second is still unverified. Yahoo Finance wrote that newer encryption designed to withstand quantum computers should hold even if the rumour were true. The rumour does not change what REGINALD signs with. REGINALD is not post-quantum ready."
+    - "On 1 December 2026 Neal Krawetz put it plainly in \"The Latest AI Bogeyman\" on The Hacker Factor Blog: \"The problem isn't AI. The problem comes from the existing vulnerabilities.\""
+    - "On 3 December 2026 Damien Miller changed OpenSSH ssh-keygen's default key type from Ed25519 to ECDSA and the default ECDSA size from 256 bits to 384, in portable commit 5b63da24. The commit message reads \"upstream: switch default key type generated to ECDSA NISTP384; ok\" and, on the next line, \"markus@\". It gives no reason. As Linuxiac wrote on 6 December 2026, those default settings \"have not yet made their way into a stable OpenSSH release.\" A separate commit on the same day placed \"the hybrid ML-DSA-44/Ed25519 algorithm first\" in the signature preference order. \"ECDSA P-384 is not quantum-resistant.\" Initial support for composite ML-DSA-87/ECDSA P-384 signatures is present; \"Neither is enabled by default yet.\""
+  stability: stable
+  quotes:
+    - "lower our long-term confidence in structured lattices"
+    - "does not represent a threat"
+    - "do not present an immediate and widespread threat to that cryptography"
+    - "intended as a backup method in case ML-DSA proves vulnerable"
+    - "We also encourage hybrids that combine schemes based on different mathematical foundations"
+    - "as soon as possible"
+    - "a significant threat to cryptographic systems protecting sensitive information"
+    - "I think in the near term, no concern"
+    - "Module-lattice-based digital signature standard"
+    - "Stateless hash-based digital signature standard"
+    - "NIST has assessed the recent research results reported by Anthropic and remains confident in the security of our post-quantum cryptography standards."
+    - "NIST is assessing the adequacy of current quantum-vulnerable encryption standards and will soon release a revised and more aggressive deprecation timeline that emphasizes PQC deployment."
+    - "not achieved this result."
+    - "Can confirm we do not have this result."
+    - "there are 2 stories:"
+    - "1) large tech ceo tells me ECs are breakable & on pathway to trivial breaks. this is the important one."
+    - "2) a proof that P=BQP (galatic) exists. person behind it is openai-affiliated mathematician, not openai employee. also believes will go non-galactic"
+    - "galatic"
+    - "Newer encryption designed to withstand quantum computers should hold even if the rumor is true, giving ordinary computers the same powers as quantum machines."
+    - "a theoretical advancement"
+    - "does not currently pose a practical threat to the existing PQC standards"
+    - "CSA's quantum-safe migration recommendations and timelines remain unchanged."
+    - "The problem isn't AI. The problem comes from the existing vulnerabilities."
+    - "upstream: switch default key type generated to ECDSA NISTP384; ok"
+    - "markus@"
+    - "have not yet made their way into a stable OpenSSH release."
+    - "the hybrid ML-DSA-44/Ed25519 algorithm first"
+    - "ECDSA P-384 is not quantum-resistant"
+    - "Neither is enabled by default yet."
+  purpose: "Explain what post-quantum cryptography means for MX provenance and for REGINALD's signatures, say plainly what the code does and what it doesn't, and set out the readiness plan and call it readiness."
+  refersTo:
+    - https://mx.allabout.network/blog/drafts/watching-the-machines/
+    - https://mx.allabout.network/blog/the-encryption-headlines-read-slowly.html
+  refersToExternal:
+    - https://csrc.nist.gov/pubs/fips/203/final
+    - https://csrc.nist.gov/pubs/fips/204/final
+    - https://csrc.nist.gov/pubs/fips/205/final
+    - https://cirg.org/statements/1/
+    - https://words.filippo.io/nsa-advisory/
+    - https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF
+    - https://therecord.media/uk-cryptography-cyber-encryption
+    - https://www.newscientist.com/article/2602346-uk-security-agency-confirms-there-is-a-real-threat-to-encryption/
+    - https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security
+    - https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/
+    - https://finance.yahoo.com/technology/article/quantum-stocks-big-week-runs-into-an-openai-rumor--which-is-still-bad-for-bitcoin-224206123.html
+    - https://x.com/danintheory/status/2128996152158904401
+    - https://x.com/MartinShkreli/status/2129000967035376095
+    - https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/
+    - https://hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html
+    - https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8
+    - https://linuxiac.com/openssh-adopts-new-cryptographic-defaults/
+---
+-->
+<!-- MX-SOURCE-FRONTMATTER:END -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Tom Cranstoun">
+  <meta name="description" content="Never panic. The post-quantum headlines of 30 November to 5 December 2026 are not a break of MX content, but signatures have to stay trustworthy for years. Official statements urge speed, and also say there is no immediate and widespread threat. What REGINALD signs with, what the code does when the algorithm changes, and the plan.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://mx.allabout.network/blog/drafts/watching-the-machines/a-signature-has-to-outlast-the-maths.html">
+  <link rel="alternate" type="text/markdown" href="a-signature-has-to-outlast-the-maths.md">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mx.allabout.network/blog/drafts/watching-the-machines/a-signature-has-to-outlast-the-maths.html">
+  <meta property="og:title" content="A Signature Has to Outlast the Maths | CogNovaMX">
+  <meta property="og:description" content="Never panic. The post-quantum headlines of 30 November to 5 December 2026 are not a break of MX content, but signatures have to stay trustworthy for years. Official statements urge speed, and also say there is no immediate and widespread threat. What REGINALD signs with, what the code does when the algorithm changes, and the plan.">
+  <meta property="og:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta property="og:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="CogNovaMX">
+  <meta property="og:locale" content="en_GB">
+  <meta property="article:published_time" content="2026-12-03">
+  <meta property="article:author" content="Tom Cranstoun">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A Signature Has to Outlast the Maths | CogNovaMX">
+  <meta name="twitter:description" content="Never panic. The post-quantum headlines of 30 November to 5 December 2026 are not a break of MX content, but signatures have to stay trustworthy for years. Official statements urge speed, and also say there is no immediate and widespread threat. What REGINALD signs with, what the code does when the algorithm changes, and the plan.">
+  <meta name="twitter:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta name="twitter:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta name="twitter:site" content="@ddttomtom">
+
+  <!-- Discovery -->
+  <link rel="llms-txt" href="/llms.txt">
+  <link rel="ai-usage" type="application/json" href="/AI-USAGE.json" title="MX AI Usage Declaration">
+
+  <!-- MX Carrier -->
+  <meta name="mx:status" content="draft">
+  <meta name="mx:contentType" content="blog-post">
+  <meta name="mx:audience" content="humans, machines">
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
+       never emitted here; a served page says what the document is, not how this
+       estate is organised. Stewardship lives in the markdown source. -->
+  <meta name="mx:name" content="A Signature Has to Outlast the Maths">
+  <meta name="mx:type" content="blog-post">
+  <meta name="mx:version" content="0.18">
+  <meta name="mx:author" content="Tom Cranstoun">
+  <link rel="mx" href="https://mx.allabout.network/blog/drafts/watching-the-machines/a-signature-has-to-outlast-the-maths.html">
+  <!-- WICG AI Content Disclosure (https://github.com/WICG/proposals/issues/261) - derived from /AI-USAGE.json per the MX AI Usage Declaration draft §4.7 -->
+  <meta name="ai-disclosure" content="ai-assisted">
+
+  <title>A Signature Has to Outlast the Maths | CogNovaMX</title>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "name": "A Signature Has to Outlast the Maths",
+      "headline": "A Signature Has to Outlast the Maths",
+      "description": "Never panic. The post-quantum headlines of 30 November to 5 December 2026 are not a break of MX content, but signatures have to stay trustworthy for years. Official statements urge speed, and also say there is no immediate and widespread threat. What REGINALD signs with, what the code does when the algorithm changes, and the plan.",
+      "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mx.allabout.network/blog/drafts/watching-the-machines/a-signature-has-to-outlast-the-maths.html"
+      },
+      "articleSection": "Machine Experience",
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "csrc.nist.gov",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "csrc.nist.gov",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "csrc.nist.gov",
+          "url": "https://csrc.nist.gov/pubs/fips/205/final"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "cirg.org",
+          "url": "https://cirg.org/statements/1/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "words.filippo.io",
+          "url": "https://words.filippo.io/nsa-advisory/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "media.defense.gov",
+          "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "therecord.media",
+          "url": "https://therecord.media/uk-cryptography-cyber-encryption"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "newscientist.com",
+          "url": "https://www.newscientist.com/article/2602346-uk-security-agency-confirms-there-is-a-real-threat-to-encryption/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "nist.gov",
+          "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "the-decoder.com",
+          "url": "https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "finance.yahoo.com",
+          "url": "https://finance.yahoo.com/technology/article/quantum-stocks-big-week-runs-into-an-openai-rumor--which-is-still-bad-for-bitcoin-224206123.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "x.com",
+          "url": "https://x.com/danintheory/status/2128996152158904401"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "x.com",
+          "url": "https://x.com/MartinShkreli/status/2129000967035376095"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "csa.gov.sg",
+          "url": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "hackerfactor.com",
+          "url": "https://hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "github.com",
+          "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "linuxiac.com",
+          "url": "https://linuxiac.com/openssh-adopts-new-cryptographic-defaults/"
+        }
+      ],
+      "keywords": [
+        "machine-experience",
+        "ai-agents"
+      ],
+      "wordCount": 3654,
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mx.allabout.network/blog/drafts/watching-the-machines/a-signature-has-to-outlast-the-maths.html",
+      "name": "A Signature Has to Outlast the Maths",
+      "url": "https://mx.allabout.network/blog/drafts/watching-the-machines/a-signature-has-to-outlast-the-maths.html",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "33 Merchant Way",
+        "addressLocality": "York",
+        "postalCode": "YO23 3TS",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person",
+      "name": "Tom Cranstoun",
+      "url": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html",
+      "worksFor": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/tom-cranstoun/",
+        "https://twitter.com/ddttomtom",
+        "https://allabout.network",
+        "https://github.com/ddttom",
+        "https://orcid.org/0009-0008-7527-6286"
+      ],
+      "email": "tom@digitaldomaintechnologies.com",
+      "image": "https://mx.allabout.network/images/avatars/tom-avatar.png"
+    }
+  ]
+}
+  </script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../../../css/mx-unified.css">
+  <link rel="stylesheet" href="../../../css/mx-blog.css">
+</head>
+<body>
+  <!-- Skip to Content Link (WCAG Accessibility) -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="CogNovaMX home">
+        <img src="../../../images/logo.webp" srcset="../../../images/logo.webp 1x, ../../../images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager">
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+      <nav class="header-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+        <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+        <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+        <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+        <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first." aria-current="page">Blog</a>
+        <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+        <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="blog-page" aria-label="Article">
+
+      <!-- Blog Introduction -->
+      <aside class="blog-introduction" aria-label="Blog introduction" data-component="blog-header">
+        <div class="introduction-content" role="presentation">
+          <a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html" aria-label="View Tom Cranstoun's profile">
+            <img src="../../../images/avatars/tom-avatar.png"
+                 alt="Tom Cranstoun profile picture"
+                 class="author-image" width="80" height="80" loading="lazy">
+          </a>
+          <div class="introduction-text" role="presentation">
+            <p class="introduction-message">Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.</p>
+            <address class="author-name">Author: <strong>Tom Cranstoun</strong></address>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Collapsible Index (TOC) - Pre-collapsed -->
+      <details id="index" class="table-of-contents" data-state="initially-collapsed">
+        <summary data-tour-id="post-contents" data-tour-description="The article's index: jump to any section of this post.">Index</summary>
+        <nav aria-label="Table of contents">
+          <ul>
+        <li><a href="#what-happened">What Happened</a></li>
+        <li><a href="#what-a-quantum-computer-threatens">What a Quantum Computer Threatens</a></li>
+        <li><a href="#what-this-means-for-mx">What This Means for MX</a></li>
+        <li><a href="#what-reginald-does-before-any-change">What REGINALD Does Before Any Change</a></li>
+        <li><a href="#the-plan">The Plan</a></li>
+        <li><a href="#a-declared-interest">A Declared Interest</a></li>
+        <li><a href="#method">Method</a></li>
+        <li><a href="#what-to-do-about-it">What to Do About It</a></li>
+        <li><a href="#sources">Sources</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <!-- Article -->
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="3654">
+        <header class="article-header">
+          <h1>A Signature Has to Outlast the Maths</h1>
+          <div class="article-meta"
+               data-published="2026-12-03"
+               data-modified="2026-12-03"
+               data-reading-time="19 min">
+            <time datetime="2026-12-03">3 December 2026</time>
+            <span>·</span>
+            <span>Tom Cranstoun</span>
+            <span>·</span>
+            <span>19 min read</span>
+          </div>
+        </header>
+
+
+<p>Part of <strong><a href="https://mx.allabout.network/blog/drafts/watching-the-machines/">Watching the Machines</a></strong>, a record of how the companies shipping AI treat the people who own the devices and write the content.</p>
+<p>The post-quantum headlines of 30 November to 5 December 2026 are about the encryption behind banking and messaging, and I've written that story for a general reader in <strong><a href="https://mx.allabout.network/blog/the-encryption-headlines-read-slowly.html">The Encryption Headlines, Read Slowly</a></strong>. This one is for people who publish things machines read. For us the part that matters is signatures.</p>
+<h2 id="what-happened" tabindex="-1">What Happened</h2>
+<p>Never panic. Nothing in use has been broken, and a signature you rely on doesn't need to be ripped out in a hurry. The job is to keep systems updated and to plan the switch calmly.</p>
+<p>On 30 November Anthropic published four theoretical papers on lattice cryptography. The BBC reported that an unreleased Claude model found theoretical weaknesses in the maths behind ML-KEM and ML-DSA. Anthropic shared the results with the US government, and said the work posed no practical threat for &quot;today's security systems&quot;. It also said the results &quot;lower our long-term confidence in structured lattices&quot;. Prof Chris Peikert, of the University of Michigan, told the BBC: &quot;I think in the near term, no concern. The question longer term is what direction does this go?&quot;</p>
+<p>The people who checked the published papers, including the UK's NCSC and the Cryptography Incident Review Group, say the findings don't endanger the deployed standards. The NCSC said on 1 December that the work &quot;does not represent a threat&quot; to ML-KEM and ML-DSA and that its advice is unchanged.</p>
+<p>The official statements of 2 December are more mixed, and they should be reported as they stand. In a <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">joint statement</a>, the Office of the National Cyber Director, the NSA and CISA, speaking of some cryptography currently in use, said of recent advances that they &quot;do not present an immediate and widespread threat to that cryptography&quot;. In a separate press release the same day, the NSA said frontier companies had disclosed recent discoveries affecting some cryptography in use, and that this, &quot;alongside the existing concerns about quantum computing, presents a significant threat to cryptographic systems protecting sensitive information.&quot; Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle issued a joint statement saying they &quot;strongly support&quot; US guidance to move to the NIST post-quantum standards &quot;and to accelerate the migration as soon as possible.&quot; Reuters, in a dispatch by Raphael Satter dated 2 December, wrote that it was unable to reconcile the two official wordings, and that some cryptographers read the NSA press release as a sign of undisclosed discoveries beyond Anthropic's papers. I'm not going to guess at what hasn't been disclosed. Edoardo Persichetti told Newsweek that an NSA warning of this kind is &quot;quite rare&quot;.</p>
+<p>On 3 December 2026, as Alexander Martin reported in The Record, Ollie Whitehouse of the NCSC said the discovery was &quot;related to other algorithms in use, currently in use,&quot; and was &quot;not in the same ballpark&quot; as the research Anthropic published on 30 November 2026. He declined to identify the algorithms affected. This post names no algorithm as confirmed affected, and REGINALD is not post-quantum ready. The fuller account is in <a href="https://mx.allabout.network/blog/the-encryption-headlines-read-slowly.html">The Encryption Headlines, Read Slowly</a>.</p>
+<p>Both halves are true at once. There's no immediate threat to the records you already signed. The people who know more than they're saying are urging speed. That's the industry doing its job early, not a reason to panic.</p>
+<p>On 4 December 2026 an unverified rumour went round that OpenAI had proved P = BQP and had told the US intelligence community. On 5 December 2026, <a href="https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/">The Decoder</a> and <a href="https://finance.yahoo.com/technology/article/quantum-stocks-big-week-runs-into-an-openai-rumor--which-is-still-bad-for-bitcoin-224206123.html">Yahoo Finance</a> both reported it.</p>
+<p>On 4 December 2026 at 23:33:32 UK time, <a href="https://x.com/danintheory/status/2128996152158904401">Dan Roberts</a> (@danintheory) wrote:</p>
+<blockquote>
+<p>Can confirm we do not have this result.</p>
+</blockquote>
+<p>On 4 December 2026 at 23:52:40 UK time, <a href="https://x.com/MartinShkreli/status/2129000967035376095">Martin Shkreli</a> wrote:</p>
+<!-- markdownlint-disable MD032 -->
+<blockquote>
+<p>there are 2 stories:</p>
+<ol>
+<li>
+<p>large tech ceo tells me ECs are breakable &amp; on pathway to trivial breaks. this is the important one.</p>
+</li>
+<li>
+<p>a proof that P=BQP (galatic) exists. person behind it is openai-affiliated mathematician, not openai employee. also believes will go non-galactic</p>
+</li>
+</ol>
+</blockquote>
+<!-- markdownlint-enable MD032 -->
+<p>His first story is unsourced. It rests on an unnamed CEO, and he gives no evidence. The second is still unverified. The fuller story is in <a href="https://mx.allabout.network/blog/the-encryption-headlines-read-slowly.html">The Encryption Headlines, Read Slowly</a>. Yahoo Finance wrote that newer encryption designed to withstand quantum computers should hold even if the rumour were true. So this doesn't change what REGINALD signs with, and it's no reason to rip a signature out in a hurry. REGINALD isn't post-quantum ready, and the plan is still the one set out below.</p>
+<p>On 4 December 2026 the Cyber Security Agency of Singapore (CSA) published advisory <a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/">AD-2026-020</a>. It called Anthropic's lattice papers &quot;a theoretical advancement&quot; that &quot;does not currently pose a practical threat to the existing PQC standards&quot;. It also wrote: &quot;CSA's quantum-safe migration recommendations and timelines remain unchanged.&quot; None of that changes REGINALD's signing algorithm.</p>
+<h2 id="what-a-quantum-computer-threatens" tabindex="-1">What a Quantum Computer Threatens</h2>
+<p>Post-quantum cryptography answers one specific machine. It means encryption and signatures that stay safe against a large quantum computer. The two families in wide use in 2026, RSA and elliptic curves, don't. Peter Shor showed in 1994 that a quantum computer could factor large numbers and find discrete logarithms in polynomial time. RSA leans on factoring, and elliptic curves on a discrete-logarithm problem. Signal's engineers put the link plainly when they explained their own upgrade: both are instances of what mathematicians call the hidden subgroup problem, and that's where quantum computers appear to have a significant advantage.</p>
+<p>In August 2024 NIST published its first three finished standards. FIPS 203 is ML-KEM, for establishing keys. FIPS 204 is ML-DSA and FIPS 205 is SLH-DSA, both for digital signatures. NIST describes SLH-DSA as built on a different mathematical approach from ML-DSA and &quot;intended as a backup method in case ML-DSA proves vulnerable&quot;. NIST wrote that sentence in 2024. It reads differently since 30 November.</p>
+<p>Hashes are a different matter. A quantum computer can speed up brute-force search, which is what Grover's algorithm does. NIST's FAQ says it's quite likely that this will give little or no advantage against AES-128, which it expects to stay secure for decades. It adds that NIST will issue guidance on symmetric ciphers and hash functions when it foresees a transition need. SHA-256 isn't what keeps me up.</p>
+<h2 id="what-this-means-for-mx" tabindex="-1">What This Means for MX</h2>
+<p>Content and structure aren't affected. A heading is a heading, and semantic HTML doesn't care what a quantum computer can do. What's affected is the layer MX adds on top: provenance, signed metadata, and attestation. Those exist so that a machine can ask, long after publication, who stood behind this and whether anyone changed it. The answer is a signature, and it has to stay trustworthy for as long as someone might ask.</p>
+<p>That's different from secrecy. &quot;Harvest now, decrypt later&quot; is the threat to encrypted traffic: someone records it now and reads it when the machine arrives. A signature carries no secret and has nothing to decrypt. The risk comes on the day its algorithm breaks, when anyone could produce a signature that looks just as good as the original. A record signed in 2026 might still be consulted in 2040. Plan for how long the record has to last, not for when a computer arrives.</p>
+<p>An AX audit could note one thing here as a readiness signal: whether a site's HTTPS already negotiates a hybrid post-quantum key exchange. It's a thing to observe and report. It isn't a score anyone has to reach.</p>
+<h2 id="what-reginald-does-before-any-change" tabindex="-1">What REGINALD Does Before Any Change</h2>
+<p>I read REGINALD's signing and verification code on 3 December 2026 before writing this section. It does the following.</p>
+<ul>
+<li><strong>It signs with Ed25519.</strong> A large quantum computer could break that scheme. A leading cryptographer, Filippo Valsorda, also reads the NSA advisory of 2 December 2026 as implying that &quot;256-bit elliptic curves (P-256 and Curve25519/X25519/Ed25519) are likely broken or significantly weaker than we thought&quot;. That's his inference; the NSA names no algorithm as broken, though its inventory step lists EdDSA (<a href="https://words.filippo.io/nsa-advisory/">What to Make of the NSA Advisory</a>). A <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">joint statement</a> from CISA, the NSA and the Office of the National Cyber Director, dated 2 December 2026, speaking of some cryptography currently in use, says of recent advances that they &quot;do not present an immediate and widespread threat to that cryptography&quot;. A signature made in 2026 could one day be forged.</li>
+<li><strong>Its hashes are SHA-256.</strong> Those aren't the weak part, for the reason above.</li>
+<li><strong>Its key records name the algorithm and carry a <code>retiredAt</code> date.</strong> Each entry records its algorithm, when it was created, and, once the day comes, when it was retired.</li>
+<li><strong>Its verifiers refuse an algorithm they weren't expecting.</strong> Both verifiers, for content provenance and for the registry, check the signature block and reject one that names anything other than Ed25519. They don't guess and they don't fall back.</li>
+</ul>
+<p>That last point is why I'm calm about a switch. A verifier that fails closed forces the change to be made on purpose, in one place, instead of letting a second algorithm creep in unnoticed.</p>
+<p>One thing in that list is weaker than it sounds. The key records carry <code>retiredAt</code>, but neither verifier looks at it yet. The field records the date; nothing acts on it. Making a retired key stop verifying new signatures is part of the work.</p>
+<h2 id="the-plan" tabindex="-1">The Plan</h2>
+<p>The plan is a hybrid signature: ML-DSA beside Ed25519, on the same record, so that anyone forging it has to break both. Once tooling matures, and only then, the Ed25519 keys are retired, using the <code>retiredAt</code> field that's already there. For REGINALD it's a future item, with no date and no commitment. REGINALD isn't post-quantum ready. For a sense of when the surrounding world will have moved under NIST standards, NIST's transition report, IR 8547 (final, October 2026), lists EdDSA, the family Ed25519 belongs to, as deprecated after 2030 and disallowed after 2035. On 3 December 2026 NIST wrote: &quot;NIST has assessed the recent research results reported by Anthropic and remains confident in the security of our post-quantum cryptography standards.&quot; It also wrote: &quot;NIST is assessing the adequacy of current quantum-vulnerable encryption standards and will soon release a revised and more aggressive deprecation timeline that emphasizes PQC deployment.&quot; The 2030 and 2035 dates in that report may tighten. That calendar isn't the only reason to plan a switch. A change like this would also need a design for how two signatures share one record, and that hasn't been written.</p>
+<p>The 30 November papers made me add one line: a hybrid helps only if the two halves depend on different maths. ML-DSA and ML-KEM are both built on structured lattices, and Anthropic says its results lower its long-term confidence in exactly that. The Cryptography Incident Review Group says: &quot;We also encourage hybrids that combine schemes based on different mathematical foundations&quot;. The statements of 2 December concern some cryptography in use; they do not say they refer to ML-KEM or ML-DSA, and they are not a reason to treat those standards as the ones at risk. Attacks found by AI are part of the threat model. Reuters quoted Cloudflare's Matthew Prince calling the new standards &quot;maybe more appropriately called post-AI&quot;. That's a further reason to keep locks we can change: a hybrid, and SLH-DSA kept open as the alternative second signature, since it doesn't depend on lattices. I haven't decided between them, and I've said so.</p>
+<h2 id="a-declared-interest" tabindex="-1">A Declared Interest</h2>
+<p>I wrote the MX books and consult on MX through CogNovaMX; Tityra sells AX audits. REGINALD is part of CogNovaMX's work. I stand to gain if readers care about provenance. I checked the standards and the news against primary sources, listed below, and the statements about REGINALD against the code. I work with AI assistants, including Claude, and Anthropic is the company behind the 30 November research; I've reported what it and others said and haven't tested the maths myself.</p>
+<h2 id="method" tabindex="-1">Method</h2>
+<ul>
+<li>
+<p><strong>The Cyber Security Agency of Singapore.</strong> Its 4 December 2026 advisory comes from <a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/">its page</a> on 6 December 2026. The typographic apostrophe in <code>CSA's</code> (U+2019) is as that page has it.</p>
+</li>
+<li>
+<p><strong>The Hacker Factor Blog.</strong> I read Neal Krawetz's 1 December 2026 post, &quot;The Latest AI Bogeyman&quot;, from <a href="https://hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html">its page</a> on 6 December 2026. The apostrophe in <code>isn't</code> is a straight apostrophe (U+0027), as that page printed it.</p>
+</li>
+<li>
+<p><strong>OpenSSH.</strong> I read Damien Miller's portable commit <a href="https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8">5b63da24</a> and its diff on 6 December 2026. The author date is 3 December 2026. The change is to the Elliptic Curve Digital Signature Algorithm (ECDSA). The first line of the message is &quot;upstream: switch default key type generated to ECDSA NISTP384; ok&quot;, and the next line is &quot;markus@&quot;. The diff changes <code>DEFAULT_KEY_TYPE_NAME</code> from &quot;ed25519&quot; to &quot;ecdsa&quot; and <code>DEFAULT_BITS_ECDSA</code> from 256 to 384. The commit gives no reason. I also read Bobby Borisov's 6 December 2026 Linuxiac article <a href="https://linuxiac.com/openssh-adopts-new-cryptographic-defaults/">&quot;OpenSSH Adopts New Cryptographic Defaults&quot;</a> the same day, and I have quoted it only as that page printed the words. Linuxiac does not date the composite ML-DSA-87/ECDSA P-384 support, so no date is given for that addition here.</p>
+</li>
+<li>
+<p><strong>Dates.</strong> NIST IR 8547, read in its published PDF, for the 2030 and 2035 dates and the EdDSA entry. NIST's 3 December 2026 statement was read from the NIST page.</p>
+</li>
+<li>
+<p><strong>The standards.</strong> NIST's announcement of 13 August 2024 and the CSRC pages for FIPS 203, 204 and 205, which all give 13 August 2024 as the publication date. The FIPS 203 and 204 pages each carry a planning note about minor errata to be corrected in a future revision.</p>
+</li>
+<li>
+<p><strong>The quantum threat.</strong> Shor's paper, as published on arXiv, for factoring and discrete logarithms. Signal's explanation for the hidden subgroup problem and elliptic curves. NIST's PQC FAQ for Grover's algorithm and symmetric cryptography.</p>
+</li>
+<li>
+<p><strong>The news of 30 November to 3 December 2026.</strong> Anthropic's four papers and the README beside them, the BBC's report, statements from the Cryptography Incident Review Group (30 November) and the NCSC, and Cloudflare's and IBM Research's posts of 1 December. Also the NSA press release and the joint statement from the Office of the National Cyber Director, the NSA and CISA, both dated 2 December. Filippo Valsorda's post of the same date reads the advisory as implying that &quot;256-bit elliptic curves (P-256 and Curve25519/X25519/Ed25519) are likely broken or significantly weaker than we thought&quot;. I treat that as his inference. The NSA names no algorithm as broken, though its inventory step lists EdDSA. I also read the NSA advisory Immediate Actions to Push Toward Post-Quantum (PP-26-4956), and the joint statement from eight technology companies on both Anthropic's and OpenAI's pages. Reuters as carried on <a href="http://Investing.com">Investing.com</a>, and Newsweek, show how the later statements were received. Matthew Prince's post on X is quoted as Reuters printed it. Anthropic's own wording is quoted as the BBC printed it. The joint statement doesn't say whether it refers to Anthropic's work, and I haven't assumed it does. On 3 December 2026 The Record reported Whitehouse saying the discovery was &quot;not in the same ballpark&quot; as the 30 November research. I also read the New Scientist article of the same day. I'm not naming any algorithm as confirmed affected.</p>
+</li>
+<li>
+<p><strong>The NSA advisory PDF.</strong> Immediate Actions to Push Toward Post-Quantum, Cybersecurity Advisory PP-26-4956 (December 2026), at <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">the NSA's published PDF</a>. The inventory step, as quoted by Valsorda, lists EdDSA among algorithms to record. A later line tells readers to remove all weaker elliptic-curve options and names no curve. The advisory doesn't say those schemes are broken.</p>
+</li>
+<li>
+<p><strong>REGINALD.</strong> I read the signing and key-entry code, and both verifiers, on 3 December 2026. I describe what they do and nothing about how they're built.</p>
+</li>
+<li>
+<p><strong>The Decoder and Yahoo Finance.</strong> I read The Decoder's article of 5 December 2026, published at 10:50 UTC, and Yahoo Finance's article whose byline is 4 December 2026 at 8:46 PM EST, which is 5 December 2026 at 01:46 UK time, from those pages on 5 December 2026. Quotations are as those articles printed them. The draft does not use wording those two articles do not print. Shkreli's later two-story post is taken from the live post, recorded in the next Method bullet.</p>
+</li>
+<li>
+<p><strong>Dan Roberts's and Martin Shkreli's later posts.</strong> Dan Roberts's X post of 4 December 2026 at 23:33:32 UK time, and Martin Shkreli's X post of 4 December 2026 at 23:52:40 UK time, were read in full from the posts themselves on 5 December 2026. The wording quoted is as those posts print it, including Shkreli's &quot;galatic&quot; and the ampersand in &quot;ECs are breakable &amp; on pathway to trivial breaks.&quot; Each live text also ends with a short URL that X appends for a quoted post (<code>https://t.co/TfW8eKMfde</code> on Roberts's post and <code>https://t.co/RspyP8IJ3v</code> on Shkreli's); those URLs are not treated as part of the wording quoted here.</p>
+</li>
+</ul>
+<h2 id="what-to-do-about-it" tabindex="-1">What to Do About It</h2>
+<p>Never panic. Keep your signing tools and the records around them updated, and plan the switch calmly.</p>
+<p>Neal Krawetz put it plainly in <a href="https://hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html">&quot;The Latest AI Bogeyman&quot;</a> on The Hacker Factor Blog on 1 December 2026: &quot;The problem isn't AI. The problem comes from the existing vulnerabilities.&quot;</p>
+<p>On 3 December 2026 Damien Miller changed the default key type in OpenSSH's <code>ssh-keygen</code> from Ed25519 to the Elliptic Curve Digital Signature Algorithm (ECDSA), and the default ECDSA size from 256 bits to 384. The portable commit is <a href="https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8">5b63da24</a>. Its message reads &quot;upstream: switch default key type generated to ECDSA NISTP384; ok&quot;, with &quot;markus@&quot; on the next line. It doesn't give a reason. Bobby Borisov wrote for Linuxiac on 6 December 2026, in <a href="https://linuxiac.com/openssh-adopts-new-cryptographic-defaults/">&quot;OpenSSH Adopts New Cryptographic Defaults&quot;</a>, that those default settings &quot;have not yet made their way into a stable OpenSSH release.&quot; He also wrote that a separate commit the same day put &quot;the hybrid ML-DSA-44/Ed25519 algorithm first&quot; in the signature preference order. He notes that &quot;ECDSA P-384 is not quantum-resistant&quot;, and that initial support for composite ML-DSA-87/ECDSA P-384 signatures is there too. Then he adds: &quot;Neither is enabled by default yet.&quot; So OpenSSH is moving a step at a time, and there's nothing here to panic about. None of that changes REGINALD's signing algorithm. If you generate keys from a script, name the type with <code>-t</code>. That's my own advice. Neither source says it.</p>
+<p>If you sign records that machines will rely on, ask four things of your own system. Which algorithm signs, and is that written in the record or only assumed? What does the verifier do when it meets a different one? Can a key be retired, and does anything check? And who would notice if a second signature were added?</p>
+<p>If the answers are &quot;Ed25519, written in the record, it refuses, yes and a date, and we would&quot;, you're where REGINALD is, with the same gap in the retirement check. If you can't answer them, finding out is the readiness work, and none of it needs a quantum computer.</p>
+<ul>
+<li><a href="https://tg.community">Join The Gathering</a></li>
+</ul>
+<h2 id="sources" tabindex="-1">Sources</h2>
+<ul>
+<li>NIST. (2024, August 13). <a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards">NIST releases first 3 finalized post-quantum encryption standards</a>.</li>
+<li>NIST. (2024, August 13). <a href="https://csrc.nist.gov/pubs/fips/203/final">FIPS 203, Module-lattice-based key-encapsulation mechanism standard</a>; <a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204, Module-lattice-based digital signature standard</a>; <a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205, Stateless hash-based digital signature standard</a>.</li>
+<li>NIST. <a href="https://csrc.nist.gov/projects/post-quantum-cryptography/faqs">Post-quantum cryptography: Frequently asked questions</a>.</li>
+<li>Shor, P. W. <a href="https://arxiv.org/abs/quant-ph/9508027">Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer</a>.</li>
+<li>Signal. (2023, September 19). <a href="https://signal.org/blog/pqxdh/">Quantum resistance and the Signal Protocol</a>.</li>
+<li>Anthropic. (2026, November 30). <a href="https://github.com/anthropics/formal-math/tree/main/lattices">Four papers on lattices, with a Lean 4 formalization</a>, and its <a href="https://x.com/AnthropicAI/status/2127538548119339339">post on X</a>.</li>
+<li>Cryptography Incident Review Group. (2026, November 30). <a href="https://cirg.org/statements/1/">Initial assessment of Anthropic's findings on lattice cryptography</a>.</li>
+<li>National Cyber Security Centre. (2026, December 1). <a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research">NCSC statement on recent post-quantum cryptography research</a>.</li>
+<li>Cloudflare. (2026, December 1). <a href="https://blog.cloudflare.com/pq-is-still-safe">Post-quantum cryptography is still safe</a>.</li>
+<li>IBM Research. (2026, December 1). <a href="https://research.ibm.com/blog/anthropic-pqc-security">What Anthropic's new research means for the security of post-quantum cryptography</a>.</li>
+<li>National Security Agency. (2026, December 2). <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA advises immediate transition to post-quantum cryptography to protect national security systems</a>.</li>
+<li>National Security Agency. (2026, December). <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956)</a>.</li>
+<li>Office of the National Cyber Director, National Security Agency, &amp; Cybersecurity and Infrastructure Security Agency. (2026, December 2). <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">Joint statement on recent advances in cryptographic and cybersecurity capabilities</a>.</li>
+<li>Valsorda, F. (2026, December 2). <a href="https://words.filippo.io/nsa-advisory/">What to Make of the NSA Advisory</a>.</li>
+<li>Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, &amp; Oracle. (2026, December 2). <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">Joint statement on transition to post-quantum cryptography</a>.</li>
+<li>Reuters. (2026, December 2). <a href="https://www.investing.com/news/stock-market-news/us-tech-companies-tell-organizations-to-migrate-to-advanced-encryption-as-soon-as-possible-5063298">'Don't ignore this' - US tech companies urge adoption of advanced encryption 'as soon as possible'</a>, Raphael Satter, as carried on <a href="http://Investing.com">Investing.com</a>.</li>
+<li>Newsweek. (2026, December 3). <a href="https://www.newsweek.com/tech-giants-unite-behind-us-warning-over-quantum-encryption-threat-12788672">Tech Giants Unite Behind US Warning Over Quantum Encryption Threat</a>.</li>
+<li>Martin, A. (2026, December 3). <a href="https://therecord.media/uk-cryptography-cyber-encryption">UK cyber agency confirms new encryption threat, separate from Anthropic research</a>. The Record.</li>
+<li>Sparkes, M. (2026, December 3). <a href="https://www.newscientist.com/article/2602346-uk-security-agency-confirms-there-is-a-real-threat-to-encryption/">UK security agency confirms there is a real threat to encryption</a>. New Scientist.</li>
+<li>OpenAI. (2026, December 2). <a href="https://openai.com/index/joint-statement-post-quantum-cryptography/">Joint statement on transition to post-quantum cryptography</a>.</li>
+<li>Moody, D., Perlner, R., Regenscheid, A., Robinson, A., &amp; Cooper, D. (2026, October). <a href="https://csrc.nist.gov/pubs/ir/8547/final">Transition to post-quantum cryptography standards (NIST IR 8547)</a>.</li>
+<li>National Institute of Standards and Technology. (2026, December 3). <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">NIST Statement on Implications of Recent Research on Cryptographic Security</a>.</li>
+<li>BBC News. (2026, December 1). <a href="https://www.bbc.com/news/articles/c6y80vl349zko">Anthropic says it has found theoretical weaknesses in encryption technology</a>.</li>
+<li>Bastian, M. (2026, December 5). <a href="https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/">OpenAI denies Martin Shkreli's unsupported claim of a P=BQP proof that could threaten RSA and Bitcoin encryption</a>. The Decoder.</li>
+<li>Blikre, J. (2026, December 5). <a href="https://finance.yahoo.com/technology/article/quantum-stocks-big-week-runs-into-an-openai-rumor--which-is-still-bad-for-bitcoin-224206123.html">Yahoo Finance article on the P=BQP rumour and the move in quantum stocks</a>. Yahoo Finance. The byline is 4 December 2026 at 8:46 PM EST, which is 5 December 2026 at 01:46 UK time.</li>
+<li>Roberts, D. (2026, December 4). <a href="https://x.com/danintheory/status/2128996152158904401">Post on X</a>. Posted at 23:33:32 UK time.</li>
+<li>Shkreli, M. (2026, December 4). <a href="https://x.com/MartinShkreli/status/2129000967035376095">Post on X</a>. Posted at 23:52:40 UK time.</li>
+<li>Cyber Security Agency of Singapore. (2026, December 4). <a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/">Advisory AD-2026-020</a>.</li>
+<li>Krawetz, N. (2026, December 1). <a href="https://hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html">The Latest AI Bogeyman</a>. The Hacker Factor Blog.</li>
+<li>Miller, D. (2026, December 3). <a href="https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8">upstream: switch default key type generated to ECDSA NISTP384; ok</a>. openssh-portable, commit 5b63da24d393ec5f08ec4371e09b692fc86587a8. The next line of the message is &quot;markus@&quot;.</li>
+<li>Borisov, B. (2026, December 6). <a href="https://linuxiac.com/openssh-adopts-new-cryptographic-defaults/">OpenSSH Adopts New Cryptographic Defaults</a>. Linuxiac.</li>
+</ul>
+
+
+        <footer class="reader-notice" aria-labelledby="reader-notice-heading">
+          <h2 id="reader-notice-heading">About this page</h2>
+          <ul>
+            <li>Written by Tom Cranstoun.</li>
+            <li>Last changed on 2026-12-06.</li>
+            <li>It cites <a href="https://csrc.nist.gov/pubs/fips/203/final" rel="noopener">csrc.nist.gov/pubs/fips/203/final</a>, <a href="https://csrc.nist.gov/pubs/fips/204/final" rel="noopener">csrc.nist.gov/pubs/fips/204/final</a>, <a href="https://csrc.nist.gov/pubs/fips/205/final" rel="noopener">csrc.nist.gov/pubs/fips/205/final</a>, <a href="https://cirg.org/statements/1/" rel="noopener">cirg.org/statements/1</a>, <a href="https://words.filippo.io/nsa-advisory/" rel="noopener">words.filippo.io/nsa-advisory</a>, <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF" rel="noopener">media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF</a>, <a href="https://therecord.media/uk-cryptography-cyber-encryption" rel="noopener">therecord.media/uk-cryptography-cyber-encryption</a>, <a href="https://www.newscientist.com/article/2602346-uk-security-agency-confirms-there-is-a-real-threat-to-encryption/" rel="noopener">www.newscientist.com/article/2602346-uk-security-agency-confirms-there-is-a-real-threat-to-encryption</a>, <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" rel="noopener">www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security</a>, <a href="https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/" rel="noopener">the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption</a>, <a href="https://finance.yahoo.com/technology/article/quantum-stocks-big-week-runs-into-an-openai-rumor--which-is-still-bad-for-bitcoin-224206123.html" rel="noopener">finance.yahoo.com/technology/article/quantum-stocks-big-week-runs-into-an-openai-rumor--which-is-still-bad-for-bitcoin-224206123.html</a>, <a href="https://x.com/danintheory/status/2128996152158904401" rel="noopener">x.com/danintheory/status/2128996152158904401</a>, <a href="https://x.com/MartinShkreli/status/2129000967035376095" rel="noopener">x.com/MartinShkreli/status/2129000967035376095</a>, <a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/" rel="noopener">www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020</a>, <a href="https://hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html" rel="noopener">hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html</a>, <a href="https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8" rel="noopener">github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8</a> and <a href="https://linuxiac.com/openssh-adopts-new-cryptographic-defaults/" rel="noopener">linuxiac.com/openssh-adopts-new-cryptographic-defaults</a>.</li>
+          </ul>
+        </footer>
+
+      </article>
+
+
+      <!-- Post Conclusion: author + CTA + onward links -->
+      <aside class="post-conclusion" aria-label="About the author and next steps" data-tour-id="post-next-steps" data-tour-description="About the author, and where to go next from this article.">
+        <div class="post-conclusion-author">
+          <img src="../../../images/avatars/tom-avatar.png" alt="" class="post-conclusion-avatar" width="72" height="72" loading="lazy">
+          <div class="post-conclusion-author-text">
+            <p class="post-conclusion-eyebrow">About the author</p>
+            <p class="post-conclusion-author-name"><a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html">Tom Cranstoun</a></p>
+            <p class="post-conclusion-author-bio">Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.</p>
+          </div>
+        </div>
+        <div class="post-conclusion-cta">
+          <p class="post-conclusion-eyebrow">Continue the conversation</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
+          <ul class="post-conclusion-links">
+            <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
+            <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>
+            <li><a class="post-conclusion-link" href="https://tg.community" rel="noopener">Join The Gathering</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="../../../images/logo.webp" alt="CogNovaMX, Machine Experience" width="160" height="29" loading="lazy">
+        <p>Making the web, and everything you publish beyond it, work for everyone and everything that uses it.</p>
+      </div>
+      <nav class="footer-links" aria-label="Site links">
+        <p class="footer-heading"><strong>Explore</strong></p>
+        <ul>
+          <li><a href="https://mx.allabout.network/books/">Books</a></li>
+          <li><a href="/learn/">Learn MX</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="https://tityra.com">Audit</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/reginald/">REGINALD</a></li>
+          <li><a href="/the-gathering/">The Gathering</a></li>
+          <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
+        </ul>
+      </nav>
+      <address class="footer-contact">
+        <p class="footer-heading"><strong>Contact</strong></p>
+        <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>
+        <p>Published by Digital Domain Technologies Ltd, trading as CogNovaMX</p>
+      </address>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Digital Domain Technologies Ltd, trading as CogNovaMX. All rights reserved.</span>
+      <span>Designed with Machine Experience in mind.</span>
+    </div>
+  </footer>
+
+  <script src="../../../js/app.js"></script>
+  <script src="../../../js/vendor/webmcp-tour/webmcp-tour.js"></script>
+  <script type="module" src="../../../js/mx-provenance-demo.js"></script>
+</body>
+</html>

@@ -2247,6 +2247,66 @@ mx:
       status: canonical
       profile: x-mx-public
       context: 'Declared on every record under mx-canon/mx-maxine-lives/pim/records/.'
+    - name: x-mx-meeting
+      type: object
+      authoring: authored
+      inPlainWords: 'It is a meeting artefact: {value}.'
+      optionalIn: [core]
+      definition: >-
+        The meeting notes block - which meeting artefact this is, the one record it names by reference, and whether its
+        content is sealed.
+      example: '{kind: final, ref: m-20261127-101500-ab12cd@v2, meetingId: m-20261127-101500-ab12cd, version: 2, tenant: mx-hub, owner: tom, sealed: true}'
+      notes: >-
+        Members kind (draft, final, image, image-text, prep-brief, output, audio, span), ref, meetingId, tenant, owner,
+        sealed, and where they apply version, key, hash (sha256 of the finalised envelope), route and model (how the draft was
+        made), format (md, docx, pdf, html) and, on a prep brief, cites (the earlier final item refs it draws on). A
+        finalised meeting record exists once, as its ref; an output names it in mx.derivedFrom and a prep brief cites
+        its items, and neither copies it. Audio (one stream's recording, keyed mic, system or room, or <stream>-retry)
+        and a held span (keyed by its file name less .enc) are raw capture: always sealed, with no version, hash,
+        route or model, and aiInvolvement none. A held span's sidecar is generic and never reaches the hub or any graph.
+        mx.canonicalUri is cog:mx:<tenant>:<owner>:<ref>. A sealed item carries the public form in a Canon
+        media sidecar and the full block inside the sealed payload. Built and checked by
+        packages/mx-knowledge-types/lib/metadata.cjs (meetingMeta, checkMeetingMeta).
+      status: canonical
+      profile: x-mx-public
+      context: 'Declared on every meeting notes artefact: sealed records through their sidecars, outputs in their own carrier.'
+    - name: x-mx-brain
+      type: object
+      authoring: authored
+      inPlainWords: 'It is a second brain artefact: {value}.'
+      optionalIn: [core]
+      definition: >-
+        The second brain block - which brain artefact this is, its id, and the records it links to rather than copies.
+      example: '{kind: note, ref: n-20261127-101500-ab12cd, id: n-20261127-101500-ab12cd, tenant: mx-hub, owner: tom, sealed: true}'
+      notes: >-
+        Members kind (inbox, note, person, project, source, daily, weekly, monthly, index, board, promise, card), ref, id,
+        tenant, owner, sealed, and where they apply hash, derivedFrom (every record it draws on) and sameAs (meeting
+        item refs, promise ids or note ids the artefact is the same as). The engine's own facts sit in the same block
+        where they apply: item, source, url, from, origin, take, author, date, state, held, capturedAt, releasedBy,
+        releasedAt, lastError, filedAt, filedAs, route, model, fellBack, cites, unverified, retired and quotesDropped. A page drawn from a meeting names the record ref in mx.derivedFrom and holds no copy
+        of it. Built and checked by packages/mx-knowledge-types/lib/metadata.cjs (brainMeta, checkBrainMeta).
+      status: canonical
+      profile: x-mx-public
+      context: 'Declared on every second brain artefact: notes, pages, boards, promises and cards.'
+    - name: x-mx-ownerState
+      type: object
+      authoring: authored
+      inPlainWords: 'It is a file of the owner''s engine state: {value}.'
+      optionalIn: [core]
+      definition: >-
+        The owner engine-state block - which of the owner's own logs or settings files a sidecar describes, by name
+        only.
+      example: '{kind: log, ref: mx-hub:tom#access-log, key: access-log, tenant: mx-hub, owner: tom, sealed: true}'
+      notes: >-
+        Members kind (log for the access log, the deletions ledger and the model route log; state for the settings),
+        ref (<tenant>:<owner>#<key>), key (the file's name), tenant, owner and sealed. The block holds no entry, value
+        or hash from the file, so the sidecar is valid when the file is sealed or empty and the file's own JSON or
+        JSONL form is untouched. aiInvolvement is none. mx.canonicalUri is cog:mx:<tenant>:<owner>#<key>. The sidecar
+        stays beside the file on the owner's computer and never reaches the hub or any graph. Built and checked by
+        packages/mx-knowledge-types/lib/metadata.cjs (ownerMeta, checkOwnerMeta).
+      status: canonical
+      profile: x-mx-public
+      context: 'Declared in the sidecar of every owner engine-state file: logs and settings.'
     - name: x-mx-managedBy
       type: string
       authoring: authored

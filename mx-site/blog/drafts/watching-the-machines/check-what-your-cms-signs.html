@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="mx:cog" content="v1 spec=https://mx.allabout.network/cog.html runtime=https://mx.allabout.network/cog-runtime.html">
+  <!-- MX-SOURCE-FRONTMATTER:START -->
+<!--
+---
+"@context": https://mx.allabout.network/canon/context.json
+title: "Check What Your CMS Signs"
+description: "Never panic. For AEM, WordPress and Intent CMS, the post-quantum headlines of 30 November to 5 December 2026 mostly concern the connection, which your host and CDN upgrade for you. The things worth checking are the ones that sign: sign-in, tokens, webhooks, update and package signatures. What the vendors' own pages say, what the WordPress code does, and what the FAIR package manager signs with."
+author: Tom Cranstoun
+created: "2026-12-03"
+modified: 2026-12-06
+version: "0.10"
+category: mx-content
+type: blog-post
+tags: [watching-the-machines, post-quantum, cryptography, cms, aem, wordpress, intent-cms, signatures, readiness, machine-experience]
+mx:
+  mxSpecVersion: "0.9"
+  x-mx-contentState: draft
+  servedAt: https://mx.allabout.network/blog/drafts/watching-the-machines/check-what-your-cms-signs.html
+  runbook: "Revise if Adobe, WordPress core or the FAIR project publish anything about post-quantum signatures, if WordPress core switches package signature verification back on, if the NIST or NCSC guidance on signatures changes, or if the 3 December 2026 NCSC discovery is described in more detail. Every vendor and code statement was read on 3 December 2026 and can go stale. Do not claim that REGINALD or Intent CMS is post-quantum ready. Do not add prices or compliance language. This post stays unpublished until Tom or Scott publishes it."
+  audience:
+    - humans
+    - machines
+  aiAssistance: welcome
+  provenanceOrigin: ai-assisted
+  partOf: https://mx.allabout.network/blog/drafts/watching-the-machines/
+  canonicalUri: https://mx.allabout.network/blog/drafts/watching-the-machines/check-what-your-cms-signs.html
+  contextProvides:
+    - "The connection between a reader and a CMS-run site is mostly the host's and the CDN's to upgrade. The things to check in AEM, WordPress and Intent CMS are the ones that sign: sign-in assertions, tokens, webhooks, and update and package signatures."
+    - "Adobe's pages say AEM Publish validates a signed SAML assertion with the identity provider's public certificate, that Adobe's Service Account (JWT) credentials reached end of life on 30 June 2025 (integrations stop by 1 March 2026 at the latest) and are deprecated in AEM, and that the replacement OAuth Server-to-Server credential needs no signed JWT, private key or certificate. Adobe I/O Events webhooks are signed with an RSA key pair, two signatures at a time."
+    - "WordPress 5.2 added Ed25519 signature checks on core updates. A June 2024 changeset switched package signature verification off, at least until software signing is fully implemented on wordpress.org, and the trusted-key function in the code read on 3 December 2026 adds one key only before 1 April 2021, so it returns none after that date unless other code adds one."
+    - "The FAIR package manager, a Linux Foundation project, verifies Ed25519 signatures on packages. Its specification has clients support did:plc and did:web and its guide recommends did:plc, whose identities control themselves with ECDSA rotation keys (secp256k1 or P-256). I found no published FAIR post-quantum plan. Its DID documents can hold more than one signing key, which leaves room for a second key from different maths, though that would need new client code."
+    - "Intent CMS emits static pages and its provenance Record is unsigned; signing is the publisher's act, with the site key. REGINALD signs with Ed25519 and is not post-quantum ready; the plan is ML-DSA beside Ed25519, with no date."
+    - "The 2 and 3 December 2026 discovery described by the NSA and the NCSC is separate from Anthropic's lattice papers. IBM Research found no practical threat to ML-KEM or ML-DSA from those papers. This post names no algorithm as confirmed broken."
+    - "On 3 December 2026 at 17:43 UK time, Justin Drake, a researcher at the Ethereum Foundation, posted his opinion on X. He wrote: \"Frontier mathematical superintelligence has found an improved classical attack on elliptic curve discrete log. No quantum computer required.\" He wrote that secp256k1 \"can no longer be considered unconditionally safe\". He wrote: \"BLS12-381 and BN254, with their additional pairing structure, are even more exposed.\" He wrote: \"Do not panic. Do not rush.\" He says \"the attack runtime is not public\", and wrote: \"this paragraph is me making speculative best guesses.\" His own guess was that the effect on secp256k1 would be \"a significant hit, though not necessarily an existential one.\" That is his opinion and his speculation, and this post does not treat any of those curves as confirmed broken. Drake's post does not mention the NSA, the NCSC, Curve25519, P-256 or Ed25519. For someone with about 170,000 followers who doesn't know the actual result, I think a long post alternating between scary speculation and telling people not to panic was the only choice. That post is not a claim about what a CMS signs."
+    - "On 4 December 2026 the Cyber Security Agency of Singapore, in advisory AD-2026-020, described Anthropic's lattice papers as \"a theoretical advancement\" that \"does not currently pose a practical threat to the existing PQC standards\". It also wrote: \"CSA's quantum-safe migration recommendations and timelines remain unchanged.\" That advisory is not a claim about what a CMS signs."
+    - "On 4 December 2026 an unverified rumour that OpenAI had proved P = BQP landed in the same news cycle. On 5 December 2026, The Decoder and Yahoo Finance both reported it. On 4 December 2026 at 23:33:32 UK time, Dan Roberts, posting as @danintheory, wrote: \"Can confirm we do not have this result.\" On 4 December 2026 at 23:52:40 UK time, Martin Shkreli wrote the later two-story post quoted in the body. His first story is unsourced. It rests on an unnamed CEO, and he gives no evidence. The second is still unverified. Yahoo Finance reported that IonQ, Rigetti Computing and D-Wave Quantum each fell more than 10% on Friday, after a run of about 40% earlier in the week. That rumour is not a claim about what a CMS signs."
+    - "On 1 December 2026 Neal Krawetz put it plainly in \"The Latest AI Bogeyman\" on The Hacker Factor Blog: \"The problem isn't AI. The problem comes from the existing vulnerabilities.\""
+  stability: stable
+  quotes:
+    - "discoveries that impact the security of some cryptography currently in use"
+    - "do not present an immediate and widespread threat to that cryptography"
+    - "related to other algorithms in use, currently in use,"
+    - "not in the same ballpark"
+    - "they do not currently pose a practical threat to either standard, nor do they change the imperative for organizations to transition to quantum-safe cryptography."
+    - "Prioritize cryptographic agility so that algorithms can be replaced as security requirements and standards evolve."
+    - "Evaluate hybrid approaches that diversify the mathematical foundations on which cryptographic security depends."
+    - "Widely used cryptographic algorithms, including RSA and elliptic-curve cryptography, will be vulnerable to quantum-driven attacks"
+    - "will automatically get the uplift."
+    - "comes with an integrated CDN"
+    - "No JavaScript runs at serve time; composition happens once, in Node, at generation."
+    - "signs it using the IDP's private certificate"
+    - "validates the SAML assertion's integrity and authenticity using the IDP public certificate"
+    - "As of June 30, 2025, Service Account (JWT) credentials have reached their end of life and are no longer supported."
+    - "will not work after current certificates expire or March 1, 2026, whichever is earlier."
+    - "Service Account (JWT) credentials are deprecated in favor of OAuth Server-to-Server."
+    - "No signed JWT, private key, or certificate is required."
+    - "The event payload is signed digitally using a fixed public/private key pair generated by Adobe I/O Events."
+    - "verify if any one of the signatures validation is successful, then the event can be considered valid."
+    - "identifies the cryptographic algorithm used to secure the JWS."
+    - "Cookie authentication is the standard authentication method included with WordPress."
+    - "Some example plugins are OAuth 1.0a Server and JSON Web Tokens."
+    - "We are now cryptographically signing WordPress updates with a key that is held offline, and your website will verify these signatures before applying updates."
+    - "The signatures were calculated using Ed25519 of the SHA384 hash of the file's contents."
+    - "disabling package signature verification, at least until software signing is fully implemented on wordpress.org."
+    - "WordPress.org Key #1 - This key is only valid before April 1st, 2021."
+    - "TODO: Add key #2 with longer expiration."
+    - "had no actionability and only led to more support."
+    - "will only provide signatures for core update packages"
+    - "Disables signature tests for Plugins, Themes, and Translations, leaving only core updates,"
+    - "remains active under the Linux Foundation"
+    - "hasn't yet been able to secure the funding or board participation from the WordPress ecosystem needed to sustain the project at that scale"
+    - "Signatures for those other items will become available later."
+    - "Performs ED25519 signature verification on FAIR software packages for security"
+    - "FAIR uses Base58BTC-encoded Ed25519 keys."
+    - "Ed25519 keys only."
+    - "Rotation keys must use ECDSA, with either a K-256 (secp256k1) or NIST P-256 (secp256r1/prime256v1) key."
+    - "verificationMethods keys can be any syntactically-valid did:key"
+    - "The protocol does elegantly handle key rotation but the burden of verification falls entirely on the consumer."
+    - "The Record is unsigned: signing is the publisher's act, with the site key."
+    - "Custom integrations and applications need to use the certificate key pair to sign and generate a JWT token which is then exchanged for an Adobe IMS access token."
+    - "Verifies the contents of a file against its ED25519 signature."
+    - "download authenticity message"
+    - "currently supported for rotation keys"
+    - "one or more verification methods"
+    - "ECDSA (secp256k1, P-256) signature checks"
+    - "Frontier mathematical superintelligence has found an improved classical attack on elliptic curve discrete log. No quantum computer required."
+    - "can no longer be considered unconditionally safe"
+    - "this paragraph is me making speculative best guesses"
+    - "a significant hit, though not necessarily an existential one"
+    - "Do not panic. Do not rush."
+    - "BLS12-381 and BN254, with their additional pairing structure, are even more exposed."
+    - "the attack runtime is not public"
+    - "not achieved this result."
+    - "Can confirm we do not have this result."
+    - "there are 2 stories:"
+    - "1) large tech ceo tells me ECs are breakable & on pathway to trivial breaks. this is the important one."
+    - "2) a proof that P=BQP (galatic) exists. person behind it is openai-affiliated mathematician, not openai employee. also believes will go non-galactic"
+    - "galatic"
+    - "Newer encryption designed to withstand quantum computers should hold even if the rumor is true, giving ordinary computers the same powers as quantum machines."
+    - "a theoretical advancement"
+    - "does not currently pose a practical threat to the existing PQC standards"
+    - "CSA's quantum-safe migration recommendations and timelines remain unchanged."
+    - "The problem isn't AI. The problem comes from the existing vulnerabilities."
+  purpose: "Tell people who run AEM, WordPress or Intent CMS, calmly and from sources, that the post-quantum question for a CMS is mostly about what it signs, say what the vendors' and projects' own pages and code show on 3 December 2026, and set out a readiness checklist."
+  refersTo:
+    - https://mx.allabout.network/blog/drafts/watching-the-machines/
+    - https://mx.allabout.network/blog/the-encryption-headlines-read-slowly.html
+    - https://mx.allabout.network/blog/a-signature-has-to-outlast-the-maths.html
+    - https://mx.allabout.network/blog/why-ai-headlines-run-hot.html
+  refersToExternal:
+    - https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities
+    - https://therecord.media/uk-cryptography-cyber-encryption
+    - https://research.ibm.com/blog/anthropic-pqc-security
+    - https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/content-delivery/cdn
+    - https://experienceleague.adobe.com/en/docs/experience-manager-learn/cloud-service/authentication/saml-2-0
+    - https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/developing/generating-access-tokens-for-server-side-apis
+    - https://developer.adobe.com/developer-console/docs/guides/authentication/ServerToServerAuthentication/migration
+    - https://developer.adobe.com/developer-console/docs/guides/email-alerts/cert-expiry
+    - https://developer.adobe.com/events/docs/guides/sdk/sdk-signature-verification
+    - https://www.rfc-editor.org/rfc/rfc7515.html
+    - https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/
+    - https://make.wordpress.org/core/2019/05/17/security-in-5-2/
+    - https://developer.wordpress.org/reference/functions/wp_trusted_keys/
+    - https://github.com/WordPress/wordpress-develop/commit/565c2f9446d53c773fd630488427d23abf512db6
+    - https://github.com/WordPress/wordpress-develop/commit/134385846710d2d1edb56fc22563fcc7ae02bb99
+    - https://www.linuxfoundation.org/press/linux-foundation-announces-the-fair-package-manager-project-for-open-source-content-management-system-stability
+    - https://fair.pm/blog/2025/09/24/discover-trust-install-fair-1-0-is-here/
+    - https://fair.pm/blog/2026/02/26/second-star-to-the-right-and-straight-on-till-morning/
+    - https://kaspars.net/blog/notes-fair-package-manager
+    - https://github.com/fairpm/fair-protocol
+    - https://github.com/fairpm/fair-plugin
+    - https://web.plc.directory/spec/v0.1/did-plc
+    - https://x.com/drakefjustin/status/2128545577956782355
+    - https://ethereum.org/videos/ethereums-quantum-plan-justin-drake/
+    - https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/
+    - https://finance.yahoo.com/technology/article/quantum-stocks-big-week-runs-into-an-openai-rumor--which-is-still-bad-for-bitcoin-224206123.html
+    - https://x.com/danintheory/status/2128996152158904401
+    - https://x.com/MartinShkreli/status/2129000967035376095
+    - https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/
+    - https://hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html
+---
+-->
+<!-- MX-SOURCE-FRONTMATTER:END -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Tom Cranstoun">
+  <meta name="description" content="Never panic. For AEM, WordPress and Intent CMS, the post-quantum headlines of 30 November to 5 December 2026 mostly concern the connection, which your host and CDN upgrade for you. The things worth checking are the ones that sign: sign-in, tokens, webhooks, update and package signatures. What the vendors' own pages say, what the WordPress code does, and what the FAIR package manager signs with.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://mx.allabout.network/blog/drafts/watching-the-machines/check-what-your-cms-signs.html">
+  <link rel="alternate" type="text/markdown" href="check-what-your-cms-signs.md">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mx.allabout.network/blog/drafts/watching-the-machines/check-what-your-cms-signs.html">
+  <meta property="og:title" content="Check What Your CMS Signs | CogNovaMX">
+  <meta property="og:description" content="Never panic. For AEM, WordPress and Intent CMS, the post-quantum headlines of 30 November to 5 December 2026 mostly concern the connection, which your host and CDN upgrade for you. The things worth checking are the ones that sign: sign-in, tokens, webhooks, update and package signatures. What the vendors' own pages say, what the WordPress code does, and what the FAIR package manager signs with.">
+  <meta property="og:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta property="og:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="CogNovaMX">
+  <meta property="og:locale" content="en_GB">
+  <meta property="article:published_time" content="2026-12-03">
+  <meta property="article:author" content="Tom Cranstoun">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Check What Your CMS Signs | CogNovaMX">
+  <meta name="twitter:description" content="Never panic. For AEM, WordPress and Intent CMS, the post-quantum headlines of 30 November to 5 December 2026 mostly concern the connection, which your host and CDN upgrade for you. The things worth checking are the ones that sign: sign-in, tokens, webhooks, update and package signatures. What the vendors' own pages say, what the WordPress code does, and what the FAIR package manager signs with.">
+  <meta name="twitter:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta name="twitter:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta name="twitter:site" content="@ddttomtom">
+
+  <!-- Discovery -->
+  <link rel="llms-txt" href="/llms.txt">
+  <link rel="ai-usage" type="application/json" href="/AI-USAGE.json" title="MX AI Usage Declaration">
+
+  <!-- MX Carrier -->
+  <meta name="mx:status" content="draft">
+  <meta name="mx:contentType" content="blog-post">
+  <meta name="mx:audience" content="humans, machines">
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
+       never emitted here; a served page says what the document is, not how this
+       estate is organised. Stewardship lives in the markdown source. -->
+  <meta name="mx:name" content="Check What Your CMS Signs">
+  <meta name="mx:type" content="blog-post">
+  <meta name="mx:version" content="0.10">
+  <meta name="mx:author" content="Tom Cranstoun">
+  <link rel="mx" href="https://mx.allabout.network/blog/drafts/watching-the-machines/check-what-your-cms-signs.html">
+  <!-- WICG AI Content Disclosure (https://github.com/WICG/proposals/issues/261) - derived from /AI-USAGE.json per the MX AI Usage Declaration draft §4.7 -->
+  <meta name="ai-disclosure" content="ai-assisted">
+
+  <title>Check What Your CMS Signs | CogNovaMX</title>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "name": "Check What Your CMS Signs",
+      "headline": "Check What Your CMS Signs",
+      "description": "Never panic. For AEM, WordPress and Intent CMS, the post-quantum headlines of 30 November to 5 December 2026 mostly concern the connection, which your host and CDN upgrade for you. The things worth checking are the ones that sign: sign-in, tokens, webhooks, update and package signatures. What the vendors' own pages say, what the WordPress code does, and what the FAIR package manager signs with.",
+      "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mx.allabout.network/blog/drafts/watching-the-machines/check-what-your-cms-signs.html"
+      },
+      "articleSection": "Machine Experience",
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "cisa.gov",
+          "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "therecord.media",
+          "url": "https://therecord.media/uk-cryptography-cyber-encryption"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "research.ibm.com",
+          "url": "https://research.ibm.com/blog/anthropic-pqc-security"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "experienceleague.adobe.com",
+          "url": "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/content-delivery/cdn"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "experienceleague.adobe.com",
+          "url": "https://experienceleague.adobe.com/en/docs/experience-manager-learn/cloud-service/authentication/saml-2-0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "experienceleague.adobe.com",
+          "url": "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/developing/generating-access-tokens-for-server-side-apis"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "developer.adobe.com",
+          "url": "https://developer.adobe.com/developer-console/docs/guides/authentication/ServerToServerAuthentication/migration"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "developer.adobe.com",
+          "url": "https://developer.adobe.com/developer-console/docs/guides/email-alerts/cert-expiry"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "developer.adobe.com",
+          "url": "https://developer.adobe.com/events/docs/guides/sdk/sdk-signature-verification"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "rfc-editor.org",
+          "url": "https://www.rfc-editor.org/rfc/rfc7515.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "developer.wordpress.org",
+          "url": "https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "make.wordpress.org",
+          "url": "https://make.wordpress.org/core/2019/05/17/security-in-5-2/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "developer.wordpress.org",
+          "url": "https://developer.wordpress.org/reference/functions/wp_trusted_keys/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "github.com",
+          "url": "https://github.com/WordPress/wordpress-develop/commit/565c2f9446d53c773fd630488427d23abf512db6"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "github.com",
+          "url": "https://github.com/WordPress/wordpress-develop/commit/134385846710d2d1edb56fc22563fcc7ae02bb99"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "linuxfoundation.org",
+          "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-the-fair-package-manager-project-for-open-source-content-management-system-stability"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "fair.pm",
+          "url": "https://fair.pm/blog/2025/09/24/discover-trust-install-fair-1-0-is-here/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "fair.pm",
+          "url": "https://fair.pm/blog/2026/02/26/second-star-to-the-right-and-straight-on-till-morning/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "kaspars.net",
+          "url": "https://kaspars.net/blog/notes-fair-package-manager"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "github.com",
+          "url": "https://github.com/fairpm/fair-protocol"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "github.com",
+          "url": "https://github.com/fairpm/fair-plugin"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "web.plc.directory",
+          "url": "https://web.plc.directory/spec/v0.1/did-plc"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "x.com",
+          "url": "https://x.com/drakefjustin/status/2128545577956782355"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "ethereum.org",
+          "url": "https://ethereum.org/videos/ethereums-quantum-plan-justin-drake/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "the-decoder.com",
+          "url": "https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "finance.yahoo.com",
+          "url": "https://finance.yahoo.com/technology/article/quantum-stocks-big-week-runs-into-an-openai-rumor--which-is-still-bad-for-bitcoin-224206123.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "x.com",
+          "url": "https://x.com/danintheory/status/2128996152158904401"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "x.com",
+          "url": "https://x.com/MartinShkreli/status/2129000967035376095"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "csa.gov.sg",
+          "url": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "hackerfactor.com",
+          "url": "https://hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html"
+        }
+      ],
+      "keywords": [
+        "machine-experience",
+        "ai-agents"
+      ],
+      "wordCount": 4240,
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mx.allabout.network/blog/drafts/watching-the-machines/check-what-your-cms-signs.html",
+      "name": "Check What Your CMS Signs",
+      "url": "https://mx.allabout.network/blog/drafts/watching-the-machines/check-what-your-cms-signs.html",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "33 Merchant Way",
+        "addressLocality": "York",
+        "postalCode": "YO23 3TS",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person",
+      "name": "Tom Cranstoun",
+      "url": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html",
+      "worksFor": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/tom-cranstoun/",
+        "https://twitter.com/ddttomtom",
+        "https://allabout.network",
+        "https://github.com/ddttom",
+        "https://orcid.org/0009-0008-7527-6286"
+      ],
+      "email": "tom@digitaldomaintechnologies.com",
+      "image": "https://mx.allabout.network/images/avatars/tom-avatar.png"
+    }
+  ]
+}
+  </script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../../../css/mx-unified.css">
+  <link rel="stylesheet" href="../../../css/mx-blog.css">
+</head>
+<body>
+  <!-- Skip to Content Link (WCAG Accessibility) -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="CogNovaMX home">
+        <img src="../../../images/logo.webp" srcset="../../../images/logo.webp 1x, ../../../images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager">
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+      <nav class="header-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+        <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+        <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+        <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+        <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first." aria-current="page">Blog</a>
+        <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+        <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="blog-page" aria-label="Article">
+
+      <!-- Blog Introduction -->
+      <aside class="blog-introduction" aria-label="Blog introduction" data-component="blog-header">
+        <div class="introduction-content" role="presentation">
+          <a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html" aria-label="View Tom Cranstoun's profile">
+            <img src="../../../images/avatars/tom-avatar.png"
+                 alt="Tom Cranstoun profile picture"
+                 class="author-image" width="80" height="80" loading="lazy">
+          </a>
+          <div class="introduction-text" role="presentation">
+            <p class="introduction-message">Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.</p>
+            <address class="author-name">Author: <strong>Tom Cranstoun</strong></address>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Collapsible Index (TOC) - Pre-collapsed -->
+      <details id="index" class="table-of-contents" data-state="initially-collapsed">
+        <summary data-tour-id="post-contents" data-tour-description="The article's index: jump to any section of this post.">Index</summary>
+        <nav aria-label="Table of contents">
+          <ul>
+        <li><a href="#what-the-headlines-said-in-three-lines">What the Headlines Said, in Three Lines</a></li>
+        <li><a href="#the-connection-is-mostly-borrowed">The Connection Is Mostly Borrowed</a></li>
+        <li><a href="#what-signs">What Signs</a></li>
+        <li><a href="#a-short-readiness-list">A Short Readiness List</a></li>
+        <li><a href="#a-declared-interest">A Declared Interest</a></li>
+        <li><a href="#method">Method</a></li>
+        <li><a href="#sources">Sources</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <!-- Article -->
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="4240">
+        <header class="article-header">
+          <h1>Check What Your CMS Signs</h1>
+          <div class="article-meta"
+               data-published="2026-12-03"
+               data-modified="2026-12-03"
+               data-reading-time="22 min">
+            <time datetime="2026-12-03">3 December 2026</time>
+            <span>·</span>
+            <span>Tom Cranstoun</span>
+            <span>·</span>
+            <span>22 min read</span>
+          </div>
+        </header>
+
+
+<p>Part of <strong><a href="https://mx.allabout.network/blog/drafts/watching-the-machines/">Watching the Machines</a></strong>, a record of how the companies shipping AI treat the people who own the devices and write the content.</p>
+<p>The post-quantum headlines of 30 November to 5 December 2026 left a fair question for anyone who runs a content management system. Is mine exposed? I've told the news for a general reader in <strong><a href="https://mx.allabout.network/blog/the-encryption-headlines-read-slowly.html">The Encryption Headlines, Read Slowly</a></strong>, and for people who publish signed records in <strong><a href="https://mx.allabout.network/blog/a-signature-has-to-outlast-the-maths.html">A Signature Has to Outlast the Maths</a></strong>. This one is for people who run AEM, WordPress or Intent CMS.</p>
+<p>My answer is short. Never panic. Most of what protects a visitor's connection to your site is your host's job and your CDN's, and they upgrade it for you. The things worth checking are the ones your CMS, or the software around it, signs. That's a readiness question. It isn't a compliance one.</p>
+<p>Neal Krawetz put it plainly in <a href="https://hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html">&quot;The Latest AI Bogeyman&quot;</a> on The Hacker Factor Blog on 1 December 2026: &quot;The problem isn't AI. The problem comes from the existing vulnerabilities.&quot;</p>
+<h2 id="what-the-headlines-said-in-three-lines" tabindex="-1">What the Headlines Said, in Three Lines</h2>
+<p>The fuller account is in the general post. Three lines are enough here, and the first two are a different story from the third.</p>
+<ul>
+<li>The joint statement of 2 December 2026 from the Office of the National Cyber Director, the NSA and CISA said American companies had disclosed &quot;discoveries that impact the security of some cryptography currently in use&quot;. Its assessment on 2 December 2026 was that recent advances &quot;do not present an immediate and widespread threat to that cryptography&quot;.</li>
+<li>On 3 December 2026, as Alexander Martin reported in The Record, Ollie Whitehouse of the NCSC said the discovery was &quot;related to other algorithms in use, currently in use,&quot; and was &quot;not in the same ballpark&quot; as the research Anthropic published on 30 November 2026. He declined to identify the algorithms affected. This post names none.</li>
+<li>IBM Research wrote on 1 December 2026 about Anthropic's lattice papers and the two standards they concern: ML-KEM and ML-DSA. Its verdict: &quot;they do not currently pose a practical threat to either standard, nor do they change the imperative for organizations to transition to quantum-safe cryptography.&quot;</li>
+</ul>
+<p>Keep the lattice papers and the 2 and 3 December discovery apart. IBM was writing about the first. Nobody has said in public what the second is.</p>
+<p>On 3 December 2026 at 17:43 UK time, <a href="https://x.com/drakefjustin/status/2128545577956782355">Justin Drake</a>, a researcher at the Ethereum Foundation, posted his opinion on X. He wrote: &quot;Frontier mathematical superintelligence has found an improved classical attack on elliptic curve discrete log. No quantum computer required.&quot; He wrote that secp256k1 &quot;can no longer be considered unconditionally safe&quot;. He wrote: &quot;BLS12-381 and BN254, with their additional pairing structure, are even more exposed.&quot; He wrote: &quot;Do not panic. Do not rush.&quot; He says &quot;the attack runtime is not public&quot;, and wrote: &quot;this paragraph is me making speculative best guesses.&quot; His own guess was that the effect on secp256k1 would be &quot;a significant hit, though not necessarily an existential one.&quot; That is his opinion and his speculation, and this post does not treat any of those curves as confirmed broken. Drake's post does not mention the NSA, the NCSC, Curve25519, P-256 or Ed25519. For someone with about 170,000 followers who doesn't know the actual result, I think a long post alternating between scary speculation and telling people not to panic was the only choice. That post is not a claim about what a CMS signs.</p>
+<p>On 4 December 2026 an unverified rumour that OpenAI had proved P = BQP landed in the same news cycle. On 5 December 2026, <a href="https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/">The Decoder</a> and <a href="https://finance.yahoo.com/technology/article/quantum-stocks-big-week-runs-into-an-openai-rumor--which-is-still-bad-for-bitcoin-224206123.html">Yahoo Finance</a> both reported it.</p>
+<p>On 4 December 2026 at 23:33:32 UK time, <a href="https://x.com/danintheory/status/2128996152158904401">Dan Roberts</a> (@danintheory) wrote:</p>
+<blockquote>
+<p>Can confirm we do not have this result.</p>
+</blockquote>
+<p>On 4 December 2026 at 23:52:40 UK time, <a href="https://x.com/MartinShkreli/status/2129000967035376095">Martin Shkreli</a> wrote:</p>
+<!-- markdownlint-disable MD032 -->
+<blockquote>
+<p>there are 2 stories:</p>
+<ol>
+<li>
+<p>large tech ceo tells me ECs are breakable &amp; on pathway to trivial breaks. this is the important one.</p>
+</li>
+<li>
+<p>a proof that P=BQP (galatic) exists. person behind it is openai-affiliated mathematician, not openai employee. also believes will go non-galactic</p>
+</li>
+</ol>
+</blockquote>
+<!-- markdownlint-enable MD032 -->
+<p>His first story is unsourced. It rests on an unnamed CEO, and he gives no evidence. The second is still unverified, and the fuller account is in the general post. Yahoo Finance wrote that newer encryption designed to withstand quantum computers should hold even if the rumour were true. It also reported that IonQ, Rigetti Computing and D-Wave Quantum each fell more than 10% on Friday, after a run of about 40% earlier in the week. That rumour isn't a claim about what a CMS signs either.</p>
+<p>On 4 December 2026 the Cyber Security Agency of Singapore (CSA) published advisory <a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/">AD-2026-020</a> on post-quantum cryptography (PQC). It called Anthropic's lattice papers &quot;a theoretical advancement&quot; that &quot;does not currently pose a practical threat to the existing PQC standards&quot;. It also wrote: &quot;CSA's quantum-safe migration recommendations and timelines remain unchanged.&quot; It says nothing about what a CMS signs, though.</p>
+<h2 id="the-connection-is-mostly-borrowed" tabindex="-1">The Connection Is Mostly Borrowed</h2>
+<p>When a reader opens a page, the padlock is set up by whatever sits in front of the CMS. For AEM as a Cloud Service, Adobe says it &quot;comes with an integrated CDN&quot;, and its CDN page describes configuring and installing SSL certificates there. A WordPress site gets its connection from its host or a CDN. I can't point to one page that says so for every host, so that part is my reading of how sites are run, not a sourced fact. Intent CMS is simpler still. Its build writes static pages, and its own README says: &quot;No JavaScript runs at serve time; composition happens once, in Node, at generation.&quot; Whoever serves those files owns the connection.</p>
+<p>That's why the news about the web's key exchange is mostly good for a CMS owner. The Record reported Whitehouse saying that about 70% of U.K. internet traffic was already protected by post-quantum encryption on 3 December 2026, and that people who use reputable online services and devices that receive automatic software updates &quot;will automatically get the uplift.&quot; Keep your platform and your host's plan updated. If you want one question for your host or CDN, ask whether it offers a hybrid post-quantum key exchange, and if it doesn't, when it plans to.</p>
+<h2 id="what-signs" tabindex="-1">What Signs</h2>
+<p>A signature is different from a secret. It carries nothing to decrypt. Its risk comes on the day its algorithm breaks, and then anyone could produce one that looks as good as the original. IBM Research puts the long-run point plainly: &quot;Widely used cryptographic algorithms, including RSA and elliptic-curve cryptography, will be vulnerable to quantum-driven attacks&quot;. That's the reason to list what your CMS signs and who holds the keys. I'll go through what I could source.</p>
+<h3 id="aem-sign-in" tabindex="-1">AEM sign-in</h3>
+<p>Adobe's page on SAML 2.0 for AEM as a Cloud Service describes the flow. The identity provider generates an assertion and &quot;signs it using the IDP's private certificate&quot;. AEM Publish then &quot;validates the SAML assertion's integrity and authenticity using the IDP public certificate&quot;. That certificate sits in AEM's Global Trust Store. The algorithm is your identity provider's choice, and AEM trusts the certificate you installed. For authors, the same page says to integrate the identity provider with Adobe IMS, Adobe's identity service.</p>
+<p>The readiness question is for the identity provider. What does it sign with, and when will it offer a post-quantum option? I haven't found a published answer for any particular provider, so I'm not going to guess at one.</p>
+<h3 id="adobe-ims-and-tokens" tabindex="-1">Adobe IMS and tokens</h3>
+<p>Adobe's older way for a server to call its services was a Service Account (JWT) credential. Adobe's documentation says that &quot;Custom integrations and applications need to use the certificate key pair to sign and generate a JWT token which is then exchanged for an Adobe IMS access token.&quot;</p>
+<p>Adobe has ended that route. Its migration page says: &quot;As of June 30, 2025, Service Account (JWT) credentials have reached their end of life and are no longer supported.&quot; It adds that those credentials &quot;will not work after current certificates expire or March 1, 2026, whichever is earlier.&quot; Adobe's AEM page says: &quot;Service Account (JWT) credentials are deprecated in favor of OAuth Server-to-Server.&quot; The replacement is the OAuth Server-to-Server credential, and the AEM page says of it: &quot;No signed JWT, private key, or certificate is required.&quot; That page also notes that the credential type in the AEM Developer Console is available starting 4 November 2026. Adobe's stated reasons are practical. You no longer rotate a certificate and private key every year. It wasn't done for post-quantum reasons, as far as Adobe's pages say. It does mean one private-key signature fewer on that path, and a shared client secret over HTTPS in its place.</p>
+<p>If any of your integrations still sign a JWT, they're worth finding. A JWT names its algorithm. RFC 7515 says the &quot;alg&quot; header &quot;identifies the cryptographic algorithm used to secure the JWS.&quot; That helps, because a verifier can see what it's being asked to accept and refuse anything it didn't expect. That last part is my advice, not the RFC's.</p>
+<h3 id="signed-webhooks" tabindex="-1">Signed webhooks</h3>
+<p>Adobe I/O Events signs what it sends to your webhook. Adobe's documentation says: &quot;The event payload is signed digitally using a fixed public/private key pair generated by Adobe I/O Events.&quot; Two signatures arrive with each event, made with two keys, and the guide says to &quot;verify if any one of the signatures validation is successful, then the event can be considered valid.&quot; The hash algorithm named in the guide is <code>rsa-sha256</code>.</p>
+<p>Your code does the verifying, so the key type is something your receiving code was written to expect. Two keys, either of which is accepted, is also the shape of a rotation. It's a good habit to copy for your own webhooks.</p>
+<h3 id="wordpress-sign-in-and-tokens" tabindex="-1">WordPress sign-in and tokens</h3>
+<p>WordPress's own documentation for its REST API says: &quot;Cookie authentication is the standard authentication method included with WordPress.&quot; It adds Application Passwords, which are sent as Basic Auth over HTTPS. For anything else it says: &quot;Some example plugins are OAuth 1.0a Server and JSON Web Tokens.&quot; The documented built-in options carry no token-signing keys that I could find. Anything you add, such as a JSON Web Tokens plugin, brings its own, and those are yours to look at.</p>
+<h3 id="wordpress-updates" tabindex="-1">WordPress updates</h3>
+<p>Read this part twice, and calmly. WordPress 5.2, in 2019, added signature checks for core updates. The developer note said: &quot;We are now cryptographically signing WordPress updates with a key that is held offline, and your website will verify these signatures before applying updates.&quot; It added: &quot;The signatures were calculated using Ed25519 of the SHA384 hash of the file's contents.&quot; In core's code the function is documented as one that &quot;Verifies the contents of a file against its ED25519 signature.&quot;</p>
+<p>Two things in the code surprised me. I read WordPress's development repository on 3 December 2026, and I read the release tags before it.</p>
+<ul>
+<li>The check is switched off. In WordPress 6.5 the core updater asks for verification. In 6.6 it doesn't. The change was a June 2024 changeset, which says it works by &quot;disabling package signature verification, at least until software signing is fully implemented on <a href="http://wordpress.org">wordpress.org</a>.&quot; Its title is about removing the &quot;download authenticity message&quot;, and it says that message &quot;had no actionability and only led to more support.&quot; In the trunk code I read on 3 December 2026 I found no place where core asks for it on an update.</li>
+<li>The trusted key has lapsed. The function that lists trusted keys adds one key only while the time is before 1 April 2021, so after that date it returns none unless other code adds one through its filter. The key carries the comment &quot;<a href="http://WordPress.org">WordPress.org</a> Key #1 - This key is only valid before April 1st, 2021.&quot; and, below it, &quot;TODO: Add key #2 with longer expiration.&quot; The developer reference shows the same code.</li>
+</ul>
+<p>I'm not saying WordPress updates are unsafe. The update packages are still downloaded over HTTPS from <a href="http://downloads.wordpress.org">downloads.wordpress.org</a>; the live update offer I read on 3 December 2026 points there. I haven't tested a running site, only read the code and the changeset. My reading is that the first question about WordPress update signing isn't which algorithm it uses. It's whether the check runs. A post-quantum signature on a check that's switched off adds nothing. Whether and when <a href="http://WordPress.org">WordPress.org</a> switches it back on is for <a href="http://WordPress.org">WordPress.org</a> to say, and I haven't found a statement.</p>
+<h3 id="plugins-and-packages" tabindex="-1">Plugins and packages</h3>
+<p>At the 5.2 release, <a href="http://WordPress.org">WordPress.org</a> provided signatures for core only. A 2019 changeset says the API servers &quot;will only provide signatures for core update packages&quot;, that it &quot;Disables signature tests for Plugins, Themes, and Translations, leaving only core updates,&quot; and adds: &quot;Signatures for those other items will become available later.&quot; I haven't checked whether that has changed since.</p>
+<p>That gap is what the FAIR package manager was built for. The Linux Foundation announced the FAIR Package Manager project on 6 June 2025, and FAIR's 1.0 announcement, at an address dated 24 September 2025, says the plugin &quot;Performs ED25519 signature verification on FAIR software packages for security&quot;. In February 2026 the project wrote that its work &quot;remains active under the Linux Foundation&quot;, and also that it &quot;hasn't yet been able to secure the funding or board participation from the WordPress ecosystem needed to sustain the project at that scale&quot;.</p>
+<p>I read the FAIR plugin's code, not only its announcement. It hands the keys from a package's DID document to WordPress core's own <code>verify_file_signature</code> function, and its comments say: &quot;FAIR uses Base58BTC-encoded Ed25519 keys.&quot; It then skips anything else: &quot;Ed25519 keys only.&quot;</p>
+<p>A DID, a decentralised identifier, is how FAIR names a package's publisher. FAIR's specification has clients support two kinds of DID, did:plc and did:web, and its guide strongly recommends did:plc, which controls itself with separate rotation keys, and FAIR's own guide says: &quot;Rotation keys must use ECDSA, with either a K-256 (secp256k1) or NIST P-256 (secp256r1/prime256v1) key.&quot; The did:plc specification, version 0.3.0 of December 2025, says only those two kinds are &quot;currently supported for rotation keys&quot;. Kaspars Dambis, in his notes on FAIR, describes the checks a client makes on a did:plc identity as including &quot;ECDSA (secp256k1, P-256) signature checks&quot;. So there are two layers, both classical. Package signatures are Ed25519. The identity that vouches for the signing key is controlled with ECDSA. Both are the elliptic-curve family IBM named above, and neither is post-quantum.</p>
+<p>I searched for a post-quantum plan. On 3 December 2026 I looked through FAIR's site, its protocol and plugin repositories, and the issues and pull requests of its GitHub organisation for &quot;quantum&quot;, &quot;post-quantum&quot;, &quot;ML-DSA&quot; and &quot;dilithium&quot;. I found nothing, so I found no published FAIR plan. That's what the search shows, not a criticism.</p>
+<p>Here's what looks hopeful, and what's unfinished.</p>
+<ul>
+<li><strong>The hopeful part.</strong> Kaspars Dambis, in notes dated 23 August 2025, a month before the 1.0 announcement of 24 September 2025, wrote that &quot;The protocol does elegantly handle key rotation but the burden of verification falls entirely on the consumer.&quot; FAIR's specification says a DID document must hold &quot;one or more verification methods&quot;, and that a signature must be valid for one of its signing keys. The did:plc specification says &quot;verificationMethods keys can be any syntactically-valid did:key&quot;. So a publisher's DID can list a second signing key from different maths next to the Ed25519 one. That's the route I've set out for REGINALD, which signs with Ed25519 as of 3 December 2026 and plans ML-DSA beside it, with no date.</li>
+<li><strong>The unfinished part.</strong> As of 3 December 2026 nothing verifies such a key, because the plugin reads Ed25519 only. The specification also accepts a signature valid for one of the signing keys, and a hybrid needs both to hold, so a second key would be a fallback until the rule changed. The rotation keys that control the identity stay on ECDSA until the did:plc specification allows something else. And Kaspars Dambis's notes date from 23 August 2025, before FAIR 1.0, so I used them only for those two facts and read the plugin code for the rest. This is a possible route. It isn't a plan, and it isn't mine to announce for FAIR.</li>
+</ul>
+<h3 id="intent-cms" tabindex="-1">Intent CMS</h3>
+<p>I build Intent CMS, so I can say what it does from the cog that describes it. It turns markdown into static pages, and nothing at serve time signs or logs anyone in. On its page path, each composed page carries a content provenance Record, and the cog says: &quot;The Record is unsigned: signing is the publisher's act, with the site key.&quot; So there's no signature inside Intent CMS to upgrade. The question moves to the publisher's key: which algorithm it uses, whether the record names it, and whether a verifier would refuse one it didn't expect. That's the subject of <strong><a href="https://mx.allabout.network/blog/a-signature-has-to-outlast-the-maths.html">A Signature Has to Outlast the Maths</a></strong>. REGINALD, the public registry that holds the records and lets an outsider verify them, signs with Ed25519 and isn't post-quantum ready. I'm not claiming that Intent CMS is either.</p>
+<h2 id="a-short-readiness-list" tabindex="-1">A Short Readiness List</h2>
+<p>This is my own advice, built on what's above. It isn't something the sources say.</p>
+<ol>
+<li><strong>Ask your host or CDN</strong> whether it offers a hybrid post-quantum key exchange, and keep your platform updated.</li>
+<li><strong>Write down what signs.</strong> Sign-in assertions, tokens, webhooks, update packages, plugin packages, and anything you publish with a signature.</li>
+<li><strong>For each one, find who holds the key and which algorithm is named.</strong> If the record doesn't name it, that's the first fix.</li>
+<li><strong>Find out whether the check is switched on.</strong> WordPress core update signing is the example. A signature nobody verifies protects nothing.</li>
+<li><strong>Keep a second slot open.</strong> IBM Research recommends you &quot;Prioritize cryptographic agility so that algorithms can be replaced as security requirements and standards evolve.&quot; It also says to &quot;Evaluate hybrid approaches that diversify the mathematical foundations on which cryptographic security depends.&quot;</li>
+<li><strong>Don't rip anything out.</strong> Nothing in these sources says a CMS is broken. IBM's advice is to keep going with the standards and monitor.</li>
+</ol>
+<p>Both halves are true at once. There's no immediate threat to your pages. Official statements of 2 and 3 December 2026 still urge a faster move. That's a reason to make the list, and not a reason to panic.</p>
+<h2 id="a-declared-interest" tabindex="-1">A Declared Interest</h2>
+<p>I wrote the MX books and consult on MX through CogNovaMX; Tityra sells AX audits. I also build Intent CMS, so I've an interest in how a CMS gets judged. I work with AI assistants, including Claude, and Anthropic is the company behind the 30 November research. I've described AEM, WordPress and FAIR only from their own published pages and code, and I haven't tested any live system. This post is about readiness for a planned change. It isn't legal advice.</p>
+<h2 id="method" tabindex="-1">Method</h2>
+<ul>
+<li>
+<p><strong>The news.</strong> The CISA page for the 2 December 2026 joint statement, Alexander Martin's 3 December 2026 article in The Record, and IBM Research's 1 December 2026 post by Vadim Lyubashevsky. I quote each only as that page printed the words. The general post has the wider reading.</p>
+</li>
+<li>
+<p><strong>The Cyber Security Agency of Singapore.</strong> Its 4 December 2026 advisory comes from <a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/">its page</a> on 6 December 2026. The typographic apostrophe in <code>CSA's</code> (U+2019) is as that page has it.</p>
+</li>
+<li>
+<p><strong>The Hacker Factor Blog.</strong> I read Neal Krawetz's 1 December 2026 post, &quot;The Latest AI Bogeyman&quot;, from <a href="https://hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html">its page</a> on 6 December 2026. The apostrophe in <code>isn't</code> is a straight apostrophe (U+0027), as that page printed it.</p>
+</li>
+<li>
+<p><strong>Justin Drake's post.</strong> Justin Drake's X post of 3 December 2026 was read in full from the post itself, and his public follower count was read the same day. <a href="http://ethereum.org">ethereum.org</a>, on a video page dated 15 July 2025, describes him as an Ethereum Foundation researcher.</p>
+</li>
+<li>
+<p><strong>The Decoder and Yahoo Finance.</strong> I read The Decoder's article of 5 December 2026, published at 10:50 UTC, and Yahoo Finance's article whose byline is 4 December 2026 at 8:46 PM EST, which is 5 December 2026 at 01:46 UK time, from those pages on 5 December 2026. Quotations are as those articles printed them. The draft does not use wording those two articles do not print. Shkreli's later two-story post is taken from the live post, recorded in the next Method bullet.</p>
+</li>
+<li>
+<p><strong>Dan Roberts's and Martin Shkreli's later posts.</strong> Dan Roberts's X post of 4 December 2026 at 23:33:32 UK time, and Martin Shkreli's X post of 4 December 2026 at 23:52:40 UK time, were read in full from the posts themselves on 5 December 2026. The wording quoted is as those posts print it, including Shkreli's &quot;galatic&quot; and the ampersand in &quot;ECs are breakable &amp; on pathway to trivial breaks.&quot; Each live text also ends with a short URL that X appends for a quoted post (<code>https://t.co/TfW8eKMfde</code> on Roberts's post and <code>https://t.co/RspyP8IJ3v</code> on Shkreli's); those URLs are not treated as part of the wording quoted here.</p>
+</li>
+<li>
+<p><strong>AEM and Adobe.</strong> Adobe's AEM pages on its CDN, SAML 2.0 and server-side access tokens, the Adobe Developer Console pages on the end of Service Account (JWT) credentials and on certificate expiry, and the Adobe I/O Events page on signature verification. All were read on 3 December 2026. Several carry their own last-update dates in October and November 2026.</p>
+</li>
+<li>
+<p><strong>WordPress.</strong> The 2019 Security in 5.2 developer note, the REST API authentication handbook page, and the developer reference for the trusted-keys function. I read the <code>wordpress-develop</code> repository at its trunk commit of 3 December 2026 (17:10 UTC), and the 5.2, 6.5 and 6.6 release tags of the core upgrader. The June 2024 and April 2019 changesets are quoted from their GitHub copies, because the Trac site refused automatic requests. I also read the live update offer from <a href="http://api.wordpress.org">api.wordpress.org</a>.</p>
+</li>
+<li>
+<p><strong>FAIR.</strong> The Linux Foundation announcement of 6 June 2025, FAIR's 1.0 announcement and its February 2026 post, the protocol specification and repository guide, the plugin's updater code at its 10 November 2026 commit, the did:plc specification, and Kaspars Dambis's notes of 23 August 2025, a month before the 1.0 announcement of 24 September 2025. I searched FAIR's site, protocol and plugin repositories, and GitHub organisation for post-quantum terms.</p>
+</li>
+<li>
+<p><strong>Intent CMS.</strong> The README and the cog in the MX hub, read on 3 December 2026.</p>
+</li>
+<li>
+<p><strong>What I couldn't check.</strong> I haven't run a live AEM or WordPress site. I haven't found what any particular identity provider signs with, or whether it plans a post-quantum option. I don't know whether <a href="http://WordPress.org">WordPress.org</a> plans to switch package signature verification back on. I didn't find a source for how WordPress webhooks are signed, so I left that out. The Trac pages and the NSA's own press release can't be fetched with ordinary tools, and I didn't use either.</p>
+</li>
+<li>
+<p><a href="https://tg.community">Join The Gathering</a></p>
+</li>
+</ul>
+<h2 id="sources" tabindex="-1">Sources</h2>
+<ul>
+<li>Office of the National Cyber Director, National Security Agency, &amp; Cybersecurity and Infrastructure Security Agency. (2026, December 2). <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">Joint statement on recent advances in cryptographic and cybersecurity capabilities</a>.</li>
+<li>Martin, A. (2026, December 3). <a href="https://therecord.media/uk-cryptography-cyber-encryption">UK cyber agency confirms new encryption threat, separate from Anthropic research</a>. The Record.</li>
+<li>Lyubashevsky, V. (2026, December 1). <a href="https://research.ibm.com/blog/anthropic-pqc-security">What Anthropic's new research means for the security of post-quantum cryptography</a>. IBM Research.</li>
+<li>Adobe. (2026, November 23). <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/content-delivery/cdn">CDN in AEM as a Cloud Service</a>.</li>
+<li>Adobe. (2026, October 9). <a href="https://experienceleague.adobe.com/en/docs/experience-manager-learn/cloud-service/authentication/saml-2-0">SAML 2.0 authentication</a>.</li>
+<li>Adobe. (2026, October 29). <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/developing/generating-access-tokens-for-server-side-apis">Generating access tokens for server-side APIs</a>.</li>
+<li>Adobe. <a href="https://developer.adobe.com/developer-console/docs/guides/authentication/ServerToServerAuthentication/migration">Migrating from Service Account (JWT) credential to OAuth Server-to-Server credential</a>.</li>
+<li>Adobe. <a href="https://developer.adobe.com/developer-console/docs/guides/email-alerts/cert-expiry">Certificate expiry overview</a>.</li>
+<li>Adobe. <a href="https://developer.adobe.com/events/docs/guides/sdk/sdk-signature-verification">Signature verification for events</a>. Adobe I/O Events SDK.</li>
+<li>Jones, M., Bradley, J., &amp; Sakimura, N. (2015, May). <a href="https://www.rfc-editor.org/rfc/rfc7515.html">JSON Web Signature (JWS), RFC 7515</a>. IETF.</li>
+<li>WordPress. (2026, October 14). <a href="https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/">REST API handbook: Authentication</a>.</li>
+<li>Earnhardt, W., after Arciszewski, S. (2019, May 17). <a href="https://make.wordpress.org/core/2019/05/17/security-in-5-2/">Security in 5.2</a>. Make WordPress Core.</li>
+<li>WordPress. (2026, August 20). <a href="https://developer.wordpress.org/reference/functions/wp_trusted_keys/">wp_trusted_keys()</a>. Code reference.</li>
+<li>WordPress core. (2024, June 4). <a href="https://github.com/WordPress/wordpress-develop/commit/565c2f9446d53c773fd630488427d23abf512db6">Upgrade/Install: Remove the download authenticity message from Core/Plugins/Themes updates (changeset 58319, fixes #47315)</a>. GitHub copy of the wordpress-develop repository.</li>
+<li>WordPress core. (2019, April 24). <a href="https://github.com/WordPress/wordpress-develop/commit/134385846710d2d1edb56fc22563fcc7ae02bb99">Upgrade/install: fix verification bugs and scale back signature checks (changeset 45262)</a>. GitHub copy of the wordpress-develop repository.</li>
+<li>The Linux Foundation. (2025, June 6). <a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-fair-package-manager-project-for-open-source-content-management-system-stability">Linux Foundation announces the FAIR Package Manager project for open source content management system stability</a>.</li>
+<li>FAIR. (2025, September 24). <a href="https://fair.pm/blog/2025/09/24/discover-trust-install-fair-1-0-is-here/">Discover, trust, install: FAIR 1.0 is here</a>. The date is from the page's address.</li>
+<li>FAIR. (2026, February 26). <a href="https://fair.pm/blog/2026/02/26/second-star-to-the-right-and-straight-on-till-morning/">Second star to the right and straight on till morning</a>.</li>
+<li>Dambis, K. (2025, August 23). <a href="https://kaspars.net/blog/notes-fair-package-manager">Notes on FAIR Package Manager</a>.</li>
+<li>FAIR. <a href="https://github.com/fairpm/fair-protocol">FAIR protocol: specification and repository guide</a>. Read at its 1 September 2026 commit.</li>
+<li>FAIR. <a href="https://github.com/fairpm/fair-plugin">FAIR plugin</a>. Read at its 10 November 2026 commit.</li>
+<li><a href="https://web.plc.directory/spec/v0.1/did-plc">did:plc method specification, version 0.3.0</a>. December 2025.</li>
+<li>Cranstoun, T. Intent CMS README and cog. MX hub, read on 3 December 2026. The hub repository is private, so the two sentences quoted here are the only part of it on this page.</li>
+<li>Drake, J. (2026, December 3). <a href="https://x.com/drakefjustin/status/2128545577956782355">Post on X</a>.</li>
+<li><a href="http://ethereum.org">ethereum.org</a>. (2025, July 15). <a href="https://ethereum.org/videos/ethereums-quantum-plan-justin-drake/">Ethereum's quantum plan Before Q-Day with Justin Drake</a>.</li>
+<li>Bastian, M. (2026, December 5). <a href="https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/">OpenAI denies Martin Shkreli's unsupported claim of a P=BQP proof that could threaten RSA and Bitcoin encryption</a>. The Decoder.</li>
+<li>Blikre, J. (2026, December 5). <a href="https://finance.yahoo.com/technology/article/quantum-stocks-big-week-runs-into-an-openai-rumor--which-is-still-bad-for-bitcoin-224206123.html">Yahoo Finance article on the P=BQP rumour and the move in quantum stocks</a>. Yahoo Finance. The byline is 4 December 2026 at 8:46 PM EST, which is 5 December 2026 at 01:46 UK time.</li>
+<li>Roberts, D. (2026, December 4). <a href="https://x.com/danintheory/status/2128996152158904401">Post on X</a>. Posted at 23:33:32 UK time.</li>
+<li>Shkreli, M. (2026, December 4). <a href="https://x.com/MartinShkreli/status/2129000967035376095">Post on X</a>. Posted at 23:52:40 UK time.</li>
+<li>Cyber Security Agency of Singapore. (2026, December 4). <a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/">Advisory AD-2026-020</a>.</li>
+<li>Krawetz, N. (2026, December 1). <a href="https://hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html">The Latest AI Bogeyman</a>. The Hacker Factor Blog.</li>
+</ul>
+
+
+        <footer class="reader-notice" aria-labelledby="reader-notice-heading">
+          <h2 id="reader-notice-heading">About this page</h2>
+          <ul>
+            <li>Written by Tom Cranstoun.</li>
+            <li>Last changed on 2026-12-06.</li>
+            <li>It cites <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" rel="noopener">www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities</a>, <a href="https://therecord.media/uk-cryptography-cyber-encryption" rel="noopener">therecord.media/uk-cryptography-cyber-encryption</a>, <a href="https://research.ibm.com/blog/anthropic-pqc-security" rel="noopener">research.ibm.com/blog/anthropic-pqc-security</a>, <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/content-delivery/cdn" rel="noopener">experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/content-delivery/cdn</a>, <a href="https://experienceleague.adobe.com/en/docs/experience-manager-learn/cloud-service/authentication/saml-2-0" rel="noopener">experienceleague.adobe.com/en/docs/experience-manager-learn/cloud-service/authentication/saml-2-0</a>, <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/developing/generating-access-tokens-for-server-side-apis" rel="noopener">experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/developing/generating-access-tokens-for-server-side-apis</a>, <a href="https://developer.adobe.com/developer-console/docs/guides/authentication/ServerToServerAuthentication/migration" rel="noopener">developer.adobe.com/developer-console/docs/guides/authentication/ServerToServerAuthentication/migration</a>, <a href="https://developer.adobe.com/developer-console/docs/guides/email-alerts/cert-expiry" rel="noopener">developer.adobe.com/developer-console/docs/guides/email-alerts/cert-expiry</a>, <a href="https://developer.adobe.com/events/docs/guides/sdk/sdk-signature-verification" rel="noopener">developer.adobe.com/events/docs/guides/sdk/sdk-signature-verification</a>, <a href="https://www.rfc-editor.org/rfc/rfc7515.html" rel="noopener">www.rfc-editor.org/rfc/rfc7515.html</a>, <a href="https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/" rel="noopener">developer.wordpress.org/rest-api/using-the-rest-api/authentication</a>, <a href="https://make.wordpress.org/core/2019/05/17/security-in-5-2/" rel="noopener">make.wordpress.org/core/2019/05/17/security-in-5-2</a>, <a href="https://developer.wordpress.org/reference/functions/wp_trusted_keys/" rel="noopener">developer.wordpress.org/reference/functions/wp_trusted_keys</a>, <a href="https://github.com/WordPress/wordpress-develop/commit/565c2f9446d53c773fd630488427d23abf512db6" rel="noopener">github.com/WordPress/wordpress-develop/commit/565c2f9446d53c773fd630488427d23abf512db6</a>, <a href="https://github.com/WordPress/wordpress-develop/commit/134385846710d2d1edb56fc22563fcc7ae02bb99" rel="noopener">github.com/WordPress/wordpress-develop/commit/134385846710d2d1edb56fc22563fcc7ae02bb99</a>, <a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-fair-package-manager-project-for-open-source-content-management-system-stability" rel="noopener">www.linuxfoundation.org/press/linux-foundation-announces-the-fair-package-manager-project-for-open-source-content-management-system-stability</a>, <a href="https://fair.pm/blog/2025/09/24/discover-trust-install-fair-1-0-is-here/" rel="noopener">fair.pm/blog/2025/09/24/discover-trust-install-fair-1-0-is-here</a>, <a href="https://fair.pm/blog/2026/02/26/second-star-to-the-right-and-straight-on-till-morning/" rel="noopener">fair.pm/blog/2026/02/26/second-star-to-the-right-and-straight-on-till-morning</a>, <a href="https://kaspars.net/blog/notes-fair-package-manager" rel="noopener">kaspars.net/blog/notes-fair-package-manager</a>, <a href="https://github.com/fairpm/fair-protocol" rel="noopener">github.com/fairpm/fair-protocol</a>, <a href="https://github.com/fairpm/fair-plugin" rel="noopener">github.com/fairpm/fair-plugin</a>, <a href="https://web.plc.directory/spec/v0.1/did-plc" rel="noopener">web.plc.directory/spec/v0.1/did-plc</a>, <a href="https://x.com/drakefjustin/status/2128545577956782355" rel="noopener">x.com/drakefjustin/status/2128545577956782355</a>, <a href="https://ethereum.org/videos/ethereums-quantum-plan-justin-drake/" rel="noopener">ethereum.org/videos/ethereums-quantum-plan-justin-drake</a>, <a href="https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/" rel="noopener">the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption</a>, <a href="https://finance.yahoo.com/technology/article/quantum-stocks-big-week-runs-into-an-openai-rumor--which-is-still-bad-for-bitcoin-224206123.html" rel="noopener">finance.yahoo.com/technology/article/quantum-stocks-big-week-runs-into-an-openai-rumor--which-is-still-bad-for-bitcoin-224206123.html</a>, <a href="https://x.com/danintheory/status/2128996152158904401" rel="noopener">x.com/danintheory/status/2128996152158904401</a>, <a href="https://x.com/MartinShkreli/status/2129000967035376095" rel="noopener">x.com/MartinShkreli/status/2129000967035376095</a>, <a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/" rel="noopener">www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020</a> and <a href="https://hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html" rel="noopener">hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html</a>.</li>
+          </ul>
+        </footer>
+
+      </article>
+
+
+      <!-- Post Conclusion: author + CTA + onward links -->
+      <aside class="post-conclusion" aria-label="About the author and next steps" data-tour-id="post-next-steps" data-tour-description="About the author, and where to go next from this article.">
+        <div class="post-conclusion-author">
+          <img src="../../../images/avatars/tom-avatar.png" alt="" class="post-conclusion-avatar" width="72" height="72" loading="lazy">
+          <div class="post-conclusion-author-text">
+            <p class="post-conclusion-eyebrow">About the author</p>
+            <p class="post-conclusion-author-name"><a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html">Tom Cranstoun</a></p>
+            <p class="post-conclusion-author-bio">Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.</p>
+          </div>
+        </div>
+        <div class="post-conclusion-cta">
+          <p class="post-conclusion-eyebrow">Continue the conversation</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
+          <ul class="post-conclusion-links">
+            <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
+            <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>
+            <li><a class="post-conclusion-link" href="https://tg.community" rel="noopener">Join The Gathering</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="../../../images/logo.webp" alt="CogNovaMX, Machine Experience" width="160" height="29" loading="lazy">
+        <p>Making the web, and everything you publish beyond it, work for everyone and everything that uses it.</p>
+      </div>
+      <nav class="footer-links" aria-label="Site links">
+        <p class="footer-heading"><strong>Explore</strong></p>
+        <ul>
+          <li><a href="https://mx.allabout.network/books/">Books</a></li>
+          <li><a href="/learn/">Learn MX</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="https://tityra.com">Audit</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/reginald/">REGINALD</a></li>
+          <li><a href="/the-gathering/">The Gathering</a></li>
+          <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
+        </ul>
+      </nav>
+      <address class="footer-contact">
+        <p class="footer-heading"><strong>Contact</strong></p>
+        <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>
+        <p>Published by Digital Domain Technologies Ltd, trading as CogNovaMX</p>
+      </address>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Digital Domain Technologies Ltd, trading as CogNovaMX. All rights reserved.</span>
+      <span>Designed with Machine Experience in mind.</span>
+    </div>
+  </footer>
+
+  <script src="../../../js/app.js"></script>
+  <script src="../../../js/vendor/webmcp-tour/webmcp-tour.js"></script>
+  <script type="module" src="../../../js/mx-provenance-demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="mx:cog" content="v1 spec=https://mx.allabout.network/cog.html runtime=https://mx.allabout.network/cog-runtime.html">
+  <!-- MX-SOURCE-FRONTMATTER:START -->
+<!--
+---
+"@context": https://mx.allabout.network/canon/context.json
+title: "The Encryption Headlines, Read Slowly"
+description: "Never panic. The post-quantum headlines of 30 November to 5 December 2026 do not mean your bank or your messages are broken. Official statements urge speed, and also say there is no immediate and widespread threat. Keep devices updated, and plan the switch calmly."
+author: Tom Cranstoun
+created: "2026-12-03"
+modified: 2026-12-06
+version: "0.23"
+category: mx-content
+type: blog-post
+tags: [watching-the-machines, post-quantum, cryptography, banking, messaging, encryption, readiness, machine-experience]
+mx:
+  mxSpecVersion: "0.9"
+  x-mx-contentState: draft
+  servedAt: https://mx.allabout.network/blog/drafts/watching-the-machines/the-encryption-headlines-read-slowly.html
+  runbook: "Revise if NIST, the NCSC, the Cryptography Incident Review Group or Anthropic publish anything that changes the assessment of ML-KEM and ML-DSA, if WhatsApp, a card network or a major bank announces a post-quantum rollout, if NIST publishes its revised deprecation timeline, if Let's Encrypt announces a firm date for Merkle Tree Certificates, or when NIST finishes the further standards still in development. Do not claim a Visa or Mastercard cutover or a completed WhatsApp post-quantum rollout without a primary source."
+  audience:
+    - humans
+    - machines
+  aiAssistance: welcome
+  provenanceOrigin: ai-assisted
+  partOf: https://mx.allabout.network/blog/drafts/watching-the-machines/
+  canonicalUri: https://mx.allabout.network/blog/drafts/watching-the-machines/the-encryption-headlines-read-slowly.html
+  contextProvides:
+    - "No quantum computer has broken banking or messaging encryption. The headlines of 30 November to 5 December 2026 come from theoretical papers and from official calls to carry on, or speed up, a migration to post-quantum cryptography that was already planned."
+    - "The UK NCSC said on 1 December 2026 that the published lattice work does not represent a threat and that its advice is unchanged. The NSA, CISA and the US National Cyber Director said on 2 December that recent advances do not present an immediate and widespread threat; eight large technology companies back a faster move to the NIST standards. Those 2 December statements did not say they referred to the 30 November papers."
+    - "As reported on 3 December 2026 by PA in the Independent, Transport Secretary Heidi Alexander told Sky News, after US technology firms urged a move to new encryption standards against future quantum computing threats: \"Nobody is underestimating this, and nobody is ignoring it.\" She said Prime Minister Andy Burnham would use the G20 summit in Miami to press international leaders on the need for international guardrails."
+    - "On a visit to Scotland on 3 December 2026, as ITV News reported, Prime Minister Andy Burnham said: \"I think we all need to be concerned about the speed of developments within the AI world, but not be alarmed.\" He also said: \"this is not a tomorrow issue protecting your cyber security.\" And: \"It's a today issue, and people really do need to focus on that.\""
+    - "On 3 December 2026 Cloudflare said that in 2025 it had planned to be fully post-quantum by 2029, and that it is accelerating that plan to complete the work in 2027. As it quotes the 2 December 2026 joint statement from the NSA, CISA and the Office of the National Cyber Director, new discoveries \"impact the security of some cryptography currently in use.\" The statement's current assessment is that recent advances \"do not present an immediate and widespread threat to that cryptography.\" It writes: \"Encryption protects what you send. Authentication proves who you're talking to.\" And: \"AI-accelerated research changed that, and replacing all systems across the Internet could take years. So we're hitting the gas on post-quantum authentication.\" The post does not say that Ed25519, or any named algorithm, is broken."
+    - "On 3 December 2026 Ollie Whitehouse, the NCSC's chief technology officer, said, as reported by The Record, that the discovery was \"related to other algorithms in use, currently in use,\" and \"not in the same ballpark\" as the research Anthropic published on 30 November 2026. He declined to identify the algorithms affected. He stressed that \"there has been a discovery… that discovery is new, and that discovery is valid,\" and that \"there is no immediate threat.\" The public, he said, \"should not worry about their bank account security.\""
+    - "On 1 December 2026 IBM Research published an assessment by Vadim Lyubashevsky of Anthropic's lattice papers, which the piece describes as work on ML-KEM and ML-DSA. Lyubashevsky wrote that Anthropic's findings \"do not currently pose a practical threat to either standard, nor do they change the imperative for organizations to transition to quantum-safe cryptography.\" That assessment is of the published papers, not of the later NSA and NCSC discovery."
+    - "Tailscale version 1.106.3, released on 2 December 2026, is an example of post-quantum key exchange already shipping. Its changelog says: \"WireGuard handshakes between supported peers include ML-KEM-768 (Noise IKhfs), protecting against store now, decrypt later post-quantum attacks.\""
+    - |-
+      On 3 December 2026 Mozilla published a post on its post-quantum transition. It is a browser-maker example of post-quantum key exchange already shipping, and of operators needing to enable it. Mozilla links its interim measures to the NSA's advice. It writes: "Based on recent news that the U.S. National Security Agency is advising an "immediate transition" to post-quantum cryptography following "recent discoveries that impact the security of some cryptographic systems currently in use", we are accelerating our post-quantum deployment timeline and taking interim measures to protect our users today." It says: "The nature of the discoveries has not been disclosed to Mozilla". It names no algorithm as affected: "we do not want to speculate on the exact form of the threat". Mozilla wrote that Firefox has supported post-quantum encryption in TLS since October 2024, and that "52% of all Firefox-initiated TLS handshakes are already protected." It says: "We will continue to prefer X25519MLKEM768 where possible, but promote the use of the stronger P-384 elliptic curve ahead of X25519 and P-256 where hybrid PQ is unavailable." And: "we need more website operators to deploy support for post-quantum encryption in TLS." Some Firefox components, Mozilla says, still use "weaker algorithms like P-256, Curve25519, or RSA-2048." That is Mozilla's wording about those algorithms, not a claim that they have been broken.
+    - "NBC News, in an article updated on 3 December 2026, cited \"a person familiar with the situation\" and wrote that the NSA announcement was in response to findings from a frontier AI lab that are not yet public. The article continued: \"The research significantly shortens the timeline before hackers might be able to break into computer networks using two types of encryption that are widely used across the internet, curve25519 and P-256, adding that no one knows when that might actually happen.\" That is NBC's account of a single unnamed source, and it is unconfirmed. The NCSC has declined to identify the algorithms affected. This post does not treat Curve25519, P-256 or Ed25519 as broken. In the same article, Cloudflare's Matthew Prince said that people should \"assume anything that uses RSA or Elliptic Curve cryptography\" was affected, as NBC printed that clause."
+    - "On 3 December 2026 at 17:43 UK time, Justin Drake, a researcher at the Ethereum Foundation, posted his opinion on X. He wrote: \"Frontier mathematical superintelligence has found an improved classical attack on elliptic curve discrete log. No quantum computer required.\" He wrote that secp256k1 \"can no longer be considered unconditionally safe\". He wrote: \"BLS12-381 and BN254, with their additional pairing structure, are even more exposed.\" He wrote: \"Do not panic. Do not rush.\" He says \"the attack runtime is not public\", and wrote: \"this paragraph is me making speculative best guesses.\" His own guess was that the effect on secp256k1 would be \"a significant hit, though not necessarily an existential one.\" That is his opinion and his speculation, and this post does not treat any of those curves as confirmed broken. Drake's post does not mention the NSA, the NCSC, Curve25519, P-256 or Ed25519. For someone with about 170,000 followers who doesn't know the actual result, I think a long post alternating between scary speculation and telling people not to panic was the only choice."
+    - "On 3 December 2026 NIST wrote: \"NIST has assessed the recent research results reported by Anthropic and remains confident in the security of our post-quantum cryptography standards.\" It also wrote: \"NIST is assessing the adequacy of current quantum-vulnerable encryption standards and will soon release a revised and more aggressive deprecation timeline that emphasizes PQC deployment.\" The 2030 and 2035 dates in NIST IR 8547 may tighten."
+    - "On 3 December 2026 Jacob Hoffman-Andrews and Erica Portnoy wrote for the EFF: \"It's a big deal, but not the end of the world.\" And: \"the message for users is simple: keep your software up to date so you'll get the upgraded algorithms as quickly as possible.\" They wrote: \"Other end-to-end messaging protocols, like WhatsApp and RCS, haven't yet upgraded. In an emailed response to our questions, Meta confirmed they're in the process of rolling out post-quantum protections for WhatsApp.\" The same post offers an inference: \"this is probably about some other algorithm, like certain elliptic curves (which are used in ECDSA) or possibly RSA.\" That is the EFF's inference, not a confirmation, and this post does not treat any algorithm as broken."
+    - "On 29 September 2026 Cloudflare announced that it intends to become a public certificate authority. It has applied to the Chrome, Apple, Microsoft and Mozilla root programs and agreed to acquire an existing root from GlobalSign. It wrote: \"We plan to be one of the first CAs to issue production Merkle Tree Certificates (MTCs), with the first certificates issued in the first quarter of 2027.\" It also wrote: \"We are not issuing certificates yet\", and: \"Much of the Internet will continue to rely on classic certificates and existing WebPKI for many more years.\" Headlines that say TLS certificates will be replaced in 2027 go further than Cloudflare's own words."
+    - "On 4 December 2026 Simon Jones of Studio 24 published \"AI and the threat to encryption\" and summarised it on LinkedIn. On LinkedIn he wrote: \"In short, there's no immediate threat (working quantum computers don't exist to break current cryptography), but a call to arms to solve this problem and implement improved methods of encryption to keep the web safe in the future.\" In the post he wrote that \"there are no working quantum computers capable of running these methods, and it's unlikely there will be any in the near future,\" and: \"From the information we've seen, it appears there are theoretical threats that cannot be used at this time. This news story is more a call to arms to prepare for better cryptography than an immediate emergency.\" Let's Encrypt, on 3 December 2026, wrote: \"We do not have a specific timeline to announce, but we are aiming to make MTCs generally available in early February 2027.\" Timing, it said, \"depends on both our own progress and coordination with other PKI ecosystem stakeholders including root programs and browsers.\" This post follows those primary pages, and Cloudflare's already-quoted 2027 plan, rather than grouping both providers as having published a 2027 timeline."
+    - "On 4 December 2026 the Cyber Security Agency of Singapore, in advisory AD-2026-020, described Anthropic's lattice papers as \"a theoretical advancement\" that \"does not currently pose a practical threat to the existing PQC standards\". It also wrote: \"CSA's quantum-safe migration recommendations and timelines remain unchanged.\" Critical Information Infrastructure owners are required to complete migration of their CII systems by end-2031, and other businesses and public bodies are encouraged to complete migration by 2035."
+    - |-
+      On 4 December 2026 at 19:54 UK time, Martin Shkreli posted an unverified rumour on X. He wrote that it had been "posted on Godel Terminal 5 min ago:", and he attributed these lines to unnamed sources: "**OPENAI DISCLOSES P=BQP TO INTELLIGENCE COMMUNITY, SOURCES", "**OPENAI ALGORITHM FOR P=BQP IS PRESENTLY GALACTIC, BUT NOT EXPECTED TO STAY, SOURCES", and "**MOST CRYPTOGRAPHY WILL BE AFFECTED, CURRENT SYSTEMS WILL NOT "WEATHER THE STORM", SOURCES". That is an unverified rumour, and this post does not treat it as fact. On 5 December 2026 at 01:57 UK time, Mark Chen, posting as @markchen90, quoted that post and wrote: "@OpenAI hasn't proved P=BQP." And: "This rumor shouldn't drown out guidance from the US government to speed up the move to post-quantum cryptography, starting with critical systems. We're working with other labs and the USG to share findings responsibly." This post does not give him a job title. The rumour does not change REGINALD's Ed25519 signing. This post does not treat Ed25519, or any named algorithm, as broken. On 5 December 2026, The Decoder and Yahoo Finance reported the next turn in that rumour. On 4 December 2026 at 23:33:32 UK time, Dan Roberts, posting as @danintheory, wrote: "Can confirm we do not have this result." On 4 December 2026 at 23:52:40 UK time, Martin Shkreli wrote: "there are 2 stories:" "1) large tech ceo tells me ECs are breakable & on pathway to trivial breaks. this is the important one." "2) a proof that P=BQP (galatic) exists. person behind it is openai-affiliated mathematician, not openai employee. also believes will go non-galactic" His first story is unsourced. It rests on an unnamed CEO, and he gives no evidence. The second, about the proof, is still only his account. Yahoo Finance reported that on Friday, IonQ, Rigetti Computing and D-Wave Quantum each fell more than 10%, giving back part of a run of about 40% from Monday to Thursday. Yahoo Finance also wrote: "Newer encryption designed to withstand quantum computers should hold even if the rumor is true, giving ordinary computers the same powers as quantum machines." The draft does not treat the rumour as fact, and it does not treat any algorithm as broken.
+    - "Harvest now, decrypt later means someone records encrypted data now and reads it years later, once a large enough quantum computer exists. It is the reason long-lived secrets are moved first."
+    - "For an ordinary person the useful action is to keep devices, browsers and apps updated, because the protection arrives through updates."
+    - "On 1 December 2026 Neal Krawetz put it plainly in \"The Latest AI Bogeyman\" on The Hacker Factor Blog: \"The problem isn't AI. The problem comes from the existing vulnerabilities.\""
+    - "On 3 December 2026 Damien Miller changed OpenSSH ssh-keygen's default key type from Ed25519 to ECDSA and the default ECDSA size from 256 bits to 384, in portable commit 5b63da24. The commit message reads \"upstream: switch default key type generated to ECDSA NISTP384; ok\" and, on the next line, \"markus@\". It gives no reason. As Linuxiac wrote on 6 December 2026, those default settings \"have not yet made their way into a stable OpenSSH release.\" A separate commit on the same day placed \"the hybrid ML-DSA-44/Ed25519 algorithm first\" in the signature preference order. \"ECDSA P-384 is not quantum-resistant.\" Initial support for composite ML-DSA-87/ECDSA P-384 signatures is present; \"Neither is enabled by default yet.\""
+  stability: stable
+  quotes:
+    - "a theoretical advancement"
+    - "does not currently pose a practical threat to the existing PQC standards"
+    - "CSA's quantum-safe migration recommendations and timelines remain unchanged."
+    - "other organisations"
+    - "does not represent a threat"
+    - "do not present an immediate and widespread threat to that cryptography"
+    - "a significant threat to cryptographic systems protecting sensitive information"
+    - "as soon as possible"
+    - "I think in the near term, no concern"
+    - "not a threat today"
+    - "quite rare"
+    - "Nobody is underestimating this, and nobody is ignoring it."
+    - "significant threat"
+    - "no immediate and widespread threat"
+    - "impact the security of some cryptography currently in use."
+    - "expeditiously upgrade our digital infrastructure."
+    - "Encryption protects what you send. Authentication proves who you're talking to."
+    - "AI-accelerated research changed that, and replacing all systems across the Internet could take years. So we're hitting the gas on post-quantum authentication."
+    - "related to other algorithms in use, currently in use,"
+    - "not in the same ballpark"
+    - "there has been a discovery… that discovery is new, and that discovery is valid."
+    - "There has been a discovery, and that discovery is new, and that discovery is valid."
+    - "there is no immediate threat."
+    - "the domain of national security,"
+    - "should not worry about their bank account security."
+    - "These aren't optional."
+    - "It's a today issue, and people really do need to focus on that."
+    - "there are no working quantum computers capable of running these methods, and it's unlikely there will be any in the near future."
+    - "From the information we've seen, it appears there are theoretical threats that cannot be used at this time. This news story is more a call to arms to prepare for better cryptography than an immediate emergency."
+    - "Other end-to-end messaging protocols, like WhatsApp and RCS, haven't yet upgraded. In an emailed response to our questions, Meta confirmed they're in the process of rolling out post-quantum protections for WhatsApp."
+    - 'Based on recent news that the U.S. National Security Agency is advising an "immediate transition" to post-quantum cryptography following "recent discoveries that impact the security of some cryptographic systems currently in use", we are accelerating our post-quantum deployment timeline and taking interim measures to protect our users today.'
+    - "'Do not ignore this': Tech giants issue urgent call to upgrade security over AI threat"
+    - "not optional"
+    - "It's really to drive focus and execution."
+    - "We believe that they are sufficient in order to manage the risk effectively."
+    - "What we would say is, if you have the opportunity to go sooner, we would encourage you to do so. If you're waiting for mobilisation in 2028… don't wait till then, start now."
+    - "I think that is an organisation which is showing agency and independence and decision-making, and so I respect that."
+    - "Anthropic's findings represent a significant advance in theoretical cryptanalysis, but they do not currently pose a practical threat to either standard, nor do they change the imperative for organizations to transition to quantum-safe cryptography."
+    - "Anthropic's findings"
+    - "they do not currently pose a practical threat to either standard, nor do they change the imperative for organizations to transition to quantum-safe cryptography."
+    - "WireGuard handshakes between supported peers include ML-KEM-768 (Noise IKhfs), protecting against store now, decrypt later post-quantum attacks."
+    - "52% of all Firefox-initiated TLS handshakes are already protected."
+    - "We will continue to prefer X25519MLKEM768 where possible, but promote the use of the stronger P-384 elliptic curve ahead of X25519 and P-256 where hybrid PQ is unavailable."
+    - "we need more website operators to deploy support for post-quantum encryption in TLS."
+    - "weaker algorithms like P-256, Curve25519, or RSA-2048."
+    - "The nature of the discoveries has not been disclosed to Mozilla"
+    - "we do not want to speculate on the exact form of the threat"
+    - "I think we all need to be concerned about the speed of developments within the AI world, but not be alarmed."
+    - "this is not a tomorrow issue protecting your cyber security."
+    - "a person familiar with the situation"
+    - "The research significantly shortens the timeline before hackers might be able to break into computer networks using two types of encryption that are widely used across the internet, curve25519 and P-256, adding that no one knows when that might actually happen."
+    - "assume anything that uses RSA or Elliptic Curve cryptography"
+    - "Frontier mathematical superintelligence has found an improved classical attack on elliptic curve discrete log. No quantum computer required."
+    - "can no longer be considered unconditionally safe"
+    - "this paragraph is me making speculative best guesses"
+    - "a significant hit, though not necessarily an existential one"
+    - "Do not panic. Do not rush."
+    - "BLS12-381 and BN254, with their additional pairing structure, are even more exposed."
+    - "the attack runtime is not public"
+    - "NIST has assessed the recent research results reported by Anthropic and remains confident in the security of our post-quantum cryptography standards."
+    - "NIST is assessing the adequacy of current quantum-vulnerable encryption standards and will soon release a revised and more aggressive deprecation timeline that emphasizes PQC deployment."
+    - "It's a big deal, but not the end of the world."
+    - "the message for users is simple: keep your software up to date so you'll get the upgraded algorithms as quickly as possible."
+    - "this is probably about some other algorithm, like certain elliptic curves (which are used in ECDSA) or possibly RSA."
+    - "We plan to be one of the first CAs to issue production Merkle Tree Certificates (MTCs), with the first certificates issued in the first quarter of 2027."
+    - "MTCs are a new and far more compact way to deliver publicly trusted certificates, designed for a post-quantum world where traditional certificate chains grow large enough to strain TLS handshakes."
+    - "We are not issuing certificates yet"
+    - "Much of the Internet will continue to rely on classic certificates and existing WebPKI for many more years."
+    - "In short, there's no immediate threat (working quantum computers don't exist to break current cryptography), but a call to arms to solve this problem and implement improved methods of encryption to keep the web safe in the future."
+    - "it's unlikely there will be any in the near future"
+    - "We do not have a specific timeline to announce, but we are aiming to make MTCs generally available in early February 2027."
+    - "depends on both our own progress and coordination with other PKI ecosystem stakeholders including root programs and browsers."
+    - "posted on Godel Terminal 5 min ago:"
+    - "**OPENAI DISCLOSES P=BQP TO INTELLIGENCE COMMUNITY, SOURCES"
+    - "**OPENAI ALGORITHM FOR P=BQP IS PRESENTLY GALACTIC, BUT NOT EXPECTED TO STAY, SOURCES"
+    - '**MOST CRYPTOGRAPHY WILL BE AFFECTED, CURRENT SYSTEMS WILL NOT "WEATHER THE STORM", SOURCES'
+    - "@OpenAI hasn't proved P=BQP."
+    - "This rumor shouldn't drown out guidance from the US government to speed up the move to post-quantum cryptography, starting with critical systems. We're working with other labs and the USG to share findings responsibly."
+    - "not achieved this result."
+    - "Can confirm we do not have this result."
+    - "there are 2 stories:"
+    - "1) large tech ceo tells me ECs are breakable & on pathway to trivial breaks. this is the important one."
+    - "2) a proof that P=BQP (galatic) exists. person behind it is openai-affiliated mathematician, not openai employee. also believes will go non-galactic"
+    - "galatic"
+    - "Newer encryption designed to withstand quantum computers should hold even if the rumor is true, giving ordinary computers the same powers as quantum machines."
+    - "The problem isn't AI. The problem comes from the existing vulnerabilities."
+    - "upstream: switch default key type generated to ECDSA NISTP384; ok"
+    - "markus@"
+    - "have not yet made their way into a stable OpenSSH release."
+    - "the hybrid ML-DSA-44/Ed25519 algorithm first"
+    - "ECDSA P-384 is not quantum-resistant"
+    - "Neither is enabled by default yet."
+  purpose: "Explain the post-quantum encryption news for a general reader, calmly and accurately, with banking and messaging covered, and say what to do about it."
+  refersTo:
+    - https://mx.allabout.network/blog/drafts/watching-the-machines/
+    - https://mx.allabout.network/blog/a-signature-has-to-outlast-the-maths.html
+  refersToExternal:
+    - https://csrc.nist.gov/pubs/fips/203/final
+    - https://csrc.nist.gov/pubs/fips/204/final
+    - https://csrc.nist.gov/pubs/fips/205/final
+    - https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research
+    - https://www.independent.co.uk/news/uk/politics/post-quantum-cryptography-ai-online-security-b3096033.html
+    - https://blog.cloudflare.com/project-quantum-leap/
+    - https://therecord.media/uk-cryptography-cyber-encryption
+    - https://www.newscientist.com/article/2602346-uk-security-agency-confirms-there-is-a-real-threat-to-encryption/
+    - https://research.ibm.com/blog/anthropic-pqc-security
+    - https://tailscale.com/changelog
+    - https://blog.mozilla.org/en/mozilla/post-quantum-transition/
+    - https://www.itv.com/news/2026-12-03/warnings-of-ai-and-online-security-should-spark-concern-but-not-alarm-says-pm
+    - https://www.nbcnews.com/tech/tech-news/tech-giants-statement-upgrade-encryption-ai-advances-anthropic-nsa-rcna612556
+    - https://x.com/drakefjustin/status/2128545577956782355
+    - https://ethereum.org/videos/ethereums-quantum-plan-justin-drake/
+    - https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security
+    - https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you
+    - https://blog.cloudflare.com/cloudflare-certificate-authority/
+    - https://www.studio24.net/blog/ai-and-the-threat-to-encryption/
+    - https://www.linkedin.com/posts/simonrjones_theres-been-a-lot-of-news-this-week-about-share-7534642677922009088-9mnF/
+    - https://letsencrypt.org/2026/12/03/crypto-algorithms
+    - https://x.com/MartinShkreli/status/2128941103760220336
+    - https://x.com/markchen90/status/2129032404861907422
+    - https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/
+    - https://finance.yahoo.com/technology/article/quantum-stocks-big-week-runs-into-an-openai-rumor--which-is-still-bad-for-bitcoin-224206123.html
+    - https://x.com/danintheory/status/2128996152158904401
+    - https://x.com/MartinShkreli/status/2129000967035376095
+    - https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/
+    - https://hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html
+    - https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8
+    - https://linuxiac.com/openssh-adopts-new-cryptographic-defaults/
+---
+-->
+<!-- MX-SOURCE-FRONTMATTER:END -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Tom Cranstoun">
+  <meta name="description" content="Never panic. The post-quantum headlines of 30 November to 5 December 2026 do not mean your bank or your messages are broken. Official statements urge speed, and also say there is no immediate and widespread threat. Keep devices updated, and plan the switch calmly.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://mx.allabout.network/blog/drafts/watching-the-machines/the-encryption-headlines-read-slowly.html">
+  <link rel="alternate" type="text/markdown" href="the-encryption-headlines-read-slowly.md">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mx.allabout.network/blog/drafts/watching-the-machines/the-encryption-headlines-read-slowly.html">
+  <meta property="og:title" content="The Encryption Headlines, Read Slowly | CogNovaMX">
+  <meta property="og:description" content="Never panic. The post-quantum headlines of 30 November to 5 December 2026 do not mean your bank or your messages are broken. Official statements urge speed, and also say there is no immediate and widespread threat. Keep devices updated, and plan the switch calmly.">
+  <meta property="og:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta property="og:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="CogNovaMX">
+  <meta property="og:locale" content="en_GB">
+  <meta property="article:published_time" content="2026-12-03">
+  <meta property="article:author" content="Tom Cranstoun">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Encryption Headlines, Read Slowly | CogNovaMX">
+  <meta name="twitter:description" content="Never panic. The post-quantum headlines of 30 November to 5 December 2026 do not mean your bank or your messages are broken. Official statements urge speed, and also say there is no immediate and widespread threat. Keep devices updated, and plan the switch calmly.">
+  <meta name="twitter:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta name="twitter:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta name="twitter:site" content="@ddttomtom">
+
+  <!-- Discovery -->
+  <link rel="llms-txt" href="/llms.txt">
+  <link rel="ai-usage" type="application/json" href="/AI-USAGE.json" title="MX AI Usage Declaration">
+
+  <!-- MX Carrier -->
+  <meta name="mx:status" content="draft">
+  <meta name="mx:contentType" content="blog-post">
+  <meta name="mx:audience" content="humans, machines">
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
+       never emitted here; a served page says what the document is, not how this
+       estate is organised. Stewardship lives in the markdown source. -->
+  <meta name="mx:name" content="The Encryption Headlines, Read Slowly">
+  <meta name="mx:type" content="blog-post">
+  <meta name="mx:version" content="0.23">
+  <meta name="mx:author" content="Tom Cranstoun">
+  <link rel="mx" href="https://mx.allabout.network/blog/drafts/watching-the-machines/the-encryption-headlines-read-slowly.html">
+  <!-- WICG AI Content Disclosure (https://github.com/WICG/proposals/issues/261) - derived from /AI-USAGE.json per the MX AI Usage Declaration draft §4.7 -->
+  <meta name="ai-disclosure" content="ai-assisted">
+
+  <title>The Encryption Headlines, Read Slowly | CogNovaMX</title>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "name": "The Encryption Headlines, Read Slowly",
+      "headline": "The Encryption Headlines, Read Slowly",
+      "description": "Never panic. The post-quantum headlines of 30 November to 5 December 2026 do not mean your bank or your messages are broken. Official statements urge speed, and also say there is no immediate and widespread threat. Keep devices updated, and plan the switch calmly.",
+      "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mx.allabout.network/blog/drafts/watching-the-machines/the-encryption-headlines-read-slowly.html"
+      },
+      "articleSection": "Machine Experience",
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "csrc.nist.gov",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "csrc.nist.gov",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "csrc.nist.gov",
+          "url": "https://csrc.nist.gov/pubs/fips/205/final"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "ncsc.gov.uk",
+          "url": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "independent.co.uk",
+          "url": "https://www.independent.co.uk/news/uk/politics/post-quantum-cryptography-ai-online-security-b3096033.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "blog.cloudflare.com",
+          "url": "https://blog.cloudflare.com/project-quantum-leap/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "therecord.media",
+          "url": "https://therecord.media/uk-cryptography-cyber-encryption"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "newscientist.com",
+          "url": "https://www.newscientist.com/article/2602346-uk-security-agency-confirms-there-is-a-real-threat-to-encryption/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "research.ibm.com",
+          "url": "https://research.ibm.com/blog/anthropic-pqc-security"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "tailscale.com",
+          "url": "https://tailscale.com/changelog"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "blog.mozilla.org",
+          "url": "https://blog.mozilla.org/en/mozilla/post-quantum-transition/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "itv.com",
+          "url": "https://www.itv.com/news/2026-12-03/warnings-of-ai-and-online-security-should-spark-concern-but-not-alarm-says-pm"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "nbcnews.com",
+          "url": "https://www.nbcnews.com/tech/tech-news/tech-giants-statement-upgrade-encryption-ai-advances-anthropic-nsa-rcna612556"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "x.com",
+          "url": "https://x.com/drakefjustin/status/2128545577956782355"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "ethereum.org",
+          "url": "https://ethereum.org/videos/ethereums-quantum-plan-justin-drake/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "nist.gov",
+          "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "eff.org",
+          "url": "https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "blog.cloudflare.com",
+          "url": "https://blog.cloudflare.com/cloudflare-certificate-authority/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "studio24.net",
+          "url": "https://www.studio24.net/blog/ai-and-the-threat-to-encryption/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "linkedin.com",
+          "url": "https://www.linkedin.com/posts/simonrjones_theres-been-a-lot-of-news-this-week-about-share-7534642677922009088-9mnF/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "letsencrypt.org",
+          "url": "https://letsencrypt.org/2026/12/03/crypto-algorithms"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "x.com",
+          "url": "https://x.com/MartinShkreli/status/2128941103760220336"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "x.com",
+          "url": "https://x.com/markchen90/status/2129032404861907422"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "the-decoder.com",
+          "url": "https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "finance.yahoo.com",
+          "url": "https://finance.yahoo.com/technology/article/quantum-stocks-big-week-runs-into-an-openai-rumor--which-is-still-bad-for-bitcoin-224206123.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "x.com",
+          "url": "https://x.com/danintheory/status/2128996152158904401"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "x.com",
+          "url": "https://x.com/MartinShkreli/status/2129000967035376095"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "csa.gov.sg",
+          "url": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "hackerfactor.com",
+          "url": "https://hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "github.com",
+          "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "linuxiac.com",
+          "url": "https://linuxiac.com/openssh-adopts-new-cryptographic-defaults/"
+        }
+      ],
+      "keywords": [
+        "machine-experience",
+        "ai-agents"
+      ],
+      "wordCount": 6784,
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mx.allabout.network/blog/drafts/watching-the-machines/the-encryption-headlines-read-slowly.html",
+      "name": "The Encryption Headlines, Read Slowly",
+      "url": "https://mx.allabout.network/blog/drafts/watching-the-machines/the-encryption-headlines-read-slowly.html",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "33 Merchant Way",
+        "addressLocality": "York",
+        "postalCode": "YO23 3TS",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person",
+      "name": "Tom Cranstoun",
+      "url": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html",
+      "worksFor": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/tom-cranstoun/",
+        "https://twitter.com/ddttomtom",
+        "https://allabout.network",
+        "https://github.com/ddttom",
+        "https://orcid.org/0009-0008-7527-6286"
+      ],
+      "email": "tom@digitaldomaintechnologies.com",
+      "image": "https://mx.allabout.network/images/avatars/tom-avatar.png"
+    }
+  ]
+}
+  </script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../../../css/mx-unified.css">
+  <link rel="stylesheet" href="../../../css/mx-blog.css">
+</head>
+<body>
+  <!-- Skip to Content Link (WCAG Accessibility) -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="CogNovaMX home">
+        <img src="../../../images/logo.webp" srcset="../../../images/logo.webp 1x, ../../../images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager">
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+      <nav class="header-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+        <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+        <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+        <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+        <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first." aria-current="page">Blog</a>
+        <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+        <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="blog-page" aria-label="Article">
+
+      <!-- Blog Introduction -->
+      <aside class="blog-introduction" aria-label="Blog introduction" data-component="blog-header">
+        <div class="introduction-content" role="presentation">
+          <a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html" aria-label="View Tom Cranstoun's profile">
+            <img src="../../../images/avatars/tom-avatar.png"
+                 alt="Tom Cranstoun profile picture"
+                 class="author-image" width="80" height="80" loading="lazy">
+          </a>
+          <div class="introduction-text" role="presentation">
+            <p class="introduction-message">Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.</p>
+            <address class="author-name">Author: <strong>Tom Cranstoun</strong></address>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Collapsible Index (TOC) - Pre-collapsed -->
+      <details id="index" class="table-of-contents" data-state="initially-collapsed">
+        <summary data-tour-id="post-contents" data-tour-description="The article's index: jump to any section of this post.">Index</summary>
+        <nav aria-label="Table of contents">
+          <ul>
+        <li><a href="#no-immediate-threat-and-no-reason-to-delay">No Immediate Threat, and No Reason to Delay</a></li>
+        <li><a href="#so-why-is-everyone-talking-about-it">So Why Is Everyone Talking About It?</a></li>
+        <li><a href="#harvest-now-decrypt-later">Harvest Now, Decrypt Later</a></li>
+        <li><a href="#banking-and-payments">Banking and Payments</a></li>
+        <li><a href="#messaging-and-the-web">Messaging and the Web</a></li>
+        <li><a href="#what-should-you-do">What Should You Do?</a></li>
+        <li><a href="#the-dates">The Dates</a></li>
+        <li><a href="#a-declared-interest">A Declared Interest</a></li>
+        <li><a href="#method">Method</a></li>
+        <li><a href="#sources">Sources</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <!-- Article -->
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="6784">
+        <header class="article-header">
+          <h1>The Encryption Headlines, Read Slowly</h1>
+          <div class="article-meta"
+               data-published="2026-12-03"
+               data-modified="2026-12-03"
+               data-reading-time="34 min">
+            <time datetime="2026-12-03">3 December 2026</time>
+            <span>·</span>
+            <span>Tom Cranstoun</span>
+            <span>·</span>
+            <span>34 min read</span>
+          </div>
+        </header>
+
+
+<p>Part of <strong><a href="https://mx.allabout.network/blog/drafts/watching-the-machines/">Watching the Machines</a></strong>, a record of how the companies shipping AI treat the people who own the devices and write the content.</p>
+<p>Between 30 November and 5 December 2026 a run of headlines said that encryption was cracked, that banks were exposed, that messaging apps were next. If that made your stomach drop, the message is simple. Never panic. Keep your devices and apps updated, and plan the switch calmly. As Jacob Hoffman-Andrews and Erica Portnoy wrote for the Electronic Frontier Foundation on 3 December 2026: &quot;It's a big deal, but not the end of the world.&quot; They added: &quot;the message for users is simple: keep your software up to date so you'll get the upgraded algorithms as quickly as possible.&quot; The industry is doing its job early, which isn't the same as a threat to your bank or your messages now.</p>
+<h2 id="no-immediate-threat-and-no-reason-to-delay" tabindex="-1">No Immediate Threat, and No Reason to Delay</h2>
+<p>No quantum computer has broken the encryption that protects your bank, your card or your chats. I found no announcement, in any of the sources below, that says otherwise.</p>
+<p>On 30 November Anthropic published four theoretical papers on lattice cryptography. The BBC reported that an unreleased Claude model found theoretical weaknesses in two new standards (ML-KEM and ML-DSA). Anthropic shared the results with the US government, and said the work posed no practical threat for &quot;today's security systems&quot;. Prof Chris Peikert, of the University of Michigan, told the BBC: &quot;I think in the near term, no concern. The question longer term is what direction does this go?&quot;</p>
+<p>On 1 December 2026 IBM Research published an assessment by Vadim Lyubashevsky of those lattice papers. The piece describes the work as concerning two of the world's leading post-quantum cryptography standards, ML-KEM and ML-DSA. The assessment is of that published research, not of the later NSA and NCSC discovery. Lyubashevsky wrote: &quot;Anthropic's findings represent a significant advance in theoretical cryptanalysis, but they do not currently pose a practical threat to either standard, nor do they change the imperative for organizations to transition to quantum-safe cryptography.&quot; IBM's closing section is headed &quot;Organizations should continue their quantum-safe transition&quot;.</p>
+<p>Official statements followed on 1 and 2 December, and they don't all use the same wording, though they all say to keep moving. The NCSC's statement of 1 December was about the published papers. The US statements of 2 December did not say whether they referred to that work.</p>
+<ul>
+<li>The UK's National Cyber Security Centre said the published work &quot;does not represent a threat&quot; to the deployed standards, and that its advice is unchanged.</li>
+<li>In a joint statement, the NSA, CISA and the White House's Office of the National Cyber Director said their current assessment is that recent advances &quot;do not present an immediate and widespread threat to that cryptography&quot;, and that government and industry should still upgrade without delay.</li>
+<li>In a separate press release the same day, the NSA said frontier companies had disclosed recent discoveries affecting some cryptography in use, and that this, &quot;alongside the existing concerns about quantum computing, presents a significant threat to cryptographic systems protecting sensitive information.&quot;</li>
+<li>Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle issued a joint statement saying they &quot;strongly support&quot; US guidance to move to the NIST post-quantum standards &quot;and to accelerate the migration as soon as possible.&quot;</li>
+</ul>
+<p>Reuters, in a dispatch by Raphael Satter dated 2 December (carried on <a href="http://Investing.com">Investing.com</a> early on 3 December), called the companies' statement an &quot;extraordinary late-night call&quot;. It quoted Cloudflare's chief executive, Matthew Prince, writing on X: &quot;Do not ignore this. Do not underestimate it. Yes, we were briefed on something. Yes, it's a big deal. No, we can't give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards.&quot; Reuters wrote that some cryptographers read the NSA press release as a sign of undisclosed discoveries beyond Anthropic's papers. It also wrote that it &quot;was unable to reconcile&quot; the &quot;significant threat&quot; wording with the &quot;no immediate and widespread threat&quot; assessment. I haven't tried to reconcile them either, and I'm not going to guess at what hasn't been disclosed. Edoardo Persichetti, an associate professor at Florida Atlantic University, told Newsweek an NSA warning of this kind is &quot;quite rare&quot;.</p>
+<p>PA reported in the Independent on 3 December 2026 that US technology firms including Anthropic, OpenAI and Cloudflare had urged the adoption of new encryption standards, to protect data against future quantum computing threats. Transport Secretary Heidi Alexander responded on Sky News: &quot;Nobody is underestimating this, and nobody is ignoring it.&quot; She said Prime Minister Andy Burnham would use the G20 summit in Miami to press leaders there on the need for international guardrails (<a href="https://www.independent.co.uk/news/uk/politics/post-quantum-cryptography-ai-online-security-b3096033.html">Government will 'take all steps necessary' to address online security threats after US tech giants' warning</a>).</p>
+<p>On a visit to Scotland on 3 December 2026, as <a href="https://www.itv.com/news/2026-12-03/warnings-of-ai-and-online-security-should-spark-concern-but-not-alarm-says-pm">ITV News</a> reported, the Prime Minister said: &quot;I think we all need to be concerned about the speed of developments within the AI world, but not be alarmed.&quot; He went on: &quot;I would say to all private and public sector organisations, this is not a tomorrow issue protecting your cyber security.&quot; &quot;It's a today issue, and people really do need to focus on that.&quot;</p>
+<p>On 3 December 2026 Cloudflare published <a href="https://blog.cloudflare.com/project-quantum-leap/">Project Quantum Leap: Cloudflare will be fully post-quantum in 2027</a>, by JP Aumasson, Mari Galicer, Sharon Goldberg and John Graham-Cumming. In 2025 it had announced a plan to be fully post-quantum by 2029. The new post says it is accelerating that plan, to complete the work in 2027. It points to its own analysis of the risk, and to the 2 December 2026 joint statement from the NSA, CISA and the Office of the National Cyber Director. As Cloudflare quotes that statement, new discoveries &quot;impact the security of some cryptography currently in use.&quot; The statement's current assessment is that recent advances &quot;do not present an immediate and widespread threat to that cryptography.&quot; It also says industry and government need to &quot;expeditiously upgrade our digital infrastructure.&quot; Cloudflare writes: &quot;Encryption protects what you send. Authentication proves who you're talking to.&quot; Then: &quot;AI-accelerated research changed that, and replacing all systems across the Internet could take years. So we're hitting the gas on post-quantum authentication.&quot; The post does not say that Ed25519, or any named algorithm, is broken. As reported by Matthew Sparkes in New Scientist on 3 December 2026, when asked about Cloudflare bringing its target forward from 2029 to the end of 2027, Ollie Whitehouse, the NCSC's chief technology officer, said: &quot;I think that is an organisation which is showing agency and independence and decision-making, and so I respect that.&quot;</p>
+<p>Cloudflare's plan covers certificates too, the files your browser uses to check that it is talking to the real website. On 29 September 2026 it announced that it intends to become a public certificate authority, the kind of organisation that issues them (<a href="https://blog.cloudflare.com/cloudflare-certificate-authority/">Building a certificate authority for the whole Internet</a>, by Steve Goldsmith). It has applied to the Chrome, Apple, Microsoft and Mozilla root programs, and has agreed to acquire an existing root from GlobalSign. It wrote: &quot;We plan to be one of the first CAs to issue production Merkle Tree Certificates (MTCs), with the first certificates issued in the first quarter of 2027.&quot; It describes them this way: &quot;MTCs are a new and far more compact way to deliver publicly trusted certificates, designed for a post-quantum world where traditional certificate chains grow large enough to strain TLS handshakes.&quot; As of that post, &quot;We are not issuing certificates yet&quot;. Some headlines put this as TLS certificates being replaced in 2027. Cloudflare's own words are slower: &quot;Much of the Internet will continue to rely on classic certificates and existing WebPKI for many more years.&quot; Nothing changes for you now.</p>
+<p>On 3 December 2026 Whitehouse spoke to journalists about the US warning. As Alexander Martin reported in The Record, Whitehouse said the discovery was &quot;related to other algorithms in use, currently in use,&quot; and was &quot;not in the same ballpark&quot; as the research Anthropic published on 30 November 2026. He declined to identify the algorithms affected, or to say whether the threat involved quantum computers. He stressed that &quot;there has been a discovery… that discovery is new, and that discovery is valid,&quot; and that &quot;there is no immediate threat.&quot; He said he did not expect criminals to be able to exploit the threat, which would remain &quot;the domain of national security,&quot; and that generally members of the public &quot;should not worry about their bank account security.&quot; The Record reported that the NCSC has not revised its timetable, which calls for the migration of the highest-priority systems by the end of 2030. &quot;These aren't optional,&quot; Whitehouse said. He also said that about 70% of U.K. internet traffic is already protected by post-quantum encryption.</p>
+<p>Matthew Sparkes, writing in New Scientist the same day, quoted the confirmation this way: &quot;There has been a discovery, and that discovery is new, and that discovery is valid.&quot; Whitehouse said the migration is &quot;not optional&quot;. &quot;It's really to drive focus and execution.&quot; New Scientist reported that the NCSC still expects organisations to make the change by 1 January 2031. &quot;We believe that they are sufficient in order to manage the risk effectively,&quot; Whitehouse said. &quot;What we would say is, if you have the opportunity to go sooner, we would encourage you to do so. If you're waiting for mobilisation in 2028… don't wait till then, start now.&quot; New Scientist also reported that the NCSC says around 70 per cent of UK internet traffic is already compliant with post-quantum cryptography.</p>
+<p>NBC News, in an article by Alexander Smith and Kevin Collier updated on 3 December 2026, cited &quot;a person familiar with the situation&quot; and wrote that the NSA's announcement was in response to findings from a frontier AI lab that are not yet public. The article continued: &quot;The research significantly shortens the timeline before hackers might be able to break into computer networks using two types of encryption that are widely used across the internet, curve25519 and P-256, adding that no one knows when that might actually happen.&quot; That is NBC's account of a single unnamed source, and it is unconfirmed. The NCSC, as reported by The Record on 3 December 2026, declined to identify the algorithms affected. This post does not treat Curve25519, P-256 or Ed25519 as broken. In the same NBC article, Cloudflare's Matthew Prince said that people should &quot;assume anything that uses RSA or Elliptic Curve cryptography&quot; was affected, as NBC printed that clause.</p>
+<p>On 3 December 2026 NIST published <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">NIST Statement on Implications of Recent Research on Cryptographic Security</a>. It wrote: &quot;NIST has assessed the recent research results reported by Anthropic and remains confident in the security of our post-quantum cryptography standards.&quot; It also wrote: &quot;NIST is assessing the adequacy of current quantum-vulnerable encryption standards and will soon release a revised and more aggressive deprecation timeline that emphasizes PQC deployment.&quot; The 2030 and 2035 dates in NIST IR 8547 may tighten.</p>
+<p>On 3 December 2026 Jacob Hoffman-Andrews and Erica Portnoy wrote <a href="https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you">an EFF post of 3 December 2026</a>. They wrote: &quot;this is probably about some other algorithm, like certain elliptic curves (which are used in ECDSA) or possibly RSA.&quot; That is the EFF's inference, not a confirmation, and this post does not treat any algorithm as broken.</p>
+<p>Both halves are true at once. There's no immediate threat to your bank or your messages. Those official statements, from people who know more than they're saying, are urging speed. That's the industry doing its job early, not a reason to panic.</p>
+<p>On 3 December 2026 at 17:43 UK time, <a href="https://x.com/drakefjustin/status/2128545577956782355">Justin Drake</a>, a researcher at the Ethereum Foundation, posted his opinion on X. He wrote: &quot;Frontier mathematical superintelligence has found an improved classical attack on elliptic curve discrete log. No quantum computer required.&quot; He wrote that secp256k1 &quot;can no longer be considered unconditionally safe&quot;. He wrote: &quot;BLS12-381 and BN254, with their additional pairing structure, are even more exposed.&quot; He wrote: &quot;Do not panic. Do not rush.&quot; He says &quot;the attack runtime is not public&quot;, and wrote: &quot;this paragraph is me making speculative best guesses.&quot; His own guess was that the effect on secp256k1 would be &quot;a significant hit, though not necessarily an existential one.&quot; That is his opinion and his speculation, and this post does not treat any of those curves as confirmed broken. Drake's post does not mention the NSA, the NCSC, Curve25519, P-256 or Ed25519. For someone with about 170,000 followers who doesn't know the actual result, I think a long post alternating between scary speculation and telling people not to panic was the only choice.</p>
+<p>On 4 December 2026, Simon Jones of Studio 24 published <a href="https://www.studio24.net/blog/ai-and-the-threat-to-encryption/">AI and the threat to encryption</a>, and the same day summarised it on <a href="https://www.linkedin.com/posts/simonrjones_theres-been-a-lot-of-news-this-week-about-share-7534642677922009088-9mnF/">LinkedIn</a>. On LinkedIn he wrote: &quot;In short, there's no immediate threat (working quantum computers don't exist to break current cryptography), but a call to arms to solve this problem and implement improved methods of encryption to keep the web safe in the future.&quot; In the post he wrote that &quot;there are no working quantum computers capable of running these methods, and it's unlikely there will be any in the near future.&quot; And: &quot;From the information we've seen, it appears there are theoretical threats that cannot be used at this time. This news story is more a call to arms to prepare for better cryptography than an immediate emergency.&quot; His LinkedIn post said that large providers such as Cloudflare and Let's Encrypt &quot;have published timelines for post quantum encryption (PQC) encryption for 2027.&quot; Cloudflare's own 3 December 2026 post, already quoted above, says it is accelerating its plan to be fully post-quantum in 2027. Let's Encrypt, in <a href="https://letsencrypt.org/2026/12/03/crypto-algorithms">Cryptographic Algorithm Plans and Recommendations</a> on 3 December 2026, wrote: &quot;We do not have a specific timeline to announce, but we are aiming to make MTCs generally available in early February 2027.&quot; It added that timing &quot;depends on both our own progress and coordination with other PKI ecosystem stakeholders including root programs and browsers.&quot; The NCSC's published milestones, which this post already records, are by 2028, by 2031 and by 2035; its 1 December 2026 statement said its advice remains unchanged.</p>
+<p>On 4 December 2026 the Cyber Security Agency of Singapore (CSA) published advisory <a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/">AD-2026-020</a>. It called Anthropic's lattice papers &quot;a theoretical advancement&quot; that &quot;does not currently pose a practical threat to the existing PQC standards&quot;. It also wrote: &quot;CSA's quantum-safe migration recommendations and timelines remain unchanged.&quot; So owners of Critical Information Infrastructure (CII) still have to finish moving their CII systems by end-2031, and other businesses and public bodies are encouraged to get there by 2035.</p>
+<p>On 4 December 2026 at 19:54 UK time, <a href="https://x.com/MartinShkreli/status/2128941103760220336">Martin Shkreli</a> posted an unverified rumour on X. He said it had been posted on Godel Terminal, citing unnamed sources. His post, word for word, reads:</p>
+<blockquote>
+<p>posted on Godel Terminal 5 min ago:</p>
+<p>**OPENAI DISCLOSES P=BQP TO INTELLIGENCE COMMUNITY, SOURCES</p>
+<p>**OPENAI ALGORITHM FOR P=BQP IS PRESENTLY GALACTIC, BUT NOT EXPECTED TO STAY, SOURCES</p>
+<p>**MOST CRYPTOGRAPHY WILL BE AFFECTED, CURRENT SYSTEMS WILL NOT "WEATHER THE STORM", SOURCES</p>
+</blockquote>
+<p>That is an unverified rumour. This post does not treat it as fact, and it does not treat any algorithm as broken.</p>
+<p>On 5 December 2026 at 01:57 UK time, <a href="https://x.com/markchen90/status/2129032404861907422">Mark Chen</a> (@markchen90) quoted that post and wrote:</p>
+<blockquote>
+<p>@OpenAI hasn't proved P=BQP.</p>
+<p>This rumor shouldn't drown out guidance from the US government to speed up the move to post-quantum cryptography, starting with critical systems. We're working with other labs and the USG to share findings responsibly.</p>
+</blockquote>
+<p>This post does not give him a job title. His point matches the official guidance quoted above: keep moving to post-quantum cryptography, starting with critical systems, and do not let a rumour drown that out. The rumour does not change REGINALD's Ed25519 signing. This post does not treat Ed25519 as broken, and it does not claim that REGINALD is post-quantum ready.</p>
+<p>On 5 December 2026, <a href="https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/">The Decoder</a> and <a href="https://finance.yahoo.com/technology/article/quantum-stocks-big-week-runs-into-an-openai-rumor--which-is-still-bad-for-bitcoin-224206123.html">Yahoo Finance</a> reported the next turn in that rumour.</p>
+<p>On 4 December 2026 at 23:33:32 UK time, <a href="https://x.com/danintheory/status/2128996152158904401">Dan Roberts</a> (@danintheory) wrote:</p>
+<blockquote>
+<p>Can confirm we do not have this result.</p>
+</blockquote>
+<p>The Decoder said OpenAI researchers Dan Roberts and Mark Chen were quick to deny that the company had proved P = BQP. Mark Chen's post, quoted above, is one of those denials. Look at who is doing the denying, though. Both articles put it down to researchers, and neither prints a formal statement in the company's name.</p>
+<p>On 4 December 2026 at 23:52:40 UK time, <a href="https://x.com/MartinShkreli/status/2129000967035376095">Martin Shkreli</a> wrote:</p>
+<!-- markdownlint-disable MD032 -->
+<blockquote>
+<p>there are 2 stories:</p>
+<ol>
+<li>
+<p>large tech ceo tells me ECs are breakable &amp; on pathway to trivial breaks. this is the important one.</p>
+</li>
+<li>
+<p>a proof that P=BQP (galatic) exists. person behind it is openai-affiliated mathematician, not openai employee. also believes will go non-galactic</p>
+</li>
+</ol>
+</blockquote>
+<!-- markdownlint-enable MD032 -->
+<p>His first story is unsourced. It rests on an unnamed CEO, and he gives no evidence. The second, about the proof, is still only his account, and I'm not treating it as fact. Yahoo Finance doesn't report that later attribution at all.</p>
+<p>Yahoo Finance reported that on Friday, IonQ, Rigetti Computing and D-Wave Quantum each fell more than 10%, giving back part of a run of about 40% from Monday to Thursday. That tells you how the stocks moved. It doesn't make the rumour true.</p>
+<p>Yahoo Finance also wrote: &quot;Newer encryption designed to withstand quantum computers should hold even if the rumor is true, giving ordinary computers the same powers as quantum machines.&quot; The Decoder said both researchers argued that the rumour shouldn't distract from efforts to move critical systems to quantum-resistant cryptography. That's the same direction Mark Chen gave above. I'm not treating any algorithm as broken, so the planned switch to post-quantum cryptography is still the answer.</p>
+<h2 id="so-why-is-everyone-talking-about-it" tabindex="-1">So Why Is Everyone Talking About It?</h2>
+<p>Because the move to post-quantum cryptography was already coming, and the news has made it more urgent in the minds of governments.</p>
+<p>First, a large enough quantum computer could one day break the encryption used for most online banking and messaging. That's an old, well-understood problem. Peter Shor described the maths in 1994. Nobody knows when such a machine will exist. A survey of 26 experts, published by the Global Risk Institute, put the chance at 28 to 49 per cent within ten years, and 51 to 70 within fifteen. Those are opinions, not a date, and they're the reason to plan the switch calmly rather than to panic.</p>
+<p>Second, the new standards were finished in August 2024. NIST published FIPS 203 (ML-KEM, for agreeing secret keys) and FIPS 204 and 205 (ML-DSA and SLH-DSA, for digital signatures). The published papers were about whether the first two stand up. The people who checked them say they aren't a break of anything in use. Anthropic itself says the work lowers its long-term confidence in one family of maths, which is why advisers say to prefer hybrids and to keep the ability to swap an algorithm. Locks you can change are the lesson. Official statements in early December also urged a faster move. On 3 December the NCSC said the newly confirmed discovery was not the same work as those papers.</p>
+<h2 id="harvest-now-decrypt-later" tabindex="-1">Harvest Now, Decrypt Later</h2>
+<p>This is the real reason to move early, and it's easy to explain.</p>
+<p>Imagine someone photographs a locked safe's contents list as it travels past, and keeps the photograph, even though they can't open the safe. Years later a new tool arrives that opens it. Anything they kept can now be read. That's &quot;harvest now, decrypt later&quot;. An attacker records encrypted traffic now, stores it, and decrypts it when a large quantum computer exists.</p>
+<p>The Bank for International Settlements describes the risk in exactly these terms, and so do the NSA, Swift, and Mastercard. It matters most for information that must stay secret for many years: medical records, government documents, a bank's long-term data. It matters much less for a coffee you bought. Mastercard's own explainer says quantum computing is &quot;not a threat today&quot;, and says planning should begin with whoever stores sensitive data for a long time, such as banks, healthcare systems, and governments.</p>
+<h2 id="banking-and-payments" tabindex="-1">Banking and Payments</h2>
+<p>Nothing in the official statements of 30 November to 3 December says retail banking, card payments or interbank messaging are being decrypted. What does exist is a multi-year migration, and it was under way before the papers appeared.</p>
+<ul>
+<li><strong>Europol's Quantum Safe Financial Forum</strong>, created in 2024, coordinates the transition across financial services, especially in Europe. Its listed members include Allianz, Banco Santander, Barclays, BBVA, BNP Paribas, CaixaBank, the European Banking Federation, FS-ISAC, Intesa Sanpaolo, Mastercard, Moody's, Novo Banco, and Rabobank.</li>
+<li><strong>The BIS's Project Leap</strong> has run two experiments with central banks. The first tested hybrid classical-plus-post-quantum encryption of payment messages between two central-bank systems and found it feasible. The second replaced traditional digital signatures with post-quantum ones in an operational payment system while sending liquidity transfers. All the test scenarios passed, and the BIS notes that processing time was significantly higher, which needs planning.</li>
+<li><strong>Swift</strong> said on 24 November that post-quantum security readiness is a strategic priority. Initial implementation work on its core services is under way, and over the coming months it'll ramp up delivery of those capabilities to its community.</li>
+<li><strong>The EU</strong> published a coordinated transition timeline in June 2025. Member States should start the transition by the end of 2026, and protect critical infrastructures no later than the end of 2030.</li>
+</ul>
+<p>That's planning and piloting, not a switch being flipped. I didn't find a dated Visa or Mastercard announcement that a live global card network has finished moving, and I haven't claimed one. If you see that claim, ask for the source.</p>
+<h2 id="messaging-and-the-web" tabindex="-1">Messaging and the Web</h2>
+<p>Coverage is uneven, and it's worth knowing which apps do what.</p>
+<ul>
+<li><strong>Signal</strong> added a post-quantum key exchange in September 2023. In October 2025 it announced a second layer that protects the ongoing conversation, rolling out gradually without any action from users.</li>
+<li><strong>iMessage</strong> has used Apple's PQ3 protocol since iOS 17.4, announced in February 2024.</li>
+<li><strong>WhatsApp.</strong> Jacob Hoffman-Andrews and Erica Portnoy, writing for the EFF on 3 December 2026, said: &quot;Other end-to-end messaging protocols, like WhatsApp and RCS, haven't yet upgraded. In an emailed response to our questions, Meta confirmed they're in the process of rolling out post-quantum protections for WhatsApp.&quot; WhatsApp's published encryption white paper, version 10, updated 30 October 2026, still describes its keys in terms of Curve25519 and does not mention post-quantum protection, which tells you what that document says.</li>
+<li><strong>The web.</strong> Modern Chrome already combines old and new key exchange when it talks to many sites. Cloudflare said on 1 December that 73 per cent of human traffic to its network was already post-quantum encrypted. That protection is usually a hybrid, so breaking only one half, new or old, shouldn't expose a session.</li>
+<li><strong>Tailscale.</strong> Version 1.106.3, released on 2 December 2026, is an example of post-quantum key exchange already shipping. The changelog says: &quot;WireGuard handshakes between supported peers include ML-KEM-768 (Noise IKhfs), protecting against store now, decrypt later post-quantum attacks.&quot; That protection applies between supported peers once they run that version or later.</li>
+<li><strong>Firefox.</strong> On 3 December 2026 Mozilla published <a href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/">Accelerating Mozilla's post-quantum cryptography transition</a>, by Dennis Jackson and John Schanck. It is a browser-maker example of post-quantum key exchange already shipping, and of operators needing to enable it. Mozilla links its interim measures to the NSA's advice. It writes: &quot;Based on recent news that the U.S. National Security Agency is advising an "immediate transition" to post-quantum cryptography following "recent discoveries that impact the security of some cryptographic systems currently in use", we are accelerating our post-quantum deployment timeline and taking interim measures to protect our users today.&quot; It says: &quot;The nature of the discoveries has not been disclosed to Mozilla&quot;. It names no algorithm as affected: &quot;we do not want to speculate on the exact form of the threat&quot;. Mozilla wrote that Firefox has supported post-quantum encryption in TLS since October 2024, and that &quot;52% of all Firefox-initiated TLS handshakes are already protected.&quot; It says: &quot;We will continue to prefer X25519MLKEM768 where possible, but promote the use of the stronger P-384 elliptic curve ahead of X25519 and P-256 where hybrid PQ is unavailable.&quot; And: &quot;we need more website operators to deploy support for post-quantum encryption in TLS.&quot; Some Firefox components, Mozilla says, still use &quot;weaker algorithms like P-256, Curve25519, or RSA-2048.&quot; That is Mozilla's wording about those algorithms, not a claim that they have been broken.</li>
+</ul>
+<h2 id="what-should-you-do" tabindex="-1">What Should You Do?</h2>
+<p>Never panic. Keep things updated, and plan the switch calmly.</p>
+<p>Neal Krawetz put it plainly in <a href="https://hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html">&quot;The Latest AI Bogeyman&quot;</a> on The Hacker Factor Blog on 1 December 2026: &quot;The problem isn't AI. The problem comes from the existing vulnerabilities.&quot;</p>
+<ol>
+<li><strong>Keep your devices and apps updated.</strong> The protection arrives through updates. This is the one thing that matters.</li>
+<li><strong>Don't move your money or delete your chat history.</strong> Nothing in the sources suggests either would help.</li>
+<li><strong>Be wary of anyone using this news to ask for money, passwords or codes.</strong> A real bank won't make such a request because of a mathematics paper. That's my own advice, not something the sources say.</li>
+<li><strong>If you run a business that keeps sensitive data for years</strong>, ask your suppliers when they'll support the NIST standards, and plan the switch with them. That's the readiness question.</li>
+</ol>
+<p>On 3 December 2026 Damien Miller changed the default key type in OpenSSH's <code>ssh-keygen</code> from Ed25519 to ECDSA, and the default ECDSA size from 256 bits to 384. The portable commit is <a href="https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8">5b63da24</a>. Its message reads &quot;upstream: switch default key type generated to ECDSA NISTP384; ok&quot;, with &quot;markus@&quot; on the next line. It doesn't give a reason. Bobby Borisov wrote for Linuxiac on 6 December 2026, in <a href="https://linuxiac.com/openssh-adopts-new-cryptographic-defaults/">&quot;OpenSSH Adopts New Cryptographic Defaults&quot;</a>, that those default settings &quot;have not yet made their way into a stable OpenSSH release.&quot; He also wrote that a separate commit the same day put &quot;the hybrid ML-DSA-44/Ed25519 algorithm first&quot; in the signature preference order. He notes that &quot;ECDSA P-384 is not quantum-resistant&quot;, and that initial support for composite ML-DSA-87/ECDSA P-384 signatures is there too. Then he adds: &quot;Neither is enabled by default yet.&quot; So OpenSSH is moving a step at a time, and there's nothing here to panic about. If you generate keys from a script, name the type with <code>-t</code>. That's my own advice. Neither source says it.</p>
+<h2 id="the-dates" tabindex="-1">The Dates</h2>
+<p>These are policy timelines, not predictions of when a quantum computer arrives.</p>
+<ul>
+<li><strong>UK NCSC:</strong> by 2028, finish discovery and an initial migration plan; by 2031, finish the highest-priority migrations; by 2035, finish moving all systems, services, and products. On 3 December 2026 The Record reported that the NCSC has not revised its timetable, which calls for the migration of the highest-priority systems by the end of 2030. New Scientist, the same day, reported that the NCSC still expects organisations to make the change by 1 January 2031.</li>
+<li><strong>NIST, in its October 2026 transition report (IR 8547):</strong> quantum-vulnerable public-key algorithms are deprecated after 2030 and disallowed after 2035 under NIST standards and guidelines. On 3 December 2026 NIST wrote: &quot;NIST has assessed the recent research results reported by Anthropic and remains confident in the security of our post-quantum cryptography standards.&quot; It also wrote: &quot;NIST is assessing the adequacy of current quantum-vulnerable encryption standards and will soon release a revised and more aggressive deprecation timeline that emphasizes PQC deployment.&quot; The 2030 and 2035 dates in that report may tighten.</li>
+<li><strong>Let's Encrypt:</strong> on 3 December 2026 it wrote: &quot;We do not have a specific timeline to announce, but we are aiming to make MTCs generally available in early February 2027.&quot; Timing, it said, &quot;depends on both our own progress and coordination with other PKI ecosystem stakeholders including root programs and browsers.&quot;</li>
+<li><strong>Singapore CSA:</strong> on 4 December 2026, in advisory <a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/">AD-2026-020</a>, it wrote: &quot;CSA's quantum-safe migration recommendations and timelines remain unchanged.&quot; Critical Information Infrastructure owners are still required to finish the move of their CII systems by end-2031, and other organisations are encouraged to do so by 2035.</li>
+</ul>
+<h2 id="a-declared-interest" tabindex="-1">A Declared Interest</h2>
+<p>I wrote the MX books and consult on MX through CogNovaMX; Tityra sells AX audits. I stand to gain if readers care about trust in what machines read. I work with AI assistants, including Claude, and Anthropic is the company behind the 30 November research. I've reported what it and others said and haven't tested the maths myself. This post is about readiness for a planned change. It isn't legal advice.</p>
+<h2 id="method" tabindex="-1">Method</h2>
+<ul>
+<li>
+<p><strong>The news.</strong> Anthropic's papers and the README beside them, the BBC's report, the Cryptography Incident Review Group's assessment of 30 November, the NCSC's statement, and Cloudflare's post of 1 December, and IBM Research's 1 December 2026 assessment of Anthropic's lattice papers. Also the NSA press release and the joint statement from the NSA, CISA and the Office of the National Cyber Director, both dated 2 December, and what the eight technology companies issued together, read on both Anthropic's and OpenAI's pages. For how the story was told, I used Reuters as carried on <a href="http://Investing.com">Investing.com</a>, plus Newsweek, The Guardian, Nature, The Record and Ars Technica. Matthew Prince's post on X is quoted as Reuters printed it. I couldn't fetch the original Reuters article on <a href="http://reuters.com">reuters.com</a>, or the NSA release with ordinary download tools. I quote the NSA from its official site, retrieved by a separate fetch. I also read the PA dispatch published in the Independent on 3 December 2026, in which Transport Secretary Heidi Alexander spoke to Sky News, at its canonical address (the earlier short URL redirects there). I read Cloudflare's Project Quantum Leap post of 3 December 2026 from its blog page. Cloudflare's certificate authority post of 29 September 2026 couldn't be fetched from my working environment; I read its full text as pasted from the page on 4 December 2026, and quote only that text. I also read Alexander Martin's 3 December 2026 article in The Record, and Matthew Sparkes's 3 December 2026 article in New Scientist, and I have quoted each only as that article printed the words. I read the ITV News report of 3 December 2026 from its page, and the NBC News article by Alexander Smith and Kevin Collier, updated on 3 December 2026. I read Simon Jones's Studio 24 post of 4 December 2026 from its page, and his LinkedIn summary of the same day from the LinkedIn post. I read Let's Encrypt's 3 December 2026 cryptographic algorithm plans from its blog.</p>
+</li>
+<li>
+<p><strong>Banking.</strong> The Europol, BIS, Swift and Mastercard pages, read on 3 December 2026. I didn't find a Visa or Mastercard cutover announcement and haven't claimed one.</p>
+</li>
+<li>
+<p><strong>Messaging.</strong> Signal's and Apple's own engineering posts. For WhatsApp I searched the published white paper for the terms &quot;quantum&quot;, &quot;Kyber&quot;, &quot;ML-KEM&quot;, &quot;PQXDH&quot; and &quot;lattice&quot; and found none. The EFF post of 3 December 2026, and Meta's reply as the EFF printed it, were read from the EFF page. Tailscale's changelog for version 1.106.3 was read on 3 December 2026. Mozilla's 3 December 2026 post on its post-quantum transition was read from The Mozilla Blog.</p>
+</li>
+<li>
+<p><strong>Justin Drake's post.</strong> Justin Drake's X post of 3 December 2026 was read in full from the post itself, and his public follower count was read the same day. <a href="http://ethereum.org">ethereum.org</a>, on a video page dated 15 July 2025, describes him as an Ethereum Foundation researcher.</p>
+</li>
+<li>
+<p><strong>Martin Shkreli's and Mark Chen's posts.</strong> Martin Shkreli's X post of 4 December 2026 at 19:54:47 UK time, and Mark Chen's X post of 5 December 2026 at 01:57:35 UK time, which quotes Shkreli's post, were read in full from the posts themselves on 5 December 2026. The typographic quotes in Shkreli's <code>"WEATHER THE STORM"</code> (U+201C and U+201D) and the typographic apostrophe in Chen's <code>hasn't</code> (U+2019) are as those posts print them, and are declared in <code>mx.quotes</code>. Chen's &quot;shouldn't&quot; and &quot;We're&quot; use straight apostrophes, as that post prints them. The live text of Chen's post also ends with the short URL <a href="https://t.co/SWYx2IA6V0">https://t.co/SWYx2IA6V0</a>, which X appends for the quoted Shkreli post; that URL is not treated as part of the wording quoted here. Shkreli's &quot;5 min ago&quot; is his wording at the time of the post, which is 19:54:47 UK time on 4 December 2026. This post does not give Mark Chen a job title; no source already in the hub records one.</p>
+</li>
+<li>
+<p><strong>The Decoder and Yahoo Finance.</strong> I read The Decoder's article of 5 December 2026, published at 10:50 UTC, and Yahoo Finance's article whose byline is 4 December 2026 at 8:46 PM EST, which is 5 December 2026 at 01:46 UK time, from those pages on 5 December 2026. Yahoo Finance's wording that Dan Roberts later said the company has &quot;not achieved this result,&quot; and the sentence &quot;Newer encryption designed to withstand quantum computers should hold even if the rumor is true, giving ordinary computers the same powers as quantum machines,&quot; are as that article printed them. The draft does not use wording those two articles do not print. Shkreli's later two-story post is taken from the live post, recorded in the next Method bullet, not from The Decoder's paraphrase. Yahoo Finance's figures for IonQ, Rigetti Computing and D-Wave Quantum are recorded as a fact about how the stocks moved. The article's own headline and body discuss other market figures; those are not used here.</p>
+</li>
+<li>
+<p><strong>Dan Roberts's and Martin Shkreli's later posts.</strong> Dan Roberts's X post of 4 December 2026 at 23:33:32 UK time, and Martin Shkreli's X post of 4 December 2026 at 23:52:40 UK time, were read in full from the posts themselves on 5 December 2026. The wording quoted is as those posts print it, including Shkreli's &quot;galatic&quot; and the ampersand in &quot;ECs are breakable &amp; on pathway to trivial breaks.&quot; Each live text also ends with a short URL that X appends for a quoted post (<code>https://t.co/TfW8eKMfde</code> on Roberts's post and <code>https://t.co/RspyP8IJ3v</code> on Shkreli's); those URLs are not treated as part of the wording quoted here.</p>
+</li>
+<li>
+<p><strong>The Cyber Security Agency of Singapore.</strong> I read its 4 December 2026 advisory from <a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/">its page</a> on 6 December 2026. The typographic apostrophe in <code>CSA's</code> (U+2019) is as that page printed it.</p>
+</li>
+<li>
+<p><strong>The Hacker Factor Blog.</strong> I read Neal Krawetz's 1 December 2026 post, &quot;The Latest AI Bogeyman&quot;, from <a href="https://hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html">its page</a> on 6 December 2026. The apostrophe in <code>isn't</code> is a straight apostrophe (U+0027), as that page printed it.</p>
+</li>
+<li>
+<p><strong>OpenSSH.</strong> I read Damien Miller's portable commit <a href="https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8">5b63da24</a> and its diff on 6 December 2026. The author date is 3 December 2026. The first line of the message is &quot;upstream: switch default key type generated to ECDSA NISTP384; ok&quot;, and the next line is &quot;markus@&quot;. The diff changes <code>DEFAULT_KEY_TYPE_NAME</code> from &quot;ed25519&quot; to &quot;ecdsa&quot; and <code>DEFAULT_BITS_ECDSA</code> from 256 to 384. The commit gives no reason. I also read Bobby Borisov's 6 December 2026 Linuxiac article <a href="https://linuxiac.com/openssh-adopts-new-cryptographic-defaults/">&quot;OpenSSH Adopts New Cryptographic Defaults&quot;</a> the same day, and I have quoted it only as that page printed the words. Linuxiac does not date the composite ML-DSA-87/ECDSA P-384 support, so no date is given for that addition here.</p>
+</li>
+<li>
+<p><strong>Dates and standards.</strong> The NCSC timelines guidance, NIST IR 8547, NIST's 3 December 2026 statement on recent research, the NIST announcement and the CSRC pages for FIPS 203, 204 and 205, the EU's June 2025 transition timeline, and the Global Risk Institute's executive summary.</p>
+</li>
+<li>
+<p><strong>What I couldn't check.</strong> Anthropic's own post on X can't be fetched by automated tools, so I've used the wording as the BBC and the Guardian printed it and as the papers' README and the other sources describe it.</p>
+</li>
+</ul>
+<p>For what this means for people who publish signed records, see <strong><a href="https://mx.allabout.network/blog/a-signature-has-to-outlast-the-maths.html">A Signature Has to Outlast the Maths</a></strong>.</p>
+<ul>
+<li><a href="https://tg.community">Join The Gathering</a></li>
+</ul>
+<h2 id="sources" tabindex="-1">Sources</h2>
+<ul>
+<li>Anthropic. (2026, November 30). <a href="https://github.com/anthropics/formal-math/tree/main/lattices">Four papers on lattices, with a Lean 4 formalization</a>.</li>
+<li>Cryptography Incident Review Group. (2026, November 30). <a href="https://cirg.org/statements/1/">Initial assessment of Anthropic's findings on lattice cryptography</a>.</li>
+<li>National Cyber Security Centre. (2026, December 1). <a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research">NCSC statement on recent post-quantum cryptography research</a>.</li>
+<li>National Cyber Security Centre. (2025, March 20). <a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines">Timelines for migration to post-quantum cryptography</a>.</li>
+<li>Cloudflare. (2026, December 1). <a href="https://blog.cloudflare.com/pq-is-still-safe/">Post-quantum cryptography is still safe</a>.</li>
+<li>Aumasson, J. P., Galicer, M., Goldberg, S., &amp; Graham-Cumming, J. (2026, December 3). <a href="https://blog.cloudflare.com/project-quantum-leap/">Project Quantum Leap: Cloudflare will be fully post-quantum in 2027</a>. The Cloudflare Blog.</li>
+<li>Goldsmith, S. (2026, September 29). <a href="https://blog.cloudflare.com/cloudflare-certificate-authority/">Building a certificate authority for the whole Internet</a>. The Cloudflare Blog.</li>
+<li>Martin, A. (2026, December 3). <a href="https://therecord.media/uk-cryptography-cyber-encryption">UK cyber agency confirms new encryption threat, separate from Anthropic research</a>. The Record.</li>
+<li>Sparkes, M. (2026, December 3). <a href="https://www.newscientist.com/article/2602346-uk-security-agency-confirms-there-is-a-real-threat-to-encryption/">UK security agency confirms there is a real threat to encryption</a>. New Scientist.</li>
+<li>Lyubashevsky, V. (2026, December 1). <a href="https://research.ibm.com/blog/anthropic-pqc-security">What Anthropic's new research means for the security of post-quantum cryptography</a>. IBM Research.</li>
+<li>Tailscale. (2026, December 2). <a href="https://tailscale.com/changelog">Changelog: Tailscale v1.106.3</a>.</li>
+<li>Jackson, D., &amp; Schanck, J. (2026, December 3). <a href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/">Accelerating Mozilla's post-quantum cryptography transition</a>. The Mozilla Blog.</li>
+<li>National Security Agency. (2026, December 2). <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA advises immediate transition to post-quantum cryptography to protect national security systems</a>.</li>
+<li>Office of the National Cyber Director, National Security Agency, &amp; Cybersecurity and Infrastructure Security Agency. (2026, December 2). <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">Joint statement on recent advances in cryptographic and cybersecurity capabilities</a>.</li>
+<li>Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, &amp; Oracle. (2026, December 2). <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">Joint statement on transition to post-quantum cryptography</a>.</li>
+<li>The Guardian. (2026, November 30). <a href="https://www.theguardian.com/technology/2026/nov/30/anthropic-to-announce-it-has-cracked-encryption-designed-to-protect-against-quantum-computers">Anthropic says it has cracked form of advanced data protection encryption</a>.</li>
+<li>Nature. (2026, December 1). <a href="https://www.nature.com/articles/d41586-026-03913-3">Anthropic releases quantum code-breaking algorithm - but the Internet is safe for now</a>.</li>
+<li>The Record. (2026, December 1). <a href="https://therecord.media/anthropic-quantum-cryptographic-attack-not-a-threat">AI 'encryption-breaking' discovery isn't a threat, cryptographers say</a>.</li>
+<li>Ars Technica. (2026, December 1). <a href="https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/">Forget the hyperbole. Here's what Anthropic's encryption paper really means.</a>.</li>
+<li>Europol. (2026, September 2). <a href="https://www.europol.europa.eu/about-europol/european-cybercrime-centre-ec3/qsff">Quantum Safe Financial Forum</a>.</li>
+<li>Bank for International Settlements. <a href="https://www.bis.org/project/leap">Project Leap</a>.</li>
+<li>Swift. (2026, November 24). <a href="https://www.swift.com/insights/perspectives/securing-trust-quantum-era-why-financial-industry-must-prepare-together">Securing trust in the quantum era: why the financial industry must prepare together</a>.</li>
+<li>Mastercard. (2025, October 20). <a href="https://www.mastercard.com/us/en/news-and-trends/stories/2025/what-is-post-quantum-cryptography.html">What's post-quantum cryptography?</a></li>
+<li>European Commission. (2025, June 23). <a href="https://digital-strategy.ec.europa.eu/en/news/eu-reinforces-its-cybersecurity-post-quantum-cryptography">EU reinforces its cybersecurity with post-quantum cryptography</a>.</li>
+<li>Signal. (2023, September 19). <a href="https://signal.org/blog/pqxdh/">Quantum resistance and the Signal Protocol</a>. Signal. (2025, October 2). <a href="https://signal.org/blog/spqr/">Signal Protocol and Post-Quantum Ratchets</a>.</li>
+<li>Apple Security Engineering and Architecture. (2024, February 21). <a href="https://security.apple.com/blog/imessage-pq3/">iMessage with PQ3</a>.</li>
+<li>WhatsApp. (2026, October 30). <a href="https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf">WhatsApp Encryption Overview, version 10</a>.</li>
+<li>Global Risk Institute and evolutionQ. (2026, March). <a href="https://globalriskinstitute.org/mp-files/pdf-quantum-threat-timeline-report-2025-exec-sum.pdf/">Quantum Threat Timeline Report 2025, executive summary</a>.</li>
+<li>Shor, P. W. <a href="https://arxiv.org/abs/quant-ph/9508027">Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer</a>.</li>
+<li>NIST. (2024, August 13). <a href="https://csrc.nist.gov/pubs/fips/203/final">FIPS 203</a>, <a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204</a> and <a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205</a>.</li>
+<li>Reuters. (2026, December 2). <a href="https://www.investing.com/news/stock-market-news/us-tech-companies-tell-organizations-to-migrate-to-advanced-encryption-as-soon-as-possible-5063298">'Don't ignore this' - US tech companies urge adoption of advanced encryption 'as soon as possible'</a>, Raphael Satter, as carried on <a href="http://Investing.com">Investing.com</a>.</li>
+<li>Newsweek. (2026, December 3). <a href="https://www.newsweek.com/tech-giants-unite-behind-us-warning-over-quantum-encryption-threat-12788672">Tech Giants Unite Behind US Warning Over Quantum Encryption Threat</a>.</li>
+<li>Wingate, S. / PA. (2026, December 3). <a href="https://www.independent.co.uk/news/uk/politics/post-quantum-cryptography-ai-online-security-b3096033.html">Government will 'take all steps necessary' to address online security threats after US tech giants' warning</a>. The Independent.</li>
+<li>ITV News. (2026, December 3). <a href="https://www.itv.com/news/2026-12-03/warnings-of-ai-and-online-security-should-spark-concern-but-not-alarm-says-pm">Warnings of AI and online security should spark concern, but not alarm, says PM</a>.</li>
+<li>Smith, A., &amp; Collier, K. (2026, December 3). <a href="https://www.nbcnews.com/tech/tech-news/tech-giants-statement-upgrade-encryption-ai-advances-anthropic-nsa-rcna612556">'Do not ignore this': Tech giants issue urgent call to upgrade security over AI threat</a>. NBC News.</li>
+<li>Drake, J. (2026, December 3). <a href="https://x.com/drakefjustin/status/2128545577956782355">Post on X</a>.</li>
+<li><a href="http://ethereum.org">ethereum.org</a>. (2025, July 15). <a href="https://ethereum.org/videos/ethereums-quantum-plan-justin-drake/">Ethereum's quantum plan Before Q-Day with Justin Drake</a>.</li>
+<li>OpenAI. (2026, December 2). <a href="https://openai.com/index/joint-statement-post-quantum-cryptography/">Joint statement on transition to post-quantum cryptography</a>.</li>
+<li>BBC News. (2026, December 1). <a href="https://www.bbc.com/news/articles/c6y80vl349zko">Anthropic says it has found theoretical weaknesses in encryption technology</a>.</li>
+<li>Moody, D., Perlner, R., Regenscheid, A., Robinson, A., &amp; Cooper, D. (2026, October). <a href="https://csrc.nist.gov/pubs/ir/8547/final">Transition to post-quantum cryptography standards (NIST IR 8547)</a>.</li>
+<li>National Institute of Standards and Technology. (2026, December 3). <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">NIST Statement on Implications of Recent Research on Cryptographic Security</a>.</li>
+<li>Hoffman-Andrews, J., &amp; Portnoy, E. (2026, December 3). <a href="https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you">EFF post of 3 December 2026</a>. Electronic Frontier Foundation.</li>
+<li>Jones, S. (2026, December 4). <a href="https://www.studio24.net/blog/ai-and-the-threat-to-encryption/">AI and the threat to encryption</a>. Studio 24.</li>
+<li>Jones, S. (2026, December 4). <a href="https://www.linkedin.com/posts/simonrjones_theres-been-a-lot-of-news-this-week-about-share-7534642677922009088-9mnF/">LinkedIn post</a>.</li>
+<li>Aas, J. (2026, December 3). <a href="https://letsencrypt.org/2026/12/03/crypto-algorithms">Cryptographic Algorithm Plans and Recommendations</a>. Let's Encrypt.</li>
+<li>Shkreli, M. (2026, December 4). <a href="https://x.com/MartinShkreli/status/2128941103760220336">Post on X</a>.</li>
+<li>Chen, M. (2026, December 5). <a href="https://x.com/markchen90/status/2129032404861907422">Post on X</a>.</li>
+<li>Bastian, M. (2026, December 5). <a href="https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/">OpenAI denies Martin Shkreli's unsupported claim of a P=BQP proof that could threaten RSA and Bitcoin encryption</a>. The Decoder.</li>
+<li>Blikre, J. (2026, December 5). <a href="https://finance.yahoo.com/technology/article/quantum-stocks-big-week-runs-into-an-openai-rumor--which-is-still-bad-for-bitcoin-224206123.html">Yahoo Finance article on the P=BQP rumour and the move in quantum stocks</a>. Yahoo Finance. The byline is 4 December 2026 at 8:46 PM EST, which is 5 December 2026 at 01:46 UK time.</li>
+<li>Roberts, D. (2026, December 4). <a href="https://x.com/danintheory/status/2128996152158904401">Post on X</a>. Posted at 23:33:32 UK time.</li>
+<li>Shkreli, M. (2026, December 4). <a href="https://x.com/MartinShkreli/status/2129000967035376095">Post on X</a>. Posted at 23:52:40 UK time.</li>
+<li>Cyber Security Agency of Singapore. (2026, December 4). <a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/">Advisory AD-2026-020</a>.</li>
+<li>Krawetz, N. (2026, December 1). <a href="https://hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html">The Latest AI Bogeyman</a>. The Hacker Factor Blog.</li>
+<li>Miller, D. (2026, December 3). <a href="https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8">upstream: switch default key type generated to ECDSA NISTP384; ok</a>. openssh-portable, commit 5b63da24d393ec5f08ec4371e09b692fc86587a8. The next line of the message is &quot;markus@&quot;.</li>
+<li>Borisov, B. (2026, December 6). <a href="https://linuxiac.com/openssh-adopts-new-cryptographic-defaults/">OpenSSH Adopts New Cryptographic Defaults</a>. Linuxiac.</li>
+</ul>
+
+
+        <footer class="reader-notice" aria-labelledby="reader-notice-heading">
+          <h2 id="reader-notice-heading">About this page</h2>
+          <ul>
+            <li>Written by Tom Cranstoun.</li>
+            <li>Last changed on 2026-12-06.</li>
+            <li>It cites <a href="https://csrc.nist.gov/pubs/fips/203/final" rel="noopener">csrc.nist.gov/pubs/fips/203/final</a>, <a href="https://csrc.nist.gov/pubs/fips/204/final" rel="noopener">csrc.nist.gov/pubs/fips/204/final</a>, <a href="https://csrc.nist.gov/pubs/fips/205/final" rel="noopener">csrc.nist.gov/pubs/fips/205/final</a>, <a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research" rel="noopener">www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research</a>, <a href="https://www.independent.co.uk/news/uk/politics/post-quantum-cryptography-ai-online-security-b3096033.html" rel="noopener">www.independent.co.uk/news/uk/politics/post-quantum-cryptography-ai-online-security-b3096033.html</a>, <a href="https://blog.cloudflare.com/project-quantum-leap/" rel="noopener">blog.cloudflare.com/project-quantum-leap</a>, <a href="https://therecord.media/uk-cryptography-cyber-encryption" rel="noopener">therecord.media/uk-cryptography-cyber-encryption</a>, <a href="https://www.newscientist.com/article/2602346-uk-security-agency-confirms-there-is-a-real-threat-to-encryption/" rel="noopener">www.newscientist.com/article/2602346-uk-security-agency-confirms-there-is-a-real-threat-to-encryption</a>, <a href="https://research.ibm.com/blog/anthropic-pqc-security" rel="noopener">research.ibm.com/blog/anthropic-pqc-security</a>, <a href="https://tailscale.com/changelog" rel="noopener">tailscale.com/changelog</a>, <a href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/" rel="noopener">blog.mozilla.org/en/mozilla/post-quantum-transition</a>, <a href="https://www.itv.com/news/2026-12-03/warnings-of-ai-and-online-security-should-spark-concern-but-not-alarm-says-pm" rel="noopener">www.itv.com/news/2026-12-03/warnings-of-ai-and-online-security-should-spark-concern-but-not-alarm-says-pm</a>, <a href="https://www.nbcnews.com/tech/tech-news/tech-giants-statement-upgrade-encryption-ai-advances-anthropic-nsa-rcna612556" rel="noopener">www.nbcnews.com/tech/tech-news/tech-giants-statement-upgrade-encryption-ai-advances-anthropic-nsa-rcna612556</a>, <a href="https://x.com/drakefjustin/status/2128545577956782355" rel="noopener">x.com/drakefjustin/status/2128545577956782355</a>, <a href="https://ethereum.org/videos/ethereums-quantum-plan-justin-drake/" rel="noopener">ethereum.org/videos/ethereums-quantum-plan-justin-drake</a>, <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" rel="noopener">www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security</a>, <a href="https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you" rel="noopener">www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you</a>, <a href="https://blog.cloudflare.com/cloudflare-certificate-authority/" rel="noopener">blog.cloudflare.com/cloudflare-certificate-authority</a>, <a href="https://www.studio24.net/blog/ai-and-the-threat-to-encryption/" rel="noopener">www.studio24.net/blog/ai-and-the-threat-to-encryption</a>, <a href="https://www.linkedin.com/posts/simonrjones_theres-been-a-lot-of-news-this-week-about-share-7534642677922009088-9mnF/" rel="noopener">www.linkedin.com/posts/simonrjones_theres-been-a-lot-of-news-this-week-about-share-7534642677922009088-9mnF</a>, <a href="https://letsencrypt.org/2026/12/03/crypto-algorithms" rel="noopener">letsencrypt.org/2026/12/03/crypto-algorithms</a>, <a href="https://x.com/MartinShkreli/status/2128941103760220336" rel="noopener">x.com/MartinShkreli/status/2128941103760220336</a>, <a href="https://x.com/markchen90/status/2129032404861907422" rel="noopener">x.com/markchen90/status/2129032404861907422</a>, <a href="https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/" rel="noopener">the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption</a>, <a href="https://finance.yahoo.com/technology/article/quantum-stocks-big-week-runs-into-an-openai-rumor--which-is-still-bad-for-bitcoin-224206123.html" rel="noopener">finance.yahoo.com/technology/article/quantum-stocks-big-week-runs-into-an-openai-rumor--which-is-still-bad-for-bitcoin-224206123.html</a>, <a href="https://x.com/danintheory/status/2128996152158904401" rel="noopener">x.com/danintheory/status/2128996152158904401</a>, <a href="https://x.com/MartinShkreli/status/2129000967035376095" rel="noopener">x.com/MartinShkreli/status/2129000967035376095</a>, <a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/" rel="noopener">www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020</a>, <a href="https://hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html" rel="noopener">hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html</a>, <a href="https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8" rel="noopener">github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8</a> and <a href="https://linuxiac.com/openssh-adopts-new-cryptographic-defaults/" rel="noopener">linuxiac.com/openssh-adopts-new-cryptographic-defaults</a>.</li>
+          </ul>
+        </footer>
+
+      </article>
+
+
+      <!-- Post Conclusion: author + CTA + onward links -->
+      <aside class="post-conclusion" aria-label="About the author and next steps" data-tour-id="post-next-steps" data-tour-description="About the author, and where to go next from this article.">
+        <div class="post-conclusion-author">
+          <img src="../../../images/avatars/tom-avatar.png" alt="" class="post-conclusion-avatar" width="72" height="72" loading="lazy">
+          <div class="post-conclusion-author-text">
+            <p class="post-conclusion-eyebrow">About the author</p>
+            <p class="post-conclusion-author-name"><a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html">Tom Cranstoun</a></p>
+            <p class="post-conclusion-author-bio">Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.</p>
+          </div>
+        </div>
+        <div class="post-conclusion-cta">
+          <p class="post-conclusion-eyebrow">Continue the conversation</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
+          <ul class="post-conclusion-links">
+            <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
+            <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>
+            <li><a class="post-conclusion-link" href="https://tg.community" rel="noopener">Join The Gathering</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="../../../images/logo.webp" alt="CogNovaMX, Machine Experience" width="160" height="29" loading="lazy">
+        <p>Making the web, and everything you publish beyond it, work for everyone and everything that uses it.</p>
+      </div>
+      <nav class="footer-links" aria-label="Site links">
+        <p class="footer-heading"><strong>Explore</strong></p>
+        <ul>
+          <li><a href="https://mx.allabout.network/books/">Books</a></li>
+          <li><a href="/learn/">Learn MX</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="https://tityra.com">Audit</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/reginald/">REGINALD</a></li>
+          <li><a href="/the-gathering/">The Gathering</a></li>
+          <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
+        </ul>
+      </nav>
+      <address class="footer-contact">
+        <p class="footer-heading"><strong>Contact</strong></p>
+        <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>
+        <p>Published by Digital Domain Technologies Ltd, trading as CogNovaMX</p>
+      </address>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Digital Domain Technologies Ltd, trading as CogNovaMX. All rights reserved.</span>
+      <span>Designed with Machine Experience in mind.</span>
+    </div>
+  </footer>
+
+  <script src="../../../js/app.js"></script>
+  <script src="../../../js/vendor/webmcp-tour/webmcp-tour.js"></script>
+  <script type="module" src="../../../js/mx-provenance-demo.js"></script>
+</body>
+</html>
