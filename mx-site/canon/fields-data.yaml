@@ -1,7 +1,7 @@
 title: MX Field Dictionary — Open Standard (Core)
-version: '6.86'
+version: '6.89'
 created: 2026-02-13T00:00:00.000Z
-modified: '2026-12-04'
+modified: '2026-12-06'
 author: The Gathering
 description: >-
   Open standard canonical MX metadata fields. The Gathering-owned core dictionary covering identity, classification,
@@ -409,6 +409,13 @@ mx:
   validationPolicy:
     keywords:
       - '@context'
+    toolPassthrough:
+      - field: cps
+        reason: >-
+          The Content Provenance Specification's own block (record, signedDocument, contentHash, conformance) in a
+          served page's markdown twin, written by scripts/lib/content-provenance/head.mjs. CPS defines it and MX
+          defers to CPS for it (decision record: MX defers to the Content Provenance Specification), so it is a
+          standard's field beside the MX zones, never an MX field.
     descriptionMaxLength: 160
     dateFields:
       - created
@@ -2501,12 +2508,15 @@ mx:
       inPlainWords: '{value} maintains it.'
       optionalIn: [core]
       definition: >-
-        Person or team responsible for maintaining this document. Distinct from author — maintainer handles ongoing
-        updates.
-      example: Maxine
+        The content owner: a role, handle or email address naming the person or team responsible for maintaining this
+        document. Distinct from author — maintainer handles ongoing updates.
+      example: maxine-bot
       alignsWith:
         - schema:maintainer
-      notes: Mutable. Distinct from author (immutable creator). The person handling ongoing updates.
+      notes: >-
+        Mutable. Distinct from author (immutable creator). The value is a role, a handle or an email address: tom,
+        scott, maxine-bot, mx-reviewer, archivist or info@example.com. An email address is a valid value, and the
+        validators do not warn on it.
       status: canonical
       profile: core
     - name: funder
