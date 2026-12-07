@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="mx:cog" content="v1 spec=https://mx.allabout.network/cog.html runtime=https://mx.allabout.network/cog-runtime.html">
+  <!-- MX-SOURCE-FRONTMATTER:START -->
+<!--
+---
+"@context": https://mx.allabout.network/canon/context.json
+title: "Module 5: The Registry and Corroboration | MX Foundations Course"
+description: "What a registry adds to MX metadata, what REGINALD attests and does not, why corroboration outranks assertion, and why none of it is a compliance grant."
+author: "Tom Cranstoun"
+created: 2026-12-06
+modified: 2026-12-06
+version: "1.0"
+
+type: article
+tags: [training, course, mx, reginald, registry, attestation, corroboration]
+mx:
+  mxSpecVersion: "0.9"
+  status: draft
+  audience: [humans, machines]
+  aiAssistance: "welcome"
+  canonicalUri: https://mx.allabout.network/training/mx-course/module-5-registry-and-corroboration.html
+  contextProvides:
+    - "Module 5 of the MX Foundations Course: what a registry does, what REGINALD attests, the four questions a machine can check, why corroboration outranks assertion, and why the registry is an evidence layer and never a compliance grant."
+  stability: draft
+  purpose: "Teach the trust layer: what attestation proves and does not prove, how corroboration differs from it, and how to describe the registry without overclaiming."
+  servedAt: https://mx.allabout.network/training/mx-course/module-5-registry-and-corroboration.html
+  runbook: "Markdown source for one course module. Edit here; the static HTML under mx-site is generated from this file and never hand-edited. Keep x-mx-contentState: draft until the operator publishes."
+  x-mx-contentState: published
+
+---
+-->
+<!-- MX-SOURCE-FRONTMATTER:END -->
+<!-- MX-SOURCE-SHA: git:4cac367826f1bed3f7827689227928eccb392c5d -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="What a registry adds to MX metadata, what REGINALD attests and does not, why corroboration outranks assertion, and why none of it is a compliance grant.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="mx:status" content="draft">
+  <meta name="mx:contentType" content="article">
+  <meta name="mx:theme" content="mx-site">
+  <link rel="canonical" href="https://mx.allabout.network/training/mx-course/module-5-registry-and-corroboration.html">
+  <meta name="author" content="Tom Cranstoun">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mx.allabout.network/training/mx-course/module-5-registry-and-corroboration.html">
+  <meta property="og:title" content="Module 5: The Registry and Corroboration | MX Foundations Course | CogNovaMX">
+  <meta property="og:description" content="What a registry adds to MX metadata, what REGINALD attests and does not, why corroboration outranks assertion, and why none of it is a compliance grant.">
+  <meta property="og:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta property="og:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="CogNovaMX">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ddttomtom">
+  <meta name="twitter:title" content="Module 5: The Registry and Corroboration | MX Foundations Course | CogNovaMX">
+  <meta name="twitter:description" content="What a registry adds to MX metadata, what REGINALD attests and does not, why corroboration outranks assertion, and why none of it is a compliance grant.">
+  <meta name="twitter:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta name="twitter:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <link rel="llms-txt" href="/llms.txt">
+  <link rel="ai-usage" type="application/json" href="/AI-USAGE.json" title="MX AI Usage Declaration">
+  <meta name="mx:audience" content="humans, machines">
+  <meta name="ai-disclosure" content="ai-assisted">
+  <link rel="alternate" type="text/markdown" href="module-5-registry-and-corroboration.md">
+  <title>Module 5: The Registry and Corroboration | MX Foundations Course</title>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mx.allabout.network/training/mx-course/module-5-registry-and-corroboration.html",
+      "name": "Module 5: The Registry and Corroboration | MX Foundations Course",
+      "headline": "Module 5: The Registry and Corroboration | MX Foundations Course",
+      "description": "What a registry adds to MX metadata, what REGINALD attests and does not, why corroboration outranks assertion, and why none of it is a compliance grant.",
+      "url": "https://mx.allabout.network/training/mx-course/module-5-registry-and-corroboration.html",
+      "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "author": {
+        "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CogNovaMX",
+          "item": "https://mx.allabout.network/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Training",
+          "item": "https://mx.allabout.network/training/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Mx Course",
+          "item": "https://mx.allabout.network/training/mx-course/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Module 5: The Registry and Corroboration | MX Foundations Course",
+          "item": "https://mx.allabout.network/training/mx-course/module-5-registry-and-corroboration.html"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "33 Merchant Way",
+        "addressLocality": "York",
+        "postalCode": "YO23 3TS",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person",
+      "name": "Tom Cranstoun",
+      "url": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html",
+      "worksFor": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/tom-cranstoun/",
+        "https://twitter.com/ddttomtom",
+        "https://allabout.network",
+        "https://github.com/ddttom",
+        "https://orcid.org/0009-0008-7527-6286"
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="/css/themes/mx-site.css">
+  <link rel="stylesheet" href="module-5-registry-and-corroboration.css">
+  <script type="application/ld+json">{"@context":["https://schema.org","https://cms-provenance.org/ns/v1"],"@type":"WebPage","@id":"urn:uuid:5d4b936a-8aff-590f-bb08-d433b2d46713","headline":"Module 5: The Registry and Corroboration | MX Foundations Course","author":[{"@type":"Person","@id":"https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html","name":"Tom Cranstoun"}],"datePublished":"2026-12-06T00:00:00Z","dateModified":"2026-12-06T00:00:00Z","lastSubstantiveRevision":"2026-12-06T00:00:00Z","generator":"Intent CMS (CogNovaMX)","contentHash":"sha256:e770d4119acc98797e1af6bdc6f5052e6194c2dd7c3250cf7d27add52e05642d"}</script>
+  <meta name="mx:canonicalUri" content="https://mx.allabout.network/training/mx-course/module-5-registry-and-corroboration.html">
+  <meta name="mx:summary" content="What a registry adds to MX metadata, what REGINALD attests and does not, why corroboration outranks assertion, and why none of it is a compliance grant.">
+  <meta name="mx:conformsTo" content="https://github.com/dkd-dobberkau/content-provenance-spec/blob/draft-0.4/specification.md">
+  <meta name="mx:created" content="2026-12-06">
+  <meta name="mx:modified" content="2026-12-06">
+  <link rel="stylesheet" href="/css/mx-unified.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="CogNovaMX home">
+        <img src="/images/logo.webp" srcset="/images/logo.webp 1x, /images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager">
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+      <nav class="header-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+        <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+        <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+        <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+        <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first.">Blog</a>
+        <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+        <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+      </nav>
+    </div>
+  </header>
+
+<header data-mx-chunk="site-header" class="site-header">
+    <a href="/" aria-label="CogNovaMX home"><img src="/images/logo.webp" srcset="/images/logo.webp 1x, /images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager"></a>
+    <button type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+    <nav id="site-nav" aria-label="Main navigation">
+      <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+      <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+      <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+      <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+      <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+      <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first.">Blog</a>
+      <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+      <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+    </nav>
+  </header>
+  <main id="main"><section><h1>Module 5: The Registry and <span class="accent">Corroboration</span></h1>
+<p><a href="https://mx.allabout.network/training/mx-course/" title="Course home">Course home</a> | <a href="https://mx.allabout.network/training/mx-course/module-4-publishing-for-machines.html" title="Previous: Module 4">Previous: Module 4</a> | <a href="https://mx.allabout.network/training/mx-course/module-6-ax-audits.html" title="Next: Module 6">Next: Module 6</a></p>
+<h2 id="learning-outcomes" tabindex="-1">Learning outcomes</h2>
+<p>After this module you can:</p>
+<ul>
+<li>say what a registry adds to a file that already carries Machine Experience (MX) metadata;</li>
+<li>state precisely what an attestation shows and what it does not;</li>
+<li>name the four questions a machine can check about a file;</li>
+<li>explain why a corroborated claim outweighs an asserted one;</li>
+<li>describe the registry as an evidence layer, never as a compliance grant.</li>
+</ul>
+<h2 id="what-a-registry-adds" tabindex="-1">What a registry adds</h2>
+<p>Metadata inside a file says what the file claims about itself. A registry is public infrastructure that holds, indexes, and serves records about files, so a machine can ask a party other than the publisher. It produces attestation records. It does not verify them: verification is done by whoever reads the record, with standard cryptographic libraries they already have.</p>
+<p>REGINALD (Registry for Genuine Information, Notarised Authentication, and Legitimate Documentation) is CogNovaMX's implementation of that registry. The implementation is proprietary and the service is public. The standard underneath is open and other registries can exist on it, so the course teaches the idea and uses REGINALD as the worked case.</p>
+<h2 id="what-an-attestation-shows" tabindex="-1">What an attestation shows</h2>
+<p>An attestation is narrow. It shows what was registered, by whom, and when: this is what the owner published, unaltered. It speaks to origin and integrity only. It does not show that the content is true, well written, or compliant.</p>
+<p>Tomasz sells bicycle parts online. He registers his product specification file. Later a buyer's assistant checks it and finds that the file is unchanged since he registered it. That is useful. It still does not tell the assistant whether the stated tyre pressure is right.</p>
+<h2 id="four-questions" tabindex="-1">Four questions</h2>
+<p>"Trustworthy" is a word a machine cannot act on. It can act on four separate questions.</p>
+<ul>
+<li><strong>Attestation.</strong> Who published this, and when? A signature bound to a declared identity, not a claim in the page's own text.</li>
+<li><strong>Currency.</strong> Is this the version that still stands, or one superseded several revisions ago?</li>
+<li><strong>Freshness.</strong> Is the publisher still behind it? A record whose owner has walked away differs from one the owner renews.</li>
+<li><strong>Corroboration.</strong> Does an authoritative outside source independently say the same thing?</li>
+</ul>
+<p>The first three come from the registry and the file. The fourth needs something outside both.</p>
+<h2 id="corroboration-over-assertion" tabindex="-1">Corroboration over assertion</h2>
+<p>A document can be well structured and signed and still carry nothing an agent will act on. A signature says this is what the owner published, unaltered. It does not say someone credible agrees. At the moment a machine has to decide, comparing options or recommending one, it weights a claim it can ground in an authoritative external source above one a publisher only asserts about itself.</p>
+<p>A claim someone will act on, then, points to an authoritative source that independently states the same thing. It points to the actual statement, not a paraphrase of it. This is not an MX invention. <a href="https://schema.org" title="Schema.org">Schema.org</a> models it as <code>citation</code>, and grounding a claim in a retrieved source is the usual way to keep a model from falling back on its own assumptions.</p>
+<p>Corroboration has a second half. Sources disagree more often than a citation list suggests: a regulator moves a date and a tracker does not follow, or two registers hold one business under different names. A document that cites only what agrees with it has recorded half the evidence. A claim that authoritative sources disagree about should declare the disagreement: the disputed claim, each contesting source and what it states, whether the dispute is settled and how the document chose to state it. "Unresolved" is a legitimate value, because a machine that can see a claim is contested will weight it accordingly.</p>
+<p>Put the three properties together. MX makes content machine-readable. The registry makes it machine-trustworthy. Corroboration makes it machine-authoritative. Without the third, well-structured and signed content is still easy to discard at the moment that matters.</p>
+<h2 id="never-a-compliance-grant" tabindex="-1">Never a compliance grant</h2>
+<p>An MX record is an evidence vehicle. It makes evidence queryable and checkable. It does not grant compliance with any law or standard, and compliance stays a legal duty of the business or body that publishes. Describe it as queryable, verifiable evidence. Describing it as compliance in a box fails at the first inquiry. Nothing in this course is legal advice; take advice from a qualified specialist for your own situation.</p>
+<h2 id="try-it" tabindex="-1">Try it</h2>
+<p>Pick one factual claim on a page you maintain, such as a price, a date or a policy. Write down the outside source that independently states it, and the exact place in that source. If you cannot find one, note that the claim is asserted only. If two sources disagree, write down both.</p>
+<h2 id="self-check" tabindex="-1">Self-check</h2>
+<ol>
+<li>
+<p>A file's attestation checks out. What have you learned?</p>
+<details>
+<summary>Answer</summary>
+That the file is what its owner published, unaltered, and when. You have not learned whether it is true, current or credible.
+</details>
+</li>
+<li>
+<p>Why does a corroborated claim outweigh an asserted one?</p>
+<details>
+<summary>Answer</summary>
+An asserted claim is a single node. A corroborated one is grounded in an authoritative source the reader already trusts, and a machine weights it higher at the point of decision.
+</details>
+</li>
+<li>
+<p>A colleague wants to describe the registry as "your compliance solution". What do you say?</p>
+<details>
+<summary>Answer</summary>
+It is an evidence layer. It makes evidence queryable and verifiable but grants no compliance, which remains the publisher's legal duty.
+</details>
+</li>
+</ol>
+<h2 id="further-reading" tabindex="-1">Further reading</h2>
+<ul>
+<li><a href="https://mx.allabout.network/reginald/" title="REGINALD, the registry">REGINALD, the registry</a></li>
+<li><a href="https://mx.allabout.network/specs/attestation-records.html" title="MX Attestation Records and Verification specification">MX Attestation Records and Verification specification</a></li>
+<li><a href="https://mx.allabout.network/specs/compliance-claims.html" title="MX Compliance Claims specification">MX Compliance Claims specification</a></li>
+<li><a href="https://mx.allabout.network/specs/provenance.html" title="MX Provenance specification">MX Provenance specification</a></li>
+<li><a href="https://mx.allabout.network/the-gathering/" title="The Gathering">The Gathering</a></li>
+</ul>
+<p><a href="https://mx.allabout.network/training/mx-course/" title="Course home">Course home</a> | <a href="https://mx.allabout.network/training/mx-course/module-4-publishing-for-machines.html" title="Previous: Module 4">Previous: Module 4</a> | <a href="https://mx.allabout.network/training/mx-course/module-6-ax-audits.html" title="Next: Module 6">Next: Module 6</a></p>
+</section>
+        <footer data-mx-chunk="reader-notice" class="reader-notice" aria-labelledby="reader-notice-heading">
+          <h2 id="reader-notice-heading">About this page</h2>
+          <ul>
+            <li>Written by Tom Cranstoun.</li>
+            <li>Last changed on 2026-12-06.</li>
+          </ul>
+        </footer>
+</main>
+<footer data-mx-chunk="site-footer" class="site-footer">
+    <div>
+      <img src="/images/logo.webp" alt="CogNovaMX, Machine Experience" width="160" height="29" loading="lazy">
+      <p>Making the web, and everything you publish beyond it, work for everyone and everything that uses it.</p>
+    </div>
+    <nav aria-label="Site links">
+      <p><strong>Explore</strong></p>
+      <ul>
+        <li><a href="https://mx.allabout.network/books/">Books</a></li>
+        <li><a href="/learn/">Learn MX</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="https://tityra.com">Audit</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/reginald/">REGINALD</a></li>
+        <li><a href="/the-gathering/">The Gathering</a></li>
+        <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
+      </ul>
+    </nav>
+    <address>
+      <p><strong>Contact</strong></p>
+      <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>
+      <p>Published by Digital Domain Technologies Ltd, trading as CogNovaMX</p>
+    </address>
+    <p><span>© 2026 Digital Domain Technologies Ltd, trading as CogNovaMX. All rights reserved.</span> <span>Designed with Machine Experience in mind.</span></p>
+  </footer>
+  <script src="/js/mx-native.js" defer></script>
+  <script src="/js/vendor/webmcp-tour/webmcp-tour.js" defer></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/vendor/webmcp-tour/webmcp-tour.js"></script>
+</body>
+</html>
