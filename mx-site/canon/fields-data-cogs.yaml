@@ -1,7 +1,7 @@
 title: MX Field Dictionary — Cog Layer
-version: '1.12'
+version: '1.13'
 created: 2026-04-27
-modified: '2026-10-12'
+modified: '2026-12-07'
 author: Tom Cranstoun
 description: >-
   Cog-specific structural vocabulary. Cogs are an OPTIONAL layer on top of MX,
@@ -435,6 +435,49 @@ mx:
       alignsWith:
         - MX Cogs note §6.7.3
       description: Execution route for scripted cog blocks. bash (default), ollama, or agent.
+
+    - name: encrypted
+      type: boolean
+      authoring: authored
+      inPlainWords: 'Its body is encrypted: {value}.'
+      optionalIn: [cog]
+      definition: >-
+        True when the cog's body has been replaced by an encryption envelope, so only a reader who holds the key
+        can read it. The frontmatter stays readable, so the cog is still found, typed and served.
+      example: true
+      notes: >-
+        Written by scripts/metadata/cog-secure.cjs (encrypt). The body is then a JSON envelope. The cog server
+        (scripts/metadata/cog-server.cjs) withholds such a cog unless the caller presents its key. A cog sealed with
+        cog-secure --seal also encrypts the frontmatter and shows only type: sealed-cog. The field states a fact
+        about the file and protects nothing. isEnvelope in scripts/lib/cog-crypto.cjs is a shape check on three field
+        names. The strict classifier is classifyEnvelopeBody in the same file (a closed schema for the version 1 and
+        version 2 envelopes; it checks structure and field lengths, not that the content really is ciphertext), and
+        the Proof check (scripts/checks/check-action-proof.cjs) uses it. No per-reader key wrap exists in the hub
+        yet. An encrypted action cog takes the Proof exception in
+        standing-instructions/a-proof-section-in-every-action-or-mutation-cog.cog.md.
+      status: canonical
+      profile: cog
+      alignsWith:
+        - MX Cogs note §6.5.5
+      description: True when the cog body is an encryption envelope; the frontmatter stays readable.
+
+    - name: x-mx-cipher
+      type: string
+      authoring: authored
+      inPlainWords: 'Its body is encrypted with {value}.'
+      optionalIn: [cog]
+      definition: >-
+        The cipher that encrypted the cog's body, written beside encrypted: true. The one value written today is
+        aes-256-gcm (scrypt-derived key, from a shared passphrase).
+      example: aes-256-gcm
+      notes: >-
+        Open by design: a value for a different scheme, such as a key-wrap scheme, can be added once a tool
+        produces it. None exists yet; do not write a value that no tool produces.
+      status: canonical
+      profile: cog
+      alignsWith:
+        - MX Cogs note §6.5.5
+      description: The cipher of an encrypted cog's body; aes-256-gcm today, open to further values.
 
   profiles:
     # `cog` profile intentionally not declared here. scripts/metadata/cog-field-rules.js

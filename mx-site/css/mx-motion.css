@@ -1,0 +1,18 @@
+/* Intent CMS page motion, asked for by a source's mx.x-mx-motion (intent-cms/lib/motion.cjs).
+   Nothing moves under reduced motion, and a browser without support shows the page still. */
+@keyframes mx-motion-fade { from { opacity: 0; } }
+@keyframes mx-motion-rise { from { opacity: 0; transform: translateY(1.5rem); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  main[data-mx-motion] > section > * { animation: mx-motion-rise 0.9s ease-out both; }
+  main[data-mx-motion="fade"] > section > * { animation-name: mx-motion-fade; }
+  main[data-mx-motion="stagger"] > section > :nth-child(2) { animation-delay: 0.2s; }
+  main[data-mx-motion="stagger"] > section > :nth-child(n+3) { animation-delay: 0.4s; }
+
+  /* Below the first section, each part moves as it scrolls into view. */
+  @supports (animation-timeline: view()) {
+    main[data-mx-motion] > section:not(:first-of-type) > * { animation-timeline: view(); animation-range: entry 0% entry 45%; animation-delay: 0s; }
+    main[data-mx-motion="stagger"] > section:not(:first-of-type) > :nth-child(2) { animation-range: entry 15% entry 65%; animation-delay: 0s; }
+    main[data-mx-motion="stagger"] > section:not(:first-of-type) > :nth-child(n+3) { animation-range: entry 30% entry 80%; animation-delay: 0s; }
+  }
+}

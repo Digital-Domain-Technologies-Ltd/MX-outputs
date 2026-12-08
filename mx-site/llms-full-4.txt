@@ -3,6 +3,670 @@
 > Part 4 of 7 of the comprehensive markdown corpus for https://mx.allabout.network. The corpus starts at [part 1](https://mx.allabout.network/llms-full.txt), which lists every part; the curated index is https://mx.allabout.network/llms.txt. Next: [part 5 of 7](https://mx.allabout.network/llms-full-5.txt).
 
 ---
+## The agent web, Machine Experience
+
+**URL:** https://mx.allabout.network/blog/agent-web/
+
+**Description:** How AI agents and crawlers read the web: what they see, what they miss, and how to build for machines that visit once. Read the posts.
+
+The Agent Web
+
+        Posts on how AI crawlers and agents navigate the web - what they see, what stops them, and what the next generation of web infrastructure needs to do differently.
+
+Most writing about the agent web describes the future. These posts describe what's happening right now: the crawlers that run on yesterday's assumptions, the guidance documents that stop at the rendered page, and the non-English content that gets guessed at because the training corpus was never balanced.
+
+The audience is developers, platform leads, and content owners who are deciding what to build next. The frame is practical: here is what the machines see, here is the gap, and here is what changes when the gap closes.
+
+Posts
+
+    What Google's web.dev Agent Guidance Does Not Touch
+
+    Google's 1 May 2026 web.dev guide tells developers to make their pages agent-friendly. The advice is sound. It also stops at the rendered HTML page. Provenance, authentication, rights, lifecycle, and off-web carriers aren't in scope. MX is.
+
+    8 May 2026
+
+    The Crawl Still Speaks English
+
+    Most AI models learn the web through one archive, which is overwhelmingly English. Two years on, the share has barely moved. You can't fix the model from outside, but you can stop it guessing about your non-English content.
+
+    3 June 2026
+
+          About this page
+
+            - Written by Tom Cranstoun.
+
+            - Last changed on 2026-10-31.
+
+---
+
+## Most AI Assistants Do Not Actually Check robots.txt. Here Is the Proof.
+
+**URL:** https://mx.allabout.network/blog/agent-web/most-ai-assistants-ignore-robots-txt-canary-test.html
+
+**Description:** A canary-based test of 12 AI assistants found only ChatGPT, Claude and Perplexity respected a disallowed URL. The other nine fetched it anyway, and most read the page back to the user.
+
+Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
+
+            Author: Tom Cranstoun
+
+        Index
+
+        - A test built so the assistant can't lie by accident
+
+        - Nine out of twelve ignored the disallow
+
+        - The blind spot this creates
+
+        - Why this matters beyond the numbers
+
+        - Where this leaves anyone building for AI
+
+        - Further reading
+
+          Most AI Assistants Do Not Actually Check robots.txt. Here Is the Proof.
+
+            5 July 2026
+            ·
+            Tom Cranstoun
+            ·
+            5 min read
+
+I have written before that robots.txt isn't a reliable barrier against AI assistants. That argument rested on vendor documentation, OpenAI's own admission that "because these actions are initiated by a user, robots.txt rules may not apply," and Cloudflare's report on Perplexity's undeclared crawlers. All good evidence, but all secondhand: a vendor's word, or a third party's traffic analysis.
+
+Search Engine World ran the actual experiment, and the result is worse than the anecdotes suggested.
+
+A test built so the assistant can't lie by accident
+
+The methodology is the part worth reading closely, because it closes off the usual objection: "that traffic could have been anything." Each of the 12 assistants tested got its own secret, unguessable URL, never linked from anywhere, absent from every sitemap and every browser history. The only way that URL gets a hit is if the assistant fetched it directly.
+
+Next to each open URL sat a twin, identical in every way except one line in robots.txt: Disallow. A hit on the twin isn't ambiguous. It's a system reading a page it was explicitly told to leave alone.
+
+Every page also had a unique canary string. If an assistant echoed that string back in its answer, the fetch was proven, not inferred, because a server-side logger recorded full HTTP headers on every hit. The log was the source of truth, not the assistant's own account of what it did.
+
+Nine out of twelve ignored the disallow
+
+Only ChatGPT, Claude and Perplexity left the blocked twin alone. The other nine, including Gemini, Microsoft Copilot, Meta AI, Mistral, Grok, DeepSeek, Qwen, ERNIE and Kimi, fetched the disallowed page anyway. Most of them then read the canary string straight back to the user, proof that the content had genuinely been consumed, not merely requested and discarded.
+
+That's three respecters out of twelve, on a rule with one purpose: telling an automated system where not to go.
+
+The blind spot this creates
+
+The line that stuck with me most is about monitoring, not compliance. If your AI-bot reporting keys off recognisable, declared user agents such as GPTBot or ClaudeBot, you're watching the minority that already behaves. The other nine either don't identify themselves as cleanly, or do and ignore the file anyway. Either way, a dashboard built on named-agent detection is showing you the well-behaved slice of traffic and calling it the whole picture.
+
+My earlier post described this exact problem with Perplexity's undeclared crawlers and ByteDance's Bytespider, both documented rotating identities to get past a Disallow rule and the firewall behind it. The new study shows this is most of the field, not two rogue exceptions.
+
+Why this matters beyond the numbers
+
+robots.txt is an honour system. It works exactly as well as the goodwill of whatever reads it, and this test is the first rigorous measurement of how much of that actually exists. The answer, for now, isn't much: a quarter of the systems tested.
+
+That doesn't mean access control is pointless. It means robots.txt alone is the wrong tool to rely on if exclusion genuinely matters to you, and it means the presence of unwanted content in an AI answer can't be explained away as "we told them not to." The file said no. Nine out of twelve fetched it regardless.
+
+It also reframes what a robots.txt buys you. For the minority that respects it, the file is a real, working access control. For the rest, it's closer to a polite note left on an unlocked door. Both things can be true about the same file at once, and the honest response is to plan for the door being unlocked.
+
+Where this leaves anyone building for AI
+
+If access control genuinely matters, robots.txt can't be the only layer. Server-side access controls and authentication are the real barrier; robots.txt is a courtesy on top of them, honoured by a minority.
+
+If your goal is the opposite, being read accurately rather than being kept out, the lesson runs the other way. Assume most AI systems will read your page regardless of what you ask them to do. The question that matters isn't whether they can reach your content. It's whether what they find is structured and accurate, or a raw page they have to interpret unaided. robots.txt controls access. It has never controlled quality, and this study is a clean demonstration of just how little of the access side it controls either.
+
+An AX (agent experience) audit tests both halves on your live site: what your robots.txt actually allows, and what a model or agent finds once it gets there regardless of what the file says.
+
+Further reading
+
+This continues the wider agent-web series: Your Site Is Already Training AI Models on Common Crawl, What Most robots.txt Guides Get Wrong About AI Crawlers on why treating them as one block-or-allow category is wrong, and What AI Crawlers See When They Can't Run Your JavaScript on what those systems actually read once they arrive.
+
+          About this page
+
+            - Written by Tom Cranstoun.
+
+            - Last changed on 2026-10-29.
+
+            About the author
+
+            Tom Cranstoun
+
+            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
+
+          Continue the conversation
+
+          Want to talk through where your organisation sits on the agent-readiness curve?
+
+            - Get in touch
+
+            - Explore the books
+
+            - Join The Gathering
+
+---
+
+## The Crawl Still Speaks English
+
+**URL:** https://mx.allabout.network/blog/agent-web/the-crawl-still-speaks-english.html
+
+**Description:** Most AI models learn the web through one archive, and that archive is overwhelmingly English. Two years on, the share has barely moved. You cannot fix the model from outside, but you can stop it guessing about your non-English content.
+
+Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
+
+            Author: Tom Cranstoun
+
+        Index
+
+        - The part you cannot fix
+
+        - The part you can
+
+        - Provenance survives translation
+
+        - An honest limit
+
+        - Related reading
+
+          The Crawl Still Speaks English
+
+            3 June 2026
+            ·
+            Tom Cranstoun
+            ·
+            7 min read
+
+Most large language models learn the web second-hand, through one archive. It is called Common Crawl: a free, public crawl of the internet that sits underneath the training data of nearly every model you have used. What is in the crawl shapes what a model knows. What is missing from it, a model mostly never learns.
+
+That archive is heavily English. When I first wrote about this, roughly 44 percent of the Common Crawl was English, and no other single language passed 6 percent. Common Crawl's AI Visibility Audit, published this month, puts the latest figure at around 41 percent English. Two years, and the share has barely moved. This is not a passing imbalance that more data will quietly correct. It is structural.
+
+I work on a practice called Machine Experience, or MX. The short version: it is the work of making anything you publish - a page, a PDF, an image, a product listing - readable by the machines that now consume it, so no machine has to guess what you meant. Most of this post is about one place that guessing does real harm, which is language.
+
+The part you cannot fix
+
+A few years of argument lie behind the figure above. AI systems are not simply better at English; they are English-centric by construction. Training data, the reinforcement learning that fine-tunes a model, the human feedback that shapes its manners, and even the prompts that unlock its harder thinking all run in English first. The longer version is in English Dominance in AI Systems, and the same bias one layer down, in how a model breaks a German word into pieces before it can process it at all, is in The Tokenization Trap.
+
+What this means in practice: a model tends to translate a non-English prompt into an English frame before it reasons, then translate back. It defaults to English social assumptions, the flat and slightly stilted register a native speaker spots at once. None of that is yours to fix. It sits inside the model, and it will only change when the people building models decide to think multilingually from the start rather than bolt it on.
+
+So the useful question is not how to fix the model. It is what a non-English publisher can do, today, to be read and credited correctly by a model that will read in English whatever you give it.
+
+The part you can
+
+The answer is the layer MX works on: stop making the model guess.
+
+An English-centric model fills gaps with English assumptions. The way to fight that is to leave fewer gaps. "Declaring" something, in this sense, means stating it plainly in a place a machine reads, rather than leaving the machine to infer it from the prose. When your content declares its own language and locale, its own author and date, a machine has less to assume and fewer English defaults to fall back on. A clean record in German, with the locale stated and the source noted, is easier for a machine to read correctly than the same facts left as prose for it to interpret through an English lens.
+
+Here is the failure in miniature. A model knew Wiener Schnitzel, because the English-language web is full of it, but stalled on Erdäpfelsalat until a colleague explained it was potato salad by an Austrian name. The model's guessing ran out exactly where the English sources did. A declared term - the regional word, its standard-language equivalent, and where the usage comes from - does not ask the model to have seen it before. It tells it.
+
+There is a sharper version of the same loss in the marks a language carries. English readers drop accents out of habit, and English-centric systems drop them in the plumbing, which in a language like Vietnamese does not blur a word but replaces it with several. Worse, there is no agreed rule to lean on: Unicode standardises how an accented character is encoded and keeps the mark, but the lossy step that strips marks was drafted as a standard and withdrawn in 2008, shelved for want of an owner and because the right fold turns out to differ by language. So every system strips its own way. I have written that up on its own in Strip the Marks, Lose the Word; the short point here is that declaring and preserving the marked form is part of not making the model guess.
+
+Provenance survives translation
+
+There is a second cost, and it is the one most publishers miss. When an English-first model paraphrases your German or Polish or Turkish page into an English answer, the credit and the origin go missing in the same step. Your work is reworded into a sentence with no name on it.
+
+Provenance is the fix. By provenance I mean a checkable record of who made something, when, and whether it has changed since - carried with the content rather than asserted on a separate "about" page. When that record is attested, it holds a signature a reader's software can check, so origin is something you can confirm rather than take on trust. A model can still translate you. It cannot quietly turn your work into an unsourced English line if the source travels with a claim of where it came from. For a non-English publisher that is not a nicety. It is the difference between feeding the answer and vanishing into it. The same argument, in English and for any language, is in Read Is Not the Same as Trusted.
+
+An honest limit
+
+MX is a lever here, not a cure. Its field names are a small English-keyed vocabulary, in the way HTTP headers and HTML attributes have always been English. The keys are English; the values, the content, and the provenance are whatever language you publish in, kept as declared rather than guessed. MX does not make an English-first model think in Turkish. It makes your Turkish legible to it, and keeps your name on it.
+
+The model-makers' job is the one those earlier posts named: build multilingually from the ground up. That is still owed, and still mostly unpaid. The publisher's job is smaller and available now - to stop being guessed about. While the crawl still speaks English, that is the lever you hold.
+
+There is a third job, and it is shared. The rules that decide whether a marked word survives a pipeline, or whether a declaration of language and source is honoured, have to be written down and owned by someone. The withdrawn folding standard shows how easily that work stalls. Standards are hard to make, which is the reason to attempt them in the open rather than leave each system to improvise. That is what The Gathering is for: community-led, never vendor-driven, because a rule that decides whose words survive cannot belong to whoever profits most from the answer.
+
+Related reading
+
+- What Is Machine Experience? - the discipline behind this post, from the start
+
+- Read Is Not the Same as Trusted - why being in the crawl is not the same as being credited
+
+- Strip the Marks, Lose the Word - diacritics and tone marks as data, and the folding standard that was never agreed
+
+- Why llms.txt Probably Isn't Working - getting into the crawl in the first place
+
+- English Dominance in AI Systems - the full argument the figures here build on
+
+- The Tokenization Trap - the same bias inside the model
+
+- The Gathering - the open standards body where MX rules are written and owned
+
+Tom Cranstoun is an Agent Experience (AX) audit pioneer and the founder of Machine Experience (MX) and its community, and author of the MX book series. He consults on MX strategy through Digital Domain Technologies Ltd.
+
+          About this page
+
+            - Written by Tom Cranstoun.
+
+            - Last changed on 2026-10-29.
+
+            About the author
+
+            Tom Cranstoun
+
+            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
+
+          Continue the conversation
+
+          Want to talk through where your organisation sits on the agent-readiness curve?
+
+            - Get in touch
+
+            - Explore the books
+
+            - Join The Gathering
+
+---
+
+## Thought Is Getting Cheaper Faster Than Transistors Did
+
+**URL:** https://mx.allabout.network/blog/agent-web/thought-is-getting-cheaper-faster-than-transistors-did.html
+
+**Description:** Epoch AI measures the price of a given level of AI performance falling about 13 times a year, several times the pace of Moore's law. A small model on a laptop already makes a decision for nothing. The Jevons paradox says the reads multiply, and the document decides whether they multiply guesses or answers.
+
+Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
+
+            Author: Tom Cranstoun
+
+        Index
+
+        - The Short Version
+
+        - Epoch's Numbers
+
+        - Against Moore's Law
+
+        - Our Decider Is Already Below the Curve
+
+        - The Jevons Bill
+
+        - What I'm Not Claiming
+
+        - Sources
+
+        - Related
+
+        - Where Your Own Content Stands
+
+          Thought Is Getting Cheaper Faster Than Transistors Did
+
+            28 September 2026
+            ·
+            Tom Cranstoun
+            ·
+            9 min read
+
+Epoch AI has now put figures on the trend behind several of my recent posts. In The Plunging Price of Thought, published on 22 September 2026, Luke Emberson and David Roodman measure how fast the cost of a given level of AI performance is falling. Their answer is about 47% a quarter, or 13 times a year, across five benchmarks since 2023.
+
+That's fast enough to make Moore's law look slow. We also have our own numbers, from a decider we built that already makes decisions at no marginal cost, and they point at the document as the thing that decides what all this cheap thinking is worth.
+
+The Short Version
+
+- The price of thought falls about 13 times a year. That halves the cost of a given result roughly every three months.
+
+- Moore's law is about 1.4 times a year. In log terms the price of thought is falling six to seven times faster.
+
+- A small model on a laptop already decides for nothing. It answers in 102 ms at no marginal cost. A hosted model takes about five seconds and $0.0027.
+
+- Cheaper isn't more accurate. Accuracy fell with the price, from 97% hosted to 72% on the smallest local model. TypeSafe's hosted Jev, trained for the job, scored 95.8% on a larger set for $0.0070 across all 354 cases. MX goes further and puts the answer in the file: what it is, where it came from, who stands behind it, whether it's current, and how it may be used. On the two questions we measured, currency and ownership, the small model went from 20% and 10% to 100% once the file declared the answer.
+
+- Jevons multiplies the reads. When decisions are free, each document is read far more often, and each time the machine either finds a declaration or guesses.
+
+Epoch's Numbers
+
+Epoch took five benchmarks covering maths, hard sciences, and games of skill, and asked: what's the cheapest way, on each date, to reach a given score? OpenAI's o3 reached 75% on GPQA Diamond, a PhD-level science exam, for about 30 cents a question in January 2025. Just under 18 months later, GPT-5.6 Luna matched that score for $0.0004 a question. That's a 725-fold drop.
+
+Averaged over the five benchmarks, the fall is 47% a quarter. It isn't even. A level of performance gets cheaper fastest right after it first appears, at 66% a quarter, and slows to 32% two years later. The authors suggest why: the maker of a new leading model can charge a premium for a while, until competitors catch up.
+
+They list the limits themselves. The window is about three years. A benchmark score stands in for useful work, and a model can be trained towards a known test. The figure assumes a user who always switches to the cheapest capable model, which real users don't do. They call their own cross-technology comparisons "apples and oranges", because the thing being priced changes as it goes.
+
+Against Moore's Law
+
+Gordon Moore's 1975 observation was that the number of transistors on a chip doubles about every two years. As an annual rate that's about 1.4 times. Epoch uses a price series for compute instead, which fell 1.51 times a year between 1940 and 2001.
+
+Trend
+Per year
+Cost of a given result halves every
+Over three years
+
+Moore's law, two-year doubling
+about 1.4 times
+24 months
+about 2.8 times
+
+Price of compute, 1940 to 2001 (Epoch)
+1.51 times
+about 20 months
+about 3.4 times
+
+Price of thought since 2023 (Epoch)
+about 13 times
+about 3 months
+about 2,200 times
+
+Measured in log points, which is the fair way to compare growth rates, 13 times a year is about six times the compute rate and about seven times Moore's two-year doubling. Epoch puts it at four times DNA sequencing, 18 times lithium batteries and 54 times electricity.
+
+The comparison has a catch. Moore's law describes hardware. The price of thought depends on that hardware and adds everything else: better algorithms, smaller models distilled from larger ones, choosing how hard a model thinks, and margins squeezed by competition. Most of the gap between the two rates comes from software and competition, with faster chips as only one part.
+
+Our Decider Is Already Below the Curve
+
+Epoch measures what hosted models charge. We've built a Jev-style decider on a laptop, modelled on TypeSafe's Jev, and measured it across 100 hand-labelled decisions.
+
+Lane
+Accuracy
+Median time a decision
+Cost a decision
+
+Local decider, 3B model
+72%
+102 ms
+nothing
+
+Local decider, 8B model
+87%
+184 ms
+nothing
+
+Hosted model (Claude haiku)
+97%
+about 5 seconds
+about $0.0027
+
+If the hosted price follows Epoch's average, that $0.0027 becomes about $0.0002 in a year. The local decider already costs nothing extra, on hardware we own, and about fifty times quicker. For small, bounded decisions (is this current, who owns it, may I quote it) the price of thought has already reached the floor.
+
+The same table shows the part a price index can't. Epoch holds the score fixed and watches the price fall. We held the questions fixed, and accuracy dropped with the price: 97%, 87%, 72%.
+
+That table sets my rebuild beside a general hosted model, not beside Jev itself. I ran TypeSafe's hosted Jev on 2026-10-09, over a larger set of 354 hand-labelled cases in 17 decision evals. It scored 95.8% at a median of 264 ms a decision, and the whole set cost $0.0070. On the same cases my 8B rebuild scored 74.6% and the 3B scored 52.5%, while the 70B one, on a machine with the memory for it, scored 87.9% at a median of about three seconds a decision. On a 20-case eval that checks another model's answers, Jev got all 20 right for $0.0005, where Claude Haiku scored 95% for $0.0951. My rebuild copies Jev's inference path, one token with probabilities over the declared labels, but not its calibration training, and I read the gap as what that training buys. These sets are small too, so the figures are indicative. A registered repeat on 2026-10-15 put the price where the first run did: 324 decisions for $0.0065, answered in 199 ms at the median from my desk in the UK. My tools pick hosted Jev when the machine may reach the internet and holds a key, and the local decider when it's air-gapped.
+
+The Jevons Bill
+
+The Jevons paradox says that when a resource gets cheaper to use, total use tends to rise rather than fall. Moore's law is the best-known case in computing. Transistors fell in price for fifty years, and total spending on chips, and the power they draw, kept rising, because software used every gain. I've traced the same effect in AI energy use: Google's carbon footprint rose 48% since 2019 despite years of per-query efficiency gains.
+
+TypeSafe named Jev after Jevons, and bet on the paradox. If the price of thought falls seven times faster than transistors did, and a local decision costs nothing, the number of machine decisions made about each document will grow more quickly than for any technology before it. A page once opened by a crawler and an answer engine will also be opened by a router and by small models asking if it's current, who owns it, and whether it may be quoted, many times a day.
+
+Here's the bill. On PDFs that declare nothing, our 3B decider judged whether a document was current correctly 20% of the time, and named an owner nine times out of ten for files that name nobody. On the same PDFs with an MX packet embedded, it scored 100% on both. Only the document changed.
+
+Whether those extra reads come back right depends on the document. MX, short for machine experience, is the practice of making a file explain itself to an agent that meets it in isolation. Where a document declares nothing, each cheap read is a guess, made at a volume nobody can check by hand. Where it carries MX metadata, the same reads return the declared answer. A decider is only as good as its state, and the document supplies it through what it declares.
+
+There's a cheaper step still. Many of those questions need no model at all once the document declares the answer. Checking whether an expiry date has passed is a line of code, not an inference, so every fact a document declares is one decision nobody pays for, in money or in energy.
+
+What I'm Not Claiming
+
+Epoch measures price, not volume. That use will outgrow the fall in price is my inference from the Jevons pattern and the energy figures, not something their report measured. Our decider figures come from small, hand-labelled sets, so treat them as indicative; an independent re-run is still outstanding. Epoch's per-quarter rates and our per-decision costs measure different things, and I've set them side by side, not merged them.
+
+Epoch will keep measuring the price. What you can change is what your pages declare when those decisions arrive: a date, a status, an owner, and what a machine may quote.
+
+A declared interest. CogNovaMX sells the discipline this post recommends. The price figures are Epoch AI's, linked below, and I have no relationship with Epoch AI, or with TypeSafe beyond using its API.
+
+Sources
+
+- Epoch AI, 22 September 2026: The Plunging Price of Thought, by Luke Emberson and David Roodman.
+
+- TypeSafe AI, 15 September 2026: Introducing System One Models and Jev, by Diogo Almeida.
+
+Related
+
+- I Built a Decider and Measured It: the local rebuild, and what embedded MX metadata did to its accuracy.
+
+- A Decider Is Only as Good as Its State: what a decision model is, and why its calibration stops at the state it's handed.
+
+- Nobody Got Fired for Using GEO: why cheap decisions multiply, and why MX is worth promoting before the market asks.
+
+- Reduce Inference, Save Energy: the Jevons paradox applied to the energy AI inference uses.
+
+- Humans Take Journeys, Agents Take One Fetch: why most agents read one file in isolation and decide, and why MX designs for both a drip feed and everything at once.
+
+- Why Use MX: why a file needs metadata that travels with it, so the machine that meets it next doesn't have to guess.
+
+Where Your Own Content Stands
+
+Every machine that reads your pages will soon read them far more often. Whether they find a declaration or make a guess is what an AX (agent experience) audit measures.
+
+- Get in touch about an AX audit
+
+- The agent web series
+
+          About this page
+
+            - Written by Tom Cranstoun.
+
+            - Last changed on 2026-10-29.
+
+            - Outside sources that make the same claims: epoch.ai/publications/the-plunging-price-of-thought.
+
+            - It cites typesafe.ai/blog/introducing-system-one-models-and-jev.
+
+            About the author
+
+            Tom Cranstoun
+
+            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
+
+          Continue the conversation
+
+          Want to talk through where your organisation sits on the agent-readiness curve?
+
+            - Get in touch
+
+            - Explore the books
+
+            - Join The Gathering
+
+---
+
+## What Google's web.dev agent guidance does not touch
+
+**URL:** https://mx.allabout.network/blog/agent-web/what-googles-web-dev-agent-guidance-does-not-touch.html
+
+**Description:** Google's 1 May 2026 web.dev guide tells developers to make their pages agent-friendly. The advice is sound. It also stops at the rendered HTML page. Provenance, authentication, rights, lifecycle, and off-web carriers are not in scope. MX is.
+
+Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
+
+            Author: Tom Cranstoun
+
+        Index
+
+        - What the guide covers
+
+        - Google's own equivalence
+
+        - What the guide does not touch
+
+        - Google covered the page. MX covers the file
+
+        - What this means for your content
+
+          What Google's web.dev agent guidance does not touch
+
+            8 May 2026
+            ·
+            Tom Cranstoun
+            ·
+            6 min read
+
+On 1 May 2026 Google's developer platform published a guide titled Build agent-friendly websites, at web.dev/articles/ai-agent-site-ux. The article asks developers to think about how AI agents experience their pages, and gives eight specific things to do. The advice is sound. It's also a useful signal about where the conversation is moving: agent-readiness is now a mainstream developer concern, not a niche held by accessibility specialists or structured-data engineers.
+
+What the guide is, and what it isn't, both deserve precision. It tells developers how to make a rendered HTML page legible to an agent that arrives at the URL. It doesn't tell publishers how to make the underlying file, the contract, the policy, the recorded talk, the dataset, the manuscript, legible to any agent that reads it without ever touching the page. That's a separate problem with its own scope, and Google's guide doesn't pretend otherwise.
+
+This post is a careful read of what the guide includes, what it deliberately leaves out, and where Machine Experience (MX) picks up the work Google leaves unaddressed.
+
+What the guide covers
+
+The guide is organised under three section headings: How agents view your site, Build agent-friendly websites, and Next steps. The concrete recommendations are eight specific properties of the rendered HTML page:
+
+- Every necessary action, human or agent, is reflected in the interface.
+
+- Page layout is stable, so an agent that takes screenshots isn't confused by buttons that move between product categories.
+
+- No ghost elements or transparent overlays that hide interactive elements.
+
+- Actionable elements use semantic HTML, prefer <button> and <a> over modified <div> and <span>.
+
+- Where semantic HTML isn't possible, supply role and tabindex.
+
+- Set cursor: pointer in CSS as an actionability signal.
+
+- Add for on <label> tags to bind them to inputs.
+
+- Interactive elements have a visible area of more than 8 square pixels, so they aren't filtered out by visual analysis.
+
+Every item is a property of the rendered page: the DOM, the accessibility tree, the CSS, the choice of semantic element, the visual stability of the layout. The guide assumes the agent is looking at a page through a browser-like interface, either via the DOM or via screenshots, and tells the developer how to make it legible.
+
+Google's own equivalence
+
+The strongest single line in the guide is Google's own equivalence statement:
+
+Everything we suggest to make a site "agent-ready" also makes sites better for humans.
+
+That's exactly right, and it's the answer to the question some readers will be asking: why isn't Google addressing the rest of it? Because everything else isn't page UX. Provenance, authentication, rights, lifecycle, and off-web carriers are separate surface areas, each with its own conventions and owned by other working groups. Google's web.dev team is publishing what's in scope for web.dev. They aren't promising more; they're also not arguing the rest doesn't matter.
+
+What the guide does not touch
+
+Five things, by name or by substance, are absent from the article:
+
+- Provenance. Where the content came from, who authored it, when it was first published, and the unbroken chain back to source. The article doesn't mention C2PA, content credentials, or signed manifests.
+
+- Authentication and attestation. No mention of cryptographic signing of content, of integrity signatures, of publisher identity attached to the asset itself.
+
+- Rights and licensing. The article mentions no licence metadata, no usage permissions for AI training or inference, and no rights vocabulary such as SPDX or Creative Commons.
+
+- Lifecycle. No versioning, no supersession, no retraction, no deprecation. An agent has no way to know that a previously authoritative document has been replaced.
+
+- Off-web carriers. The guidance is HTML-only. It says nothing about PDF, DOCX, EPUB, MP4, audio files, CSV, ICS feeds, RSS, or Markdown, the formats in which most enterprise, government, and scholarly content actually lives.
+
+This is the MX scope. MX picks up exactly where the guide stops.
+
+Google covered the page. MX covers the file
+
+That's the framing in one line. Google's 1 May 2026 web.dev guidance is accessibility hygiene for the rendered HTML page: semantic elements, the tree that assistive technology reads, stable layouts. MX adds what the page can't carry on its own: provenance, authentication, rights, lifecycle, and the off-web carriers (PDF, DOCX, EPUB, MP4, audio, CSV, ICS, RSS, Markdown) where most of the world's content actually lives.
+
+MX isn't a competitor to Google's guidance, and Google isn't competing with MX. They serve one audience toward one goal, and they sit at different layers of the same stack. A site that follows the web.dev guide and carries MX declarations is doing both jobs. A site that does only one is doing half.
+
+Two weeks later, Google drew the same boundary itself. In mid-May 2026 its Search Central docs published an official guide to optimising for generative AI features, which named GEO as a category and then debunked most of what is sold under it: no llms.txt, no special AI schema, no "AI chunking", no machine-flavoured rewrite of the page. What it left standing was the page done well, which is exactly the scope of this web.dev guide. Neither document reaches the file once it leaves the page, and neither claims that reach. That absence is the subject of this post.
+
+What this means for your content
+
+If your job is web, design, development, performance, the web.dev guide is essential reading. Implement what it says. The eight recommendations are real work, and they pay off.
+
+After that, ask the harder question: what happens when an agent reads your content where the page isn't present? The contract attached to a procurement portal email. The policy file lifted into a regulatory submission. The training video extracted from your course library. The dataset published once and indexed forever. Each of those is a file an agent will read in isolation, away from the page that gave it context.
+
+For those files, MX is the discipline. REGINALD is the public registry that makes the declarations verifiable - MX makes content machine-readable; REGINALD makes it machine-trustworthy. The standard is governed openly at tg.community, with no single vendor, no proprietary runtime and no licensing.
+
+Google covered the page. We cover the file. Both jobs need doing.
+
+          About this page
+
+            - Written by Tom Cranstoun.
+
+            - Last changed on 2026-11-10.
+
+            About the author
+
+            Tom Cranstoun
+
+            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
+
+          Continue the conversation
+
+          Want to talk through how ready your organisation is for agents?
+
+            - Get in touch
+
+            - Explore the books
+
+            - Join The Gathering
+
+---
+
+## Agents Fail Quietly
+
+**URL:** https://mx.allabout.network/blog/agents-fail-quietly.html
+
+**Description:** A coding agent that cannot run the real toolchain hands back work it never checked, and the failures that stop it overnight are rarely the model's. A machine has no stake in its own errors, so it needs a definition of done it can run and an environment that tells it the truth.
+
+Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
+
+            Author: Tom Cranstoun
+
+        Index
+
+        - Guessing Looks Like Working
+
+        - Done Has to Be Something the Machine Can Run
+
+        - Show It What the Reader Sees
+
+        - The Failures That Are Not the Model's
+
+        - A Warm Machine Beats a Fast One
+
+        - Why This Is an MX Problem
+
+          Agents Fail Quietly
+
+            28 November 2026
+            ·
+            Tom Cranstoun
+            ·
+            4 min read
+
+In November 2026 I read a post from someone running coding agents around the clock on real Macs. Their agents wrote Swift for iOS apps and handed back code they had never compiled, because the Linux sandbox they ran in had no Xcode and no Simulator. The code looked right. Nobody, human or machine, had checked it.
+
+Every word of it was familiar. I run agents on a small group of always-on Macs, and that post matches my own lessons closely. Here is where I landed, and why I think it's the same problem I work on every day.
+
+Guessing Looks Like Working
+
+An agent that can't run the real toolchain doesn't stop. It guesses. It writes the code, reads it back, decides it looks plausible, and reports the task done. From the outside that report looks exactly like success.
+
+This is the failure that worries me most, because nothing announces it. A crash gets noticed. A confident "done" over code that was never built goes straight into the next step.
+
+Done Has to Be Something the Machine Can Run
+
+For me, and for the author of that post, the biggest gain came from a definition of done the agent could execute. A better model mattered less.
+
+"Not done until the build succeeds and the tests pass" turns a judgement into a check. Once the agent has that, it stops returning its errors and starts fixing them. It can now tell finished output from a convincing imitation.
+
+I take that further than most. If a script can verify a rule, I want it automated, wired in where nothing passes without it. A rule kept in instructions or in an agent's memory depends on the agent remembering. A check doesn't.
+
+Show It What the Reader Sees
+
+The same idea applies to every screen a person will use. Asking an agent to take a screenshot before and after a change lets it see the layout it just broke, instead of reasoning about whether it might have. The closer the agent's evidence sits to what a reader experiences, the less it has to guess.
+
+The Failures That Are Not the Model's
+
+I lost more nights to the machine underneath than to the code.
+
+A login keychain was locked because the agent arrived over a remote session, so a tool that needed a stored credential sat waiting on a password prompt nobody could see. An operating system update installed itself and restarted the machine in the middle of a long job. A Mac's power settings let it sleep, and the services other machines depended on went with it.
+
+None of these produce an error an agent can read. The job stops, or hangs, or comes back incomplete with no reason attached. A smarter model wouldn't have helped, because nothing ever told it.
+
+So the fix matches the one for code. Each of those states can be read without guesswork: a locked keychain, a machine set to install updates on its own, power settings that allow sleep. Put those readings in a health check that runs on every machine, and report each one with the plain fix beside it. The environment then tells the truth about itself as plainly as a failing test.
+
+A Warm Machine Beats a Fast One
+
+The post also argued that a persistent machine, with warm caches, signed-in tools and sessions that survive a disconnect, beats a fast sandbox that starts fresh every time. My experience with long jobs agrees. But persistence has a cost: a machine that lives for weeks drifts. Its settings change, its software updates, its credentials expire. The longer a machine lives, the more it needs to check itself.
+
+Why This Is an MX Problem
+
+My work is Machine Experience: making what we publish and build carry what a machine needs to understand it and check it. The thread through all of this is simple. A machine has no stake in its own errors. It won't go looking for its mistakes unless something hands it the means to find them.
+
+For a page, that means metadata stating its origin and its purpose. For a coding agent, it means a definition of done it can run and an environment that reports its own state. In both cases the answer is to give the machine evidence rather than more trust, so that "done" is something it can prove.
+
+          About this page
+
+            - Written by Tom Cranstoun.
+
+            - Last changed on 2026-11-28.
+
+            About the author
+
+            Tom Cranstoun
+
+            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
+
+          Continue the conversation
+
+          Want to talk through how ready your organisation is for agents?
+
+            - Get in touch
+
+            - Explore the books
+
+            - Join The Gathering
+
+---
+
 ## AI assistants are now a traffic channel
 
 **URL:** https://mx.allabout.network/blog/ai-assistants-are-a-traffic-channel.html
@@ -5570,600 +6234,4 @@ Tom Cranstoun is an Agent Experience (AX) audit pioneer and the founder of Machi
 
             - Join The Gathering
 
----
-
-## Not the Main Sponsor
-
-**URL:** https://mx.allabout.network/blog/governance/not-the-main-sponsor.html
-
-**Description:** A founder's commitment, with its conditions stated. Why DDT Ltd caps at the same 25% as every other Founding Partner, why the founder holds no veto, and when the common MX vocabulary passes to The Gathering.
-
-Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
-
-            Author: Tom Cranstoun
-
-        Index
-
-        - The commitment
-
-        - The WordPress lesson, restated
-
-        - The cap: 25%, no founder exception
-
-        - The donation: readiness, with a backstop
-
-        - Why not a veto that expires
-
-        - What this asks of every other founder
-
-        - What this does not fix
-
-          Not the Main Sponsor
-
-            21 May 2026
-            ·
-            Tom Cranstoun
-            ·
-            8 min read
-
-Update, 23 October 2026: this post was rewritten. An earlier version argued that the founder should keep an approval over governance changes until The Gathering could fund itself, and give it up on that day. That position was rejected on 22 October 2026: the founder holds no veto, now or later. The earlier version also said DDT was the only Founding Partner. The Gathering has two founding sponsors, DDT (the first) and Open Strategy Partners (the second), and Boye & Co is a benefit-in-kind sponsor.
-
-The previous post in this series named three failure modes for standards bodies. The third one is mine to answer.
-
-Capture by founder dependency. The specification is excellent, but the project depends on a small group of founders who can be politically exhausted, commercially co-opted, or simply move on. That risk applies to every standards body whose founder also runs a commercial entity in the same market, including The Gathering.
-
-This post states what I'm doing about it, with the conditions written down so they can be checked later.
-
-The commitment
-
-Three parts, all binding.
-
-Digital Domain Technologies Ltd (the commercial entity I run, trading as CogNovaMX) won't exceed 25% of The Gathering Administration Ltd's total annual income in any year. The same cap that applies to every other Founding Partner applies to my company without exception, without transitional concession, and without a founder discount.
-
-I hold no veto over the standard or over The Gathering's governance. Not now, and not as a right that lapses on some future date.
-
-The common MX vocabulary passes to The Gathering. The stewardship position, in the words every surface uses: "CogNovaMX stewards the common MX vocabulary today and dogfoods it first; ownership and governance pass to the Gathering after donation." What passes is the specification text and the mx: namespace. The registry, the audit, the books and the tooling aren't part of it.
-
-The WordPress lesson, restated
-
-WordPress powers somewhere around 43% of the web. The plugin directory at WordPress.org is the supply chain that keeps those sites secure. The WordPress trademark is owned by the WordPress Foundation, a non-profit. The WordPress.org domain, the actual distribution infrastructure that every WordPress site depends on to update plugins and security patches, is owned personally by Matt Mullenweg.
-
-In September 2024 Mullenweg used a keynote at WordCamp US to complain about a competitor's contribution levels. Within weeks, the competitor's access to WordPress.org was blocked and a hundreds-of-thousands-of-sites plugin had its slug taken over. A US court granted a preliminary injunction in December 2024 forcing the restoration. Contributors who asked for governance reforms had their WordPress.org accounts deactivated.
-
-The technical specification of WordPress didn't change during any of this. The governance did, because the distribution servers were owned personally and the foundation that owned the trademark had no operational control over the supply chain they carried.
-
-Suppose I funded The Gathering, owned its registry implementation and held a founder's veto on its governance changes. Suppose it also needed my company's subsidy to keep running. That would be the WordPress shape with a different name. The names of the entities wouldn't save the architecture.
-
-The cap: 25%, no founder exception
-
-The Gathering's funding model already specifies that no single funder may exceed 25% of total annual income. That figure is in the sponsor-and-funding SSOT and will be in the articles of association so it can't be quietly relaxed.
-
-As of October 2026 the rule is in mechanical breach. The Gathering has two founding sponsors, DDT (the first) and Open Strategy Partners (OSP, led by Jeffrey McGuire; the second), and one benefit-in-kind sponsor, Boye & Co, which supports the work in kind rather than in cash. While there are fewer than four funders, no funder can stay at or under 25%, and on the figures recorded so far DDT still provides nearly all of the cash. The transitional clause binds the cap from the end of 2027, with an explicit target of at least five funders at the Founding tier by that date.
-
-The commitment from DDT's side is simple. When the cap binds, no exception applies to me. The transitional clause isn't a back door for the founder's entity to remain dominant after the binding date. Recruiting at least three more founding sponsors by end of 2027 is now the highest-priority work between The Gathering's current state and a defensible structural position.
-
-If that recruitment doesn't happen, the founder's entity doesn't get to ignore the cap. DDT will reduce its contribution to fit, or other emergency funding will be found, or the standards body will operate at a lower level than planned. Founder convenience doesn't override the structural rule.
-
-The cap is checkable. The Gathering publishes an annual transparency report (per the funding model) listing income, expenditure, and funders by tier. Anyone reading it can see what share came from DDT.
-
-The donation: readiness, with a backstop
-
-Until the donation, DDT holds the common MX vocabulary as steward. The donation comes when The Gathering is ready, and readiness is three things anyone can check:
-
-- a successor steward is named;
-
-- The Gathering Administration Ltd has articles of its own in place of the model articles it was incorporated with;
-
-- more than one operator runs it.
-
-There's no fixed date. A date picked now would be either too early to meet or too late to matter. The readiness test has a fixed backstop, so the donation can't be deferred indefinitely while the founder waits for a convenient moment.
-
-After the donation the steward is a seated membership under those articles. I keep a named steward seat, accountable and reachable in the charter's terms, weighted no differently than any other member's.
-
-Why not a veto that expires
-
-An earlier version of this post argued for exactly that: keep the founder's approval while The Gathering depends on DDT money, and give it up the day sponsorship covers the costs. The argument paired the right with the responsibility. Whoever pays as the funder of last resort keeps the final say.
-
-It doesn't survive a second look. A veto is the control the donation exists to end. One that expires on a funding trigger asks every sponsor to trust that the founder will sign it away on the right day, when the founder's own funding decides which day that is. It also keeps the last word in the years when the standard's shape is settled, which are the years that matter most.
-
-The responsibility of last resort doesn't need a veto to go with it. If The Gathering can't fund itself, the cap already says what happens: DDT reduces its contribution, other funding is found, or the body runs at a lower level. None of those requires the founder to hold a switch.
-
-What this asks of every other founder
-
-If you're founding a standards body and your commercial entity sits next to it in the same market, the buyers who matter most will eventually ask the questions the previous post listed. Some of them apply to you specifically.
-
-What percentage of the standards body's income comes from your commercial entity? If the answer is more than a quarter, you have the WordPress shape.
-
-What governance power do you hold personally? If you can veto a governance decision without board agreement, you have the WordPress shape, and a promise to give that power up later doesn't alter what you hold now.
-
-Then there's the handover: when does the thing you steward pass to the body? If the answer is "I have not thought about it" or "when I feel comfortable", you have the WordPress shape, and the day will come when you're asked to defend it without notice.
-
-The structural protection is naming the cap, naming the conditions for the handover, and publishing both in a place a sceptic can find without your help. Doing that doesn't eliminate the risk. It puts limits on it that survive the founder's personal preferences.
-
-What this does not fix
-
-This commitment isn't a complete answer to the founder-dependency failure mode.
-
-It doesn't address the personnel overlap between The Gathering and DDT, where I'm founder of both. With no veto, those who build The Gathering and those who run DDT will still know each other personally and read the same drafts. That kind of social proximity is real and worth naming.
-
-It doesn't address the case where DDT becomes commercially dependent on the standard succeeding. If REGINALD's verifier-side revenue becomes material to DDT's survival, DDT has a financial interest in the standard not changing in ways that hurt REGINALD's competitive position. The safeguard here is the one that applies to every other Founding Partner: the cap, the public minutes, the conflict-of-interest declarations, and the multi-sponsor governance.
-
-It doesn't address the case where the founding cohort fails to grow. If The Gathering never reaches five Founding Partners, the cap stays in breach and the body stays small. The backstop still moves the vocabulary to The Gathering, but a body with one funder is a thin home for it. The honest answer is that the cohort growing is the work.
-
-This commitment takes the founder's switch off the table, writes down when the vocabulary moves, and publishes both. The rest of the work is making The Gathering ready to receive it.
-
-The test for whether any of this holds is the same one I would apply to anyone else's standard: Whose Standard Is It Anyway? sets out the questions to ask, and The Gathering is where the answers are written down in public.
-
-          About this page
-
-            - Written by Tom Cranstoun.
-
-            - Last changed on 2026-10-30.
-
-            About the author
-
-            Tom Cranstoun
-
-            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
-
-          Continue the conversation
-
-          Want to talk through where your organisation sits on the agent-readiness curve?
-
-            - Get in touch
-
-            - Explore the books
-
-            - Join The Gathering
-
----
-
-## The Badge and the Body
-
-**URL:** https://mx.allabout.network/blog/governance/the-badge-and-the-body.html
-
-**Description:** The sixth post in the standards-governance series. The moment someone says &quot;compliant,&quot; two powers are in play: the definition of what passing means, and the business of selling the pass. Keep them in the same hands and the badge stops meaning anything. The Open Source Initiative's failure to trademark the words &quot;open source,&quot; the certification marks behind Wi-Fi and USB, and the certification mills that sell ISO badges show why MX keeps the scoring definition with The Gathering and the audit with REGINALD.
-
-Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
-
-            Author: Tom Cranstoun
-
-        Index
-
-        - The definition and the pass
-
-        - The word that got away
-
-        - When the mark works
-
-        - When the mark rots
-
-        - Where MX puts each part
-
-        - Why a private engine is still honest
-
-        - The test
-
-        - Related reading
-
-          The Badge and the Body
-
-            3 June 2026
-            ·
-            Tom Cranstoun
-            ·
-            6 min read
-
-This is the sixth post in the standards-governance series. The earlier ones followed who owns a standard, who funds it, who is allowed to sell the rule, and where no governance exists at all. This one is about a single word and the power hidden inside it. When a product, a site or a model is called "compliant," someone has decided what compliance means and someone has decided that this case meets it. Keep both decisions in the same hands and the word stops carrying information.
-
-The definition and the pass
-
-The principle is short. The definition of what passing means must not sit in the same hands as the business of selling the pass. A body that profits when you pass has every reason to widen the gate, and none to hold it. The signal survives only when the rule is set by one party and the assessment is offered by another who cannot quietly move the rule to suit a sale.
-
-The word that got away
-
-The Open Source Initiative learned the first half of this the hard way. When it tried to protect the term "open source," it found the words could not be registered as a trademark at all - they were too descriptive, and the project had been too successful at making them ordinary language. Nobody could police the phrase, because nobody could own it. What the Initiative did next is the instructive part. It wrote a definition anyone could read, and it created a separate certification mark - "OSI Approved" - to signal that a licence conformed to that definition. The body held the mark and the definition; it did not sell the software. Conformance was a claim you could check against a public text, not a product you bought from the certifier.
-
-The episode folds in more than one lesson. A generic name cannot be defended, which is why a standard needs a distinct, coined mark rather than a common word. And the mark has to certify conformance to a definition the body holds in the open, or it certifies nothing.
-
-When the mark works
-
-The pattern that holds up is the consortium mark. The logos on a router, a memory stick or a pair of headphones - Wi-Fi, USB, Bluetooth - are held by neutral bodies. A maker tests a product against a public specification, and on passing earns the right to display the mark. It works because the body that owns the badge does not sell the thing being badged. Its only asset is the meaning of the mark, so its only incentive is to keep that meaning honest.
-
-When the mark rots
-
-The failure pattern is the certification mill. Where a body both writes the test and sells the certificate, and is paid by the applicant to pass, the badge drifts from "passed" to "paid." Buyers of cheap quality-management certificates have seen this for years: the mark on the wall says less about the work than about the invoice. Trademark law even names the way a mark dies from neglect. Naked licensing - letting others use your mark without enforcing the standard behind it - forfeits the mark altogether. A badge that is not policed is not a badge. So the body cannot merely hold the definition; it has to defend it, or the signal decays whether anyone is cheating or not.
-
-Where MX puts each part
-
-This is the division MX is built around, and it is the answer to the question that keeps coming up in conversations with agencies and adopters: is the scoring open or is it something you buy? The definition of what conformance to the MX standard means is held by The Gathering, in the open, so anyone can read what passing requires without paying for the privilege. REGINALD attests a site against that definition as a commercial service. The body holds the rule; the company sells the assessment; neither can become the other.
-
-Two design choices keep the split from collapsing. The names - MX, REGINALD, COG - are coined and distinctive, so unlike "open source" they can be held and policed by the neutral body rather than slipping into generic use. And the audit is a market, not a monopoly: REGINALD is one attestor, and the accreditation network lets others attest against the same public definition, so the assessment itself does not become the single gate the last post warned about. The rule has one home; the pass has many doors.
-
-Why a private engine is still honest
-
-It is worth being plain about what is proprietary here, because the objection writes itself otherwise. REGINALD's audit engine is closed. That is acceptable for one reason only: the definition it measures against is open and lives somewhere else. A buyer can read the rule, run their own check against it, or ask a different accredited attestor - REGINALD's score is an attestation against a public standard, not a verdict from a private one. Close both the engine and the definition and "attested by REGINALD" would mean "passed a test only we can see," which is a vendor's badge wearing a standard's clothes. The openness of the definition is precisely what earns the proprietary engine the right to exist.
-
-The test
-
-Add one more question to the buyer's test this series has been building. When something claims to be compliant, who wrote the definition of compliant, can you read it without paying, and is the body that defined it the same one selling you the pass? If the rule and the pass share a pocket, the badge is decoration.
-
-Related reading
-
-- Whose Standard Is It Anyway? - the buyer's test and the ways a standard gets captured
-
-- A Rule You Sell Is Not a Standard - why the body that profits cannot be the body that rules
-
-- The Spec Was Never the Fragile Part - trust in the signature, and why no single gate should hold it
-
-- The Gathering - the open body that holds the MX definition and mark
-
-Tom Cranstoun is an Agent Experience (AX) audit pioneer and the founder of Machine Experience (MX) and its community, and author of the MX book series. He consults on MX strategy through Digital Domain Technologies Ltd.
-
-          About this page
-
-            - Written by Tom Cranstoun.
-
-            - Last changed on 2026-11-22.
-
-            About the author
-
-            Tom Cranstoun
-
-            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
-
-          Continue the conversation
-
-          Want to talk through how ready your organisation is for agents?
-
-            - Get in touch
-
-            - Explore the books
-
-            - Join The Gathering
-
----
-
-## The Spec Was Never the Fragile Part
-
-**URL:** https://mx.allabout.network/blog/governance/the-spec-was-never-the-fragile-part.html
-
-**Description:** The fourth post in the standards-governance series. JPEG has been threatened twice across thirty years while the specification never changed - once by a patent underneath it, once by a browser that switched off its successor. The fragile parts of a standard are the patents below it and the distribution above it, and keeping both out of any one party's hands is the work.
-
-Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
-
-            Author: Tom Cranstoun
-
-        Index
-
-        - The win first
-
-        - The threat from below: the patent nobody mentioned
-
-        - The threat from above: the distribution gate
-
-        - What broke the gate
-
-        - Trust in the signature, not the registry
-
-        - What this means for MX
-
-        - Federated still has a hub
-
-        - The test, extended
-
-        - Related reading
-
-          The Spec Was Never the Fragile Part
-
-            3 June 2026
-            ·
-            Tom Cranstoun
-            ·
-            9 min read
-
-This is the fourth post in the standards-governance series. The earlier ones placed the danger inside a standard's governance: who owns the infrastructure it runs on, who funds the body that ratifies it, and what happens when the founder leaves. Whose Standard Is It Anyway? set that out. JPEG earns a post of its own because it shows the danger isn't only inside the governance. It comes from below the specification and from above it - from the patents the technique depends on, and from the distribution that decides who's allowed to use it. Across thirty years, JPEG has been threatened from both directions while the specification itself never changed.
-
-The win first
-
-JPEG, first standardised in 1992 by the Joint Photographic Experts Group, won the web for an unglamorous reason: anyone could implement it without asking. The specification was published, the technique was understood, and a developer with a compiler could produce a working encoder. No licence to sign, no gatekeeper to clear. That's why it's still the safe default three decades later, having outlived a procession of technically better successors. The lesson this series keeps returning to holds here too: a standard wins by being freely implementable and everywhere, not by being the cleverest design available. A Standard That Knows What It Isn't makes the same case for MX - build on what already exists, claim as little new ground as you can.
-
-But "freely implementable" turned out to be a claim about the specification, not about the ground underneath it.
-
-The threat from below: the patent nobody mentioned
-
-In 2002 a company called Forgent Networks announced that JPEG wasn't free after all. It held US patent 4,698,672, filed in 1986 by engineers at Compression Labs, which Forgent had since acquired, and it read the claims as covering the format's central compression technique. Then it started charging. Forgent took more than $110 million in licensing and settlements and sued dozens of companies before the claim came apart: a court ruled it applied only to video, the USPTO rejected its broadest claims on a public-interest reexamination, and it expired in 2006.
-
-This wasn't a freak event. The same thing had already happened with GIF, when Unisys asserted the LZW compression patent against a format the whole web had assumed was free. In both cases the specification was open and the technique underneath it was owned. An open spec resting on an encumbered primitive is a trap with a delay on it. It springs years later, once adoption is too deep to reverse, which is exactly when a licensing demand has the most leverage.
-
-The governance lesson is plain. Clearing the patent ground isn't a legal nicety to be done after the spec is finished. It's part of writing the standard. A body that defines a format without insisting its techniques are free to implement has built a liability and called it a standard. The defence is to build only on primitives that are open by design and old enough to be clear of ambush. MX applies that directly: its signing, identity, and canonical-bytes machinery is assembled from published IETF and W3C work, Ed25519, did:web, JSON canonicalisation, Merkle structures, chosen partly because the ground under them is already clear.
-
-The threat from above: the distribution gate
-
-The second threat is newer, and it comes from the other end of the pipe.
-
-JPEG XL is the modern successor: an ISO standard, royalty-free, compressing well beyond JPEG at equal quality, and able to repack existing JPEGs with no loss. By merit it should have spread quickly. Instead, in 2022 Google removed it from Chrome, citing "insufficient ecosystem interest". The format didn't change. Its quality didn't change. One browser's decision removed the distribution, and a superior royalty-free standard sat stranded for three years.
-
-This is the AMP pattern at a different layer. The body that wrote JPEG XL didn't decide whether the web could use it. The browser vendor did. A standard can be open, royalty-free, and superior, and still be switched off by whoever controls the runtime it has to pass through.
-
-What broke the gate
-
-The end of the story is the part this series has been waiting for, because it shows the defence working.
-
-JPEG XL survived because it was never Google's to kill. Safari shipped it in 2023. Firefox moved its position. In late 2025 the PDF Association named it the preferred format for high-dynamic-range images in PDF, which put pressure on every PDF viewer, Chrome's included. Developer demand kept surfacing in the open. And when Chrome reversed course in November 2025, the new decoder was written in Rust largely by an outside contributor rather than by Google, and shipped behind a flag in early 2026, with default support expected later in the year.
-
-Everything that rescued the format came from nobody owning it outright: other implementers who could ship it regardless, an adjacent standards body that could endorse it, outside engineers who could do the work. A standard with one owner can be switched off in an afternoon. A standard many parties hold can't, because there's no single switch to throw.
-
-Trust in the signature, not the registry
-
-There's a sharper version of that fix, and it decides whether the single switch can exist at all. When a registry is the one source of truth - holding the canonical copy, the identity, and the permission to be listed - it's also a point of control, and that power is what gets abused. WordPress.org is the case the series opened on: a directory the whole community depended on, owned by one company, able to reassign a plugin and cut a participant off on a Monday morning.
-
-The answer reached for is the same one MX makes. In 2025 the Linux Foundation launched FAIR, Federated And Independent Repositories, built so that no single entity controls the supply chain end to end. Packages are cryptographically signed and served through federated repositories that anyone can mirror or self-host. The signature is what a site verifies; the repository is only where it found the package. Once trust moves into the signature, the registry stops being a chokepoint and becomes a convenience that can be replaced.
-
-That portability isn't theoretical. FAIR was conceived for WordPress, but the WordPress effort stalled, and the project has since been carried into TYPO3, whose community is building it into an extension library of some eight thousand packages; the format was platform-agnostic from the start. A registry one company owns can't relocate. A federated, signed format can, because no one ever held the trust. The reason it had to move is its own lesson: FAIR's founders concluded that neutrality nobody funds doesn't materialise, which is the exact problem Not the Main Sponsor sets out to solve. A neutral standard needs both an architecture no one owns and a way to pay its running costs.
-
-That's the line between a registry that grants trust and one that merely points to it. The first can revoke what it granted. The second has nothing to revoke.
-
-What this means for MX
-
-Put the two threats together and the conclusion is the one this series keeps reaching from new directions. The specification is rarely the fragile part. The fragile parts are the patents beneath it and the distribution above it, and a standards body's real work is keeping both out of any single party's hands.
-
-The Gathering is built for that work. The stewardship position reads: "CogNovaMX stewards the common MX vocabulary today and dogfoods it first; ownership and governance pass to the Gathering after donation." The specification is published under an open licence, so no one company can retire it. The primitives are open and unencumbered, leaving no patent layer for a Forgent to exploit. And MX belongs on the pointing side of that line: a COG carries its own signature, the publisher's identity is a did:web identifier on their own domain, and a reader verifies both without anyone's permission. REGINALD indexes where a COG is and attests its integrity, but it holds none of the trust, which is why anyone can run an instance and an air-gapped one still works.
-
-Federated still has a hub
-
-Even the federated case keeps one. FAIR moved trust into the signature, but to stay usable it rebuilt a central index for finding packages and a labelling layer that says which ones are sound. Those hubs are federated and replaceable, which makes them far better than a single-owner directory. They're still routes the system depends on, though, and anything everyone depends on can be pressured. MX needs no such hub, because finding a COG isn't a separate errand. It rides with content discovered the way any page already is. A publisher's identity resolves to their own domain, and a registry like REGINALD is an optional index rather than the only door in. Verification is point to point, reader to publisher, with nothing in the middle that everyone must query.
-
-The honest cost is that the burden moves to the publisher - weak key handling leaves you less trustworthy than a shared directory would, and that failure is yours - but it's local, not a single switch in one company's hand. None of this makes MX safe forever. It means the failure modes JPEG suffered have been designed against, rather than discovered after the demand letter arrives.
-
-The test, extended
-
-The earlier posts asked who profits if the rule says what it says, and who can change it. JPEG adds questions about the layers that test didn't reach. Is every technique the standard requires free to implement, with no patent waiting underneath it? And if the one platform that matters most decided tomorrow to stop supporting it, would the standard survive the loss?
-
-JPEG passed both, eventually, the hard way. The point of a standards body is to make survival the design, not the reprieve.
-
-Related reading
-
-- Whose Standard Is It Anyway? - the post that opened the series: the WordPress kill-switch case and the three failure modes
-
-- A Rule You Sell Isn't a Standard - AMP and OOXML, and the IETF as the working alternative
-
-- Not the Main Sponsor - the founder's funding cap, no founder veto, and the conditions for the donation
-
-- A Standard That Knows What It Isn't - why MX stays small and builds on what already exists
-
-- The Gathering - the open body that holds the MX standard
-
-Tom Cranstoun is an Agent Experience (AX) audit pioneer and the founder of Machine Experience (MX) and its community, and author of the MX book series. He consults on MX strategy through Digital Domain Technologies Ltd.
-
-          About this page
-
-            - Written by Tom Cranstoun.
-
-            - Last changed on 2026-10-29.
-
-            About the author
-
-            Tom Cranstoun
-
-            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
-
-          Continue the conversation
-
-          Want to talk through where your organisation sits on the agent-readiness curve?
-
-            - Get in touch
-
-            - Explore the books
-
-            - Join The Gathering
-
----
-
-## Two Implementations or It Isn't a Standard
-
-**URL:** https://mx.allabout.network/blog/governance/two-implementations-or-it-isnt-a-standard.html
-
-**Description:** The eighth post in the standards-governance series. A specification with one implementation is not a standard - it is that program's documentation, and whoever owns the program owns the rule. The IETF has required two independent, interoperable implementations from different code bases since 1996. COG has two implementations that genuinely interoperate, and both were built in-house, so MX clears the interoperability bar and does not yet clear the independence one.
-
-Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
-
-            Author: Tom Cranstoun
-
-        Index
-
-        - One implementation is ownership
-
-        - The rule the internet runs on
-
-        - What the second implementation finds
-
-        - What COG can show, and what it cannot yet
-
-        - A floor, not a finish
-
-        - The test
-
-        - Related reading
-
-          Two Implementations or It Isn't a Standard
-
-            3 June 2026
-            ·
-            Tom Cranstoun
-            ·
-            6 min read
-
-This is the eighth post in the standards-governance series. The last one ended on change control - who owns the next version. There is a plainer version of the same worry that applies on day one, before any version has had a successor. If a specification has exactly one implementation, it is not really a standard. It is the documentation of that one program, and whoever owns the program owns the rule, no matter how open the document looks.
-
-One implementation is ownership
-
-A specification is a description of intended behaviour. A single implementation is the only behaviour anyone can actually observe. When they are the same project, the words on the page stop being the standard and the code becomes it - including all the places where the code does something the words never quite pinned down. Every ambiguity is resolved in the implementer's favour by default, because there is nothing else to compare against. Control the only implementation and you control what "compliant" means in practice, which is the quiet capture the earlier posts kept finding, arriving by a different door.
-
-The rule the internet runs on
-
-The body that built most of the internet's protocols treats this as non-negotiable. Since 1996, the IETF's standards process has required that a specification show at least two independent and interoperable implementations, built from different code bases, before it can advance. The wording is exacting: a feature that has not been demonstrated in two interoperable implementations is removed from the standard rather than carried on faith. A later clarification spells out what independence means - different people, at different organisations, using different code and libraries. This is the discipline behind the IETF's old motto, quoted earlier in this series: rough consensus and running code. Not running code, singular. Running codes, plural and agreeing.
-
-What the second implementation finds
-
-The reason is practical, not ceremonial. A second team building from the text alone is the only honest test of whether the text says what its author thought it said. Wherever the first implementation relied on an assumption that never made it onto the page - a byte order, a default, an order of operations - the second one diverges, and the gap becomes visible. Interoperability between two independent builds proves the specification is precise enough to be reproduced, which is exactly the property that lets anyone join without permission. A spec only one program can satisfy is a spec that needs that program. A spec two unrelated programs satisfy needs neither.
-
-There is a failure mode on the other side worth naming. When an ecosystem leans on a single implementation even though the standard is open - the long dominance of one cryptography library, and the day a bug in it exposed much of the web at once - the monoculture becomes a single point of failure for everyone downstream. A standard with one implementation carries that fragility by design.
-
-What COG can show, and what it cannot yet
-
-MX is part way through this test, and the part it hasn't passed is the part that counts for most.
-
-The COG specification has two implementations, a JavaScript reference and a second in Rust. They interoperate in the strict sense: a record signed and canonicalised by one is read and checked by the other. Cross-implementation tests confirm both produce byte-identical canonical bytes across the conformance corpus, so a test carries that claim rather than trust.
-
-The second build has already earned its keep. The two disagreed about how a bare date canonicalises, because one language's YAML library returned an object where the other returned a string. The specification gained a rule that makes both emit the same bytes. Catching that is exactly what a second implementation is for, and one alone never would have.
-
-What they aren't is independent. Both were built by us, inside the same organisation, from the same reading of the same text. Different code and different libraries, yes. Different people at different organisations, no.
-
-The specification says as much about itself. Among the reasons it lists for not yet being ready for certified conformance: no independent third-party implementation, and portability claims that stay theoretical until somebody working from the text alone, with no access to its authors, builds one.
-
-So by the standard this post argues for, COG clears the interoperability bar and doesn't clear the independence bar. Redundancy against a single codebase, we have: if the JavaScript implementation vanished tomorrow the specification would survive it, which is the chokepoint argument this series made about hubs. Independence is still outstanding, and I'd rather treat that as an open invitation than a detail to finesse. The conformance suite is the test target, and what this specification still needs is an implementation from outside that passes it.
-
-A floor, not a finish
-
-Two implementations is a floor, and it is worth saying so. Reaching interoperability once does not keep it; every change to the standard reopens the question, which is why the discipline belongs alongside the change-control argument of the last post - each new version has to clear the same bar before it counts as part of the standard. A reference implementation remains useful, a way to settle arguments and onboard newcomers. The danger was never having a reference. It was having only one.
-
-The test
-
-One question to add for anyone weighing whether a standard is real. Is there more than one independent implementation that interoperates, and was at least one of them written from the specification alone? If the honest answer is that everything traces back to a single code base, then whatever you are adopting, you are adopting its owner along with it.
-
-Related reading
-
-- Capture Happens at Version Two - why change control needs the same interoperability bar
-
-- The Spec Was Never the Fragile Part - removing the single gate, in code and in identity
-
-- A Rule You Sell Is Not a Standard - the IETF's running-code tradition against vendor control
-
-- The Gathering - the body that holds the COG specification
-
-Tom Cranstoun is an Agent Experience (AX) audit pioneer and the founder of Machine Experience (MX) and its community, and author of the MX book series. He consults on MX strategy through Digital Domain Technologies Ltd.
-
-          About this page
-
-            - Written by Tom Cranstoun.
-
-            - Last changed on 2026-10-29.
-
-            About the author
-
-            Tom Cranstoun
-
-            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
-
-          Continue the conversation
-
-          Want to talk through where your organisation sits on the agent-readiness curve?
-
-            - Get in touch
-
-            - Explore the books
-
-            - Join The Gathering
-
----
-
-## When the Law Points at Your Standard
-
-**URL:** https://mx.allabout.network/blog/governance/when-the-law-points-at-your-standard.html
-
-**Description:** The tenth post in the standards-governance series. The moment a regulator names a standard as the route to compliance, the body that holds it begins, in effect, to write the law - and the standard becomes a capture target. The EU AI Act's harmonised standards, which grant a presumption of conformity and have delayed the Act's own deadlines, show both the power and the hazard. For MX, being pointed at by law would be a responsibility, not a prize, and the reason its neutrality has to hold before anyone leans on it.
-
-Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.
-
-            Author: Tom Cranstoun
-
-        Index
-
-        - Reference is power
-
-        - The Act that waited on its own standard
-
-        - What this asks of MX
-
-        - Not a harmonised standard
-
-        - The test
-
-        - Related reading
-
-          When the Law Points at Your Standard
-
-            3 June 2026
-            ·
-            Tom Cranstoun
-            ·
-            5 min read
-
-This is the tenth post in the standards-governance series. Every earlier post has treated a standard as a private arrangement among the people who build on it - who owns it, who funds it, who can leave it. There's a threshold past which it stops being private. When a regulator names a standard as the way to satisfy the law, the body that holds it starts, in effect, to write part of the law. Its neutrality is no longer a matter of taste among implementers. It's a public concern, because the standard now decides who's allowed to operate.
-
-Reference is power
-
-A law that says "do the right thing" leaves the courts to define it. A law that says "follow this standard and you are presumed to comply" hands that definition to the standard's drafters. That presumption of conformity is the most valuable thing a regulator can grant, because it converts a legal duty into a checklist, and whoever writes that list gains a quiet authority that no vote conferred. A standard that matches the law is good for everyone when it's neutral. The same reference, pointed at a captured standard, writes private interest straight into public obligation.
-
-The Act that waited on its own standard
-
-Note: This page describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, type of business, and use case. Consult qualified legal specialists for guidance specific to your situation.
-
-The European Union's AI Act is the case study unfolding in real time. Providers of high-risk systems that build in line with the harmonised standards earn a presumption of conformity; those standards, drafted by the European standards bodies, therefore become the operative definition of what the Act demands.
-
-The striking part is what happened to the timetable. The standards slipped from 2025 into late 2026. The gap became serious enough that the Commission's Digital Omnibus proposal tied the application of the high-risk rules to the availability of the standards themselves, deferring obligations toward firm dates in late 2027 and 2028. A statute passed by the Parliament now waits on a technical committee, which holds the part that makes the law usable. The Cyber Resilience Act adds another turn, with compliance under one regime feeding a presumption under another.
-
-Standards leaning on standards, and law leaning on all of them.
-
-That's the power in plain view, and the hazard with it. A drafting committee weighted toward the largest incumbents writes a safe harbour shaped to what those incumbents already do - the same committee-capture this series met earlier in the story of a document standard waved through by a stuffed working group. When the law points at a standard, the make-up of the committee that drafts it becomes a question of public law, not housekeeping.
-
-What this asks of MX
-
-This is the regulatory edge MX has been built toward, and it cuts in both directions. On one side, MX and REGINALD produce structured, attestable evidence of provenance and accountability - the kind of record these regimes increasingly require. The European Accessibility Act, in force since mid-2025, with injunctions already brought against large retailers, is the nearer example: obligations that turn on demonstrable evidence rather than good intentions. There's even a thread that meets a stated MX value directly, as European bodies begin to ask for documentation of an AI system's energy and resource use across its life - provenance and consumption accounting in the same record.
-
-On the other side, the lesson of this post falls on MX itself. If the law ever comes to point here, so that "show your provenance" starts to mean "produce an MX record", then The Gathering's neutrality stops being a design preference. It becomes the thing standing between a public duty and a private toll. That's the reason MX is held by an open, community-led body and the commercial engine is kept apart from it. It's what stops "comply with MX" from quietly becoming "buy from one vendor." A standard that wants to be safe to reference must be neutral before anyone references it, not after.
-
-Not a harmonised standard
-
-I'll state a boundary plainly, because the temptation to overclaim is real. MX isn't a harmonised standard and doesn't grant a presumption of conformity to anyone. It's an evidence and provenance layer that can support compliance - making claims checkable and accountable - not a substitute for the law's own requirements or for the bodies that set them. Being useful to a regulated business isn't the same as being the regulation. Keeping that line clear is itself part of staying neutral: a standard that pretends to be the law invites exactly the capture it should prevent.
-
-The test
-
-The final question for the buyer's test looks past the buyer to the public. If the law came to point at this standard, to whom would you have handed lawmaking power, and could anyone pressure them? A standard worth building on is one you would still trust the day a regulator named it - held by a body no single interest controls, with the definition in the open and the sale kept separate. Being pointed at by the law is a responsibility a standard has to earn before it arrives, because afterwards is too late to fix who holds the pen.
-
-Related reading
-
-- Whose Standard Is It Anyway? - the capture modes that regulatory reference would amplify
-
-- A Rule You Sell Is Not a Standard - committee capture and vendor interest in standards
-
-- The Badge and the Body - keeping the definition apart from the sale, which is what makes a standard safe to reference
-
-- The Gathering - the independent body that holds the MX standard
-
-Tom Cranstoun is an Agent Experience (AX) audit pioneer and the founder of Machine Experience (MX) and its community, and author of the MX book series. He consults on MX strategy through Digital Domain Technologies Ltd.
-
-          About this page
-
-            - Written by Tom Cranstoun.
-
-            - Last changed on 2026-11-23.
-
-            About the author
-
-            Tom Cranstoun
-
-            Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.
-
-          Continue the conversation
-
-          Want to talk through how ready your organisation is for agents?
-
-            - Get in touch
-
-            - Explore the books
-
-            - Join The Gathering
-
-<!-- x-mx-sourceHash: 90da4283063240878636f41e5c1c252bc211fff43aa662c093c93461bf4cf4c4 -->
+<!-- x-mx-sourceHash: 0f8458f6bef3dd4a5a24e42ef672a6d78cade10f21f60f885a5e1a994e7232c9 -->

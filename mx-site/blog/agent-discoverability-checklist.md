@@ -63,7 +63,7 @@ A site without `llms.txt` forces AI systems to infer its purpose, structure, and
 
 `llms.txt` is a plain text file at your domain root. It describes the site in terms an AI can use: what it is for, what its main sections contain, which pages are most relevant, and what you permit. It takes less than an hour to write for most sites and requires no technical infrastructure beyond the ability to place a file at your domain root.
 
-There is an important caveat. llms.txt is served as a text or markdown MIME type, not HTML. Training-time crawlers (Common Crawl and its derivatives) do not typically ingest non-HTML files. At inference time, agents go straight to relevant pages, they do not fetch a site-level directory first. To close this gap today, publish the same content as an HTML page (for example, `/llms.html` or `/about/for-agents`) and include it in your sitemap, so training crawlers ingest it and the guidance enters model knowledge bases.
+There is an important caveat. llms.txt is served as a text or markdown MIME type, not HTML, for every client. Training-time crawlers (Common Crawl and its derivatives) do not typically ingest non-HTML files. At inference time, agents go straight to relevant pages, they do not fetch a site-level directory first. Content meant for training crawlers therefore belongs in an ordinary HTML page (for example, `/about/for-agents`) linked from the site and listed in your sitemap, while the directory file stays plain text.
 
 A site without one is leaving its AI representation to chance. A site with one, plus an HTML equivalent in the sitemap, is providing agents with a briefing document before they start working with the content.
 

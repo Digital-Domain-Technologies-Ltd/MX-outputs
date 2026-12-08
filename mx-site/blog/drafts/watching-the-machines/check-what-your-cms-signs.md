@@ -4,7 +4,7 @@ title: "Check What Your CMS Signs"
 description: "Never panic. For AEM, WordPress and Intent CMS, the post-quantum headlines of 30 November to 5 December 2026 mostly concern the connection, which your host and CDN upgrade for you. The things worth checking are the ones that sign: sign-in, tokens, webhooks, update and package signatures. What the vendors' own pages say, what the WordPress code does, and what the FAIR package manager signs with."
 author: "Tom Cranstoun"
 created: "2026-12-03"
-modified: "2026-12-06"
+modified: "2026-12-08"
 category: "mx-content"
 type: "blog-post"
 tags: ["watching-the-machines", "post-quantum", "cryptography", "cms", "aem", "wordpress", "intent-cms", "signatures", "readiness", "machine-experience"]
@@ -157,6 +157,10 @@ This is my own advice, built on what's above. It isn't something the sources say
 6. **Don't rip anything out.** Nothing in these sources says a CMS is broken. IBM's advice is to keep going with the standards and monitor.
 
 Both halves are true at once. There's no immediate threat to your pages. Official statements of 2 and 3 December 2026 still urge a faster move. That's a reason to make the list, and not a reason to panic.
+
+## What to Do Next
+
+I keep the current, dated advice in one place: **[The Post-Quantum Advice, as It Stands](https://mx.allabout.network/blog/the-post-quantum-advice-as-it-stands.html)**. If you want help finding what depends on cryptography in your own services and code, CogNovaMX offers a post-quantum readiness consultancy engagement, which includes a repository check. It's paid work, it isn't a certificate, and it guarantees no outcome. Write to [info@cognovamx.com](mailto:info@cognovamx.com).
 
 ## A Declared Interest
 

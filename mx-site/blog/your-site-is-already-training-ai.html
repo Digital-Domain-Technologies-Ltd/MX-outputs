@@ -110,7 +110,7 @@ mx:
         "machine-experience",
         "ai-agents"
       ],
-      "wordCount": 3462,
+      "wordCount": 3467,
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://mx.allabout.network/#website"
@@ -255,7 +255,7 @@ mx:
       </details>
 
       <!-- Article -->
-      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="3462">
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="3467">
         <header class="article-header">
           <h1>Your Site Is Already Training AI Models</h1>
           <div class="article-meta"
@@ -354,7 +354,7 @@ mx:
 <p>Google's stated reason: &quot;Without llms.txt, agents may spend more time crawling the site to understand its high-level structure and primary content.&quot;</p>
 <p>Here is the tension worth naming. Google Search has said plainly that <code>llms.txt</code> isn't needed for AI search visibility. Lighthouse now audits it: a missing file is marked not applicable, but one that answers with an error, or isn't valid Markdown with an H1 and at least one link, fails (<a href="https://github.com/GoogleChrome/lighthouse/blob/main/core/audits/agentic/llms-txt.js">Lighthouse llms-txt audit</a>). The most plausible reading is that Google is future-proofing for agentic browsing, where a software agent navigates your site on its own, without yet committing to it as a ranking signal for AI Overviews.</p>
 <p>For Common Crawl specifically, nothing has changed. It'll store your <code>llms.txt</code> if it finds it, and it won't read it to change how it crawls. The training pipeline is unaffected either way.</p>
-<p>There's a transport detail most implementations get wrong, and it has nothing to do with the crawl. <code>llms.txt</code> is a Markdown file, so serve it as one: a 200 with <code>Content-Type: text/plain</code> or <code>text/markdown</code>, and no HTML wrapper, rewrite rule or challenge page in front of it. That's what the convention defines (<a href="https://llmstxt.org/">llms.txt proposal</a>) and what the Lighthouse audit reads. Point to it from your pages with <code>&lt;link rel=&quot;describedby&quot; href=&quot;/llms.txt&quot;&gt;</code>, and leave it out of your sitemap, which is for the pages you want indexed. The checks are in <a href="https://mx.allabout.network/blog/llms-txt-guide.html">Why llms.txt Isn't Working, and How to Fix It</a>.</p>
+<p>There's a transport detail most implementations get wrong, and it has nothing to do with the crawl. <code>llms.txt</code> is a Markdown file, so serve it as one: a 200 with <code>Content-Type: text/plain</code> or <code>text/markdown</code>, and no HTML wrapper, rewrite rule or challenge page in front of it. That's what the convention defines (<a href="https://llmstxt.org/">llms.txt proposal</a>) and what the Lighthouse audit reads. Point to it from your pages with <code>&lt;link rel=&quot;describedby&quot; href=&quot;/llms.txt&quot;&gt;</code>, and list it there too, so crawlers learn the file exists and Common Crawl is more likely to include it. The checks are in <a href="https://mx.allabout.network/blog/llms-txt-guide.html">Why llms.txt Isn't Working, and How to Fix It</a>.</p>
 <p>So the practical position is: add <code>llms.txt</code> if it helps the agents that read your site, and get it right if you do. It's now a Lighthouse check, which means a broken one shows up in performance reports, agency audits, and client dashboards. The cost is one file. The benefit is a clear briefing for agents that look for it.</p>
 <p>For a worked example, <a href="https://mx.allabout.network/llms.txt">mx.allabout.network/llms.txt</a> shows what a full file looks like: an explicit content policy, a link to a full-site corpus (<code>llms-full.txt</code>) for agents that want everything in one fetch, and direct links to the core technical specifications. That's the pattern to follow, a machine-readable briefing rather than a minimal placeholder.</p>
 <p>There's a larger point buried in that Lighthouse category. The Agentic Browsing checks put accessibility-tree integrity and layout stability alongside <code>llms.txt</code>. Google has now formally treated accessibility signals as agent-readiness signals: an agent and a person with assistive technology depend on the same page structure. The idea isn't new, but it is, at last, official.</p>

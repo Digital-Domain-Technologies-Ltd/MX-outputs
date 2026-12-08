@@ -189,6 +189,18 @@
         "tags": {
           "not": {},
           "description": "Retiring synonym of the top-level Zone 1b tags field. Declare tags at the top level instead."
+        },
+        "encrypted": {
+          "type": "boolean",
+          "description": "True when the cog body is an encryption envelope; the frontmatter stays readable. See fields-data-cogs.yaml."
+        },
+        "visibility": {
+          "type": "string",
+          "description": "Who may be served or see the cog. private (read by the cog server and isPrivate in scripts/lib/cog-folder-index.cjs) withholds the cog but does not encrypt it; shared (read by the personal-cog placement guard) places a cog on the shared tree. Not an enum yet: the dictionary entry waits until the vendor x-mx-visibility spelling is reconciled."
+        },
+        "x-mx-cipher": {
+          "type": "string",
+          "description": "The cipher of an encrypted cog's body. aes-256-gcm is the one value written today. Deliberately not an enum: a value for a further scheme can be added once a tool produces it."
         }
       },
       "patternProperties": {

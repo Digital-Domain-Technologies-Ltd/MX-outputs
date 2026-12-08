@@ -10,18 +10,18 @@ type: "blog-post"
 tags: ["interoperable-context", "agents", "context-sharing", "mcp", "agents-md", "agent-skills", "provenance", "cogs", "mx", "reginald"]
 mx:
   mxSpecVersion: "0.9"
-  canonicalUri: https://mx.allabout.network/blog/portable-context-needs-a-passport.md
-  servedAt: https://mx.allabout.network/blog/portable-context-needs-a-passport.md
+  canonicalUri: https://mx.allabout.network/blog/drafts/portable-context-needs-a-passport.md
+  servedAt: https://mx.allabout.network/blog/drafts/portable-context-needs-a-passport.md
   audience: [humans, machines]
   stability: "experimental"
   x-mx-contentState: "draft"
   contextProvides:
     - "Buyer-facing blog post responding to the Interoperable Context working group (OpenAI, Microsoft, Nvidia, Notion; announced 7 December 2026), which commits to expanding standards such as MCP, AGENTS.md, Agent Skills and Agent Plugins so context can be reused across agents, while allowing conversation histories, memories and personalisation to stay private. Argues that portable context also needs a record of its own: provenance, a declaration of what was withheld, intended use and currency. Defers to those standards wherever they carry a fact, and offers MX only for what they leave unsaid, with REGINALD as the means to check it."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."
-  purpose: "The markdown version of https://mx.allabout.network/blog/portable-context-needs-a-passport.html, built from its source: the same text as the page, without its navigation or footer."
+  purpose: "The markdown version of https://mx.allabout.network/blog/drafts/portable-context-needs-a-passport.html, built from its source: the same text as the page, without its navigation or footer."
 ---
 
-> This is the markdown version of https://mx.allabout.network/blog/portable-context-needs-a-passport.html. For the site index, see [llms.txt](https://mx.allabout.network/llms.txt).
+> This is the markdown version of https://mx.allabout.network/blog/drafts/portable-context-needs-a-passport.html. For the site index, see [llms.txt](https://mx.allabout.network/llms.txt).
 
 # Portable Context Needs a Passport
 

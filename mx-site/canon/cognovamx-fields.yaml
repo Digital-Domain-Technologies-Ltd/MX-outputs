@@ -1,7 +1,7 @@
 title: CogNovaMX Field Extensions
-version: '2.21'
+version: '2.22'
 created: '2026-04-15'
-modified: '2026-12-04'
+modified: '2026-12-06'
 author: Tom Cranstoun
 description: >-
   CogNovaMX vendor extensions to the MX open standard, published as a reference pack for other vendors authoring their
@@ -150,6 +150,17 @@ mx:
       inPlainWords: 'Its page theme is {value}.'
       definition: The Intent CMS page theme a page source renders with. Picks visual styling at render time.
       example: mx-site
+      status: canonical
+      profile:
+        - any
+    - name: x-mx-motion
+      type: string
+      authoring: authored
+      inPlainWords: 'Its page motion is {value}.'
+      definition: >-
+        The motion an Intent CMS page's parts make as they appear: none, fade, rise or stagger. Drawn in CSS, and off
+        for a reader who asks for reduced motion.
+      example: rise
       status: canonical
       profile:
         - any
@@ -1716,6 +1727,28 @@ mx:
       status: canonical
       profile: x-mx-public
       context: 'Declared on every record in mx-canon/mx-maxine-lives/registers/BDR/.'
+    - name: x-mx-course
+      type: object
+      authoring: authored
+      optionalIn: [cog]
+      definition: >-
+        A course's own block, carried by the course cog (course.cog.md) beside its lesson sources in
+        datalake/draft-site/courses/<courseId>/: the course's identity, version, owner, hub page and its modules in order,
+        so the Intent CMS composes every lesson with the course's facts.
+      example: '{courseId: expert-review-practice, courseVersion: "0.1", owner: Tityra, hub: "https://mx.allabout.network/training/expert-review-practice/", completionTarget: none, modules: [{id: erp-2-prepare, title: Prepare, lesson: lesson-erp-2-prepare.md, timeRequired: PT10M}]}'
+      notes: >-
+        CogNovaMX content-type block, not a Gathering open-standard field. Members courseId (kebab-case), courseVersion,
+        answersDigest (the sha256 of the module order and every quiz item's id and correct option; a change to either
+        needs courseVersion bumped and the digest re-recorded with npm run course:build -- --digest), owner (the
+        organisation that issues a completion), hub (the course's hub page URL), completionTarget (where an opted-in
+        completion goes, or none), outcomes, prerequisites, estimatedMinutes and modules. Each module carries id, title
+        and lesson (a lesson source file beside the cog), and may carry timeRequired, educationalLevel,
+        learningResourceType, teaches, position and checklistRef. intent-cms/lib/course.cjs is the one reading of the
+        block; scripts/content/course-build.cjs composes the lessons and checks the digest. Design: the Intent CMS
+        courses PRD.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared on a course cog in datalake/draft-site/courses/.'
     - name: x-mx-reviewedOn
       type: date
       authoring: authored
@@ -2196,7 +2229,7 @@ mx:
       inPlainWords: 'Its owner commits as {value}.'
       optionalIn: [contact]
       definition: The git email the cockpit matches to identify the profile's owner.
-      example: scott@lpc.co.uk
+      example: dev@example.com
       status: canonical
       profile: x-mx-public
       context: 'Declared on a profile under collaborate/_users/.'

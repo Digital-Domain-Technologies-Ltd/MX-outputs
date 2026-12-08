@@ -57,36 +57,6 @@
   }
 
   /**
-   * An llms.txt wrapped as a minimal HTML page (Agent Directory Discovery
-   * Level 1): the text kept verbatim and escaped inside <pre>, a canonical
-   * link to the bare file, and explicit permission to index.
-   */
-  function llmsWrapper(text, title, canonical) {
-    return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>' + esc(title) + '</title>\n'
-      + '<meta name="robots" content="index, follow">\n'
-      + (canonical ? '<link rel="canonical" href="' + esc(canonical) + '">\n' : '')
-      + '</head>\n<body>\n<main>\n<pre class="llms-txt">' + esc(text) + '</pre>\n</main>\n</body>\n</html>';
-  }
-
-  /** An edge function that serves an existing plain llms.txt as an HTML page. */
-  var LLMS_WORKER = [
-    '// Cloudflare Worker: serve /llms.txt as text/html so Common Crawl indexes it.',
-    'export default {',
-    '  async fetch(request) {',
-    '    const url = new URL(request.url);',
-    '    if (url.pathname !== \'/llms.txt\') return fetch(request);',
-    '    const text = await (await fetch(request)).text();',
-    '    const safe = text.replace(/&/g, \'&amp;\').replace(/</g, \'&lt;\').replace(/>/g, \'&gt;\');',
-    '    const html = \'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>llms.txt</title>\'',
-    '      + \'<meta name="robots" content="index, follow">\'',
-    '      + \'<link rel="canonical" href="\' + url.origin + \'/llms.txt">\'',
-    '      + \'</head><body><main><pre class="llms-txt">\' + safe + \'</pre></main></body></html>\';',
-    '    return new Response(html, { headers: { \'content-type\': \'text/html; charset=utf-8\' } });',
-    '  },',
-    '};',
-  ].join('\n');
-
-  /**
    * Fix builders, keyed by finding id. Each returns {lang, where, snippet}.
    * ctx: {url, title, description, lang, organisation, author, today,
    *       pages: [{url, title, description}], blocked: [{token, owner}]}
@@ -166,16 +136,10 @@
       });
       var name = ctx.organisation || ctx.title || '[Site name]';
       var text = '# ' + name + '\n\n> ' + (ctx.description || '[One sentence that says what this site offers.]') + '\n\n## Pages\n\n' + list.join('\n');
-      return { lang: 'html', where: 'llms-txt', snippet: llmsWrapper(text, name, originOf(ctx.url) + '/llms.txt') };
-    },
-    'llms-not-html': function () {
-      return { lang: 'javascript', where: 'edge', snippet: LLMS_WORKER };
+      return { lang: 'markdown', where: 'llms-txt', snippet: text };
     },
     'llms-not-in-sitemap': function (ctx) {
       return { lang: 'xml', where: '/sitemap.xml', snippet: '<url><loc>' + esc(originOf(ctx.url)) + '/llms.txt</loc></url>' };
-    },
-    'llms-not-linked': function () {
-      return { lang: 'html', where: 'head', snippet: '<link rel="llms-txt" href="/llms.txt">' };
     },
   };
 

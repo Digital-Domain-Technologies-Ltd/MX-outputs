@@ -4,7 +4,7 @@ title: "Why llms.txt Isn't Working, and How to Fix It"
 description: "Most llms.txt implementations have two structural problems that stop agents reaching and reading them. Here are the fixes, and the checks that prove them."
 author: "Tom Cranstoun"
 created: "2026-04-09"
-modified: "2026-11-16"
+modified: "2026-12-07"
 type: "blog-post"
 mx:
   mxSpecVersion: "0.9"
@@ -101,7 +101,7 @@ The same relationships can go in the `<head>` of every page as `link` elements, 
 <link rel="alternate" type="text/markdown" href="/about.md">
 ```
 
-Leave `llms.txt` out of `sitemap.xml`. A sitemap lists the pages you want indexed for people; `llms.txt` is described as a curated overview for language models, not one of those pages ([llms.txt proposal](https://llmstxt.org/)). Listing it there, or dressing it up as an HTML page so a crawler indexes it, turns a reading guide into a search result that competes with the pages it links.
+List `llms.txt` in `sitemap.xml`. The entry tells crawlers the file exists and encourages Common Crawl to include it. `llms.txt` is described as a curated overview for language models ([llms.txt proposal](https://llmstxt.org/)), and it stays plain text for every client; the sitemap entry is what gets it found, not an HTML copy.
 
 These are not technical challenges. They are configuration decisions that most teams simply do not make, because the guidance around `llms.txt` rarely addresses how a machine reaches the file and reads it.
 

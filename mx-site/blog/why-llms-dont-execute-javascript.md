@@ -204,7 +204,7 @@ The convention uses `rel="describedby"` for this, either as an HTTP `Link` heade
 <link rel="describedby" href="/llms.txt">
 ```
 
-Leave `llms.txt` out of `sitemap.xml`. A sitemap lists the pages you want indexed for people; `llms.txt` is a reading guide for language models, not one of those pages.
+List `llms.txt` in `sitemap.xml`. The entry tells crawlers the file exists and encourages Common Crawl to include it.
 
 The full recipe and checklist are in the companion post: [Why llms.txt Isn't Working, and How to Fix It](https://mx.allabout.network/blog/llms-txt-guide.html).
 

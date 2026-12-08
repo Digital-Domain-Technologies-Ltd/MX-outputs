@@ -10,7 +10,7 @@ title: "Agent Discoverability: What Your Site Is Missing"
 description: "Diagnostic guide for website owners, the structured signals AI agents look for, what each gap costs, and what fixing it involves."
 author: "Tom Cranstoun"
 created: 2026-04-23
-modified: 2026-10-29
+modified: 2026-11-10
 version: "1.0"
 
 type: blog-post
@@ -22,7 +22,7 @@ mx:
   contextProvides:
     - "Diagnostic guide for website owners, the structured signals AI agents look for, what each gap costs, and what fixing it involves."
   stability: stable
-  purpose: "Diagnostic guide for website owners, the structured signals AI agents look for, what each gap costs, and what fixing it involves."
+  purpose: "Give website owners a checklist of the agent discovery signals they are missing and what each gap costs to fix."
   servedAt: https://mx.allabout.network/blog/agent-discoverability-checklist.html
   runbook: "Markdown source for the mx-site blog post. Edit here; the static HTML under mx-site/blog is generated from this file by the Intent CMS generator."
 
@@ -68,7 +68,7 @@ mx:
   <meta name="mx:status" content="published">
   <meta name="mx:contentType" content="blog-post">
   <meta name="mx:audience" content="humans, machines">
-  <!-- MX carrier tags. Vendor-namespaced fields are internal (ADR 63) and are
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
        never emitted here; a served page says what the document is, not how this
        estate is organised. Stewardship lives in the markdown source. -->
   <meta name="mx:name" content="Agent Discoverability: What Your Site Is Missing">
@@ -108,7 +108,7 @@ mx:
         "machine-experience",
         "ai-agents"
       ],
-      "wordCount": 2275,
+      "wordCount": 2273,
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://mx.allabout.network/#website"
@@ -145,8 +145,7 @@ mx:
       },
       "sameAs": [
         "https://find-and-update.company-information.service.gov.uk/company/03651124"
-      ],
-      "alternateName": "CogNovaMX Ltd"
+      ]
     },
     {
       "@type": "WebSite",
@@ -192,7 +191,7 @@ mx:
 <body>
   <!-- Skip to Content Link (WCAG Accessibility) -->
   <a href="#main" class="skip-link">Skip to main content</a>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
 
   <!-- Site Header -->
   <header class="site-header">
@@ -251,7 +250,7 @@ mx:
       </details>
 
       <!-- Article -->
-      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="2275">
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="2273">
         <header class="article-header">
           <h1>Agent Discoverability: What Your Site Is Missing</h1>
           <div class="article-meta"
@@ -291,7 +290,7 @@ mx:
 <p>An agent that is permitted to crawl your site still has no structured description of what it will find. <code>llms.txt</code> fills this gap, and 85% of sites have not implemented it.</p>
 <p>A site without <code>llms.txt</code> forces AI systems to infer its purpose, structure, and permissions from page content alone. That inference is imprecise. The model may mischaracterise the site's subject matter, miss important content areas, or apply default permissions that do not match your intent.</p>
 <p><code>llms.txt</code> is a plain text file at your domain root. It describes the site in terms an AI can use: what it is for, what its main sections contain, which pages are most relevant, and what you permit. It takes less than an hour to write for most sites and requires no technical infrastructure beyond the ability to place a file at your domain root.</p>
-<p>There is an important caveat. llms.txt is served as a text or markdown MIME type, not HTML. Training-time crawlers (Common Crawl and its derivatives) do not typically ingest non-HTML files. At inference time, agents go straight to relevant pages, they do not fetch a site-level directory first. To close this gap today, publish the same content as an HTML page (for example, <code>/llms.html</code> or <code>/about/for-agents</code>) and include it in your sitemap, so training crawlers ingest it and the guidance enters model knowledge bases.</p>
+<p>There is an important caveat. llms.txt is served as a text or markdown MIME type, not HTML, for every client. Training-time crawlers (Common Crawl and its derivatives) do not typically ingest non-HTML files. At inference time, agents go straight to relevant pages, they do not fetch a site-level directory first. Content meant for training crawlers therefore belongs in an ordinary HTML page (for example, <code>/about/for-agents</code>) linked from the site and listed in your sitemap, while the directory file stays plain text.</p>
 <p>A site without one is leaving its AI representation to chance. A site with one, plus an HTML equivalent in the sitemap, is providing agents with a briefing document before they start working with the content.</p>
 <h2 id="the-service-description-layer" tabindex="-1">The service description layer</h2>
 <p><code>llms.txt</code> describes content. An agent card describes a service.</p>
@@ -342,7 +341,7 @@ mx:
           <h2 id="reader-notice-heading">About this page</h2>
           <ul>
             <li>Written by Tom Cranstoun.</li>
-            <li>Last changed on 2026-10-29.</li>
+            <li>Last changed on 2026-11-10.</li>
           </ul>
         </footer>
 
@@ -361,7 +360,7 @@ mx:
         </div>
         <div class="post-conclusion-cta">
           <p class="post-conclusion-eyebrow">Continue the conversation</p>
-          <p class="post-conclusion-prompt">Want to talk through where your organisation sits on the agent-readiness curve?</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
           <ul class="post-conclusion-links">
             <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
             <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>

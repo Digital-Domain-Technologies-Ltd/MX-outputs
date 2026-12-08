@@ -10,8 +10,8 @@ title: "A Signature Has to Outlast the Maths"
 description: "Never panic. The post-quantum headlines of 30 November to 5 December 2026 are not a break of MX content, but signatures have to stay trustworthy for years. Official statements urge speed, and also say there is no immediate and widespread threat. What REGINALD signs with, what the code does when the algorithm changes, and the plan."
 author: Tom Cranstoun
 created: "2026-12-03"
-modified: 2026-12-06
-version: "0.18"
+modified: 2026-12-08
+version: "0.21"
 category: mx-content
 type: blog-post
 tags: [watching-the-machines, post-quantum, cryptography, signatures, provenance, attestation, reginald, readiness, machine-experience]
@@ -69,6 +69,8 @@ mx:
     - "the hybrid ML-DSA-44/Ed25519 algorithm first"
     - "ECDSA P-384 is not quantum-resistant"
     - "Neither is enabled by default yet."
+    - "No practical break of deployed cryptography has been publicly confirmed in connection with these findings."
+    - "aggressively bringing forward the migration of our own systems from several years out to the first half of 2027"
   purpose: "Explain what post-quantum cryptography means for MX provenance and for REGINALD's signatures, say plainly what the code does and what it doesn't, and set out the readiness plan and call it readiness."
   refersTo:
     - https://mx.allabout.network/blog/drafts/watching-the-machines/
@@ -91,6 +93,13 @@ mx:
     - https://hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html
     - https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8
     - https://linuxiac.com/openssh-adopts-new-cryptographic-defaults/
+    - https://blog.google/security/keeping-https-connections-safe-in-chrome/
+    - https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/
+    - https://pkic.org/2026/12/06/post-quantum-cryptography-is-now-a-board-matter/
+    - https://ctlogs.dev/blog/post-quantum-tls-certificates
+    - https://github.com/TrustedRootProgram/Program-Requirements/blob/b0096788702a93d7061eb491d5eeb9c7cfa1b07d/Announcements.md
+    - https://www.csoonline.com/article/4257312/
+    - https://agilitycms.com/blog/post-quantum-cryptography-hosting
 ---
 -->
 <!-- MX-SOURCE-FRONTMATTER:END -->
@@ -138,7 +147,7 @@ mx:
        estate is organised. Stewardship lives in the markdown source. -->
   <meta name="mx:name" content="A Signature Has to Outlast the Maths">
   <meta name="mx:type" content="blog-post">
-  <meta name="mx:version" content="0.18">
+  <meta name="mx:version" content="0.21">
   <meta name="mx:author" content="Tom Cranstoun">
   <link rel="mx" href="https://mx.allabout.network/blog/drafts/watching-the-machines/a-signature-has-to-outlast-the-maths.html">
   <!-- WICG AI Content Disclosure (https://github.com/WICG/proposals/issues/261) - derived from /AI-USAGE.json per the MX AI Usage Declaration draft §4.7 -->
@@ -254,13 +263,48 @@ mx:
           "@type": "CreativeWork",
           "name": "linuxiac.com",
           "url": "https://linuxiac.com/openssh-adopts-new-cryptographic-defaults/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "blog.google",
+          "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "blogs.windows.com",
+          "url": "https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "pkic.org",
+          "url": "https://pkic.org/2026/12/06/post-quantum-cryptography-is-now-a-board-matter/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "ctlogs.dev",
+          "url": "https://ctlogs.dev/blog/post-quantum-tls-certificates"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "github.com",
+          "url": "https://github.com/TrustedRootProgram/Program-Requirements/blob/b0096788702a93d7061eb491d5eeb9c7cfa1b07d/Announcements.md"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "csoonline.com",
+          "url": "https://www.csoonline.com/article/4257312/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "agilitycms.com",
+          "url": "https://agilitycms.com/blog/post-quantum-cryptography-hosting"
         }
       ],
       "keywords": [
         "machine-experience",
         "ai-agents"
       ],
-      "wordCount": 3654,
+      "wordCount": 4575,
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://mx.allabout.network/#website"
@@ -393,6 +437,7 @@ mx:
         <li><a href="#what-this-means-for-mx">What This Means for MX</a></li>
         <li><a href="#what-reginald-does-before-any-change">What REGINALD Does Before Any Change</a></li>
         <li><a href="#the-plan">The Plan</a></li>
+        <li><a href="#what-to-do-next">What to Do Next</a></li>
         <li><a href="#a-declared-interest">A Declared Interest</a></li>
         <li><a href="#method">Method</a></li>
         <li><a href="#what-to-do-about-it">What to Do About It</a></li>
@@ -402,18 +447,18 @@ mx:
       </details>
 
       <!-- Article -->
-      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="3654">
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="4575">
         <header class="article-header">
           <h1>A Signature Has to Outlast the Maths</h1>
           <div class="article-meta"
                data-published="2026-12-03"
                data-modified="2026-12-03"
-               data-reading-time="19 min">
+               data-reading-time="23 min">
             <time datetime="2026-12-03">3 December 2026</time>
             <span>·</span>
             <span>Tom Cranstoun</span>
             <span>·</span>
-            <span>19 min read</span>
+            <span>23 min read</span>
           </div>
         </header>
 
@@ -468,7 +513,11 @@ mx:
 <p>One thing in that list is weaker than it sounds. The key records carry <code>retiredAt</code>, but neither verifier looks at it yet. The field records the date; nothing acts on it. Making a retired key stop verifying new signatures is part of the work.</p>
 <h2 id="the-plan" tabindex="-1">The Plan</h2>
 <p>The plan is a hybrid signature: ML-DSA beside Ed25519, on the same record, so that anyone forging it has to break both. Once tooling matures, and only then, the Ed25519 keys are retired, using the <code>retiredAt</code> field that's already there. For REGINALD it's a future item, with no date and no commitment. REGINALD isn't post-quantum ready. For a sense of when the surrounding world will have moved under NIST standards, NIST's transition report, IR 8547 (final, October 2026), lists EdDSA, the family Ed25519 belongs to, as deprecated after 2030 and disallowed after 2035. On 3 December 2026 NIST wrote: &quot;NIST has assessed the recent research results reported by Anthropic and remains confident in the security of our post-quantum cryptography standards.&quot; It also wrote: &quot;NIST is assessing the adequacy of current quantum-vulnerable encryption standards and will soon release a revised and more aggressive deprecation timeline that emphasizes PQC deployment.&quot; The 2030 and 2035 dates in that report may tighten. That calendar isn't the only reason to plan a switch. A change like this would also need a design for how two signatures share one record, and that hasn't been written.</p>
+<p>None of this changes the plan. In a joint statement reported by CSO Online on 7 December 2026, OpenAI and Anthropic say they're &quot;aggressively bringing forward the migration of our own systems from several years out to the first half of 2027&quot;. That's the same instinct behind the hybrid plan. If Ed25519 holds, the record stays sound. If it weakens, the plan puts ML-DSA beside it on the same record, so a forger would have to break both. There's no need to panic. <!-- reader-context-ok: CSO Online is the publication's own name --></p>
+<p>There's good news on connections, too. Joel Varty of Agility CMS wrote a clear, practical post on 6 December 2026, <a href="https://agilitycms.com/blog/post-quantum-cryptography-hosting">Post-Quantum Cryptography: What It Means for Your Website and Apps</a>, and his team didn't just read the hosting platforms' announcements: they ran live TLS handshakes against them to see what each one actually negotiated. Agility reports that every connection it checked to its own stack negotiated X25519MLKEM768 over TLS 1.3. That covers the Content Manager, the Content Fetch API and asset CDN, the Management API and the Agility MCP server. It's encouraging, but it's key exchange for connections, not signatures, so it doesn't change what REGINALD signs with. That's Ed25519 today, with ML-DSA beside it as a plan that has no date. <!-- reader-context-ok: TLS (Transport Layer Security) and MCP (Model Context Protocol) are named inside Joel Varty's own product names and in Agility's reported checks, quoted as his post has them --> <!-- reader-frame-ok: "today" states what REGINALD signs with as of this post's writing, 8 December 2026 --></p>
 <p>The 30 November papers made me add one line: a hybrid helps only if the two halves depend on different maths. ML-DSA and ML-KEM are both built on structured lattices, and Anthropic says its results lower its long-term confidence in exactly that. The Cryptography Incident Review Group says: &quot;We also encourage hybrids that combine schemes based on different mathematical foundations&quot;. The statements of 2 December concern some cryptography in use; they do not say they refer to ML-KEM or ML-DSA, and they are not a reason to treat those standards as the ones at risk. Attacks found by AI are part of the threat model. Reuters quoted Cloudflare's Matthew Prince calling the new standards &quot;maybe more appropriately called post-AI&quot;. That's a further reason to keep locks we can change: a hybrid, and SLH-DSA kept open as the alternative second signature, since it doesn't depend on lattices. I haven't decided between them, and I've said so.</p>
+<h2 id="what-to-do-next" tabindex="-1">What to Do Next</h2>
+<p>I keep the current, dated advice in one place: <strong><a href="https://mx.allabout.network/blog/the-post-quantum-advice-as-it-stands.html">The Post-Quantum Advice, as It Stands</a></strong>. If you want help finding what depends on cryptography in your own services and code, CogNovaMX offers a post-quantum readiness consultancy engagement, which includes a repository check. It's paid work, it isn't a certificate, and it guarantees no outcome. Write to <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>.</p>
 <h2 id="a-declared-interest" tabindex="-1">A Declared Interest</h2>
 <p>I wrote the MX books and consult on MX through CogNovaMX; Tityra sells AX audits. REGINALD is part of CogNovaMX's work. I stand to gain if readers care about provenance. I checked the standards and the news against primary sources, listed below, and the statements about REGINALD against the code. I work with AI assistants, including Claude, and Anthropic is the company behind the 30 November research; I've reported what it and others said and haven't tested the maths myself.</p>
 <h2 id="method" tabindex="-1">Method</h2>
@@ -481,6 +530,9 @@ mx:
 </li>
 <li>
 <p><strong>OpenSSH.</strong> I read Damien Miller's portable commit <a href="https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8">5b63da24</a> and its diff on 6 December 2026. The author date is 3 December 2026. The change is to the Elliptic Curve Digital Signature Algorithm (ECDSA). The first line of the message is &quot;upstream: switch default key type generated to ECDSA NISTP384; ok&quot;, and the next line is &quot;markus@&quot;. The diff changes <code>DEFAULT_KEY_TYPE_NAME</code> from &quot;ed25519&quot; to &quot;ecdsa&quot; and <code>DEFAULT_BITS_ECDSA</code> from 256 to 384. The commit gives no reason. I also read Bobby Borisov's 6 December 2026 Linuxiac article <a href="https://linuxiac.com/openssh-adopts-new-cryptographic-defaults/">&quot;OpenSSH Adopts New Cryptographic Defaults&quot;</a> the same day, and I have quoted it only as that page printed the words. Linuxiac does not date the composite ML-DSA-87/ECDSA P-384 support, so no date is given for that addition here.</p>
+</li>
+<li>
+<p><strong>Chrome, Edge, the PKI Consortium and ctlogs.dev.</strong> I read these pages on 7 December 2026. The Chrome Security Team's 3 December 2026 post is <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Keeping HTTPS Connections Safe in Chrome</a>. The Microsoft Edge Team's 4 December 2026 post is <a href="https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/">Post-quantum certificate changes coming to Microsoft Edge</a>. The 6 December 2026 post from the PKI Consortium, a group working on public key infrastructure (PKI), is <a href="https://pkic.org/2026/12/06/post-quantum-cryptography-is-now-a-board-matter/">Post-Quantum Cryptography Is Now a Board Matter</a>. I also read the ctlogs.dev page on Chrome's P-256 CA change, and the Microsoft Trusted Root Program announcement of 4 December 2026, <a href="https://github.com/TrustedRootProgram/Program-Requirements/blob/b0096788702a93d7061eb491d5eeb9c7cfa1b07d/Announcements.md">Microsoft to Remove Trust in ECDSA P-256 Root Certificates</a>. Quotations are as those pages printed them. That announcement sets 23 February 2027 for Windows and names root certificates. The Edge post does not mention that Windows date.</p>
 </li>
 <li>
 <p><strong>Dates.</strong> NIST IR 8547, read in its published PDF, for the 2030 and 2035 dates and the EdDSA entry. NIST's 3 December 2026 statement was read from the NIST page.</p>
@@ -498,6 +550,9 @@ mx:
 <p><strong>The NSA advisory PDF.</strong> Immediate Actions to Push Toward Post-Quantum, Cybersecurity Advisory PP-26-4956 (December 2026), at <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">the NSA's published PDF</a>. The inventory step, as quoted by Valsorda, lists EdDSA among algorithms to record. A later line tells readers to remove all weaker elliptic-curve options and names no curve. The advisory doesn't say those schemes are broken.</p>
 </li>
 <li>
+<p><strong>CSO Online.</strong> I read Gyana Swain's article of 7 December 2026, &quot;A new cryptography clock starts ticking as AI labs accelerate post-quantum shift&quot;, from <a href="https://www.csoonline.com/article/4257312/">its page</a> on 8 December 2026. It reports a joint statement from OpenAI and Anthropic, and quotes them as &quot;aggressively bringing forward the migration of our own systems from several years out to the first half of 2027&quot;. I did not read the joint statement itself, so the wording is as CSO Online printed it. <!-- reader-context-ok: CSO Online is the publication's own name --></p>
+</li>
+<li>
 <p><strong>REGINALD.</strong> I read the signing and key-entry code, and both verifiers, on 3 December 2026. I describe what they do and nothing about how they're built.</p>
 </li>
 <li>
@@ -506,11 +561,16 @@ mx:
 <li>
 <p><strong>Dan Roberts's and Martin Shkreli's later posts.</strong> Dan Roberts's X post of 4 December 2026 at 23:33:32 UK time, and Martin Shkreli's X post of 4 December 2026 at 23:52:40 UK time, were read in full from the posts themselves on 5 December 2026. The wording quoted is as those posts print it, including Shkreli's &quot;galatic&quot; and the ampersand in &quot;ECs are breakable &amp; on pathway to trivial breaks.&quot; Each live text also ends with a short URL that X appends for a quoted post (<code>https://t.co/TfW8eKMfde</code> on Roberts's post and <code>https://t.co/RspyP8IJ3v</code> on Shkreli's); those URLs are not treated as part of the wording quoted here.</p>
 </li>
+<li>
+<p><strong>Agility CMS and NIST IR 8547.</strong> I read Joel Varty's post of 6 December 2026, <a href="https://agilitycms.com/blog/post-quantum-cryptography-hosting">Post-Quantum Cryptography: What It Means for Your Website and Apps</a>, from its page on 8 December 2026. It says that on 6 December 2026 Agility ran live TLS handshakes against the big hosting platforms, and that every connection it checked to its own stack negotiated X25519MLKEM768 over TLS 1.3: the Content Manager, the Content Fetch API and asset CDN, the Management API and the Agility MCP server. Those results are Agility's, as reported in Joel's post, and I did not run the checks. X25519MLKEM768 is a key exchange for connections, not a signature. For NIST IR 8547, I read the published PDF linked from <a href="https://csrc.nist.gov/pubs/ir/8547/final">the CSRC page for the final report</a> on 8 December 2026. The CSRC document history lists &quot;10/27/26: IR 8547 (Final)&quot;, and Table 2 lists EdDSA as &quot;Deprecated after 2030&quot; and &quot;Disallowed after 2035&quot;. <!-- reader-context-ok: TLS (Transport Layer Security) and MCP (Model Context Protocol) are named inside Joel Varty's own product names and in Agility's reported checks, quoted as his post has them --></p>
+</li>
 </ul>
 <h2 id="what-to-do-about-it" tabindex="-1">What to Do About It</h2>
 <p>Never panic. Keep your signing tools and the records around them updated, and plan the switch calmly.</p>
 <p>Neal Krawetz put it plainly in <a href="https://hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html">&quot;The Latest AI Bogeyman&quot;</a> on The Hacker Factor Blog on 1 December 2026: &quot;The problem isn't AI. The problem comes from the existing vulnerabilities.&quot;</p>
 <p>On 3 December 2026 Damien Miller changed the default key type in OpenSSH's <code>ssh-keygen</code> from Ed25519 to the Elliptic Curve Digital Signature Algorithm (ECDSA), and the default ECDSA size from 256 bits to 384. The portable commit is <a href="https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8">5b63da24</a>. Its message reads &quot;upstream: switch default key type generated to ECDSA NISTP384; ok&quot;, with &quot;markus@&quot; on the next line. It doesn't give a reason. Bobby Borisov wrote for Linuxiac on 6 December 2026, in <a href="https://linuxiac.com/openssh-adopts-new-cryptographic-defaults/">&quot;OpenSSH Adopts New Cryptographic Defaults&quot;</a>, that those default settings &quot;have not yet made their way into a stable OpenSSH release.&quot; He also wrote that a separate commit the same day put &quot;the hybrid ML-DSA-44/Ed25519 algorithm first&quot; in the signature preference order. He notes that &quot;ECDSA P-384 is not quantum-resistant&quot;, and that initial support for composite ML-DSA-87/ECDSA P-384 signatures is there too. Then he adds: &quot;Neither is enabled by default yet.&quot; So OpenSSH is moving a step at a time, and there's nothing here to panic about. None of that changes REGINALD's signing algorithm. If you generate keys from a script, name the type with <code>-t</code>. That's my own advice. Neither source says it.</p>
+<p>If you also run a website, there is a separate practical step. From 15 March 2027, Chrome intends to stop trusting Certification Authority (CA) keys that use ECDSA P-256, and Microsoft Edge and WebView2 plan to stop trusting those keys by the same date. Check the CA keys in your certificate chain as well as the leaf. Ask for a replacement certificate if a CA in that chain uses ECDSA P-256. Windows has an earlier date for root certificates: Microsoft's Trusted Root Program plans to remove trust in ECDSA P-256 roots on 23 February 2027. On 7 December 2026 my agents checked the certificate chains of the sites in my registry and found a mix. This is a certificate swap. It does not change REGINALD's signing algorithm.</p>
+<p>The PKI Consortium wrote, on 6 December 2026: &quot;No practical break of deployed cryptography has been publicly confirmed in connection with these findings.&quot; Source: <a href="https://pkic.org/2026/12/06/post-quantum-cryptography-is-now-a-board-matter/">Post-Quantum Cryptography Is Now a Board Matter</a>. Cloudflare has said it will be fully post-quantum in 2027. The fuller account of the browser dates is in <a href="https://mx.allabout.network/blog/the-encryption-headlines-read-slowly.html">The Encryption Headlines, Read Slowly</a>.</p>
 <p>If you sign records that machines will rely on, ask four things of your own system. Which algorithm signs, and is that written in the record or only assumed? What does the verifier do when it meets a different one? Can a key be retired, and does anything check? And who would notice if a second signature were added?</p>
 <p>If the answers are &quot;Ed25519, written in the record, it refuses, yes and a date, and we would&quot;, you're where REGINALD is, with the same gap in the retirement check. If you can't answer them, finding out is the readiness work, and none of it needs a quantum computer.</p>
 <ul>
@@ -549,6 +609,13 @@ mx:
 <li>Krawetz, N. (2026, December 1). <a href="https://hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html">The Latest AI Bogeyman</a>. The Hacker Factor Blog.</li>
 <li>Miller, D. (2026, December 3). <a href="https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8">upstream: switch default key type generated to ECDSA NISTP384; ok</a>. openssh-portable, commit 5b63da24d393ec5f08ec4371e09b692fc86587a8. The next line of the message is &quot;markus@&quot;.</li>
 <li>Borisov, B. (2026, December 6). <a href="https://linuxiac.com/openssh-adopts-new-cryptographic-defaults/">OpenSSH Adopts New Cryptographic Defaults</a>. Linuxiac.</li>
+<li>Chrome Security Team. (2026, December 3). <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Keeping HTTPS Connections Safe in Chrome</a>.</li>
+<li>Microsoft Edge Team. (2026, December 4). <a href="https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/">Post-quantum certificate changes coming to Microsoft Edge</a>.</li>
+<li>Bailey, C., &amp; van Brouwershaven, P. (2026, December 6). <a href="https://pkic.org/2026/12/06/post-quantum-cryptography-is-now-a-board-matter/">Post-Quantum Cryptography Is Now a Board Matter</a>. PKI Consortium.</li>
+<li>ctlogs.dev. <a href="https://ctlogs.dev/blog/post-quantum-tls-certificates">Chrome P-256 CA distrust</a>. Updated 7 December 2026 with Microsoft's plans for Edge and Windows.</li>
+<li>Microsoft Trusted Root Program. (2026, December 4). <a href="https://github.com/TrustedRootProgram/Program-Requirements/blob/b0096788702a93d7061eb491d5eeb9c7cfa1b07d/Announcements.md">Microsoft to Remove Trust in ECDSA P-256 Root Certificates</a>. Microsoft.</li>
+<li>Swain, G. (2026, December 7). <a href="https://www.csoonline.com/article/4257312/">A new cryptography clock starts ticking as AI labs accelerate post-quantum shift</a>. CSO Online. <!-- reader-context-ok: CSO Online is the publication's own name --></li>
+<li>Varty, J. (2026, December 6). <a href="https://agilitycms.com/blog/post-quantum-cryptography-hosting">Post-Quantum Cryptography: What It Means for Your Website and Apps</a>. Agility CMS.</li>
 </ul>
 
 
@@ -556,8 +623,8 @@ mx:
           <h2 id="reader-notice-heading">About this page</h2>
           <ul>
             <li>Written by Tom Cranstoun.</li>
-            <li>Last changed on 2026-12-06.</li>
-            <li>It cites <a href="https://csrc.nist.gov/pubs/fips/203/final" rel="noopener">csrc.nist.gov/pubs/fips/203/final</a>, <a href="https://csrc.nist.gov/pubs/fips/204/final" rel="noopener">csrc.nist.gov/pubs/fips/204/final</a>, <a href="https://csrc.nist.gov/pubs/fips/205/final" rel="noopener">csrc.nist.gov/pubs/fips/205/final</a>, <a href="https://cirg.org/statements/1/" rel="noopener">cirg.org/statements/1</a>, <a href="https://words.filippo.io/nsa-advisory/" rel="noopener">words.filippo.io/nsa-advisory</a>, <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF" rel="noopener">media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF</a>, <a href="https://therecord.media/uk-cryptography-cyber-encryption" rel="noopener">therecord.media/uk-cryptography-cyber-encryption</a>, <a href="https://www.newscientist.com/article/2602346-uk-security-agency-confirms-there-is-a-real-threat-to-encryption/" rel="noopener">www.newscientist.com/article/2602346-uk-security-agency-confirms-there-is-a-real-threat-to-encryption</a>, <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" rel="noopener">www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security</a>, <a href="https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/" rel="noopener">the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption</a>, <a href="https://finance.yahoo.com/technology/article/quantum-stocks-big-week-runs-into-an-openai-rumor--which-is-still-bad-for-bitcoin-224206123.html" rel="noopener">finance.yahoo.com/technology/article/quantum-stocks-big-week-runs-into-an-openai-rumor--which-is-still-bad-for-bitcoin-224206123.html</a>, <a href="https://x.com/danintheory/status/2128996152158904401" rel="noopener">x.com/danintheory/status/2128996152158904401</a>, <a href="https://x.com/MartinShkreli/status/2129000967035376095" rel="noopener">x.com/MartinShkreli/status/2129000967035376095</a>, <a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/" rel="noopener">www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020</a>, <a href="https://hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html" rel="noopener">hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html</a>, <a href="https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8" rel="noopener">github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8</a> and <a href="https://linuxiac.com/openssh-adopts-new-cryptographic-defaults/" rel="noopener">linuxiac.com/openssh-adopts-new-cryptographic-defaults</a>.</li>
+            <li>Last changed on 2026-12-08.</li>
+            <li>It cites <a href="https://csrc.nist.gov/pubs/fips/203/final" rel="noopener">csrc.nist.gov/pubs/fips/203/final</a>, <a href="https://csrc.nist.gov/pubs/fips/204/final" rel="noopener">csrc.nist.gov/pubs/fips/204/final</a>, <a href="https://csrc.nist.gov/pubs/fips/205/final" rel="noopener">csrc.nist.gov/pubs/fips/205/final</a>, <a href="https://cirg.org/statements/1/" rel="noopener">cirg.org/statements/1</a>, <a href="https://words.filippo.io/nsa-advisory/" rel="noopener">words.filippo.io/nsa-advisory</a>, <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF" rel="noopener">media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF</a>, <a href="https://therecord.media/uk-cryptography-cyber-encryption" rel="noopener">therecord.media/uk-cryptography-cyber-encryption</a>, <a href="https://www.newscientist.com/article/2602346-uk-security-agency-confirms-there-is-a-real-threat-to-encryption/" rel="noopener">www.newscientist.com/article/2602346-uk-security-agency-confirms-there-is-a-real-threat-to-encryption</a>, <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" rel="noopener">www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security</a>, <a href="https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/" rel="noopener">the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption</a>, <a href="https://finance.yahoo.com/technology/article/quantum-stocks-big-week-runs-into-an-openai-rumor--which-is-still-bad-for-bitcoin-224206123.html" rel="noopener">finance.yahoo.com/technology/article/quantum-stocks-big-week-runs-into-an-openai-rumor--which-is-still-bad-for-bitcoin-224206123.html</a>, <a href="https://x.com/danintheory/status/2128996152158904401" rel="noopener">x.com/danintheory/status/2128996152158904401</a>, <a href="https://x.com/MartinShkreli/status/2129000967035376095" rel="noopener">x.com/MartinShkreli/status/2129000967035376095</a>, <a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/" rel="noopener">www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020</a>, <a href="https://hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html" rel="noopener">hackerfactor.com/blog/index.php?/archives/1110-The-Latest-AI-Bogeyman.html</a>, <a href="https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8" rel="noopener">github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8</a>, <a href="https://linuxiac.com/openssh-adopts-new-cryptographic-defaults/" rel="noopener">linuxiac.com/openssh-adopts-new-cryptographic-defaults</a>, <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" rel="noopener">blog.google/security/keeping-https-connections-safe-in-chrome</a>, <a href="https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/" rel="noopener">blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge</a>, <a href="https://pkic.org/2026/12/06/post-quantum-cryptography-is-now-a-board-matter/" rel="noopener">pkic.org/2026/12/06/post-quantum-cryptography-is-now-a-board-matter</a>, <a href="https://ctlogs.dev/blog/post-quantum-tls-certificates" rel="noopener">ctlogs.dev/blog/post-quantum-tls-certificates</a>, <a href="https://github.com/TrustedRootProgram/Program-Requirements/blob/b0096788702a93d7061eb491d5eeb9c7cfa1b07d/Announcements.md" rel="noopener">github.com/TrustedRootProgram/Program-Requirements/blob/b0096788702a93d7061eb491d5eeb9c7cfa1b07d/Announcements.md</a>, <a href="https://www.csoonline.com/article/4257312/" rel="noopener">www.csoonline.com/article/4257312</a> and <a href="https://agilitycms.com/blog/post-quantum-cryptography-hosting" rel="noopener">agilitycms.com/blog/post-quantum-cryptography-hosting</a>.</li>
           </ul>
         </footer>
 

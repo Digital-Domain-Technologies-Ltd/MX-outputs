@@ -99,7 +99,7 @@ Specifies how a cog can be signed to attest provenance and integrity. Defines tw
 
 ### 9. Agent Directory Discovery
 
-How hosts should expose agent-directory files (such as `llms.txt`) so AI training pipelines, search indexers, and agent crawlers can find them reliably. Three-layer conformance: Level 1 is HTML transport (the file is served as text/html or linked as a resource), Level 2 is sitemap inclusion (it's listed there), Level 3 is resilience (fallback mechanisms if the primary URL fails). This note is directly relevant to our current `llms.txt` implementation.
+How hosts should expose agent-directory files (such as `llms.txt`) so AI training pipelines, search indexers, and agent crawlers can find them reliably. Three-layer conformance: Level 1 is plain text transport (the file is served as text/plain to every client; Common Crawl reads HTML, so content meant for it lives in ordinary HTML pages), Level 2 is sitemap inclusion (it's listed there), Level 3 is resilience (fallback mechanisms if the primary URL fails). This note is directly relevant to our current `llms.txt` implementation.
 
 <a href="https://github.com/ddttom/mx-shared-gathering/blob/pre-first-proposal-archive/draft-agent-directory-discovery.md" rel="noopener">Read draft-agent-directory-discovery.md on GitHub</a>
 

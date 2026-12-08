@@ -10,7 +10,7 @@ title: "Your Site Generator Should Emit llms.txt Automatically"
 description: "Every site generator automatically creates sitemap.xml, robots.txt, and feed.xml. llms.txt should be alongside them. Generated from your site structure, kept current, deployed without manual maintenance."
 author: "Tom Cranstoun"
 created: 2026-06-30
-modified: 2026-11-16
+modified: 2026-12-07
 version: "1.1"
 
 type: blog-post
@@ -37,6 +37,7 @@ mx:
   <meta name="description" content="Every site generator automatically creates sitemap.xml, robots.txt, and feed.xml. llms.txt should be alongside them. Generated from your site structure, kept current, deployed without manual maintenance.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://mx.allabout.network/blog/drafts/agent-web/your-site-generator-should-emit-llms-txt.html">
+  <link rel="alternate" type="text/markdown" href="your-site-generator-should-emit-llms-txt.md">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
@@ -108,7 +109,7 @@ mx:
         "machine-experience",
         "ai-agents"
       ],
-      "wordCount": 1108,
+      "wordCount": 1102,
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://mx.allabout.network/#website"
@@ -191,7 +192,7 @@ mx:
 <body>
   <!-- Skip to Content Link (WCAG Accessibility) -->
   <a href="#main" class="skip-link">Skip to main content</a>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
 
   <!-- Site Header -->
   <header class="site-header">
@@ -247,7 +248,7 @@ mx:
       </details>
 
       <!-- Article -->
-      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="1108">
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="1102">
         <header class="article-header">
           <h1>Your Site Generator Should Emit llms.txt Automatically</h1>
           <div class="article-meta"
@@ -297,7 +298,7 @@ mx:
 <p><strong>Emit it as Markdown text.</strong> The file is served as it is, with <code>Content-Type: text/plain</code> or <code>text/markdown</code> and no HTML wrapper, so any agent or tool that fetches it gets the Markdown the convention defines. Lighthouse's <code>llms-txt</code> audit checks exactly this (<a href="https://github.com/GoogleChrome/lighthouse/blob/main/core/audits/agentic/llms-txt.js">Lighthouse source</a>).</p>
 </li>
 <li>
-<p><strong>Keep it out of sitemap.xml.</strong> The sitemap lists the pages you want indexed for people. <code>llms.txt</code> is a reading guide for language models, not one of those pages, so the generator leaves it out.</p>
+<p><strong>List it in sitemap.xml.</strong> The entry tells crawlers the file exists and encourages Common Crawl to include it, so the generator writes <code>/llms.txt</code> in as one of its URLs.</p>
 </li>
 <li>
 <p><strong>Add a link tag to every page.</strong> In the <code>&lt;head&gt;</code> template that runs on every page, add <code>&lt;link rel=&quot;describedby&quot; href=&quot;/llms.txt&quot;&gt;</code>, the relation the convention uses, so any agent that lands on any page can find the index (<a href="https://llmstxt.org/">llms.txt proposal</a>).</p>
@@ -327,7 +328,7 @@ mx:
 <p><strong>Serve it as text.</strong> Write it as a static <code>.txt</code> file so the server sends <code>text/plain</code>, and make sure no rewrite rule or router answers for it with an HTML page.</p>
 </li>
 <li>
-<p><strong>Leave it out of the sitemap</strong> during generation.</p>
+<p><strong>List it in the sitemap</strong> during generation.</p>
 </li>
 <li>
 <p><strong>Inject the <code>describedby</code> link tag</strong> into your page templates.</p>
@@ -368,7 +369,7 @@ mx:
           <h2 id="reader-notice-heading">About this page</h2>
           <ul>
             <li>Written by Tom Cranstoun.</li>
-            <li>Last changed on 2026-11-16.</li>
+            <li>Last changed on 2026-12-07.</li>
           </ul>
         </footer>
 
