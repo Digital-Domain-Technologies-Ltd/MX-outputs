@@ -13,7 +13,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "What's the difference between content governance and content infrastructure? One is process; the other is technical platform. Clear explanation of how they relate and why both matter for AI-era publishing."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

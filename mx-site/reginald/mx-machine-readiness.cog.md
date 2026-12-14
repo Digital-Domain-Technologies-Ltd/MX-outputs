@@ -256,10 +256,7 @@ mx:
   # Public extension fields are flat, at Zone 2: the x-mx- prefix
   # keeps its hyphens and the name after it is camelCase, the same
   # spelling rule as standard fields (Note 4 §10.2, NDR-14).
-  x-mx-reginaldService: REGINALD
   x-mx-reginaldOperator: CogNovaMX
-  x-mx-reginaldRegistryRecord: https://reginald.allabout.com/r/ddt/papers/mx-machine-readiness
-  x-mx-reginaldDeployment: third-party-managed
   # deployment values: third-party-managed | private | air-gapped
 
   # ── Temporal stance (vendor extension) ──

@@ -20,7 +20,6 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "The demand-side lever the AI-energy debate misses: inference is roughly 90% of AI energy use, much of it redundant, and machine-readable content reduces the work per task."
   x-mx-twinOf: https://mx.allabout.network/blog/reduce-inference-save-energy.html

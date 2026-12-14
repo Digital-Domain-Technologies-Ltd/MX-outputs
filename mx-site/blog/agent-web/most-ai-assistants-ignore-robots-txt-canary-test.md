@@ -14,7 +14,6 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
   contextProvides:
     - "A canary-based test of 12 AI assistants found only ChatGPT, Claude and Perplexity respected a disallowed URL. The other nine fetched it anyway, and most read the page back to the user."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

@@ -1,7 +1,7 @@
 title: CogNovaMX Field Extensions
-version: '2.26'
+version: '2.28'
 created: '2026-04-15'
-modified: '2026-12-13'
+modified: '2026-12-14'
 author: Tom Cranstoun
 description: >-
   CogNovaMX vendor extensions to the MX open standard, published as a reference pack for other vendors authoring their
@@ -1732,8 +1732,9 @@ mx:
         (fleet-grant, get-it-done, goal) that may stand in for an approval.
       example: '{required: [{verb: merge, target: github, approver: any-fleet-hic, signed: none}], humanPerforms: [], standingGrants: []}'
       notes: >-
-        An approval cannot grant an act that is not an ability. No standing grant covers send, pay or publish. A fido2
-        approval needs an approver with an enrolled hardware key in scripts/lib/operators.json.
+        An approval cannot grant an act that is not an ability. No standing grant covers send or pay, and only a goal or
+        get-it-done grant covers publish, never the fleet grant. A fido2 approval needs an approver with an enrolled
+        hardware key in scripts/lib/operators.json.
       status: experimental
       profile: x-mx-public
       context: 'Declared on an agent profile so a resolver can answer needs-approval, and name the approver, instead of a bare allow or deny.'
@@ -1742,9 +1743,13 @@ mx:
       authoring: authored
       definition: >-
         How much the agent may do: daily caps per verb and target, rate limits over an ISO 8601 window, session limits
-        (wall clock, tool calls, model calls, files) and a model spend ceiling.
+        (wall clock, tool calls, model calls, files), a model spend ceiling, and a spend limit that is proposed and not
+        yet in force.
       example: '{caps: [{verb: send, target: email, perDay: 5}], rate: [{target: github, max: 30, window: PT1M}]}'
-      notes: An approval never lifts a limit, and a limit with no count supplied fails closed.
+      notes: >-
+        An approval never lifts a limit, and a limit with no count supplied fails closed. A spendProposal has the shape
+        of spendLimit with status proposed and a decidedBy person, and its amount may be null until that person sets
+        it; the resolver never reads it.
       status: experimental
       profile: x-mx-public
       context: 'Declared on an agent profile so the volume of an allowed act is bounded as well as the act.'
@@ -2058,6 +2063,36 @@ mx:
       status: experimental
       profile: x-mx-public
       context: 'Declared under the mx block of any cog with other names.'
+    - name: x-mx-perspectives
+      type: object
+      authoring: authored
+      inPlainWords: 'How the decision looks from each side: {value}.'
+      optionalIn: [cog]
+      definition: >-
+        What surrounded a decision, on a decision cog (an ADR, a BDR, or a cog whose x-mx-assertion is decided):
+        the options weighed and turned down, how each named role reads the decision, and any recorded dissent.
+        An object with three optional lists, rejected, readings and dissent.
+      example: '{rejected: [{option: "Keep dissent as prose", reason: "A machine cannot find prose dissent."}], readings: [{role: Finance, reading: "No running cost.", concern: "Who pays to re-read old records.", givenBy: "user:finance-lead"}], dissent: [{by: "user:legal-lead", position: "Wait for a retention policy.", status: standing}]}'
+      notes: >-
+        Optional and report-only: the frontmatter validator warns on a fault and no gate fails on the block. Members:
+        rejected[] carries option and reason, with optional id, rejectedBy and about; readings[] carries role,
+        reading and givenBy, with optional id, principal (the typed principal who holds the role), concern,
+        assertion and recordedAt; dissent[] carries by, position and status (standing, withdrawn or resolved), with
+        optional id, reason, about, recordedAt, resolvedBy and resolution, and a resolved entry carries a
+        resolution. Every principal is typed (user:, agent:, model: or system:), so no person is named in prose.
+        role is free text, matched by the same folding as x-mx-aliases; common roles are Legal, Finance, Security,
+        Operations, Engineering, Product, Sales, Marketing, the customer and an agent. A reading takes the
+        x-mx-assertion vocabulary: given by the role's own principal it reads as stated, and written on the role's
+        behalf it reads as inferred, whatever it declares. Dissent is internal disagreement with the decision and
+        is never deleted; a withdrawn or resolved entry keeps its status. Disagreement from outside cited sources
+        is contestedBy, a different field. Recorded dissent stays out of public builds until Legal confirms it may
+        be published, and the validator warns on dissent in a published cog. The block is not a role in audience,
+        which names a readership. A named review (x-mx-reviewDepth named) covers the block with the rest of the
+        cog. The prose section Alternatives considered stays for human readers. The one reading of the block is
+        scripts/lib/cog-perspectives.cjs.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared under the mx block of a decision cog that records its rejected options, readings or dissent.'
     - name: x-mx-confidenceLevel
       type: string
       authoring: authored
@@ -2167,12 +2202,16 @@ mx:
       optionalIn: [cog, action]
       definition: >-
         What a coordinator owns: its domain, the architecture cog that describes it, the sources it scans, the acts it
-        performs on its own, and the acts it hands to another party.
+        performs on its own, the acts it hands to another party, and the standing goals it keeps watch over.
       example: '{domain: reginald, architecture: mx-canon/ssot/architecture/coordinator-reginald.cog.md, sources: [pim-actions, friction-logs], match: {areas: [reginald], terms: [reginald]}, controls: [scan, triage, claim, propose], handsOff: [{act: merge, to: github-controller}, {act: push, to: operator}]}'
       notes: >-
         Members domain, architecture (repo-root path to an architecture cog that names this cog back), sources and
         controls (closed lists in scripts/lib/coordinator-cogs.cjs), handsOff (each act with the party it goes to), and
-        the optional match, holder and command. Declared only on a cog whose x-mx-cogRole is coordinator; enforced by
+        the optional match, routing, goals, holder and command. goals lists standing goals, each with an id, outcome,
+        sources (a subset of the coordinator's), schedules (five-field cron with a time zone), triggers (github, mail
+        or jacaranda), limits, attention and a dispatch mode, report-only by default; the goal contract is
+        scripts/lib/standing-goals.cjs, read by npm run goals:list and npm run goals:plan, and described in
+        mx-canon/ssot/architecture/standing-goals.cog.md. Declared only on a cog whose x-mx-cogRole is coordinator; enforced by
         scripts/checks/check-coordinator-cogs.cjs (npm run coordinators:check); see
         mx-canon/ssot/architecture/coordinator-cogs.cog.md.
       status: canonical
@@ -2290,38 +2329,6 @@ mx:
       status: experimental
       profile: x-mx-public
       context: 'Declared on a cog that defines a lifecycle its scripts enforce.'
-    - name: x-mx-tityraExclusive
-      type: boolean
-      authoring: authored
-      inPlainWords: 'It is only about Tityra.'
-      optionalIn: [cog]
-      definition: >-
-        The file is only about Tityra: Tityra Ltd and its trading name, its product, prices, customers, partners,
-        investors or operations. Its prose names no MX, CogNovaMX or REGINALD.
-      example: true
-      notes: >-
-        A file carries this or x-mx-tityraAdjacent, never both, and a file that mentions Tityra carries one of them.
-        Enforced at commit and push by scripts/tityra-scope.cjs (npm run tityra:scope; npm run tityra:scope:plan
-        proposes the field). Where each kind of file carries it is in scripts/cogs/tityra-scope-fields.cog.md.
-      status: canonical
-      profile: x-mx-public
-      context: 'Declared on a file, script header or CRM contact that is only about Tityra.'
-    - name: x-mx-tityraAdjacent
-      type: boolean
-      authoring: authored
-      inPlainWords: 'It is mainly about something else and serves or mentions Tityra.'
-      optionalIn: [cog]
-      definition: >-
-        The file is mainly about something else (MX, CogNovaMX, DDT, the audit engine, the hub's tooling) and serves or
-        mentions Tityra.
-      example: true
-      notes: >-
-        A file carries this or x-mx-tityraExclusive, never both, and a file that mentions Tityra carries one of them.
-        On a CRM contact it marks a relationship with a Tityra track and a separate MX track. Enforced at commit and push
-        by scripts/tityra-scope.cjs; see scripts/cogs/tityra-scope-fields.cog.md.
-      status: canonical
-      profile: x-mx-public
-      context: 'Declared on a file, script header or CRM contact that serves or mentions Tityra beside other work.'
     - name: x-mx-blockContent
       type: string-or-object
       authoring: authored
@@ -2915,27 +2922,29 @@ mx:
       status: canonical
       profile: x-mx-public
       context: 'Declared on a workflow contract cog that gates an action on measured limits.'
-    - name: x-mx-tityraFacts
+    - name: x-mx-run
       type: object
       authoring: authored
-      inPlainWords: 'The Tityra facts every other document quotes, as {value} sets out.'
+      inPlainWords: 'Its steps that are commands run by name: {value}.'
       optionalIn: [cog]
       definition: >-
-        The single source of Tityra facts: the company, the founders, the product, the prices and plans (with the
-        catalogue revision and publishedAt), the page limits, VAT, delivery, the raise and fixed costs, and the
-        pipeline. Each group names its source. scripts/check-tityra-facts.cjs holds every in-scope document to it.
+        The commands a cog offers by action name, so mx <cog> <action> runs the command with no model reading the cog.
+        Each key is an action name; each value is one command line or a list of command lines run in order. Valid on
+        an info-doc as well as an action-doc, because an info-doc may not carry an execute block. Only commands belong
+        here: a step that needs judgement stays prose in the body, and an action with no command exits 3 with "this
+        action needs an agent".
       example:
-        company:
-          name: Tityra Ltd
-          companyNumber: SC908253
-        limits:
-          pagesPerAudit: 100
+        scan: npm run prose:scan --
+        check: npm run facts:check
       notes: >-
-        Carried under mx: on tityra/tityra-facts.cog.md. The pricing.catalogue block is written only by npm run
-        facts:refresh. To change a fact, edit it here first, in the same commit as the content that restates it.
+        Carried under mx:. Resolved by scripts/lib/cog-actions.cjs, run through scripts/bin/mx-exec. A cog that is
+        attested (an attestation sidecar or x-mx-cogUrn) never takes this path; its cog-gate and cog-run run as
+        before. Every run is teed to the AI-action log as a deterministic step. The ratchet
+        scripts/checks/check-cog-could-run.cjs counts action-docs and cited info-docs that name npm scripts but cannot
+        run them.
       status: canonical
       profile: x-mx-public
-      context: 'Declared on tityra/tityra-facts.cog.md.'
+      context: 'Declared on a cog whose scripted steps are commands, such as writing-style or tityra-facts.'
     - name: x-mx-approvers
       type: array
       authoring: authored
@@ -3108,6 +3117,236 @@ mx:
       status: experimental
       profile:
         - personal
+    - name: x-mx-twinOf
+      type: string
+      authoring: authored
+      inPlainWords: "It is the generated twin of {value}."
+      definition: "Marks a file as the generated twin of a page and names that page. A tool that lists cogs leaves a twin out; the field, not the path, is the mark."
+      example: "https://mx.allabout.network/a2a/index.html"
+      notes: "Written by the page publisher and read by scripts/lib/cog-twin-mark.cjs and scripts/lib/relation-refs.cjs. Never set by hand."
+      status: experimental
+      profile: any
+      context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
+    - name: x-mx-confidentiality
+      type: string
+      authoring: authored
+      inPlainWords: "Its confidentiality is {value}."
+      definition: "How widely the file may be shared: public or internal for the night ledger; private for a file that stays with the operator. Read it before quoting the file outward."
+      example: "private"
+      notes: "Read by scripts/lib/night-ledger.cjs and joymaker/backend/user-roles.js; written by scripts/generators/build-swot-board-pack.cjs."
+      status: experimental
+      profile: any
+      context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
+    - name: x-mx-cogState
+      type: string
+      authoring: authored
+      inPlainWords: "Its cog state is {value}."
+      definition: "The signing state of a cog: unsigned until a registry attestation exists for it."
+      example: "unsigned"
+      notes: "Stamped on draft-site pages by the cog URN stamper (scripts/lib/cog-urn.cjs family); read by the registry index."
+      status: experimental
+      profile: cog
+      context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
+    - name: x-mx-urn
+      type: string
+      authoring: authored
+      inPlainWords: "Its URN is {value}."
+      definition: "The stable URN of a cog, urn:mx:cog:<kind>:<slug>. Unlike cogUrn it is minted from the file kind and name, and never changes after publication."
+      example: "urn:mx:cog:blog-post:both-claudes-checked-both-were-wrong"
+      notes: "Stamped on draft-site pages and cogs; resolved through the graph build in scripts/mx/mx-graph-builder.js."
+      status: experimental
+      profile: cog
+      context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
+    - name: x-mx-cogUrn
+      type: string
+      authoring: authored
+      inPlainWords: "Its cog URN is {value}."
+      definition: "The name-addressed identity of a cog, cog:<scheme>:<authority>:<local-id>. Declaring it is what gives a file an identity independent of its path. canonicalUrn is the same thing under an older name."
+      example: "cog:web:allabout.network:pal-business-ai-starter-plan"
+      notes: "Grammar and checks in scripts/lib/cog-urn.cjs and scripts/checks/check-cog-urn.cjs."
+      status: experimental
+      profile: cog
+      context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
+    - name: x-mx-intendedReaders
+      type: string
+      authoring: authored
+      inPlainWords: "It is for {value}."
+      definition: "Who the page is for, as humans: and machines: clauses, so a writer and a checker can judge whether the page serves them."
+      example: "humans: content teams; machines: answer engines"
+      notes: "Authored on draft-site pages; read by the reader-frame checks."
+      status: experimental
+      profile: any
+      context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
+    - name: x-mx-aiAuthorship
+      type: string
+      authoring: authored
+      inPlainWords: "Its AI authorship statement is {value}."
+      definition: "A plain statement of which AI wrote or edited the file and under whose instruction. Never leave it out of AI-written content; the statement must name the model and the instructing person."
+      example: "Written by Claude at the author instruction."
+      notes: "Authored with the file; read by the provenance sidecar tooling."
+      status: experimental
+      profile: any
+      context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
+    - name: x-mx-translationSourceSha256
+      type: string
+      authoring: authored
+      inPlainWords: "It was translated from a source hashing to {value}."
+      definition: "The SHA-256 of the source body a translation was made from. A translation is stale when the source body no longer hashes to it."
+      example: "a873d77be521a74910a01a2b916340d444de141832b239b70c9a11e9899"
+      notes: "Stamped and compared by scripts/lib/translations.cjs and scripts/checks/check-translation-freshness.cjs."
+      status: experimental
+      profile: any
+      context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
+    - name: x-mx-translationStatus
+      type: string
+      authoring: authored
+      inPlainWords: "Its translation status is {value}."
+      definition: "parked marks a translation that stays out of step on purpose until a native speaker reads it; the freshness check skips it and prints a [parked] line."
+      example: "parked"
+      notes: "Read by scripts/checks/check-translation-freshness.cjs. Remove the field to bring the twin back under the check."
+      status: experimental
+      profile: any
+      context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
+    - name: x-mx-sourceUrl
+      type: string
+      authoring: authored
+      inPlainWords: "It was copied from {value}."
+      definition: "The upstream URL a vendored file was copied from."
+      example: "https://github.com/typesafe-ai/skills/blob/main/skills/typesafe-ai/SKILL.md"
+      notes: "Required with sourceSha256 and retrievedAt on a vendor file; checked by scripts/checks/check-vendor-files.cjs."
+      status: experimental
+      profile: any
+      context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
+    - name: x-mx-sourceSha256
+      type: string
+      authoring: authored
+      inPlainWords: "Its upstream bytes hash to {value}."
+      definition: "The SHA-256 of the upstream bytes of a vendored file at retrieval. sourceHash is not a field; use this one."
+      example: "973b0f21f816abeb411fa7f556eafa72371c19e2a55fd90ba60360c23bad65b4"
+      notes: "Checked by scripts/checks/check-vendor-files.cjs."
+      status: experimental
+      profile: any
+      context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
+    - name: x-mx-retrievedAt
+      type: date
+      authoring: authored
+      inPlainWords: "It was retrieved on {value}."
+      definition: "The date a vendored file was last fetched from its upstream."
+      example: "2026-10-09"
+      notes: "Checked by scripts/checks/check-vendor-files.cjs."
+      status: experimental
+      profile: any
+      context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
+    - name: x-mx-generateTableOfContents
+      type: boolean
+      authoring: authored
+      inPlainWords: "Its PDF has a generated contents page."
+      definition: "True when the PDF built from this markdown gets a generated table of contents."
+      example: true
+      notes: "Read by scripts/lib/pdf/read-frontmatter.cjs."
+      status: experimental
+      profile: any
+      context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
+    - name: x-mx-repoPath
+      type: string
+      authoring: authored
+      inPlainWords: "Its source path is {value}."
+      definition: "The path of a page source inside the repository, so a served page can point back at its source."
+      example: "datalake/draft-site/blog/page.md"
+      notes: "Back-filled by scripts/fixers/backfill-repo-path.cjs."
+      status: experimental
+      profile: any
+      context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
+    - name: x-mx-hostRepo
+      type: string
+      authoring: authored
+      inPlainWords: "It is hosted at {value}."
+      definition: "The raw-content base URL of the repository that hosts the file."
+      example: "https://raw.githubusercontent.com/Digital-Domain-Technologies-Ltd/MX-hub/main"
+      notes: "Back-filled by scripts/fixers/backfill-repo-path.cjs."
+      status: experimental
+      profile: any
+      context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
+    - name: x-mx-seriesOrder
+      type: integer
+      authoring: authored
+      inPlainWords: "It is number {value} in its series."
+      definition: "The position of a blog post in its series."
+      example: 2
+      notes: "Read by intent-cms/lib/chunks/marker-chunks.cjs."
+      status: experimental
+      profile: blog
+      context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
+    - name: x-mx-provAuthoredBy
+      type: string
+      authoring: authored
+      inPlainWords: "It was authored by {value}."
+      definition: "Whether a human or an AI authored the file, for the provenance sidecar."
+      example: "human"
+      notes: "Written with the provenance sidecar pair."
+      status: experimental
+      profile: any
+      context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
+    - name: x-mx-provAiAssistance
+      type: string
+      authoring: authored
+      inPlainWords: "Its AI assistance was {value}."
+      definition: "What AI assistance the file had, for the provenance sidecar."
+      example: "editorial-and-implementation"
+      notes: "Written with the provenance sidecar pair."
+      status: experimental
+      profile: any
+      context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
+    - name: x-mx-cogCategory
+      type: string
+      authoring: authored
+      inPlainWords: "It is listed under {value}."
+      definition: "The registry category a published cog is listed under."
+      example: "tg-mx-specification"
+      notes: "Authored on mx-site/reginald cogs."
+      status: experimental
+      profile: cog
+      context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
+    - name: x-mx-provPublisher
+      type: string
+      authoring: authored
+      inPlainWords: "It was published by {value}."
+      definition: "Who published the cog, for the registry record."
+      example: "The Gathering"
+      notes: "Authored on mx-site/reginald cogs."
+      status: experimental
+      profile: cog
+      context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
+    - name: x-mx-provPublisherJurisdiction
+      type: string
+      authoring: authored
+      inPlainWords: "Its publisher is in {value}."
+      definition: "The jurisdiction of the publisher named in provPublisher."
+      example: "international"
+      notes: "Authored on mx-site/reginald cogs."
+      status: experimental
+      profile: cog
+      context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
+    - name: x-mx-provConfidenceLevel
+      type: string
+      authoring: authored
+      inPlainWords: "Its confidence level is {value}."
+      definition: "How settled the published cog is: working-draft until reviewed."
+      example: "working-draft"
+      notes: "Authored on mx-site/reginald cogs."
+      status: experimental
+      profile: cog
+      context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
+    - name: x-mx-provReviewStatus
+      type: string
+      authoring: authored
+      inPlainWords: "Its review status is {value}."
+      definition: "The review state of the published cog: pre-review until a review concludes."
+      example: "pre-review"
+      notes: "Authored on mx-site/reginald cogs."
+      status: experimental
+      profile: cog
+      context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
   profiles:
     # book/blog/contact/report/audit/event profiles intentionally not declared
     # here. fields-data.yaml carries the evidence-grounded versions.
@@ -3249,7 +3488,7 @@ mx:
         - x-mx-ndr
         - x-mx-bdr
         - x-mx-reviewedOn
-        - x-mx-tityraFacts
+        - x-mx-run
         - x-mx-managedBy
         - x-mx-productionCanonical
         - x-mx-runtimeProbe

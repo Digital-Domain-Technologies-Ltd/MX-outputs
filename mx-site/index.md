@@ -13,7 +13,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "Machine Experience (MX) makes anything you publish, videos, podcasts, PDFs, images, web pages, readable by every machine: AI agents, robots, autonomous systems, industrial controllers. Consultancy, training, books, and tools from CogNovaMX."
   runbook: "Markdown copy of the served homepage mx-site/index.html, kept in step with it. It is not built from the draft-site source, which holds a later rewrite of the homepage that is not published."

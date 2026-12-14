@@ -13,7 +13,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "What's the difference between Generative Engine Optimisation (GEO) and MX? GEO is a goal; MX is part of the infrastructure. Clear explanation of how they relate and how they work together."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

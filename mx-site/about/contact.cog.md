@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "Three routes to CogNovaMX: start free on Tityra (https://tityra.com), the automated AX Audit with the first 10 pages free; use the enquiry form for an expert-reviewed audit, training or a white-label partnership; or email info@cognovamx.com."
   x-mx-twinOf: https://mx.allabout.network/about/contact.html

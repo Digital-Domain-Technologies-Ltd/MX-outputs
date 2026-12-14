@@ -13,7 +13,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
   contextProvides:
     - "What's the difference between GEO (Generative Engine Optimisation) and SEO (Search Engine Optimisation)? They share foundations but optimise for different outputs. Clear explanation of how they relate."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

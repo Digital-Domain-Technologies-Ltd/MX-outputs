@@ -13,7 +13,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "What's the difference between MX and llms.txt? llms.txt is one component of MX, not a replacement. Clear explanation of how they relate and whether you need one or both."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

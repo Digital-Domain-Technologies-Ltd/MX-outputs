@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "What's the difference between robots.txt and llms.txt? Both are root files that communicate with AI crawlers, but they do completely different things. Clear explanation of when you need each - and why you need both."
   x-mx-twinOf: https://mx.allabout.network/compare/robots-txt-vs-llms-txt.html

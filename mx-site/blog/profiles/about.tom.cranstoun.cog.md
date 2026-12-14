@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "Professional profile highlighting content systems architecture since 1977, Adobe AEM expertise, and Machine Experience (MX) strategic advisory"
   x-mx-twinOf: https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html

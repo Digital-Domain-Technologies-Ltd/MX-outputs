@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "Accessibility and AI agent compatibility converge. WCAG 2.1 AA patterns are the foundation of machine-readable content. Accessible design works for agents."
   x-mx-twinOf: https://mx.allabout.network/learn/accessibility-ai-convergence.html

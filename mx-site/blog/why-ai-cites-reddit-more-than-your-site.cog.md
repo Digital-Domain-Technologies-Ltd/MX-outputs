@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "Reddit is the most-cited source in AI answers across multiple large studies, because it is structured and parseable at scale rather than authoritative. Why citation volume is not authority, and how MX makes content citable on purpose while corroboration and attestation close the trust gap."
   x-mx-twinOf: https://mx.allabout.network/blog/why-ai-cites-reddit-more-than-your-site.html

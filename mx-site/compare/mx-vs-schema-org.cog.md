@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "What's the difference between MX and Schema.org? Both deal with structured content, but they solve different problems. Clear explanation of how they relate and whether you need one, both, or neither."
   x-mx-twinOf: https://mx.allabout.network/compare/mx-vs-schema-org.html

@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "Machine Experience (MX) makes anything you publish, videos, podcasts, PDFs, images, web pages, readable by every machine: AI agents, robots, autonomous systems, industrial controllers. Consultancy, training, books, and tools from CogNovaMX."
   x-mx-twinOf: https://mx.allabout.network/index.html

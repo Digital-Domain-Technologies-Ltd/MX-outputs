@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "What's the difference between llms.txt and llms-full.txt? One is a navigation index; the other is a full content archive for agents. Learn when you need each and how to implement both."
   x-mx-twinOf: https://mx.allabout.network/compare/llms-txt-vs-llms-full-txt.html

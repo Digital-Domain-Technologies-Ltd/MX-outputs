@@ -20,9 +20,9 @@ mx:
   canonicalUri: https://mx.allabout.network/learn/lessons/lesson-erp-3-use-the-app.cog.md
   servedAt: https://mx.allabout.network/learn/lessons/lesson-erp-3-use-the-app.cog.md
   audience: [humans, machines]
+  x-mx-canonicalSource: https://mx.allabout.network/learn/lessons/lesson-erp-3-use-the-app.html
   stability: "stable"
   x-mx-contentState: "draft"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "Expert Review Practice module 3: work the report in app.tityra.com beside the live site. Checklist section D."
   x-mx-twinOf: https://mx.allabout.network/learn/lessons/lesson-erp-3-use-the-app.html

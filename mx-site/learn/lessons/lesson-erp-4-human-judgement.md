@@ -13,9 +13,9 @@ mx:
   canonicalUri: https://mx.allabout.network/learn/lessons/lesson-erp-4-human-judgement.md
   servedAt: https://mx.allabout.network/learn/lessons/lesson-erp-4-human-judgement.md
   audience: [humans, machines]
+  x-mx-canonicalSource: https://mx.allabout.network/learn/lessons/lesson-erp-4-human-judgement.html
   stability: "stable"
   x-mx-contentState: "draft"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "Expert Review Practice module 4: revise engine findings against the live site; E1 criteria. Checklist section E."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

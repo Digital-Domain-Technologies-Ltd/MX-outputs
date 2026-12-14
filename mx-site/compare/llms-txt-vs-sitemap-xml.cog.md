@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "What's the difference between llms.txt and sitemap.xml? Both help automated systems navigate your website, but for different audiences. Clear explanation of when you need each - and why you likely need both."
   x-mx-twinOf: https://mx.allabout.network/compare/llms-txt-vs-sitemap-xml.html

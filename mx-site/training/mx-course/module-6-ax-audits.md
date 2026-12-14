@@ -14,7 +14,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "Module 6 of the MX Foundations Course: what an Agent Experience (AX) audit looks at in general terms, how to read a report and turn findings into work, and what an audit never claims."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

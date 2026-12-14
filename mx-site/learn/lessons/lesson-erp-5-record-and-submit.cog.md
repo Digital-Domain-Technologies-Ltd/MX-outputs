@@ -20,9 +20,9 @@ mx:
   canonicalUri: https://mx.allabout.network/learn/lessons/lesson-erp-5-record-and-submit.cog.md
   servedAt: https://mx.allabout.network/learn/lessons/lesson-erp-5-record-and-submit.cog.md
   audience: [humans, machines]
+  x-mx-canonicalSource: https://mx.allabout.network/learn/lessons/lesson-erp-5-record-and-submit.html
   stability: "stable"
   x-mx-contentState: "draft"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "Expert Review Practice module 5: record the human revision in Tityra and submit toward ready. Checklist section F."
   x-mx-twinOf: https://mx.allabout.network/learn/lessons/lesson-erp-5-record-and-submit.html

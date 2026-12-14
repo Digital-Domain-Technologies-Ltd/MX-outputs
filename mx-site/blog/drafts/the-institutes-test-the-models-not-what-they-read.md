@@ -14,7 +14,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "draft"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "A world map of the government AI safety and security institutes, what they evaluate, and the evidence question about inputs that sits outside that work."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

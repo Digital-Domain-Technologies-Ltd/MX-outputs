@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "What's the difference between content governance and content infrastructure? One is process; the other is technical platform. Clear explanation of how they relate and why both matter for AI-era publishing."
   x-mx-twinOf: https://mx.allabout.network/compare/content-governance-vs-content-infrastructure.html

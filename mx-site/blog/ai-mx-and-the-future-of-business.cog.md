@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "The AI tipping point I called in 2024 has arrived. Strategy, implementation, and community for a web no longer consumed only by people, and how to find out where your site stands."
   x-mx-twinOf: https://mx.allabout.network/blog/ai-mx-and-the-future-of-business.html

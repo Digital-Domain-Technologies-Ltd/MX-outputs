@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "What's the difference between structured data and machine-readable content? Structured data is one ingredient; machine-readable content is the complete system. Clear explanation of how they relate."
   x-mx-twinOf: https://mx.allabout.network/compare/structured-data-vs-machine-readable-content.html

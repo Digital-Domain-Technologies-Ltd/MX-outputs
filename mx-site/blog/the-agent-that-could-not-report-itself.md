@@ -15,7 +15,6 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "draft"
-  x-mx-tityraMentioned: true
   partOf: https://mx.allabout.network/blog/drafts/watching-the-machines/
   refersTo:
     - https://mx.allabout.network/blog/drafts/watching-the-machines/

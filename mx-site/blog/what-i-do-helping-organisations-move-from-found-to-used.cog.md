@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "Most organisations optimise for visibility. The publishing systems underneath still produce content machines cannot reliably read, interpret, or act on. The work I do fixes that."
   x-mx-twinOf: https://mx.allabout.network/blog/what-i-do-helping-organisations-move-from-found-to-used.html

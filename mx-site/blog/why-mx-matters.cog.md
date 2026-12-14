@@ -20,7 +20,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "Blog post draft: Why Machine Experience Matters Now"
   x-mx-twinOf: https://mx.allabout.network/blog/why-mx-matters.html

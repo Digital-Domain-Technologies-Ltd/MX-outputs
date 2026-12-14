@@ -13,9 +13,9 @@ mx:
   canonicalUri: https://mx.allabout.network/learn/lessons/lesson-erp-2-prepare.md
   servedAt: https://mx.allabout.network/learn/lessons/lesson-erp-2-prepare.md
   audience: [humans, machines]
+  x-mx-canonicalSource: https://mx.allabout.network/learn/lessons/lesson-erp-2-prepare.html
   stability: "stable"
   x-mx-contentState: "draft"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "Expert Review Practice module 2: confirm package, stage, scope and access. Checklist section C."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

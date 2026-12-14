@@ -170,10 +170,7 @@ mx:
   x-mx-cogCategory: mx-meta-cog
 
   # ── REGINALD signing service (Note 4 §6.3) ──
-  x-mx-reginaldService: REGINALD
   x-mx-reginaldOperator: CogNovaMX
-  x-mx-reginaldRegistryRecord: https://reginald.allabout.com/r/ddt/papers/mx-machine-readiness-meta
-  x-mx-reginaldDeployment: third-party-managed
 
   # ── Provenance disclosure (vendor extension) ──
   x-mx-provPublisher: CogNovaMX

@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "Worked before-and-after examples of the fixes an AX Audit recommends for four common patterns (product card, contact form, navigation menu, loading state), each built on existing standards: Schema.org, semantic HTML and ARIA. MX adds what those standards leave out: provenance, currency and intended use. Next step: the Free AX Audit of 10 pages at https://tityra.com."
   x-mx-twinOf: https://mx.allabout.network/services/examples.html

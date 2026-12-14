@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "Learn the most common Machine Experience mistakes and anti-patterns. Avoid these pitfalls when implementing MX methodology."
   x-mx-twinOf: https://mx.allabout.network/learn/common-mistakes.html

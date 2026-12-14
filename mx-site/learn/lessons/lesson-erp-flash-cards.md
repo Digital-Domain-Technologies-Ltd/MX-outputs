@@ -13,9 +13,9 @@ mx:
   canonicalUri: https://mx.allabout.network/learn/lessons/lesson-erp-flash-cards.md
   servedAt: https://mx.allabout.network/learn/lessons/lesson-erp-flash-cards.md
   audience: [humans, machines]
+  x-mx-canonicalSource: https://mx.allabout.network/learn/lessons/lesson-erp-flash-cards.html
   stability: "stable"
   x-mx-contentState: "draft"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "Flash cards for Expert Review Practice: packages, app boundary, human-in-command, checklist A-H, E1, Approve vs Deliver."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

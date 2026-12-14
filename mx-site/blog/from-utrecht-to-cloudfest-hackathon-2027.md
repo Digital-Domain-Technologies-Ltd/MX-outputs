@@ -15,7 +15,6 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "The origin and shape of CogNovaMX's CloudFest Hackathon 2027 agent comprehension project: page selection by the owner, local processing for unpublished content, WordPress first with CMS-neutral building blocks, and how a sponsor can take part."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "A speaker's-eye write-up of CMS Summit 26 in Frankfurt: thanks to host Janus Boye, MC Matt Garrepy, and every speaker, with a self-contained note on MX versus GEO."
   x-mx-twinOf: https://mx.allabout.network/blog/cms-summit-26-frankfurt-write-up.html

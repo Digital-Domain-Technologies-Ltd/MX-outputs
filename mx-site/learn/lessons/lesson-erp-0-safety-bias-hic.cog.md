@@ -20,9 +20,9 @@ mx:
   canonicalUri: https://mx.allabout.network/learn/lessons/lesson-erp-0-safety-bias-hic.cog.md
   servedAt: https://mx.allabout.network/learn/lessons/lesson-erp-0-safety-bias-hic.cog.md
   audience: [humans, machines]
+  x-mx-canonicalSource: https://mx.allabout.network/learn/lessons/lesson-erp-0-safety-bias-hic.html
   stability: "stable"
   x-mx-contentState: "draft"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "Expert Review Practice module 0: Human-in-Command, safety and bias removal before review. Checklist section A."
   x-mx-twinOf: https://mx.allabout.network/learn/lessons/lesson-erp-0-safety-bias-hic.html

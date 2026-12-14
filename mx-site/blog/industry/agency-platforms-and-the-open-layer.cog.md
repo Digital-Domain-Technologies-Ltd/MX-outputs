@@ -20,7 +20,6 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "The holding companies are spending fortunes on proprietary AI platforms. None of them writes a provenance record into the file, the layer that survives when content leaves the platform. That layer is open, and that is the point."
   x-mx-twinOf: https://mx.allabout.network/blog/industry/agency-platforms-and-the-open-layer.html

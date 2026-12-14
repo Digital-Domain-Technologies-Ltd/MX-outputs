@@ -20,7 +20,6 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
   contextProvides:
     - "A canary-based test of 12 AI assistants found only ChatGPT, Claude and Perplexity respected a disallowed URL. The other nine fetched it anyway, and most read the page back to the user."
   x-mx-twinOf: https://mx.allabout.network/blog/agent-web/most-ai-assistants-ignore-robots-txt-canary-test.html

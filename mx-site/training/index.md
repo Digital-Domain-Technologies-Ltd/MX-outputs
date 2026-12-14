@@ -13,7 +13,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "The routes to learning MX: workshops for teams, content strategists and leadership (in person or remote), the CogNovaMX Accreditation Programme with its three tiers, self-guided learning, and the MX books with a free introduction."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

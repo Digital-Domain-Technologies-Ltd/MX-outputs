@@ -13,7 +13,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
   contextProvides:
     - "What's the difference between AEO (Answer Engine Optimisation) and GEO (Generative Engine Optimisation)? They're closely related but not the same. Clear explanation of how each works and when each term is used."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."

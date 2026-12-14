@@ -14,7 +14,6 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   partOf: https://mx.allabout.network/blog/watching-the-machines/
   contextProvides:
     - "Why a text watermark is a one-sided signal: present means a model was in the loop, absent means nothing, because it strips with a rewrite."

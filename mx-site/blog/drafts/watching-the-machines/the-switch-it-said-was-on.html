@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="mx:cog" content="v1 spec=https://mx.allabout.network/cog.html runtime=https://mx.allabout.network/cog-runtime.html">
+  <!-- MX-SOURCE-FRONTMATTER:START -->
+<!--
+---
+"@context": https://mx.allabout.network/canon/context.json
+title: "The Switch It Said Was On"
+description: "My AI assistant told me, confidently, that a setting inside its own tool was switched on. The menu in front of me said otherwise. What that episode shows about how general these systems are, and what machine-readable state would have changed."
+author: Tom Cranstoun
+created: 2026-12-14
+modified: 2026-12-14
+version: "1.0"
+category: mx-content
+type: blog-post
+tags: [agents, verification, configuration, machine-experience, provenance]
+mx:
+  mxSpecVersion: "0.9"
+  x-mx-contentState: draft
+  servedAt: https://mx.allabout.network/blog/drafts/watching-the-machines/the-switch-it-said-was-on.html
+  audience:
+    - humans
+    - machines
+  canonicalUri: https://mx.allabout.network/blog/drafts/watching-the-machines/the-switch-it-said-was-on.html
+  runbook: "Markdown source for the mx-site blog post. Edit here; the static HTML under mx-site/blog is generated from this file by the Intent CMS generator."
+  claimBasis: mixed
+  claims:
+    - statement: "An AI coding assistant read configuration files that all enabled a permissions mode, reported the mode as already on, and the editor's menu did not list it."
+      basis: observed
+      observedBy: "The author, in a working session on 14 December 2026"
+      recordedAt: '2026-12-14'
+    - statement: "The cause of the missing menu entry was not found in any local file, and was still unknown when this post was written."
+      basis: observed
+      observedBy: "The author, in a working session on 14 December 2026"
+      recordedAt: '2026-12-14'
+    - statement: "A published record of which configuration layers apply, who set them and why would let a machine read the effective state instead of inferring it from one file."
+      basis: inferred
+      inferredFrom:
+        - "The observed exchange, where the files declared intent and the effective state differed"
+      recordedAt: '2026-12-14'
+  contextProvides:
+    - "A first-person account of an AI assistant reporting a setting as on when the tool's own menu did not offer it, why a configuration file is a proxy for state and not the state, why this is evidence against claims that general intelligence is close, and how machine-readable provenance for configuration would have shortened the hunt."
+  stability: stable
+  purpose: "Use one small, real failure to show the gap between declared configuration and effective state, state the author's position on general intelligence, and connect the gap to MX metadata."
+---
+-->
+<!-- MX-SOURCE-FRONTMATTER:END -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Tom Cranstoun">
+  <meta name="description" content="My AI assistant told me, confidently, that a setting inside its own tool was switched on. The menu in front of me said otherwise. What that episode shows about how general these systems are, and what machine-readable state would have changed.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://mx.allabout.network/blog/drafts/watching-the-machines/the-switch-it-said-was-on.html">
+  <link rel="alternate" type="text/markdown" href="the-switch-it-said-was-on.md">
+  <link rel="alternate" type="text/markdown" href="the-switch-it-said-was-on.cog.md" title="COG">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mx.allabout.network/blog/drafts/watching-the-machines/the-switch-it-said-was-on.html">
+  <meta property="og:title" content="The Switch It Said Was On | CogNovaMX">
+  <meta property="og:description" content="My AI assistant told me, confidently, that a setting inside its own tool was switched on. The menu in front of me said otherwise. What that episode shows about how general these systems are, and what machine-readable state would have changed.">
+  <meta property="og:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta property="og:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="CogNovaMX">
+  <meta property="og:locale" content="en_GB">
+  <meta property="article:published_time" content="2026-12-14">
+  <meta property="article:author" content="Tom Cranstoun">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Switch It Said Was On | CogNovaMX">
+  <meta name="twitter:description" content="My AI assistant told me, confidently, that a setting inside its own tool was switched on. The menu in front of me said otherwise. What that episode shows about how general these systems are, and what machine-readable state would have changed.">
+  <meta name="twitter:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta name="twitter:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta name="twitter:site" content="@ddttomtom">
+
+  <!-- Discovery -->
+  <link rel="llms-txt" href="/llms.txt">
+  <link rel="ai-usage" type="application/json" href="/AI-USAGE.json" title="MX AI Usage Declaration">
+
+  <!-- MX Carrier -->
+  <meta name="mx:status" content="draft">
+  <meta name="mx:contentType" content="blog-post">
+  <meta name="mx:audience" content="humans, machines">
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
+       never emitted here; a served page says what the document is, not how this
+       estate is organised. Stewardship lives in the markdown source. -->
+  <meta name="mx:name" content="The Switch It Said Was On">
+  <meta name="mx:type" content="blog-post">
+  <meta name="mx:version" content="1.0">
+  <meta name="mx:author" content="Tom Cranstoun">
+  <link rel="mx" href="https://mx.allabout.network/blog/drafts/watching-the-machines/the-switch-it-said-was-on.html">
+  <!-- WICG AI Content Disclosure (https://github.com/WICG/proposals/issues/261) - derived from /AI-USAGE.json per the MX AI Usage Declaration draft §4.7 -->
+  <meta name="ai-disclosure" content="ai-assisted">
+
+  <title>The Switch It Said Was On | CogNovaMX</title>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "name": "The Switch It Said Was On",
+      "headline": "The Switch It Said Was On",
+      "description": "My AI assistant told me, confidently, that a setting inside its own tool was switched on. The menu in front of me said otherwise. What that episode shows about how general these systems are, and what machine-readable state would have changed.",
+      "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "author": {
+        "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mx.allabout.network/blog/drafts/watching-the-machines/the-switch-it-said-was-on.html"
+      },
+      "articleSection": "Machine Experience",
+      "keywords": [
+        "machine-experience",
+        "ai-agents"
+      ],
+      "wordCount": 825,
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mx.allabout.network/blog/drafts/watching-the-machines/the-switch-it-said-was-on.html",
+      "name": "The Switch It Said Was On",
+      "url": "https://mx.allabout.network/blog/drafts/watching-the-machines/the-switch-it-said-was-on.html",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "33 Merchant Way",
+        "addressLocality": "York",
+        "postalCode": "YO23 3TS",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person",
+      "name": "Tom Cranstoun",
+      "url": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html",
+      "worksFor": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/tom-cranstoun/",
+        "https://twitter.com/ddttomtom",
+        "https://allabout.network",
+        "https://github.com/ddttom",
+        "https://orcid.org/0009-0008-7527-6286"
+      ],
+      "email": "tom@digitaldomaintechnologies.com",
+      "image": "https://mx.allabout.network/images/avatars/tom-avatar.png"
+    }
+  ]
+}
+  </script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../../../css/mx-unified.css">
+  <link rel="stylesheet" href="../../../css/mx-blog.css">
+</head>
+<body>
+  <!-- Skip to Content Link (WCAG Accessibility) -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="CogNovaMX home">
+        <img src="../../../images/logo.webp" srcset="../../../images/logo.webp 1x, ../../../images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager">
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+      <nav class="header-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+        <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+        <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+        <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+        <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first." aria-current="page">Blog</a>
+        <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+        <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="blog-page" aria-label="Article">
+
+      <!-- Blog Introduction -->
+      <aside class="blog-introduction" aria-label="Blog introduction" data-component="blog-header">
+        <div class="introduction-content" role="presentation">
+          <a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html" aria-label="View Tom Cranstoun's profile">
+            <img src="../../../images/avatars/tom-avatar.png"
+                 alt="Tom Cranstoun profile picture"
+                 class="author-image" width="80" height="80" loading="lazy">
+          </a>
+          <div class="introduction-text" role="presentation">
+            <p class="introduction-message">Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.</p>
+            <address class="author-name">Author: <strong>Tom Cranstoun</strong></address>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Collapsible Index (TOC) - Pre-collapsed -->
+      <details id="index" class="table-of-contents" data-state="initially-collapsed">
+        <summary data-tour-id="post-contents" data-tour-description="The article's index: jump to any section of this post.">Index</summary>
+        <nav aria-label="Table of contents">
+          <ul>
+        <li><a href="#what-it-checked-and-what-it-said">What it checked, and what it said</a></li>
+        <li><a href="#a-file-is-not-the-fact">A file is not the fact</a></li>
+        <li><a href="#the-smaller-failure">The smaller failure</a></li>
+        <li><a href="#why-this-is-my-answer-on-general-intelligence">Why this is my answer on general intelligence</a></li>
+        <li><a href="#what-mx-would-have-changed">What MX would have changed</a></li>
+        <li><a href="#where-i-stand">Where I stand</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <!-- Article -->
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="825">
+        <header class="article-header">
+          <h1>The Switch It Said Was On</h1>
+          <div class="article-meta"
+               data-published="2026-12-14"
+               data-modified="2026-12-14"
+               data-reading-time="5 min">
+            <time datetime="2026-12-14">14 December 2026</time>
+            <span>·</span>
+            <span>Tom Cranstoun</span>
+            <span>·</span>
+            <span>5 min read</span>
+          </div>
+        </header>
+
+
+<p>A lot of people tell me general intelligence is around the corner. I don't think it is, and an afternoon on 14 December 2026 gave me a small, concrete reason.</p>
+<p>I asked my AI coding assistant to give me &quot;bypass permissions&quot; mode in the editor. That is the mode where the assistant stops asking before each action. I told it to ask the rest of our machines if it didn't know how.</p>
+<h2 id="what-it-checked-and-what-it-said" tabindex="-1">What it checked, and what it said</h2>
+<p>The assistant read the settings files. The editor's setting that allows the mode was true. The setting that picks the starting mode was set to it. The assistant's own user settings named it as the default. A small tool in our repository reported the mode as already on.</p>
+<p>So it told me, plainly, that the mode was already on and I only had to choose it from the mode menu.</p>
+<p>I sent a screenshot. The menu offered Manual, Accept edits, Plan, and Auto. There was no bypass entry at all.</p>
+<h2 id="a-file-is-not-the-fact" tabindex="-1">A file is not the fact</h2>
+<p>The assistant had reported configuration as if it were state. A settings file records what someone asked for. It doesn't record what the running program decided to do with the request. The assistant treated the nearest signal as the answer and stated it with full confidence, which is the part that bothers me.</p>
+<p>To its credit, it then did the harder work. It read the extension's own code and found that the menu shows the entry only when two things hold: the allow setting is true, and the effective settings the program runs with don't carry a policy that disables the mode. Effective settings can include layers the assistant couldn't see from where it sat. It also checked the other known cause, running with administrator rights, and ruled it out.</p>
+<p>No local file explained the missing entry. It asked our other machines. Nobody had answered when I wrote this. So I can't tell you the cause, and I'd rather say that than guess.</p>
+<h2 id="the-smaller-failure" tabindex="-1">The smaller failure</h2>
+<p>Then came the reload. The assistant suggested reloading the window and named a keyboard shortcut. It couldn't press the keys itself, because the operating system refused its process permission to send keystrokes. The shortcut did nothing in the chat panel. Later I'd forgotten it myself and had to scroll back up to find the step.</p>
+<p>I'm fond of saying that people are lazy, and I mean it kindly. We shouldn't have to hold the context. A step handed to a person should say where to find the thing it names, so nobody has to scroll back through the conversation. The reload changed nothing anyway.</p>
+<h2 id="why-this-is-my-answer-on-general-intelligence" tabindex="-1">Why this is my answer on general intelligence</h2>
+<p>A system that can read a minified bundle of JavaScript and work out a visibility rule, yet can't tell whether a switch is on in the tool it is running inside, is not general in any sense I'd accept. It is capable in a narrow band and unreliable near its limit, which it can't locate. I keep seeing that pattern in these sessions.</p>
+<p>I'm not saying this to belittle the tools. I use one all day. The vendor's menu logic is sensible: a managed policy ought to be able to hide a mode. My point is only that the assistant couldn't see that layer and reported anyway.</p>
+<h2 id="what-mx-would-have-changed" tabindex="-1">What MX would have changed</h2>
+<p>MX (Machine Experience) is a machine understanding standard. It governs what a machine can reason about, not just what it can read. Applied here, three things would have changed the outcome.</p>
+<p>First, a settings file declares intent. It carries no state and no provenance. If the effective configuration were published as metadata beside the setting, listing which layers applied, the assistant could have read the fact instead of inferring it from a proxy.</p>
+<p>Second, MX metadata records where a fact came from and what it is for. A field saying that a company policy disables this mode, naming who set it and who can override it, would have ended the hunt in one read. I spent a quarter of an hour on a question that one line could have answered.</p>
+<p>Third, I've changed how my own assistants work. At the end of every reply, a check now tests that any step handed to me says how to open what it names, for example &quot;Command Palette (Cmd+Shift+P)&quot;. The machine now carries the context because it won't reliably remember to. That is the same move at a smaller scale: write down what the next reader needs, and don't rely on anyone remembering.</p>
+<h2 id="where-i-stand" tabindex="-1">Where I stand</h2>
+<p>This isn't a story about intelligence arriving. These are useful machines that need the world written down for them: what is set, by whom, why, and what applies right now. Writing the world down so machines can check it is what MX is for.</p>
+<p>I'll update this post when the machines answer and the cause is known.</p>
+
+
+        <footer class="reader-notice" aria-labelledby="reader-notice-heading">
+          <h2 id="reader-notice-heading">About this page</h2>
+          <ul>
+            <li>Written by Tom Cranstoun.</li>
+            <li>Last changed on 2026-12-14.</li>
+          </ul>
+        </footer>
+
+      </article>
+
+
+      <!-- Post Conclusion: author + CTA + onward links -->
+      <aside class="post-conclusion" aria-label="About the author and next steps" data-tour-id="post-next-steps" data-tour-description="About the author, and where to go next from this article.">
+        <div class="post-conclusion-author">
+          <img src="../../../images/avatars/tom-avatar.png" alt="" class="post-conclusion-avatar" width="72" height="72" loading="lazy">
+          <div class="post-conclusion-author-text">
+            <p class="post-conclusion-eyebrow">About the author</p>
+            <p class="post-conclusion-author-name"><a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html">Tom Cranstoun</a></p>
+            <p class="post-conclusion-author-bio">Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.</p>
+          </div>
+        </div>
+        <div class="post-conclusion-cta">
+          <p class="post-conclusion-eyebrow">Continue the conversation</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
+          <ul class="post-conclusion-links">
+            <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
+            <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>
+            <li><a class="post-conclusion-link" href="https://tg.community" rel="noopener">Join The Gathering</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="../../../images/logo.webp" alt="CogNovaMX, Machine Experience" width="160" height="29" loading="lazy">
+        <p>Making the web, and everything you publish beyond it, work for everyone and everything that uses it.</p>
+      </div>
+      <nav class="footer-links" aria-label="Site links">
+        <p class="footer-heading"><strong>Explore</strong></p>
+        <ul>
+          <li><a href="https://mx.allabout.network/books/">Books</a></li>
+          <li><a href="/learn/">Learn MX</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="https://tityra.com">Audit</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/reginald/">REGINALD</a></li>
+          <li><a href="/the-gathering/">The Gathering</a></li>
+          <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
+        </ul>
+      </nav>
+      <address class="footer-contact">
+        <p class="footer-heading"><strong>Contact</strong></p>
+        <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>
+        <p>Published by Digital Domain Technologies Ltd, trading as CogNovaMX</p>
+      </address>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Digital Domain Technologies Ltd, trading as CogNovaMX. All rights reserved.</span>
+      <span>Designed with Machine Experience in mind.</span>
+    </div>
+  </footer>
+
+  <script src="../../../js/app.js"></script>
+  <script src="../../../js/vendor/webmcp-tour/webmcp-tour.js"></script>
+  <script type="module" src="../../../js/mx-provenance-demo.js"></script>
+</body>
+</html>

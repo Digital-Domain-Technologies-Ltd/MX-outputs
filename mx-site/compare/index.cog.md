@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "Index of MX comparison pages clarifying how MX relates to Schema.org, llms.txt, GEO, and structured data."
   x-mx-twinOf: https://mx.allabout.network/compare/index.html

@@ -15,7 +15,6 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "draft"
-  x-mx-tityraMentioned: true
   partOf: https://mx.allabout.network/blog/drafts/watching-the-machines/
   contextProvides:
     - "What the 4 December 2026 post on X claimed about hidden checkpoint testing, and what it did not show"

@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "Machines don't do subtle. Learn how to declare state, intent, and meaning explicitly instead of relying on visual cues and human inference."
   x-mx-twinOf: https://mx.allabout.network/learn/explicit-over-implicit.html

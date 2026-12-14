@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "The routes to learning MX: workshops for teams, content strategists and leadership (in person or remote), the CogNovaMX Accreditation Programme with its three tiers, self-guided learning, and the MX books with a free introduction."
   x-mx-twinOf: https://mx.allabout.network/training/index.html

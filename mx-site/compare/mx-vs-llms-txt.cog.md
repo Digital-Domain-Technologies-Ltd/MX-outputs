@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "What's the difference between MX and llms.txt? llms.txt is one component of MX, not a replacement. Clear explanation of how they relate and whether you need one or both."
   x-mx-twinOf: https://mx.allabout.network/compare/mx-vs-llms-txt.html

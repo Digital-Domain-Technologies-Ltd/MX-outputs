@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "What's the difference between schema markup and JSON-LD? Schema markup is the goal; JSON-LD is the recommended format. Clear explanation of the relationship between them."
   x-mx-twinOf: https://mx.allabout.network/compare/schema-markup-vs-json-ld.html

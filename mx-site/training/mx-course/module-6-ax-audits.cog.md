@@ -20,7 +20,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "Module 6 of the MX Foundations Course: what an Agent Experience (AX) audit looks at in general terms, how to read a report and turn findings into work, and what an audit never claims."
   x-mx-twinOf: https://mx.allabout.network/training/mx-course/module-6-ax-audits.html

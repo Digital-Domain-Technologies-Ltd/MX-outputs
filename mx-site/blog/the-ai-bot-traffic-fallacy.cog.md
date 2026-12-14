@@ -20,7 +20,6 @@ mx:
   audience: [humans, machines]
   stability: "stable"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "Why treating AI crawler traffic as a security threat is a category error: the bandwidth surge is friction from serving machines pages built for humans, blocking bots erases a site from the agentic web, and the durable fix is bifurcated delivery with governed machine contracts rather than firewall rules."
   x-mx-twinOf: https://mx.allabout.network/blog/the-ai-bot-traffic-fallacy.html

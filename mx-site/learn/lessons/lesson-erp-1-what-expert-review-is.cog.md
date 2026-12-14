@@ -20,9 +20,9 @@ mx:
   canonicalUri: https://mx.allabout.network/learn/lessons/lesson-erp-1-what-expert-review-is.cog.md
   servedAt: https://mx.allabout.network/learn/lessons/lesson-erp-1-what-expert-review-is.cog.md
   audience: [humans, machines]
+  x-mx-canonicalSource: https://mx.allabout.network/learn/lessons/lesson-erp-1-what-expert-review-is.html
   stability: "stable"
   x-mx-contentState: "draft"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "Expert Review Practice module 1: packages, app boundary, lifecycle stage names. Checklist section B."
   x-mx-twinOf: https://mx.allabout.network/learn/lessons/lesson-erp-1-what-expert-review-is.html

@@ -20,9 +20,9 @@ mx:
   canonicalUri: https://mx.allabout.network/learn/lessons/lesson-erp-6-checklist-pass-handoff.cog.md
   servedAt: https://mx.allabout.network/learn/lessons/lesson-erp-6-checklist-pass-handoff.cog.md
   audience: [humans, machines]
+  x-mx-canonicalSource: https://mx.allabout.network/learn/lessons/lesson-erp-6-checklist-pass-handoff.html
   stability: "stable"
   x-mx-contentState: "draft"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "Expert Review Practice module 6: checklist pass, Approve exact revision, Deliver. Checklist sections G and H."
   x-mx-twinOf: https://mx.allabout.network/learn/lessons/lesson-erp-6-checklist-pass-handoff.html

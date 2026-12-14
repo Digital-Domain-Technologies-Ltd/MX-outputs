@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "How MX compares with Agent Experience and Audience Experience, with the best fit for each buyer role derived from sourced evidence."
   x-mx-twinOf: https://mx.allabout.network/compare/ax-vs-mx.html

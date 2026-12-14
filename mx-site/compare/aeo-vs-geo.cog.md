@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
   contextProvides:
     - "What's the difference between AEO (Answer Engine Optimisation) and GEO (Generative Engine Optimisation)? They're closely related but not the same. Clear explanation of how each works and when each term is used."
   x-mx-twinOf: https://mx.allabout.network/compare/aeo-vs-geo.html

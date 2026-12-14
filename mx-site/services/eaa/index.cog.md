@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "EAA PDF remediation from CogNovaMX. The European Accessibility Act (Directive 2019/882) has applied since 28 June 2025. Covers what a tagged PDF/UA file carries, three offers (Triage Audit; Remediation Training, in which the client's team does the remediation under guidance; PDF Wash, run by an accredited supplier on your infrastructure, with our monthly audit as the independent check), the MX Document Accessibility note, and the limit: the service carries the evidence trail and makes no legal claim that a file meets the Act."
   x-mx-twinOf: https://mx.allabout.network/services/eaa/index.html

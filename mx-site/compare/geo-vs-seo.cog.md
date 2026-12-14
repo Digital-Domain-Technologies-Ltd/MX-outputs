@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraAdjacent: true
   contextProvides:
     - "What's the difference between GEO (Generative Engine Optimisation) and SEO (Search Engine Optimisation)? They share foundations but optimise for different outputs. Clear explanation of how they relate."
   x-mx-twinOf: https://mx.allabout.network/compare/geo-vs-seo.html

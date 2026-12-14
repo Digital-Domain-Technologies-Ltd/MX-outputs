@@ -19,7 +19,6 @@ mx:
   audience: [humans, machines]
   stability: "draft"
   x-mx-contentState: "published"
-  x-mx-tityraMentioned: true
   contextProvides:
     - "MX Printworks, the publishing arm of CogNovaMX: technical and developer books structured to MX principles, with embedded MX metadata and Schema.org companions, printed through LPC Design & Print. Covers what each title carries, the end-to-end service, who it is for, the five-step production process, and the contact address."
   x-mx-twinOf: https://mx.allabout.network/about/printworks.html
