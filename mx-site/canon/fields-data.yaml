@@ -1,7 +1,7 @@
 title: MX Field Dictionary — Open Standard (Core)
-version: '6.91'
+version: '6.96'
 created: 2026-02-13T00:00:00.000Z
-modified: '2026-12-07'
+modified: '2026-12-13'
 author: The Gathering
 description: >-
   Open standard canonical MX metadata fields. The Gathering-owned core dictionary covering identity, classification,
@@ -367,6 +367,7 @@ mx:
     briefing-doc: core
     guide: core
     action-doc: action
+    conductor-doc: cog
     cog: cog
     eds-block: cog
     book-chapter: book
@@ -2189,7 +2190,7 @@ mx:
       authoring: authored
       inPlainWords: 'It is about {value}.'
       recommendedIn: [cog, book, blog, action]
-      optionalIn: [core, folder, migration, routing, skill, html, contact, report, audit, event, script, portable, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, code-repository, code-file, code-function, code-class, code-inline, code-dependency, code-test, code-api, code-mod, js, css, pitch, x-mx-public, x-mx-private, submission-package, workflow-record, personal, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, roadmap, mailbox, asset, live-copy, seller]
+      optionalIn: [core, folder, migration, routing, skill, html, contact, report, audit, event, script, portable, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, code-repository, code-file, code-function, code-class, code-inline, code-dependency, code-test, code-api, code-mod, js, css, pitch, x-mx-public, x-mx-private, submission-package, workflow-record, personal, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, roadmap, mailbox, asset, live-copy, calibrated, seller]
       definition: Discovery keywords. Array of strings for search, filtering, and agent matching.
       example:
         - metadata
@@ -2207,7 +2208,7 @@ mx:
       type: string
       authoring: authored
       inPlainWords: 'It is a {value}.'
-      optionalIn: [core, cog, folder, migration, routing, skill, html, book, blog, contact, report, audit, event, script, portable, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, code-repository, code-file, code-function, code-class, code-inline, code-dependency, code-test, code-api, code-mod, js, css, pitch, x-mx-public, x-mx-private, submission-package, workflow-record, personal, action, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, live-copy, seller]
+      optionalIn: [core, cog, folder, migration, routing, skill, html, book, blog, contact, report, audit, event, script, portable, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, code-repository, code-file, code-function, code-class, code-inline, code-dependency, code-test, code-api, code-mod, js, css, pitch, x-mx-public, x-mx-private, submission-package, workflow-record, personal, action, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, live-copy, calibrated, seller]
       definition: >-
         Document kind. OKF reserved top-level field naming what the file is, so a machine selects the right handling
         before reading the body. Common values include info-doc, action, blog-post, report, guide, skill, hook,
@@ -2224,7 +2225,7 @@ mx:
       type: string
       inPlainWords: 'It describes the asset at {value}.'
       authoring: authored
-      optionalIn: [core, cog, folder, migration, routing, skill, html, book, blog, contact, report, audit, event, script, portable, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, code-repository, code-file, code-function, code-class, code-inline, code-dependency, code-test, code-api, code-mod, js, css, pitch, x-mx-public, x-mx-private, submission-package, workflow-record, personal, action, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, roadmap, mailbox, asset, live-copy, seller]
+      optionalIn: [core, cog, folder, migration, routing, skill, html, book, blog, contact, report, audit, event, script, portable, component, aims-system-inventory, aims-statement-of-applicability, aims-risk-register, aims-impact-assessment, aims-policy, code-repository, code-file, code-function, code-class, code-inline, code-dependency, code-test, code-api, code-mod, js, css, pitch, x-mx-public, x-mx-private, submission-package, workflow-record, personal, action, agent, publishing-point, cms, aims-decision-right, eval, smart-contract, roadmap, mailbox, asset, live-copy, calibrated, seller]
       definition: >-
         The URI of the one external asset this document describes. OKF reserved top-level field; absent on an
         abstract document (a playbook, a runbook, an info-doc) that describes no single asset.
@@ -3202,6 +3203,16 @@ mx:
       example: Is 04/05/1920 the 4th of May or the 5th of April?
       status: experimental
       profile: core
+    - name: openQuestions[].id
+      type: string
+      authoring: authored
+      inPlainWords: 'The question is known as {value}.'
+      definition: >-
+        A short identifier for the question (letters, digits, dot, underscore or hyphen), distinct within the list,
+        so a reply, a review or a later record can name the question it answers.
+      example: q1
+      status: experimental
+      profile: core
     - name: openQuestions[].about
       type: string
       authoring: authored
@@ -3217,7 +3228,9 @@ mx:
       type: string
       authoring: authored
       inPlainWords: 'It can be answered by {value}.'
-      definition: The role or party able to answer, such as owner, author, operator or a named source.
+      definition: >-
+        The role or party able to answer, such as owner, author, operator or a named source. On a cog it may be a
+        typed principal (user:, agent:, model: or system:), such as user:tom-cranstoun.
       example: owner
       status: experimental
       profile: core
@@ -6279,6 +6292,94 @@ mx:
         content may be shown to a given reader at all.
       status: canonical
       profile: core
+    - name: ageRestriction
+      type: array
+      authoring: authored
+      definition: >-
+        Per-jurisdiction age rules for this content, a named feature or the service. Each entry names a jurisdiction (an
+        ISO 3166-1 alpha-2 or ISO 3166-2 code, or EU for a Union-wide rule). It also records whether age assurance is
+        required there, and the age bands with what each band may do: blocked, allowedWithDefaults, allowedWithConsent
+        or unrestricted. An entry may also carry effectEvidence, an optional list of studies about whether the rule had an
+        effect, kept apart from the rule itself. It describes the content or the service. It never describes a user.
+      example:
+        - jurisdiction: AU
+          legalStatus: inForce
+          appliesTo: feature
+          feature: account
+          assuranceRequired: true
+          basisUri: https://www.esafety.gov.au/about-us/industry-regulation/social-media-age-restrictions
+          rules:
+            - minAge: 0
+              maxAge: 15
+              access: blocked
+            - minAge: 16
+              access: unrestricted
+          effectEvidence:
+            - source: https://www.aic.gov.au/publications/sb/sb55
+              publisher: Australian Institute of Criminology
+              published: 2026-12
+              method: repeated-cross-sectional-parent-survey
+              respondents: parents
+              period: in May to July 2025 and again in June and July 2026
+              finding: >-
+                The estimated prevalence of four harms affecting children were significantly lower after the restrictions
+                began: being asked to share an intimate image, receiving an intimate image, receiving a sexual message,
+                and being bullied or humiliated online.
+              causalClaim: suggests-causal
+              caveats:
+                - >-
+                  The cross-sectional design means that observed differences between survey waves cannot be definitively
+                  attributed to individual respondents experiencing changes over time, and changes could reflect sample
+                  variation.
+      notes: >-
+        Proposed in the Gathering draft draft-cranstoun-mx-age-feed-fields. Sub-keys follow that draft and are not
+        separately registered here. The effectEvidence sub-keys are source, publisher, published, method, respondents,
+        period, finding, causalClaim and caveats. causalClaim is a closed list (none, association, suggests-causal,
+        causal) that records what the source claims, not what a reader concludes. effectEvidence holds facts about a
+        study, never data about a child or a parent. No threshold is fixed in the field, because thresholds differ by
+        jurisdiction. Must not carry a user's name, identifier, date of birth, age, age estimate or age-check result.
+        Close to Schema.org requiredMinAge and contentRating, which carry no jurisdiction, assurance flag or agent
+        fallback. The audience and contentRating fields keep their meanings.
+      status: experimental
+      profile: core
+    - name: agentAgeBand
+      type: object
+      authoring: authored
+      definition: >-
+        What an agent acting for a person must do on this page or service when it cannot show that the applicable age
+        band is met, and which jurisdictions' rules it is asked to respect. The only defined value of whenUnverified is
+        stopAndHandBack. In that case the agent stops the restricted action, hands control back to the person, and never
+        bypasses an age check. It describes the content or the service. It never describes a user.
+      example:
+        whenUnverified: stopAndHandBack
+        neverBypassAssurance: true
+        jurisdictions:
+          - jurisdiction: AU
+            legalStatus: inForce
+      notes: >-
+        Proposed in the Gathering draft draft-cranstoun-mx-age-feed-fields. Sub-keys follow that draft and are not
+        separately registered here. The field never holds the principal's age band. The agent compares a band it already
+        holds, or the fact that it holds none, with the ageRestriction rules for the jurisdiction.
+      status: experimental
+      profile: core
+    - name: feedTransparency
+      type: object
+      authoring: authored
+      definition: >-
+        How a feed on this page or service is built: whether it is personalised, chronological or mixed, whether
+        autoplay or infinite scroll is on, and where a human-readable explanation of the ranking lives. Optional
+        per-jurisdiction overlays record the defaults the service applies in a place for a stated age band. It describes
+        the feed as offered. It never describes a user's own settings.
+      example:
+        feedMode: personalised
+        autoplay: true
+        infiniteScroll: true
+        explanationUri: https://example.com/how-this-feed-works
+      notes: >-
+        Proposed in the Gathering draft draft-cranstoun-mx-age-feed-fields. Sub-keys follow that draft and are not
+        separately registered here. No Schema.org property names autoplay, infinite scroll or a recommender explanation.
+      status: experimental
+      profile: core
     - name: reviewBy
       type: string
       authoring: authored
@@ -8130,6 +8231,7 @@ mx:
         - cancellationTerms
         - loyaltyPointTerms
         - dataProcessing
+        - x-mx-extends
         - x-mx-pim
         - x-mx-meeting
         - x-mx-brain
@@ -8219,9 +8321,22 @@ mx:
         - x-mx-course
         - x-mx-reviewedOn
         - x-mx-cogRole
+        - x-mx-assertion
+        - x-mx-decidedBy
+        - x-mx-reviewDepth
+        - x-mx-acceptedBy
+        - x-mx-acceptedAt
+        - x-mx-aliases
+        - x-mx-confidenceLevel
+        - x-mx-evidenceChecked
+        - x-mx-notVerified
         - x-mx-domainScope
         - x-mx-obsession
+        - x-mx-palModule
         - x-mx-coordinator
+        - x-mx-conductor
+        - x-mx-extends
+        - x-mx-describes
         - x-mx-statechart
         - x-mx-tityraExclusive
         - x-mx-tityraAdjacent
@@ -8357,6 +8472,7 @@ mx:
         - x-mx-bdr
         - x-mx-cogRole
         - x-mx-coordinator
+        - x-mx-extends
         - x-mx-preconditions
         - x-mx-acceptance
     - name: folder
@@ -8632,6 +8748,9 @@ mx:
         - generate
         - servedAt
         - x-mx-neededFor
+        - x-mx-confidenceLevel
+        - x-mx-evidenceChecked
+        - x-mx-notVerified
         - x-mx-managedBy
     - name: contact
       description: Fields for CRM contact/person records under mx-crm/contacts/.
@@ -8757,6 +8876,9 @@ mx:
         - confidential
         - generate
         - x-mx-createdHash
+        - x-mx-confidenceLevel
+        - x-mx-evidenceChecked
+        - x-mx-notVerified
     - name: audit
       description: Fields for the MX web-audit pipeline's report/scoring outputs (mx-reginald/audit/).
       header: |
@@ -8808,6 +8930,9 @@ mx:
         - refersTo
         - relatedTo
         - x-mx-createdHash
+        - x-mx-confidenceLevel
+        - x-mx-evidenceChecked
+        - x-mx-notVerified
         - x-mx-assessment
         - x-mx-scores
     - name: event
@@ -10060,3 +10185,42 @@ mx:
         - derivedFrom
         - derivedFromRelation
         - inLanguage
+    - name: calibrated
+      description: >-
+        Calibrated confidence: a finding, report or answer that says what was checked, how firmly it is held, and
+        what was not checked. It is claimed as a mixin (mx.conformsTo: [calibrated]) beside the document's own type.
+        Its three fields are CogNovaMX vendor fields (x-mx-, in cognovamx-fields.yaml); the profile sits here because
+        the validator reads claimed profiles only from this file. Fluent wording is never evidence; the level comes
+        from the check that ran.
+      header: |
+        ---
+        # Carrier: a finding or report that states how far it was checked
+        # --- Zone 1a: Identity ---
+        title: "Structured data on the home page"
+        description: "One finding, with the evidence and the limits of the check."
+        author: Tom Cranstoun
+        created: 2026-12-13
+        modified: 2026-12-13
+        # --- Zone 1b: OKF reserved surface (optional) ---
+        type: report
+        tags: [example, profile]
+        resource: https://example.com/the-one-asset-this-document-describes
+        # --- Zone 2: MX operational ---
+        mx:
+          conformsTo: [calibrated]
+          x-mx-confidenceLevel: likely
+          x-mx-evidenceChecked:
+            - what: Home page HTML as fetched
+              how: curl
+              checkedAt: '2026-12-13T09:46:31Z'
+          x-mx-notVerified:
+            - Pages other than the home page
+            - How the page looks to a logged-in visitor
+        ---
+      optional:
+        - tags
+        - type
+        - resource
+        - x-mx-confidenceLevel
+        - x-mx-evidenceChecked
+        - x-mx-notVerified

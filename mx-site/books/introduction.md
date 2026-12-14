@@ -4,7 +4,7 @@ title: "MX: The Intro | Free Machine Experience Guide"
 description: "MX: The Introduction, a free primer on Machine Experience. Why machines misread the web, the business case for fixing it, and a five-step action framework."
 author: "Tom Cranstoun"
 created: "2026-04-02"
-modified: "2026-11-27"
+modified: 2026-12-13
 type: "landing-page"
 mx:
   mxSpecVersion: "0.9"
@@ -126,6 +126,14 @@ ISBN: 978-1-0676384-1-2
 Ready for the full implementation guide? MX: The Handbook covers every pattern in depth, 320 pages, PDF and print editions.
 
 <a href="handbook.html#buy" class="cta-button cta-secondary">Buy MX: The Handbook</a>
+
+<div class="stay-informed" data-mx-chunk="stay-informed">
+
+*The Intent Repo* (working title) is coming soon. It's a public book about how a shared repository can describe, check and repair itself, with a person in command.
+
+<a href="https://mx.allabout.network/books/download-intro">Click here to stay informed</a>. Leave your email address, and your name if you wish, and we'll let you know when it's out.
+
+</div>
 
 </div>
 

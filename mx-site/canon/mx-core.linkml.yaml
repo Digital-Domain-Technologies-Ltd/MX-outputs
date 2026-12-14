@@ -7,7 +7,7 @@ description: >-
   identity, provenance, context and intended use. Generated from the dictionary The Gathering governs
   (fields-data.yaml); MX defers to Dublin Core, Schema.org, PROV-O and FOAF wherever they already have a term, and each
   such field carries that term as its slot_uri.
-version: '6.91'
+version: '6.96'
 license: MIT
 see_also:
   - https://mx.allabout.network/canon/fields-data.yaml
@@ -746,8 +746,10 @@ classes:
       - actions
       - admittedAgents
       - affectedGroups
+      - ageRestriction
       - agentAccess
       - agentActions
+      - agentAgeBand
       - agentId
       - agentIncentives
       - agentInterface
@@ -865,6 +867,7 @@ classes:
       - excludeSites
       - execute
       - expires
+      - feedTransparency
       - finalConfidence
       - focalPoint
       - folderType
@@ -1060,6 +1063,15 @@ classes:
         examples:
           - value: Is 04/05/1920 the 4th of May or the 5th of April?
         status: mx:experimental
+      id:
+        description: >-
+          A short identifier for the question (letters, digits, dot, underscore or hyphen), distinct within the list, so
+          a reply, a review or a later record can name the question it answers.
+        slot_uri: mx:id
+        range: string
+        examples:
+          - value: q1
+        status: mx:experimental
       about:
         description: >-
           What the question is about, as a field path in the form inferences[].field defines: inferences. followed by
@@ -1071,7 +1083,9 @@ classes:
           - value: inferences.birthDate
         status: mx:experimental
       answerableBy:
-        description: The role or party able to answer, such as owner, author, operator or a named source.
+        description: >-
+          The role or party able to answer, such as owner, author, operator or a named source. On a cog it may be a
+          typed principal (user:, agent:, model: or system:), such as user:tom-cranstoun.
         slot_uri: mx:answerableBy
         range: string
         examples:
@@ -1314,6 +1328,17 @@ slots:
     range: string
     multivalued: true
     status: mx:canonical
+  ageRestriction:
+    description: >-
+      Per-jurisdiction age rules for this content, a named feature or the service. Each entry names a jurisdiction (an
+      ISO 3166-1 alpha-2 or ISO 3166-2 code, or EU for a Union-wide rule). It also records whether age assurance is
+      required there, and the age bands with what each band may do: blocked, allowedWithDefaults, allowedWithConsent or
+      unrestricted. An entry may also carry effectEvidence, an optional list of studies about whether the rule had an
+      effect, kept apart from the rule itself. It describes the content or the service. It never describes a user.
+    slot_uri: mx:ageRestriction
+    range: string
+    multivalued: true
+    status: mx:experimental
   agentAccess:
     description: >-
       Which agents a publishing point admits: open admits any agent, declared admits an agent that presents an agent
@@ -1330,6 +1355,15 @@ slots:
     slot_uri: mx:agentActions
     range: AgentActionsEnum
     multivalued: true
+    status: mx:experimental
+  agentAgeBand:
+    description: >-
+      What an agent acting for a person must do on this page or service when it cannot show that the applicable age band
+      is met, and which jurisdictions' rules it is asked to respect. The only defined value of whenUnverified is
+      stopAndHandBack. In that case the agent stops the restricted action, hands control back to the person, and never
+      bypasses an age check. It describes the content or the service. It never describes a user.
+    slot_uri: mx:agentAgeBand
+    range: Any
     status: mx:experimental
   agentId:
     description: >-
@@ -2271,6 +2305,15 @@ slots:
     slot_uri: mx:expires
     range: string
     status: mx:canonical
+  feedTransparency:
+    description: >-
+      How a feed on this page or service is built: whether it is personalised, chronological or mixed, whether autoplay
+      or infinite scroll is on, and where a human-readable explanation of the ranking lives. Optional per-jurisdiction
+      overlays record the defaults the service applies in a place for a stated age band. It describes the feed as
+      offered. It never describes a user's own settings.
+    slot_uri: mx:feedTransparency
+    range: Any
+    status: mx:experimental
   finalConfidence:
     description: The confidence a verification panel reports for its trail, from 0 to 1.
     slot_uri: mx:finalConfidence

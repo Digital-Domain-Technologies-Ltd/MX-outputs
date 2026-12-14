@@ -4,7 +4,7 @@ title: "MX Books | Machine Experience by Tom Cranstoun"
 description: "The Intro, The Handbook, and The Protocols, Tom Cranstoun's guides to Machine Experience: design systems AI agents can read and act on. Find yours here."
 author: "Tom Cranstoun"
 created: "2026-05-31"
-modified: "2026-10-31"
+modified: 2026-12-13
 type: "product-page"
 mx:
   mxSpecVersion: "0.9"
@@ -149,6 +149,16 @@ PDF <span itemprop="price" content="99.00">£99</span>, Available January 2027
 ISBN: 978-1-0676384-2-9
 
 <a href="protocols.html" class="btn btn-secondary" role="button">Learn More</a>
+
+<div class="book-card book-card-coming-soon" data-mx-chunk="stay-informed">
+
+### The Intent Repo (working title)
+
+A public book is coming soon. It's about how a shared repository can describe, check and repair itself, with a person in command.
+
+<a href="https://mx.allabout.network/books/download-intro">Click here to stay informed</a>. Leave your email address, and your name if you wish, and we'll let you know when it's out.
+
+</div>
 
 </div>
 

@@ -1,7 +1,7 @@
 ---
 "@context": https://mx.allabout.network/canon/context.json
 author: Tom Cranstoun
-modified: 2026-10-23
+modified: 2026-12-12
 created: 2026-04-27
 title: "Cog Specification"
 description: "The cog file format, artefact model, and verification algorithm."
@@ -340,6 +340,8 @@ A **standalone cog** is one that names no other cog. It declares `dependencies: 
 The rule applies to dependencies the cog itself relies on. Cogs the current cog publishes about, comments on, or supersedes are not dependencies and belong in their own fields (`supersedes`, `replaces`, vendor-namespaced extensions).
 
 **The ubercog convention.** An estate MAY designate consolidating briefings that sit above the ordinary cogs. An **ubercog** says what a body of cogs contains, which document wins when two disagree, and where the drift is, with detail staying in the source cogs it indexes. An ubercog is a role, not a type: any info or action cog can carry it, declared through a vendor-namespaced extension field (the reference implementation uses `x-mx-cogRole: ubercog`). An estate MAY structure its ubercogs as a two-level family: one **master** ubercog for the whole estate, and one **domaincog** (a child ubercog) per domain beneath it, each linking up to the master, so a reader landing on any one can reach the whole family without searching. An estate MAY further declare dependency-enforcing role cogs that bind a set of sources to a dependent which must be regenerated when a source changes (the reference implementation calls these **obsessions**, `x-mx-cogRole: obsession`), each grouped under its domaincog. Two rules give the convention its value: the master name is reserved for exactly one cog, and every ubercog links to every other through the relationship fields above.
+
+**Assertion, review and naming.** An estate MAY say how firmly a cog's facts are held, how closely the cog must be reviewed before it is published, what else the thing it describes is called, and what it leaves open. The reference implementation uses `x-mx-assertion` (`stated`, `inferred`, `proposed`, `decided` or `unknown`; a missing value reads as `stated`) with `x-mx-decidedBy`, a typed principal (`user:`, `agent:`, `model:` or `system:` followed by a name) that MUST accompany a `decided` assertion; `x-mx-reviewDepth` (`glance`, `statement` or `named`), where a cog whose depth is `named` MUST NOT be published until it carries a named acceptance in `x-mx-acceptedBy` (a typed principal) and `x-mx-acceptedAt` (an ISO 8601 date); `x-mx-aliases`, other labels a drafted name resolves against; and the open-standard `openQuestions` field, each entry carrying `question` and `raisedAt`, an optional `id` distinct within the list and an optional `answerableBy`, which on a cog is typically a typed principal. A cog that declares none of them is unaffected. A consumer that exports a cog's facts as claims SHOULD serve only `decided` and `stated` claims unless the caller opts in to the others, carrying the value as `mx.assertion`.
 
 ### 4.4 Schema reference resolution
 
@@ -915,4 +917,4 @@ YAML 1.2 Specification, <https://yaml.org/spec/1.2.2/>.
 
 CommonMark Specification (for fenced code block syntax), <https://commonmark.org/>.
 
-<!-- cog-spec-sync: 2026-12-07-a -->
+<!-- cog-spec-sync: 2026-12-12-a -->

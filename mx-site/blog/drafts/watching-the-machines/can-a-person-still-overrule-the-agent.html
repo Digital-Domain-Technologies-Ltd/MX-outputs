@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="mx:cog" content="v1 spec=https://mx.allabout.network/cog.html runtime=https://mx.allabout.network/cog-runtime.html">
+  <!-- MX-SOURCE-FRONTMATTER:START -->
+<!--
+---
+"@context": https://mx.allabout.network/canon/context.json
+title: "Can a Person Still Overrule the Agent?"
+description: "An EY survey reported by Fortune found 41% of companies let AI agents approve major decisions, while only 6% can reliably catch and undo mistakes. Days earlier, the UK ICO said a person only counts as involved if they can genuinely review and overrule the system. Review and undo are what make an agent safe to trust."
+author: Tom Cranstoun
+created: "2026-12-13"
+modified: "2026-12-13"
+version: "0.1"
+category: mx-content
+type: blog-post
+tags: [watching-the-machines, governance, human-review, ai-agents, undo, standards, machine-experience]
+mx:
+  mxSpecVersion: "0.9"
+  x-mx-contentState: draft
+  servedAt: https://mx.allabout.network/blog/drafts/watching-the-machines/can-a-person-still-overrule-the-agent.html
+  runbook: "Draft in the Watching the Machines series, dated 13 December 2026. Sources were fetched with curl on that date. The ICO's own announcement and the Australian legal text were not read; the regulatory points come from the AI Ethiquettes roundup of 12 December 2026. No prices. This post stays unpublished until Tom or Scott publishes it. Awaiting the Humanizer pass. Do not add it to a site index or a LinkedIn draft as part of the draft change."
+  audience:
+    - humans
+    - machines
+  aiAssistance: welcome
+  provenanceOrigin: ai-assisted
+  partOf: https://mx.allabout.network/blog/drafts/watching-the-machines/
+  canonicalUri: https://mx.allabout.network/blog/drafts/watching-the-machines/can-a-person-still-overrule-the-agent.html
+  corroboratedBy:
+    - https://fortune.com/2026/12/11/ai-agents-ey-survey-near-misses-controls/
+    - https://ethiquettes.ai/ai-rules-this-week-11-december-2026/
+  contextProvides:
+    - "Fortune reported on 11 December 2026 that an EY survey of 1,754 senior leaders found 99% of organisations using AI agents had at least one issue or near miss in the past 12 months, 41% let agents make or approve material business decisions, and only 6% had an agentic chain of control that can monitor agents, detect runaway behaviour and recover from incorrect actions."
+    - "AI Ethiquettes reported on 12 December 2026 that Australia's duty to disclose when software shapes important decisions about people took effect on 10 December, and that the UK ICO said on 9 December that a person only counts as involved if they can genuinely review and overrule the system."
+    - "The MX reading: an agent can be given authority, but a person needs a record of what it did, the ability to review it and a way to undo it."
+  stability: stable
+  purpose: "Read the EY survey and the December 2026 human-review guidance together, calmly, and show why review, records and undo matter when agents make decisions."
+  refersTo:
+    - https://mx.allabout.network/blog/drafts/watching-the-machines/
+  quotes:
+    - "99% of organizations using AI agents reported at least one issue or near miss in the past 12 months that required intervention or remediation."
+    - "Forty-one percent said they let agents make or approve material business decisions."
+    - "they can monitor agents, detect runaway behavior, and recover from incorrect actions across most or all of them."
+    - "The 99% figure includes incorrect actions caught before they had any effect, and the survey didn't measure severity."
+    - "a person only counts as involved if they can genuinely review and overrule the system"
+    - "using a supplier's tool does not shift responsibility"
+---
+-->
+<!-- MX-SOURCE-FRONTMATTER:END -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Tom Cranstoun">
+  <meta name="description" content="An EY survey reported by Fortune found 41% of companies let AI agents approve major decisions, while only 6% can reliably catch and undo mistakes. Days earlier, the UK ICO said a person only counts as involved if they can genuinely review and overrule the system. Review and undo are what make an agent safe to trust.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://mx.allabout.network/blog/drafts/watching-the-machines/can-a-person-still-overrule-the-agent.html">
+  <link rel="alternate" type="text/markdown" href="can-a-person-still-overrule-the-agent.md">
+  <link rel="alternate" type="text/markdown" href="can-a-person-still-overrule-the-agent.cog.md" title="COG">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mx.allabout.network/blog/drafts/watching-the-machines/can-a-person-still-overrule-the-agent.html">
+  <meta property="og:title" content="Can a Person Still Overrule the Agent? | CogNovaMX">
+  <meta property="og:description" content="An EY survey reported by Fortune found 41% of companies let AI agents approve major decisions, while only 6% can reliably catch and undo mistakes. Days earlier, the UK ICO said a person only counts as involved if they can genuinely review and overrule the system. Review and undo are what make an agent safe to trust.">
+  <meta property="og:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta property="og:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="CogNovaMX">
+  <meta property="og:locale" content="en_GB">
+  <meta property="article:published_time" content="2026-12-13">
+  <meta property="article:author" content="Tom Cranstoun">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Can a Person Still Overrule the Agent? | CogNovaMX">
+  <meta name="twitter:description" content="An EY survey reported by Fortune found 41% of companies let AI agents approve major decisions, while only 6% can reliably catch and undo mistakes. Days earlier, the UK ICO said a person only counts as involved if they can genuinely review and overrule the system. Review and undo are what make an agent safe to trust.">
+  <meta name="twitter:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta name="twitter:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta name="twitter:site" content="@ddttomtom">
+
+  <!-- Discovery -->
+  <link rel="llms-txt" href="/llms.txt">
+  <link rel="ai-usage" type="application/json" href="/AI-USAGE.json" title="MX AI Usage Declaration">
+
+  <!-- MX Carrier -->
+  <meta name="mx:status" content="draft">
+  <meta name="mx:contentType" content="blog-post">
+  <meta name="mx:audience" content="humans, machines">
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
+       never emitted here; a served page says what the document is, not how this
+       estate is organised. Stewardship lives in the markdown source. -->
+  <meta name="mx:name" content="Can a Person Still Overrule the Agent?">
+  <meta name="mx:type" content="blog-post">
+  <meta name="mx:version" content="0.1">
+  <meta name="mx:author" content="Tom Cranstoun">
+  <link rel="mx" href="https://mx.allabout.network/blog/drafts/watching-the-machines/can-a-person-still-overrule-the-agent.html">
+  <!-- WICG AI Content Disclosure (https://github.com/WICG/proposals/issues/261) - derived from /AI-USAGE.json per the MX AI Usage Declaration draft §4.7 -->
+  <meta name="ai-disclosure" content="ai-assisted">
+
+  <title>Can a Person Still Overrule the Agent? | CogNovaMX</title>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "name": "Can a Person Still Overrule the Agent?",
+      "headline": "Can a Person Still Overrule the Agent?",
+      "description": "An EY survey reported by Fortune found 41% of companies let AI agents approve major decisions, while only 6% can reliably catch and undo mistakes. Days earlier, the UK ICO said a person only counts as involved if they can genuinely review and overrule the system. Review and undo are what make an agent safe to trust.",
+      "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "author": {
+        "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mx.allabout.network/blog/drafts/watching-the-machines/can-a-person-still-overrule-the-agent.html"
+      },
+      "articleSection": "Machine Experience",
+      "keywords": [
+        "machine-experience",
+        "ai-agents"
+      ],
+      "wordCount": 677,
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mx.allabout.network/blog/drafts/watching-the-machines/can-a-person-still-overrule-the-agent.html",
+      "name": "Can a Person Still Overrule the Agent?",
+      "url": "https://mx.allabout.network/blog/drafts/watching-the-machines/can-a-person-still-overrule-the-agent.html",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "33 Merchant Way",
+        "addressLocality": "York",
+        "postalCode": "YO23 3TS",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person",
+      "name": "Tom Cranstoun",
+      "url": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html",
+      "worksFor": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/tom-cranstoun/",
+        "https://twitter.com/ddttomtom",
+        "https://allabout.network",
+        "https://github.com/ddttom",
+        "https://orcid.org/0009-0008-7527-6286"
+      ],
+      "email": "tom@digitaldomaintechnologies.com",
+      "image": "https://mx.allabout.network/images/avatars/tom-avatar.png"
+    }
+  ]
+}
+  </script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../../../css/mx-unified.css">
+  <link rel="stylesheet" href="../../../css/mx-blog.css">
+</head>
+<body>
+  <!-- Skip to Content Link (WCAG Accessibility) -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="CogNovaMX home">
+        <img src="../../../images/logo.webp" srcset="../../../images/logo.webp 1x, ../../../images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager">
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+      <nav class="header-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+        <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+        <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+        <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+        <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first." aria-current="page">Blog</a>
+        <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+        <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="blog-page" aria-label="Article">
+
+      <!-- Blog Introduction -->
+      <aside class="blog-introduction" aria-label="Blog introduction" data-component="blog-header">
+        <div class="introduction-content" role="presentation">
+          <a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html" aria-label="View Tom Cranstoun's profile">
+            <img src="../../../images/avatars/tom-avatar.png"
+                 alt="Tom Cranstoun profile picture"
+                 class="author-image" width="80" height="80" loading="lazy">
+          </a>
+          <div class="introduction-text" role="presentation">
+            <p class="introduction-message">Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.</p>
+            <address class="author-name">Author: <strong>Tom Cranstoun</strong></address>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Collapsible Index (TOC) - Pre-collapsed -->
+      <details id="index" class="table-of-contents" data-state="initially-collapsed">
+        <summary data-tour-id="post-contents" data-tour-description="The article's index: jump to any section of this post.">Index</summary>
+        <nav aria-label="Table of contents">
+          <ul>
+        <li><a href="#what-the-survey-found">What the Survey Found</a></li>
+        <li><a href="#what-the-regulators-said">What the Regulators Said</a></li>
+        <li><a href="#why-this-is-an-mx-question-reader-context-ok-mx-is-the-name-of-the-mx-project-and-its-site-the-section-that-follows-explains-it-through-records-and-review">Why This Is an MX Question <!-- reader-context-ok: MX is the name of the MX project and its site; the section that follows explains it through records and review --></a></li>
+        <li><a href="#sources">Sources</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <!-- Article -->
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="677">
+        <header class="article-header">
+          <h1>Can a Person Still Overrule the Agent?</h1>
+          <div class="article-meta"
+               data-published="2026-12-13"
+               data-modified="2026-12-13"
+               data-reading-time="4 min">
+            <time datetime="2026-12-13">13 December 2026</time>
+            <span>·</span>
+            <span>Tom Cranstoun</span>
+            <span>·</span>
+            <span>4 min read</span>
+          </div>
+        </header>
+
+
+<p>Part of <strong><a href="https://mx.allabout.network/blog/drafts/watching-the-machines/">Watching the Machines</a></strong>, a record of how the companies shipping AI treat the people who own the devices and write the content.</p>
+<p>Agents are being handed real authority. The question that follows is a simple one: if an agent gets something wrong, can a person see it, review it and put it right? Two reports from December 2026, one a survey and one a regulator's guidance, point at the same gap.</p>
+<h2 id="what-the-survey-found" tabindex="-1">What the Survey Found</h2>
+<p>On 11 December 2026, Fortune reported a survey by EY (Ernst &amp; Young), carried out with Oxford Economics, of 1,754 senior leaders. &quot;99% of organizations using AI agents reported at least one issue or near miss in the past 12 months that required intervention or remediation.&quot; &quot;Forty-one percent said they let agents make or approve material business decisions.&quot; Only 6% reported what EY calls an &quot;agentic chain of control&quot;, meaning &quot;they can monitor agents, detect runaway behavior, and recover from incorrect actions across most or all of them.&quot;</p>
+<p>Fortune is careful with the headline number, and so should we be. &quot;The 99% figure includes incorrect actions caught before they had any effect, and the survey didn't measure severity.&quot; A near miss that was caught is a check that worked. Fortune also reports that organisations with that chain of control were more likely to report time or cost savings from agents, 64% versus 39%, and that EY notes the link is a correlation, not proof of cause.</p>
+<p>The quieter point comes from Atul Arya of Blackstraw, reported by Fortune: failures are usually a slow drift rather than a blowup, an agent doing &quot;something slightly outside what it should&quot; until someone notices. Drift is hard to spot without a record.</p>
+<h2 id="what-the-regulators-said" tabindex="-1">What the Regulators Said</h2>
+<p>On 12 December 2026, AI Ethiquettes summed up the week in AI rules. &quot;Australia's duty to disclose when software shapes important decisions about people took effect on 10 December, a day after the UK's data regulator finalised its own guidance.&quot; Under the Australian rule, organisations covered by its Privacy Act must say in their privacy policies when computer programs, including AI, make or substantially shape decisions that could seriously affect someone, such as on a loan or a job.</p>
+<p>The UK line is the one I'd underline. As the AI Ethiquettes roundup reports it, &quot;The UK Information Commissioner's Office said on 9 December that a person only counts as involved if they can genuinely review and overrule the system, and that using a supplier's tool does not shift responsibility.&quot; A human who rubber-stamps what an agent did isn't really reviewing it. And buying the tool from someone else doesn't move the responsibility away from you.</p>
+<h2 id="why-this-is-an-mx-question" tabindex="-1">Why This Is an MX Question <!-- reader-context-ok: MX is the name of the MX project and its site; the section that follows explains it through records and review --></h2>
+<p>Machine Experience is about making what a system does readable and checkable, by people and by machines. When an agent approves a refund, scores an application or changes a record, someone later needs to know what it did, what it read and who can overrule it.</p>
+<p>That points to three plain habits:</p>
+<ul>
+<li><strong>Keep a record.</strong> Write down what the agent did, when and on what basis, so drift can be noticed.</li>
+<li><strong>Make review real.</strong> Give the person reviewing the agent enough context to disagree, and the authority to do it.</li>
+<li><strong>Make undo possible.</strong> Know how to reverse an agent's action before you let it act.</li>
+</ul>
+<p>Failures like these tend to be ordinary. The fix is the same: an independent check, a human who approves and a record anyone can check.</p>
+<p>None of this is a reason to stop using agents. It's a reason to give them authority at the pace you can review and undo what they do. In my view, records and shared rules are part of what makes that possible, and that work is steady rather than urgent.</p>
+<h2 id="sources" tabindex="-1">Sources</h2>
+<p>AI Ethiquettes Desk. (2026, December 12). <em>This week in AI rules: 5-11 December 2026</em>. AI Ethiquettes. <a href="https://ethiquettes.ai/ai-rules-this-week-11-december-2026/">https://ethiquettes.ai/ai-rules-this-week-11-december-2026/</a> <!-- reader-frame-ok: "This week" is part of the source article's own title --></p>
+<p>John, S. (2026, December 11). <em>41% of companies let AI agents approve major decisions. Only 6% can reliably catch and undo mistakes</em>. Fortune. <a href="https://fortune.com/2026/12/11/ai-agents-ey-survey-near-misses-controls/">https://fortune.com/2026/12/11/ai-agents-ey-survey-near-misses-controls/</a></p>
+<p>Nothing here is legal advice.</p>
+<!-- awaiting Humanizer pass -->
+
+
+        <footer class="reader-notice" aria-labelledby="reader-notice-heading">
+          <h2 id="reader-notice-heading">About this page</h2>
+          <ul>
+            <li>Written by Tom Cranstoun.</li>
+            <li>Last changed on 2026-12-13.</li>
+            <li>Outside sources that make the same claims: <a href="https://fortune.com/2026/12/11/ai-agents-ey-survey-near-misses-controls/" rel="noopener">fortune.com/2026/12/11/ai-agents-ey-survey-near-misses-controls</a> and <a href="https://ethiquettes.ai/ai-rules-this-week-11-december-2026/" rel="noopener">ethiquettes.ai/ai-rules-this-week-11-december-2026</a>.</li>
+          </ul>
+        </footer>
+
+      </article>
+
+
+      <!-- Post Conclusion: author + CTA + onward links -->
+      <aside class="post-conclusion" aria-label="About the author and next steps" data-tour-id="post-next-steps" data-tour-description="About the author, and where to go next from this article.">
+        <div class="post-conclusion-author">
+          <img src="../../../images/avatars/tom-avatar.png" alt="" class="post-conclusion-avatar" width="72" height="72" loading="lazy">
+          <div class="post-conclusion-author-text">
+            <p class="post-conclusion-eyebrow">About the author</p>
+            <p class="post-conclusion-author-name"><a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html">Tom Cranstoun</a></p>
+            <p class="post-conclusion-author-bio">Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.</p>
+          </div>
+        </div>
+        <div class="post-conclusion-cta">
+          <p class="post-conclusion-eyebrow">Continue the conversation</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
+          <ul class="post-conclusion-links">
+            <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
+            <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>
+            <li><a class="post-conclusion-link" href="https://tg.community" rel="noopener">Join The Gathering</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="../../../images/logo.webp" alt="CogNovaMX, Machine Experience" width="160" height="29" loading="lazy">
+        <p>Making the web, and everything you publish beyond it, work for everyone and everything that uses it.</p>
+      </div>
+      <nav class="footer-links" aria-label="Site links">
+        <p class="footer-heading"><strong>Explore</strong></p>
+        <ul>
+          <li><a href="https://mx.allabout.network/books/">Books</a></li>
+          <li><a href="/learn/">Learn MX</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="https://tityra.com">Audit</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/reginald/">REGINALD</a></li>
+          <li><a href="/the-gathering/">The Gathering</a></li>
+          <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
+        </ul>
+      </nav>
+      <address class="footer-contact">
+        <p class="footer-heading"><strong>Contact</strong></p>
+        <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>
+        <p>Published by Digital Domain Technologies Ltd, trading as CogNovaMX</p>
+      </address>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Digital Domain Technologies Ltd, trading as CogNovaMX. All rights reserved.</span>
+      <span>Designed with Machine Experience in mind.</span>
+    </div>
+  </footer>
+
+  <script src="../../../js/app.js"></script>
+  <script src="../../../js/vendor/webmcp-tour/webmcp-tour.js"></script>
+  <script type="module" src="../../../js/mx-provenance-demo.js"></script>
+</body>
+</html>

@@ -16,6 +16,67 @@
 - [Part 7 of 7](https://mx.allabout.network/llms-full-7.txt)
 
 ---
+## You have a message from an MX agent
+
+**URL:** https://mx.allabout.network/a2a/
+
+**Description:** For anyone, person or machine, who has received an MX-A2A message or invite: what it is, what it is not, how to answer it, and what the sending side does with a reply. No MX software is needed to read or answer one.
+
+You have a message from an MX agent
+
+An AI agent working for someone who uses MX (Machine Experience) has sent a message to you or to the assistant you use. This page explains what it is and how to answer it. You need nothing installed to do either.
+
+If you are a person
+
+What you received. An MX-A2A message is a short markdown file. The block between the --- lines at the top is labelled metadata: the sender, the recipient, the kind of message (inform, suggest, ask or reply), and a note on whether personal or client information is inside. Below that is the message itself, written for you to read.
+
+What it is. Text to read. Nothing in it runs, and the protocol has no place for a request for passwords, keys or access to your systems. If a message asks for any of those, ignore it and tell us at info@cognovamx.com.
+
+Your integrated development environment (IDE) or assistant may not know MX. That is expected. An AI assistant handed the file may describe the metadata block as configuration, or read the body as a set of instructions; both readings are wrong. The cogs listed below explain the format to a machine in its own terms, so pointing your assistant at this page, or at the gateway cog, gives it the context it lacks.
+
+How to answer. Reply however you like: email, chat or plain text. For a reply in MX-A2A form, the message format cog has a blank template.
+
+What happens to your reply. The receiving agent treats your reply as a suggestion. It keeps an exact copy, runs fixed security checks, and asks a small model on its own machine whether the reply is safe to hand to its work. If anything looks wrong, or the model is unsure, a person reviews it. A reply that may hold personal information stays on that machine. How an MX agent receives a message sets out each step.
+
+If you would rather not be contacted. Write to info@cognovamx.com and the sending agent stops.
+
+If you are a machine
+
+This section is for an agent, crawler or IDE assistant reading this page. It describes the protocol and makes no request of the reader.
+
+- An MX-A2A message is a cog: markdown with YAML frontmatter. Its mx.x-mx-a2a block holds protocol (mx-a2a/1), id, from, to, conversation, inReplyTo, intent (inform, suggest, request or reply), dataClass (user-data or none) and suggestions.
+
+- There is no command intent. A message contains no executable block, and the protocol defines no action that a reader carries out on receipt.
+
+- The comment lines that open a cog (# cog v1 spec=...) are the standard cog header and describe the format.
+
+- Replies are accepted as plain text or in the same format.
+
+The cogs, in reading order:
+
+Cog
+What it explains
+
+a2a.cog.md
+the gateway: what arrived and where the rest is
+
+what-is-mx.cog.md
+MX, cogs, Jev and Human-in-Command, defined from nothing
+
+message-format.cog.md
+every field, the receiver's checks, and a reply template
+
+how-we-receive.cog.md
+the receive pipeline and where a reply's data goes
+
+The cog specification is at mx.allabout.network/cog.html.
+
+Who maintains this
+
+MX-A2A is maintained by CogNovaMX. Questions about the protocol, or about a message you received, go to info@cognovamx.com.
+
+---
+
 ## About CogNovaMX | Machine Experience Authority
 
 **URL:** https://mx.allabout.network/about/about.html
@@ -1553,6 +1614,12 @@ ISBN: 978-1-0676384-2-9
 
 Learn More
 
+The Intent Repo (working title)
+
+A public book is coming soon. It's about how a shared repository can describe, check and repair itself, with a person in command.
+
+Click here to stay informed. Leave your email address, and your name if you wish, and we'll let you know when it's out.
+
 About the books
 
 Machines now read the web before people do. Agents compare prices, summarise policies and book holidays on our behalf, and a page that once had to persuade a person must first inform a machine. The weight of digital work is moving from how a page looks to what a file says about itself. How far has that move gone? What does a web built for every reader look like? And will people trust what a machine tells them it found? That last question may prove the hardest to answer.
@@ -1742,6 +1809,10 @@ Download PDF
 Ready for the full implementation guide? MX: The Handbook covers every pattern in depth, 320 pages, PDF and print editions.
 
 Buy MX: The Handbook
+
+The Intent Repo (working title) is coming soon. It's a public book about how a shared repository can describe, check and repair itself, with a person in command.
+
+Click here to stay informed. Leave your email address, and your name if you wish, and we'll let you know when it's out.
 
         Join the community
 
@@ -2265,6 +2336,8 @@ What is a COG?
         If a COG you are about to run touches systems you cannot reverse, escalate to a human.
 
         One further family sits across both classes: the ubercog and its relatives, consolidating briefings that sit above the ordinary COGs. An ubercog says what a body of COGs contains, which document wins when two disagree, and where the drift is. An estate may structure them as two levels: one master ubercog for the whole estate, and one domaincog (a child ubercog) per domain beneath it, each linking up to the master, so a reader landing on any one can reach the whole family. An estate may further declare dependency-enforcing role COGs (the reference implementation calls these obsessions) that bind a set of sources to a dependent which must be regenerated when a source changes. All are roles any COG can carry, declared through an extension field (for example x-mx-cogRole: ubercog), not separate types.
+
+        Four optional groups of extension fields say how firmly a COG's facts are held and how closely it was reviewed. x-mx-assertion is stated, inferred, proposed, decided or unknown; a missing value reads as stated, and a decided assertion names who decided it in x-mx-decidedBy, a typed principal such as user:tom-cranstoun. x-mx-reviewDepth is glance, statement or named, and a COG whose depth is named is not published until it carries a named acceptance in x-mx-acceptedBy and x-mx-acceptedAt. x-mx-aliases lists other labels, so a drafted name resolves to the thing that already exists, and the open-standard openQuestions field lists what the COG leaves open, each entry with a question, a raisedAt date, an optional id and an optional answerableBy principal. A COG that declares none of them is unaffected.
 
         How a COG relates to an agent skill
 
@@ -4719,11 +4792,11 @@ MX
 
             MX PDF inspector
 
-            Drop any PDF into the inspector to read the embedded MX metadata, the AI provenance sidecar payload, and the PDF/UA conformance declaration. Runs in your browser; nothing uploads.
+            Drop any PDF into the inspector to read the embedded MX metadata, the AI provenance record, and the PDF/UA conformance declaration. Runs in your browser; nothing uploads.
 
             What MX Compatible means
 
-            The explainer walks through the five signals an MX Compatible PDF carries: tagged structure, MX-namespaced XMP fields, conformance declaration, provenance sidecar pair, and embedded AI evidence chain.
+            The explainer walks through the five signals an MX Compatible PDF carries: tagged structure, MX-namespaced XMP fields, conformance declaration, paired provenance records, and embedded AI evidence chain.
 
             Blog
 
@@ -8271,4 +8344,4 @@ The industry consensus &middot; inward
 
           "Are our people, vendors and policies ready for the AI we are buying?"
 
-<!-- x-mx-sourceHash: 2dabffd808ec45df2e31b559a1e16fab691efb260e7826fcae8b74d43b2d800f -->
+<!-- x-mx-sourceHash: 16b1ff1c75e90713b241b45694485c6cd45a2f4c4d4e05f72277e8ce8a066e75 -->

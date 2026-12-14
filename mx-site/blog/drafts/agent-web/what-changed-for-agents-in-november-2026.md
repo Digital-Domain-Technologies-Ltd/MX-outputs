@@ -54,7 +54,7 @@ On 12 November 2026 the IAB published its [AI-Era Attribution Blueprint](https:/
 
 On 17 November 2026 Search Engine Roundtable [reported](https://www.seroundtable.com/google-ai-overviews-with-unfaded-citations-42563.html) that Google seems to have stopped fading the lower citation cards in AI Overviews, showing three by default. Brodie Clark spotted it, and Google hadn't commented in that report. That's the hook for *How AI Decides Which Page to Cite*.
 
-On 18 November 2026 Marc Benioff promoted Palmata. [State of Brand reported](https://www.thestateofbrand.com/news/salesforce-palmata-ai-search-visibility) that Salesforce will run 450 prompts on ChatGPT and send back the results, recommended changes and a simulation, one free report per brand. Contentful [launched Palmata](https://www.contentful.com/newsroom/contentful-introduces-palmata/) on 23 June 2026. I covered that in *The AI Brand Report Is Free, and Your Pages Still Need Fixing*.
+On 18 November 2026 Marc Benioff promoted Palmata. [State of Brand reported](https://www.thestateofbrand.com/news/salesforce-palmata-ai-search-visibility) that Salesforce will run 450 prompts on ChatGPT and send back the results, recommended changes and a simulation, one free report per brand. Contentful [launched Palmata](https://sealed-host-26/newsroom/contentful-introduces-palmata/) on 23 June 2026. I covered that in *The AI Brand Report Is Free, and Your Pages Still Need Fixing*.
 
 Put those four side by side and you get more numbers about your visibility than you had on 1 November 2026. None of them tells you why an assistant described you the way it did.
 
@@ -78,7 +78,7 @@ Third, write the one fact you most need an assistant to get right into the page 
 
 Browser Use. (2026, November 10). *browser-use 1.0: CDP is all you need* [Release notes]. GitHub. <https://github.com/browser-use/browser-use/releases/tag/1.0.0>
 
-Contentful. (2026, June 23). *Contentful introduces Palmata, giving brands influence over how AI represents their business*. <https://www.contentful.com/newsroom/contentful-introduces-palmata/>
+Contentful. (2026, June 23). *Contentful introduces Palmata, giving brands influence over how AI represents their business*. <https://sealed-host-26/newsroom/contentful-introduces-palmata/>
 
 Friedman, M. (2026, November 19). *Let Gemini tackle repetitive chores on your Mac*. Google. <https://blog.google/innovation-and-ai/products/gemini-app/computer-use-mac/>
 

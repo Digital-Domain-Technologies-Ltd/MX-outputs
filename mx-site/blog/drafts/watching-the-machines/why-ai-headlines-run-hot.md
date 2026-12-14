@@ -4,7 +4,7 @@ title: "Why AI Headlines Run Hot"
 description: "Newspapers, radio and the rest of the day's news often make AI sound like an emergency. The post-quantum coverage of 30 November to 3 December 2026 is a worked example: rumours that RSA had been broken were false, headlines said encryption had been cracked, and the primary sources said there was no practical threat to systems already in use. A further unverified rumour arrived on 4 December 2026, and The Decoder and Yahoo Finance reported it on 5 December 2026. How to read the next story, and why the message is never panic."
 author: "Tom Cranstoun"
 created: "2026-12-03"
-modified: "2026-12-08"
+modified: "2026-12-13"
 category: "mx-content"
 type: "blog-post"
 tags: ["watching-the-machines", "ai-news", "media", "post-quantum", "cryptography", "headlines", "readiness", "machine-experience"]
@@ -124,6 +124,8 @@ You don't need to become a cryptographer. Three checks will take you most of the
 
 If the headline and those three checks don't agree, wait. The second day's coverage is often calmer than the first. And do the ordinary things that help: keep your devices up to date, along with your browser and messaging apps, because that's how the real protections arrive. Plan any larger change, if you're responsible for one, in the open and without hurry.
 
+Here's an example of a careful voice, from 12 December 2026. On 12 December 2026 Tim Ruffing, a cryptographer who has worked in and around Bitcoin for over a decade, wrote on [Delving Bitcoin](https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588) that two AI labs appear to have found a real weakness in elliptic-curve cryptography. He says we can assume it "needs no quantum computer", but he notes that this comes from the New York Times' sources and that the labs haven't confirmed it explicitly. He also says nobody yet knows how bad it is. That's a warning about a possibility, not a report of a break, and nobody has shown one. The answer is the one this series keeps giving. It's an orderly move, in hybrid form rather than a straight swap, to methods that can be swapped out. The European guidance behind "hybrid" is in [PostQuantum.com's report](https://postquantum.com/security-pqc/eucc-ml-kem-hybrid-rules/).
+
 ## Never Panic
 
 A newsroom's job is to tell you that something happened. A reader's job, especially with AI, is to ask whether it has happened to systems already in use or only in theory. And does the headline match what the people who did the work said?
@@ -141,6 +143,9 @@ I keep the current, dated advice in one place: **[The Post-Quantum Advice, as It
 I wrote the MX books and consult on MX through CogNovaMX; Tityra sells AX audits. I stand to gain if readers care about trust in what machines read. I work with AI assistants, including Claude, and Anthropic is the company behind the 30 November research. I've reported what the published articles and official statements said, and I didn't test the maths myself. This post is about how to read the coverage. It isn't legal advice.
 
 ## Method
+
+- **Tim Ruffing's Delving Bitcoin post.** I read [Why Bitcoin needs to move off secp256k1 quickly](https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588), posted on 12 December 2026, from its page on 13 December 2026. The post is under the username real-or-random; the forum's profile for that user gives the name Tim Ruffing. I quote only "needs no quantum computer" and paraphrase his point that nobody knows how bad the weakness is. The post says the claim about quantum computers comes from the New York Times' sources and that the labs have not confirmed it explicitly.
+- **The European guidance.** I read Marin Ivezic's PostQuantum.com article of 12 December 2026 (updated 13 December) on Agreed Cryptographic Mechanisms version 3.0. The ENISA (European Union Agency for Cybersecurity) position of 7 December is as that article reports it, citing The Quantum State. I did not read ENISA's own text or The Quantum State, and I did not read the Agreed Cryptographic Mechanisms document itself.
 
 - **The coverage.** I read the BBC article, including its headline and opening, then the Peikert quotation from Radio 4's Today programme.  I read the Guardian's 30 November piece for the "cracked" headline and Anthropic's own words further down. I read NPR's piece of 30 November for the "crack" headline and the passage saying the RSA fears were unfounded. Nature, The Record and Ars Technica gave me the rumour, the cascade and the change of tone afterwards.
 - **The Cyber Security Agency of Singapore.** I read its 4 December 2026 advisory from [its page](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/) on 6 December 2026. The typographic apostrophe in `CSA’s` (U+2019) is as that page printed it.
@@ -187,3 +192,5 @@ I wrote the MX books and consult on MX through CogNovaMX; Tityra sells AX audits
 - Cuylaerts, T. (2026, December 7). [AI, not a quantum computer, set off December's post-quantum alarm, and the suspicion falls on 256-bit curves](https://www.i-scoop.eu/post-quantum-cryptography-ai-alarm/). i-scoop.
 - Varty, J. (2026, December 6). [Post-Quantum Cryptography: What It Means for Your Website and Apps](https://agilitycms.com/blog/post-quantum-cryptography-hosting). Agility CMS.
 - Moody, D., Perlner, R., Regenscheid, A., Robinson, A., & Cooper, D. (2026, October). [Transition to post-quantum cryptography standards (NIST IR 8547)](https://csrc.nist.gov/pubs/ir/8547/final).
+- Ruffing, T. (2026, December 12). [Why Bitcoin needs to move off secp256k1 quickly](https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588). Delving Bitcoin.
+- Ivezic, M. (2026, December 12). [Europe's Certification Group Says ML-KEM Must Be Combined With Classical Cryptography in Its Evaluation Guidance](https://postquantum.com/security-pqc/eucc-ml-kem-hybrid-rules/). PostQuantum.com.

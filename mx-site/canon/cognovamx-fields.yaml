@@ -1,7 +1,7 @@
 title: CogNovaMX Field Extensions
-version: '2.22'
+version: '2.26'
 created: '2026-04-15'
-modified: '2026-12-06'
+modified: '2026-12-13'
 author: Tom Cranstoun
 description: >-
   CogNovaMX vendor extensions to the MX open standard, published as a reference pack for other vendors authoring their
@@ -479,6 +479,17 @@ mx:
       definition: Who speaks in a document and where, when it has more than one narrative voice.
       example: dual - the author introduces, the partner speaks in designated sections
       status: canonical
+      profile: any
+    - name: x-mx-contractions
+      type: string
+      authoring: authored
+      inPlainWords: 'Its contractions are {value}.'
+      definition: >-
+        Whether the contractions in a document are a deliberate part of its voice. The value voice tells the
+        manuscript register check (scripts/lib/prose/scan-register.mjs) not to report them; any other value, or no
+        field, leaves the books' expanded-forms rule in force.
+      example: voice
+      status: experimental
       profile: any
     - name: x-mx-disclosureLevel
       type: string
@@ -1393,7 +1404,7 @@ mx:
       definition: >-
         The friction classes an action-cog knows it can produce when run. Each entry declares id, when (trigger),
         signal (how it is detected), and severity (error, warn, info). Design-time declaration; runtime friction is
-        logged to the system-friction-log store.
+        logged to the system-pim-faults store.
       example: '[{ id: submodules-absent, when: run in a thin clone, signal: target submodule directory absent, severity: warn }]'
       notes: >-
         Required on every type action-doc cog. Paired one-to-one with x-mx-resolver by frictionId. Schema at
@@ -1415,6 +1426,38 @@ mx:
       status: canonical
       profile: x-mx-public
       context: 'Declared under the mx block on action cogs so every friction has a machine-readable, owner-routed resolution.'
+    - name: x-mx-modVersion
+      type: string
+      authoring: authored
+      definition: >-
+        The Intent Script Language version, as major.minor, that a cog's intent block is written for. A machine that reads an
+        older version refuses the word by name instead of half-reading it; a cog that declares none is read as 1.0.
+      example: '"1.1"'
+      notes: >-
+        Read by cogVersion in scripts/lib/mod-script-cogs.cjs and checked against LANGUAGE_VERSION in
+        scripts/lib/mod-script.cjs, at prompt time and by npm run intent:trust. The grammar cog
+        mx-canon/ssot/architecture/mod-script-grammar.cog.md declares the current version with it, and
+        tests/test-mod-script-conformance.js holds the two in step. The field keeps its mod name because it is
+        persisted schema that machines on older checkouts still read.
+      status: canonical
+      profile: cog
+      context: 'Declared under the mx block on an intent script word cog (.mod/ or ~/.mod/) and on the grammar cog.'
+    - name: x-mx-modMachine
+      type: object
+      authoring: authored
+      inPlainWords: 'It lists what intent scripts can reach on this fleet machine, and which of it the person there has turned on: {value}.'
+      definition: >-
+        What the intent script machine words can reach on one fleet machine: for each word (pal, claude, maxine, cog,
+        tell) whether it is available, whether the person on the machine has turned it on, and each item it can
+        reach with its parameters and help, plus the machine's fleet name, id and the day it was verified.
+      example: '{fleetName: tom-deputyhic-studio, machineId: host-a4fc1413cd0e, verified: "2026-12-09", words: {tell: {available: true, allowed: [Music], items: [...]}}}'
+      notes: >-
+        Written by scripts/fleet/mod-capabilities.cjs refresh on the machine it describes (update:mac runs it weekly),
+        read by mod-capabilities for and by scripts/fleet/mod-task.cjs before a task is sent. Gate 198 judges this
+        machine's verified date.
+      status: experimental
+      profile: cog
+      context: 'Under the mx block of mx-canon/mx-maxine-lives/mod-machines/<fleetName>.cog.md, one per fleet machine.'
     - name: x-mx-calendarEvents
       type: array
       authoring: authored
@@ -1616,6 +1659,129 @@ mx:
       status: experimental
       profile: x-mx-public
       context: 'Declared on a worktree session record so a change that grows past its agreed size stops for the operator.'
+    - name: x-mx-agentProfileVersion
+      type: string
+      authoring: authored
+      definition: >-
+        The version of the MX agent profile field set an agent cog follows. Its presence makes the cog an agent profile,
+        checked by scripts/lib/agent-profile.cjs.
+      example: '"1.0"'
+      validValues: ['1.0']
+      notes: >-
+        The profile extends the open agent fields (agentId, actingFor, mandate, humanApprovalFor, spendLimit) and does
+        not repeat them. The rule is scripts/cogs/agent-profile.cog.md; the schema is
+        mx-canon/ssot/schemas/agent-profile.v1.schema.json.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared on an agent cog (type agent-cog) so a validator and a resolver know which field set to read.'
+    - name: x-mx-agentIdentity
+      type: object
+      authoring: authored
+      definition: >-
+        Who the agent is: class (assistant, bot, coding-agent, dream, fleet-worker, sub-agent), harness, parent for a
+        sub-agent, role cog, operator, Human-in-Command, fleet HICs, account and signing method, with typed principals
+        (user:, agent:, model:, system:).
+      example: '{class: bot, harness: grok-bot, operator: "user:tom", hic: "user:tom", fleetHic: ["user:tom"], account: own, signing: {method: none}}'
+      notes: People resolve against scripts/lib/operators.json; a fleet HIC must be an active coDirector with a hicRole.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared on an agent profile so every decision can name whom the agent answers to.'
+    - name: x-mx-agentScope
+      type: object
+      authoring: authored
+      definition: >-
+        Where the agent may act at all: the systems (targets) it touches, the classes of data it reads, the repository
+        paths it may and may not write, whom it acts for and with whose view, and the machines it runs on.
+      example: '{systems: [repo, github], reads: [repo, pim], paths: [docs/], deniedPaths: [scripts/lib/operators.json], actsFor: {principal: "user:tom", view: principal}}'
+      notes: Paths use the session-contract grammar (scripts/lib/session-contract.cjs); a session's x-mx-allowedPaths narrows them further at run time.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared on an agent profile so an act outside the agent''s systems or paths is denied before its abilities are read.'
+    - name: x-mx-agentAbilities
+      type: array
+      authoring: authored
+      definition: >-
+        The allow-list: each entry one verb on one target, optionally bounded by paths. Anything absent is denied. Verbs:
+        read, draft, propose, write, send, merge, publish, pay, delete. Targets: repo, email, messaging, github,
+        cloudflare, payments, crm, web, vault, gateway, model.
+      example: '[{verb: read, target: repo, basis: enforced, enforcedBy: [.claude/settings.json]}, {verb: draft, target: email}]'
+      validValues: [read, draft, propose, write, send, merge, publish, pay, delete]
+      notes: >-
+        Every entry carries basis enforced (with enforcedBy paths that exist) or declared, the default. No verb implies
+        another. The open mandate field must equal the abilities projected onto the open vocabulary.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared on an agent profile so can(agent, verb, target, context) has one list to allow from.'
+    - name: x-mx-agentProhibitions
+      type: array
+      authoring: authored
+      definition: >-
+        The deny-list: each entry a verb or "*" on a target or "*", with a reason. A prohibition always wins at run time,
+        and one that matches an ability in the same profile is a validation error.
+      example: '[{verb: pay, target: "*", reason: no money}]'
+      notes: The only place a wildcard is allowed. A machine or fleet may add prohibitions at run time through the resolver's context.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared on an agent profile so the acts an agent must never take are stated, not inferred from absence.'
+    - name: x-mx-agentApproval
+      type: object
+      authoring: authored
+      definition: >-
+        What waits for a human: required approvals (verb, target, approver hic, any-fleet-hic or owner, signature none,
+        hmac or fido2, single use), acts the human performs and the agent only prepares, and the standing grants
+        (fleet-grant, get-it-done, goal) that may stand in for an approval.
+      example: '{required: [{verb: merge, target: github, approver: any-fleet-hic, signed: none}], humanPerforms: [], standingGrants: []}'
+      notes: >-
+        An approval cannot grant an act that is not an ability. No standing grant covers send, pay or publish. A fido2
+        approval needs an approver with an enrolled hardware key in scripts/lib/operators.json.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared on an agent profile so a resolver can answer needs-approval, and name the approver, instead of a bare allow or deny.'
+    - name: x-mx-agentLimits
+      type: object
+      authoring: authored
+      definition: >-
+        How much the agent may do: daily caps per verb and target, rate limits over an ISO 8601 window, session limits
+        (wall clock, tool calls, model calls, files) and a model spend ceiling.
+      example: '{caps: [{verb: send, target: email, perDay: 5}], rate: [{target: github, max: 30, window: PT1M}]}'
+      notes: An approval never lifts a limit, and a limit with no count supplied fails closed.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared on an agent profile so the volume of an allowed act is bounded as well as the act.'
+    - name: x-mx-agentModes
+      type: object
+      authoring: authored
+      definition: >-
+        The agent's operating mode (live, shadow, dry-run, read-only, halted), the modes its runtime supports, and the
+        kill switch that halts it. The effective mode is the most restrictive of the profile, the machine and the fleet.
+      example: '{mode: live, supports: [live, halted], killSwitch: {control: agent-maxine}}'
+      validValues: [live, shadow, dry-run, read-only, halted]
+      notes: Shadow and dry-run deny every act but reads and mark it for rehearsal. An unknown mode value is read as halted.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared on an agent profile so an agent can be stopped, or run without effect, by one setting.'
+    - name: x-mx-agentEvidence
+      type: object
+      authoring: authored
+      definition: >-
+        What the agent leaves behind and what it is held to: where its trace is and how replayable, how long it is kept,
+        whether its model and prompt are pinned, and the eval set and bars its acts must pass.
+      example: '{trace: {where: ai-log, replayable: summary}, retention: {period: unset}, model: {pinned: false}, prompt: {pinned: false}, evals: {set: null}}'
+      notes: A pin to an alias or tier (sonnet, opus, latest, fleet) is no pin, so pinned must be false. Outward acts with no eval set give a warning.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared on an agent profile so a reviewer can tell how far its behaviour can be reproduced and trusted.'
+    - name: x-mx-agentReview
+      type: object
+      authoring: authored
+      definition: >-
+        Outputs that need a forced human review before they count: pim records, pull requests, outbound messages, cogs,
+        commits, posts, reports and findings, each with a review depth (glance, statement, named) and a reviewer.
+      example: '{forced: [{output: pim-record, depth: named, reviewer: hic}]}'
+      notes: A dream (class dream) must force a named review of every pim record it creates.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared on an agent profile so output made without a person in the loop is reviewed by one before it is relied on.'
     - name: x-mx-artefact
       type: string
       authoring: authored
@@ -1783,6 +1949,173 @@ mx:
       status: canonical
       profile: x-mx-public
       context: 'Declared on a cog whose role a graph query or a checker relies on.'
+    - name: x-mx-assertion
+      type: string
+      authoring: authored
+      inPlainWords: 'Its facts are held as {value}.'
+      optionalIn: [cog]
+      definition: >-
+        How firmly the facts of a cog, or one claim drawn from it, are held. Values: stated (the author wrote it as
+        fact), inferred (derived from other facts by a reader or a model), proposed (put forward and not yet
+        settled), decided (settled by a named principal, who is named in x-mx-decidedBy), and unknown (no claim about
+        how firmly it is held). A missing value reads as stated.
+      example: decided
+      validValues:
+        - stated
+        - inferred
+        - proposed
+        - decided
+        - unknown
+      default: stated
+      notes: >-
+        The vocabulary's single source is scripts/lib/cog-assertions.cjs, which the frontmatter validator enforces.
+        On a public-fact cog it applies to every fact the cog carries; on a CPS Claim it sits on the Claim, or on the
+        Record for every Claim that declares none. Pal's claims export (joymaker/backend/omp-claims.js) serves
+        decided and stated claims only, unless the caller opts in to more, and carries the value as mx.assertion
+        (the mx. prefix is the interchange form; cog frontmatter keeps x-mx-). A claim whose source declares no
+        value travels with no mx.assertion, as it did before the field existed.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared under the mx block of a cog whose facts are not all simply stated, or on a CPS Claim.'
+    - name: x-mx-decidedBy
+      type: string
+      authoring: authored
+      inPlainWords: 'It was decided by {value}.'
+      optionalIn: [cog]
+      definition: >-
+        The typed principal that settled a decided assertion: user:, agent:, model: or system: followed by a name.
+        Required when x-mx-assertion is decided.
+      example: 'user:tom-cranstoun'
+      notes: >-
+        The principal types are the OMP core's (joymaker/backend/omp-core.js PRINCIPAL_TYPES). A decided assertion
+        with no typed decidedBy fails the frontmatter validator and is withheld from the claims export. The export
+        carries it as mx.decidedBy.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared beside x-mx-assertion: decided.'
+    - name: x-mx-reviewDepth
+      type: string
+      authoring: authored
+      inPlainWords: 'It needs a {value} review before it is published.'
+      optionalIn: [cog]
+      definition: >-
+        How closely a cog must be reviewed before it is published. Values: glance (looked over), statement (read,
+        and its statements checked) and named (accepted by a named principal). A cog whose depth is named is not
+        published until it carries a named acceptance in x-mx-acceptedBy and x-mx-acceptedAt.
+      example: named
+      validValues:
+        - glance
+        - statement
+        - named
+      notes: >-
+        Opt-in: a cog that declares no reviewDepth is out of scope, and no cog gains one in bulk. The named-review
+        gate (scripts/checks/check-named-review.cjs, Gate 210) fails a cog whose depth is named and whose
+        x-mx-contentState is published without the acceptance. The vocabulary's single source is
+        scripts/lib/cog-assertions.cjs.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared under the mx block of a cog that asks for a stated depth of review.'
+    - name: x-mx-acceptedBy
+      type: string
+      authoring: authored
+      inPlainWords: 'It was accepted by {value}.'
+      optionalIn: [cog]
+      definition: >-
+        The typed principal that accepted a cog after a named review: user:, agent:, model: or system: followed by a
+        name. Goes with x-mx-acceptedAt.
+      example: 'user:tom-cranstoun'
+      notes: >-
+        Required, with x-mx-acceptedAt, before a cog whose x-mx-reviewDepth is named carries x-mx-contentState:
+        published (Gate 210). Written when the named principal accepts the cog, never in advance.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared on a cog whose x-mx-reviewDepth is named, once it is accepted.'
+    - name: x-mx-acceptedAt
+      type: string
+      authoring: authored
+      inPlainWords: 'It was accepted on {value}.'
+      optionalIn: [cog]
+      definition: The ISO 8601 date or date-time at which the principal named in x-mx-acceptedBy accepted the cog.
+      example: '2026-12-12'
+      notes: Goes with x-mx-acceptedBy; one without the other fails the frontmatter validator.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared beside x-mx-acceptedBy.'
+    - name: x-mx-aliases
+      type: array
+      authoring: authored
+      inPlainWords: 'It is also known as {value}.'
+      optionalIn: [cog]
+      definition: >-
+        Other labels for the thing a cog describes, so a drafted name resolves to the existing thing rather than
+        minting a second one. A list of distinct, non-empty strings.
+      example: ['Pal claims', 'claims export']
+      notes: >-
+        Matching folds case, spacing and common punctuation (scripts/lib/cog-assertions.cjs resolveName), and
+        returns every thing a name matches, so an ambiguous name is seen rather than settled silently. The graph
+        reads the list for natural-language discovery, and every ubercog and domaincog declares at least three
+        naming its domain.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared under the mx block of any cog with other names.'
+    - name: x-mx-confidenceLevel
+      type: string
+      authoring: authored
+      inPlainWords: 'Its claims are held at the {value} level.'
+      optionalIn: [cog, report, audit, blog, calibrated]
+      definition: >-
+        How firmly the claims of a document, a finding or a piece of agent output are held, on a three-level scale:
+        verified (a check ran, and the evidence it produced is named in x-mx-evidenceChecked), likely (read or
+        observed, and not checked a second way) and unverified (not checked; x-mx-notVerified says what was not).
+        Wording never raises the level: a fluent sentence is not a check.
+      example: likely
+      validValues:
+        - verified
+        - likely
+        - unverified
+      notes: >-
+        The scale's single source is scripts/lib/calibrated-confidence.cjs, which the frontmatter validator and the
+        wording check read. It is separate from x-mx-assertion (how firmly a fact is held by its author or a
+        principal) and from the 0 to 1 confidence of an inferred claim (claims[].confidence): this level says what
+        was done to check, not who decided. The audit's finding confidence labels read as levels, with Confirmed as
+        verified, Observed as likely and Potential as unverified. Capraro and colleagues found wrong AI advice nearly
+        doubled people's confidence compared with no AI (arXiv:2607.13562), which is why the level states the check and never the tone.
+      status: experimental
+      profile: calibrated
+      context: 'Declared on a finding, report or agent answer that states how far it was checked.'
+    - name: x-mx-evidenceChecked
+      type: array
+      authoring: authored
+      inPlainWords: 'It was checked against {value}.'
+      optionalIn: [cog, report, audit, blog, calibrated]
+      definition: >-
+        What was fetched or run to support the claims, and when. A list of entries, each with what (the thing
+        fetched or the check run), checkedAt (an ISO 8601 date or date-time) and, optionally, how.
+      example:
+        - what: arXiv abstract 2607.13562v1
+          how: curl
+          checkedAt: '2026-12-13T09:46:31Z'
+      notes: >-
+        Required, with at least one entry, when x-mx-confidenceLevel is verified. An entry records an act that
+        happened, never an intention: nothing is listed because it would be good to check it.
+      status: experimental
+      profile: calibrated
+      context: 'Declared beside x-mx-confidenceLevel.'
+    - name: x-mx-notVerified
+      type: array
+      authoring: authored
+      inPlainWords: 'It did not check {value}.'
+      optionalIn: [cog, report, audit, blog, calibrated]
+      definition: >-
+        What was not checked, as a list of plain statements, so a reader does not take silence for assurance. An
+        unverified level lists what was left unchecked; a likely or verified one lists whatever the check did not reach.
+      example: ['The paper cited only from its abstract page; the full PDF was not read.']
+      notes: >-
+        Required, with at least one entry, when x-mx-confidenceLevel is unverified. Reuses the name of the
+        notVerified list the audit's claims cross-check already returns (mx-reginald/audit/lib/cross-check-core.js).
+      status: experimental
+      profile: calibrated
+      context: 'Declared beside x-mx-confidenceLevel.'
     - name: x-mx-domainScope
       type: array
       authoring: authored
@@ -1809,6 +2142,24 @@ mx:
       status: canonical
       profile: x-mx-public
       context: 'Declared on an obsession cog.'
+    - name: x-mx-palModule
+      type: object
+      authoring: authored
+      inPlainWords: 'It declares a part Pal loads and unloads while it runs: {value}.'
+      optionalIn: [cog]
+      definition: >-
+        One Pal module: its id and version, when it starts, the modules it requires, the services and routes it
+        provides, the MX connectors it reaches outside through, and its Node and Rust implementations.
+      example: '{id: intent-cms, version: "1.0.0", activation: boot, requires: [], provides: {services: [intent-cms], routes: []}, connectors: [], implementations: {node: {entry: index.cjs}}}'
+      notes: >-
+        Members id, version, activation (boot, lazy or manual), requires (module ids, or {module, version}), provides
+        (services and routes), connectors (service connector slugs), and implementations (node {entry}; rust {crate,
+        binary, status}, run only when status is tested and the binary is built). Declared on a module manifest,
+        joymaker/modules/<id>/module.cog.md; read by joymaker/core/modules/registry.cjs and held by
+        npm run architecture:links (rule R6). See joymaker/docs/pal-modules-architecture.cog.md.
+      status: canonical
+      profile: x-mx-public
+      context: 'Declared on a Pal module manifest.'
     - name: x-mx-coordinator
       type: object
       authoring: authored
@@ -1827,6 +2178,63 @@ mx:
       status: canonical
       profile: x-mx-public
       context: 'Declared on a coordinator cog.'
+    - name: x-mx-conductor
+      type: object
+      authoring: authored
+      inPlainWords: 'It ties these workflow steps together in order: {value}.'
+      optionalIn: [cog]
+      definition: >-
+        What a conductor cog runs: its inputs and outputs, its default agent and Human-in-Command, the modes it
+        allows, the dreams it realises, its ordered steps, and the versioned subroutines it defines for reuse.
+      example: '{inputs: [{name: pr, type: number, required: true}], steps: [{id: ci, uses: npm:pr:ci, with: {args: ["${inputs.pr}"]}, needs: [{verb: read, target: github}]}, {id: merge, uses: npm:pr:merge, approval: {act: merge, hic: operator}}]}'
+      notes: >-
+        Declared only on a cog whose type is conductor-doc. Each step names exactly one reference in uses: cog:,
+        npm:, script:, intent: (mod: is the old spelling, still accepted), conductor: or sub:<name>@<major>.
+        Members, closed lists and the step grammar live in scripts/lib/conductor-cogs.cjs; resolved by npm run
+        conductor:plan, run by npm run conductor:run (a dry run unless --shadow or --live), checked by npm run
+        conductors:check and cog:validate; see mx-canon/ssot/architecture/conductor-cogs.cog.md.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared on a conductor cog.'
+    - name: x-mx-extends
+      type: string-or-object
+      authoring: authored
+      inPlainWords: 'It inherits from {value}.'
+      optionalIn: [core, cog, action]
+      definition: >-
+        The one parent cog this cog inherits from, by repo-root path, or {cog, sections} to inherit named body
+        sections as well. The parent may be of any type; the local value wins over the nearest parent.
+      example: 'scripts/cogs/conductors/pr-land.cog.md'
+      notes: >-
+        Context fields come from any parent; checks and friction only from an action or conductor parent into an
+        action or conductor child; execute.actions only action to action; the conductor block only conductor to
+        conductor. Identity fields are never inherited. Security is a floor the child may only tighten. A chain is at
+        most 8 deep and must not loop. Resolved by scripts/lib/cog-extends.cjs; npm run cog:resolve prints each value
+        with where it came from. Distinct from mx.inherits, which names a file wrap's parent. See
+        mx-canon/ssot/architecture/conductor-cogs.cog.md.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared on any cog that inherits from another cog.'
+    - name: x-mx-describes
+      type: object
+      authoring: authored
+      inPlainWords: 'It describes the code at {value}.'
+      optionalIn: [cog]
+      definition: >-
+        The repo-root paths an architecture cog describes, and when it was last checked against them: its paths, the
+        date it was checked, and the commit it was checked at.
+      example: '{paths: [.claude/hooks/pre-push.sh, scripts/lib/gate-tiers.cjs, mx-reginald/audit/bin/**], checkedAt: 2026-12-12, checkedAtCommit: b76ded7882}'
+      notes: >-
+        Members paths (authored: repo-root globs, where ** crosses directories, * stays in one, a trailing slash is a
+        whole directory), checkedAt (derived: the date of the attestation, UTC) and checkedAtCommit (derived: the
+        commit at HEAD when the cog was checked). Both derived members come from the arch-attest derivation, run as
+        node scripts/checks/check-arch-freshness.cjs --attest <cog> (npm run arch:attest), never by hand. Declared on an architecture cog;
+        read by scripts/lib/arch-freshness.cjs and held by pre-push Gate 211 (a branch that changes a described path
+        changes the cog) and npm run arch:stale (code changed since the cog was last changed or attested). An
+        architecture cog without it sits on scripts/checks/arch-freshness-baseline.json, which only shrinks.
+      status: canonical
+      profile: x-mx-public
+      context: 'Declared on an architecture cog.'
     - name: x-mx-preconditions
       type: array
       authoring: authored
@@ -2274,7 +2682,8 @@ mx:
       notes: >-
         Members recordType (action, learning, understanding), area, and on an action record priority (urgent,
         this-week, upcoming), state (open, doing, blocked, done), and the optional snoozeUntil, doingBy and doingSince,
-        needsHardware, blocks, followsAdr, fromCog and relatesToMemory. The workflow state lives here, not in
+        needsHardware, errorFingerprint (the 12-hex id of the Pal error the record fixes), blocks, followsAdr, fromCog and
+        relatesToMemory. The workflow state lives here, not in
         mx.status. The schema is mx-canon/mx-maxine-lives/pim/pim-record-schema.cog.md; npm run pim:new builds a
         record and check-pim-records.cjs validates it. Read by scripts/cockpit/pim-triage.js.
       status: canonical

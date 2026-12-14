@@ -37,7 +37,7 @@ mx:
   contextProvides:
     - "Ownership anchor for cogs under mx-site/"
     - "One hop below the master on the ubercog chain"
-  refersTo: [UBERCOG, how-to-write-a-cog]
+  refersTo: [UBERCOG, how-to-write-a-cog, mx-canon/ssot/architecture/architecture-domaincog.cog.md]
   audience: [humans, machines]
   readingLevel: beginner
   runbook: "A cog in the served site estate declares partOf: site-domaincog (or a cog that chains to it). The cog specification at https://mx.allabout.network/cog.html describes the format."
