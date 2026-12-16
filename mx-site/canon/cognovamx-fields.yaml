@@ -1,5 +1,5 @@
 title: CogNovaMX Field Extensions
-version: '2.34'
+version: '2.35'
 created: '2026-04-15'
 modified: '2026-12-16'
 author: Tom Cranstoun
@@ -2162,6 +2162,34 @@ mx:
       status: experimental
       profile: x-mx-public
       context: 'Declared under the mx block of a cog that owns a concept, normally a definition cog.'
+    - name: x-mx-dataset
+      type: object
+      authoring: authored
+      inPlainWords: 'It describes a dataset: {value}.'
+      optionalIn: [cog]
+      definition: >-
+        What one row of a dataset means and what makes it unique, on a cog that describes a dataset (PIM records, a
+        tracker, an audit result file, a cost or savings ledger, any JSONL or table store): the store, its format, the
+        grain (what one row means, in words), the key (the fields that make a row unique), the time semantics, and the
+        cardinality of each link to another dataset. One object, or a list of objects each with a distinct name when
+        one cog describes several datasets.
+      example: '{name: cost-ledger, store: "~/.mx/costs/*.jsonl", format: jsonl, grain: "One row is what one surface spent on one model in one call.", key: [ts, surface, kind, model, attribution.session], time: {kind: event, field: ts, zone: UTC}, links: [{field: cog, to: cogs, cardinality: many-to-one}]}'
+      notes: >-
+        Members: store (a path or glob, required), format (jsonl, json, csv, tsv, yaml, markdown-records,
+        markdown-table or sqlite), grain (required, at least four words), key (a field or list of fields, dotted paths
+        allowed; $slug names a markdown record's file name), keyScope (store, the default, or file when the key is
+        unique only within each file), time (kind event or recorded with field, valid with validFrom and an optional
+        validTo, snapshot with asOf, or none; an optional zone), links (each with field, to, an optional toField, and a
+        cardinality of one-to-one, one-to-many, many-to-one or many-to-many, read from the row that holds the field),
+        name (kebab-case, required in a list) and notes. A many-to-many link is refused unless via names its bridge: a
+        bridge dataset, which makes it two many-to-one links, or inline-list when the field holds a list on each row
+        and each (row key, list item) pair is one bridge row. The frontmatter validator warns on a fault, and the
+        dataset-grain gate warns on a new or changed cog that describes a dataset (it declares the block, carries a
+        dataset, ledger, tracker, data-store, jsonl or records-schema tag, or links a .jsonl, .ndjson, .csv or .tsv
+        store) and declares no grain. The one reading of the block is scripts/lib/dataset-grain.cjs.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared under the mx block of a cog that describes a dataset, normally its schema or its how-to-read cog.'
     - name: x-mx-confidenceLevel
       type: string
       authoring: authored
@@ -2268,6 +2296,52 @@ mx:
       status: canonical
       profile: x-mx-public
       context: 'Declared on an obsession cog.'
+    - name: x-mx-builtFrom
+      type: array
+      authoring: authored
+      inPlainWords: 'It was built from {value}.'
+      optionalIn: [cog, action]
+      definition: >-
+        Every source a built cog was made from, in order: the file or component, its version, the SHA-256 of the bytes
+        that went in, and whether it was the cog itself, inherited or included.
+      example: '[{source: winter-card.cog.md, version: "1.0", sha256: 3a7bd3e2360a3d29eea436fcfb7e44c735d117c42d1c1835420b6b9942dd4f1b, how: source}]'
+      notes: >-
+        Members source, version, sha256 and how. Written only by scripts/lib/cog-build.cjs, never by hand; read by its
+        --check to find a built cog whose source has changed, and by scripts/reginald/component.mjs, which publishes a
+        built cog only. See scripts/cogs/shared-components.cog.md.
+      status: experimental
+      profile: x-mx-public
+      context: 'Written by the cog builder on a built cog.'
+    - name: x-mx-scriptParts
+      type: object
+      authoring: authored
+      inPlainWords: 'Its fixed work is done by {value}.'
+      optionalIn: [cog, action]
+      definition: >-
+        The scripts that do a shared component's fixed work, by name. The author gives each source path; the builder adds
+        the SHA-256 of the script, so an installed copy is checked before it is used.
+      example: '{draw: {source: scripts/lib/intent-image.cjs}}'
+      notes: >-
+        Members source (repo-root path) and, on a built cog, sha256. Read by scripts/lib/cog-build.cjs and
+        scripts/reginald/component.mjs. See scripts/cogs/shared-components.cog.md.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared on a cog meant to be shared as a component.'
+    - name: x-mx-imageSteps
+      type: object
+      authoring: authored
+      inPlainWords: 'It changes a picture with these steps: {value}.'
+      optionalIn: [cog, action]
+      definition: >-
+        The steps the image tool runs on a picture, by name and in order. A cog that inherits these can change one step by
+        its name and keep the rest.
+      example: '{cut: cutout, finish: frame}'
+      notes: >-
+        Each value is one step as the image tool reads it. Run with scripts/lib/intent-image.cjs --cog <built cog>. The
+        steps are listed in scripts/cogs/image-effects.cog.md.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared on a cog that gives a picture a set look.'
     - name: x-mx-palModule
       type: object
       authoring: authored
