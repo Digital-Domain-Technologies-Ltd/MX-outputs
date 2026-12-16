@@ -1,5 +1,5 @@
 title: CogNovaMX Field Extensions
-version: '2.32'
+version: '2.34'
 created: '2026-04-15'
 modified: '2026-12-16'
 author: Tom Cranstoun
@@ -2072,6 +2072,25 @@ mx:
       status: experimental
       profile: x-mx-public
       context: 'Declared beside x-mx-acceptedBy.'
+    - name: x-mx-definitionOwner
+      type: string
+      authoring: authored
+      inPlainWords: 'The person or agent who decides what this definition means is {value}.'
+      optionalIn: [cog]
+      definition: >-
+        The one principal who owns what a cog defines: who decides what the definition means, and who is asked when
+        it is wrong or two readers take it two ways. Written kind:id, either operator:<slug> for a person in
+        scripts/lib/operators.json or agent:<agentId> for an agent with a profile.
+      example: 'operator:tom'
+      notes: >-
+        Expected on a definition cog: a concept cog (x-mx-cogRole definition or explainer, an mx.definition, a
+        Definition heading, or a vocabulary definedBy) or a cog that declares x-mx-dataset. It differs from
+        maintainer, which is a contact address for the file, and from owner, which on other cogs names whose system a
+        thing is. The definition-owners gate warns on a new or changed definition cog with no x-mx-definitionOwner, or
+        one that names nobody known. The one reading is scripts/lib/definition-owners.cjs.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared under the mx block of a definition, explainer or dataset cog.'
     - name: x-mx-aliases
       type: array
       authoring: authored
@@ -2307,6 +2326,26 @@ mx:
       status: experimental
       profile: x-mx-public
       context: 'Declared on a conductor cog.'
+    - name: x-mx-serviceBlueprint
+      type: object
+      authoring: authored
+      inPlainWords: 'It says, for each step of this service, whom it serves, who owns it, what is never done and what shows it works: {value}.'
+      optionalIn: [cog]
+      definition: >-
+        The service-blueprint profile of a conductor cog: the service in words, its roles (each a user or staff role
+        with a description), and for each conductor step the role it serves, its owner, what is never done at that
+        step, and the evidence that it works.
+      example: '{service: "A library borrower renews a book online.", roles: {borrower: {kind: user, description: "A member with a book on loan."}}, steps: {renew: {serves: borrower, owner: "operator:tom", neverDo: ["Never renew past the limit."], evidence: [{kind: test, ref: tests/test-service-blueprints.js}]}}}'
+      notes: >-
+        Declared beside x-mx-conductor on a cog whose type is conductor-doc. Step keys are the conductor's step ids,
+        one entry each. owner is operator:<slug>, agent:<agentId> or role:<id> for a staff role in roles. evidence is
+        a list of {kind, ref, note} with kind finding, ledger or test and ref a tracked path. The agent allowed at a
+        step is the conductor step's own agent, which the conductor engine resolves to a profile; the blueprint does
+        not repeat it. Checked by npm run blueprints:check and the service-blueprints gate; the one reading is
+        scripts/lib/service-blueprints.cjs; see scripts/cogs/service-blueprints.cog.md.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared on a conductor cog that describes a service journey.'
     - name: x-mx-extends
       type: string-or-object
       authoring: authored
