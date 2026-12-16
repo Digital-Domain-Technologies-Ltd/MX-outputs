@@ -10,7 +10,8 @@ title: "A CMS Can Label AI Content. It Cannot Prove the Decision."
 description: "AI content labels are useful, but the real governance problem is proving the policy, review, accountability and provenance decision behind them across every carrier."
 author: "Tom Cranstoun"
 created: "2026-08-12"
-modified: "2026-11-29"
+modified: "2026-12-15"
+version: "1.0"
 category: "mx-content"
 type: "blog-post"
 tags: ["mx", "ai-governance", "provenance", "cms", "eu-ai-act", "reginald", "content-operations"]
@@ -19,6 +20,7 @@ mx:
   canonicalUri: https://mx.allabout.network/blog/a-cms-can-label-ai-content-it-cannot-prove-the-decision.cog.md
   servedAt: https://mx.allabout.network/blog/a-cms-can-label-ai-content-it-cannot-prove-the-decision.cog.md
   audience: [humans, machines]
+  x-mx-canonicalSource: https://mx.allabout.network/blog/a-cms-can-label-ai-content-it-cannot-prove-the-decision.html
   stability: "stable"
   x-mx-contentState: "published"
   contextProvides:
@@ -46,7 +48,7 @@ The hard part begins when someone asks why the label says what it says. What pol
 
 The problem is portable evidence, not a missing CMS field.
 
-> **Note:** This post describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, business type, and use case. Consult qualified legal specialists for guidance specific to your situation.
+> **Note:** This post describes regulatory frameworks in general terms only. Nothing here is legal advice. Requirements vary by jurisdiction, type of business, and use case. Consult qualified legal specialists for guidance specific to your situation.
 
 ## The rule is narrower than the panic
 

@@ -11,7 +11,7 @@ type: blog-post
 description: "MX-Hub's self-improving infrastructure uses three mechanisms - Dreams (silent LLM miners), Inspirations (deterministic repair actors), and Memory Sync (portable practice) - to make repositories that heal their own drift and learn from use patterns."
 author: Tom Cranstoun
 created: 2026-06-27
-modified: 2026-09-29
+modified: 2026-12-15
 tags: [architecture, repository, machine-learning, infrastructure, developer-experience, maxine]
 mx:
   mxSpecVersion: "0.9"
@@ -19,7 +19,7 @@ mx:
   audience: [humans, machines]
   purpose: "Explain how MX-Hub's self-improving infrastructure (Dreams, Inspirations, Memory Sync) keeps repositories self-healing and helps operators inherit accumulated practice on first clone."
   stability: draft
-  runbook: "Blog draft in the Intent CMS source layer. Edit here, then promote with npm run promote -- <source.md> --apply; never edit the generated HTML."
+  runbook: "Blog draft in the Intent CMS source layer. Edit here, then promote it with the repo's promote step; never edit the generated HTML."
   contextProvides: ["How Dreams, Inspirations, and Memory Sync make a repository self-healing"]
   canonicalUri: https://mx.allabout.network/blog/drafts/self-healing-repository-dreams-inspirations-memory.html
   servedAt: https://mx.allabout.network/blog/drafts/self-healing-repository-dreams-inspirations-memory.html
@@ -33,6 +33,8 @@ mx:
   <meta name="description" content="MX-Hub's self-improving infrastructure uses three mechanisms - Dreams (silent LLM miners), Inspirations (deterministic repair actors), and Memory Sync (portable practice) - to make repositories that heal their own drift and learn from use patterns.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://mx.allabout.network/blog/drafts/self-healing-repository-dreams-inspirations-memory.html">
+  <link rel="alternate" type="text/markdown" href="self-healing-repository-dreams-inspirations-memory.md">
+  <link rel="alternate" type="text/markdown" href="self-healing-repository-dreams-inspirations-memory.cog.md" title="COG">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
@@ -64,7 +66,7 @@ mx:
   <meta name="mx:status" content="draft">
   <meta name="mx:contentType" content="blog-post">
   <meta name="mx:audience" content="humans, machines">
-  <!-- MX carrier tags. Vendor-namespaced fields are internal (ADR 63) and are
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
        never emitted here; a served page says what the document is, not how this
        estate is organised. Stewardship lives in the markdown source. -->
   <meta name="mx:name" content="Self-Healing Code: How Dreams, Inspirations, and Memory Turn a Repository Into a Learning System">
@@ -75,7 +77,7 @@ mx:
   <!-- WICG AI Content Disclosure (https://github.com/WICG/proposals/issues/261) - derived from /AI-USAGE.json per the MX AI Usage Declaration draft §4.7 -->
   <meta name="ai-disclosure" content="ai-assisted">
 
-  <title>Self-Healing Code: How Dreams, Inspirations, and Memory Turn a Repository Into a Learning System | CogNovaMX</title>
+  <title>Self-Healing Code: How Dreams, Inspirations, and Memory Turn a Repository Into a Learning System</title>
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -141,8 +143,7 @@ mx:
       },
       "sameAs": [
         "https://find-and-update.company-information.service.gov.uk/company/03651124"
-      ],
-      "alternateName": "CogNovaMX Ltd"
+      ]
     },
     {
       "@type": "WebSite",
@@ -188,7 +189,7 @@ mx:
 <body>
   <!-- Skip to Content Link (WCAG Accessibility) -->
   <a href="#main" class="skip-link">Skip to main content</a>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
 
   <!-- Site Header -->
   <header class="site-header">
@@ -292,7 +293,7 @@ mx:
 <p>An <strong>Inspiration</strong> is the operator-facing counterpart to a Dream. It's a foreground, deterministic actor that the operator runs explicitly to repair a specific class of drift.</p>
 <p>Unlike a Dream (which is silent background work), an Inspiration is:</p>
 <ol>
-<li><strong>Explicit</strong> - the operator runs <code>npm run inspire -- em-dash-remediation</code> to trigger it</li>
+<li><strong>Explicit</strong> - the operator names the inspiration (em-dash-remediation, for example) and runs it</li>
 <li><strong>Deterministic</strong> - it follows a clear algorithm, not inference</li>
 <li><strong>Reviewable</strong> - it commits one change per bounded unit, narrates as it goes</li>
 <li><strong>Scope-enforced</strong> - it refuses to touch anything outside its declared write boundary</li>
@@ -302,7 +303,7 @@ mx:
 <p>This is Human-in-Command: the machine fixes the problem, the human signs off.</p>
 <h3 id="from-temporary-to-permanent-promotion" tabindex="-1">From Temporary to Permanent: Promotion</h3>
 <p>Here's where it gets smart. Inspirations can be <strong>temporary</strong> or <strong>permanent</strong>.</p>
-<p>A temporary inspiration is created on-the-fly when you run <code>npm run inspire -- fix-new-issue</code>. The system generates a script that fixes that one issue, runs it once, commits it, then forgets about it. The script lives in <code>datalake/dream-files/inspirations/temp/</code> and is git-ignored.</p>
+<p>A temporary inspiration is created on-the-fly when you ask for one by name (fix-new-issue, say). The system generates a script that fixes that one issue, runs it once, commits it, then forgets about it. The script lives in <code>datalake/dream-files/inspirations/temp/</code> and is git-ignored.</p>
 <p>But the system is watching. A decorator called <strong>Wittgenstein</strong> (named after Ludwig Wittgenstein's &quot;whereof one cannot speak, thereof one must be silent&quot; - it only counts what it can see in the graph) inspects temporary inspirations for reuse. Every time an inspiration is used more than four times, Wittgenstein flags it for <strong>promotion to full class</strong>.</p>
 <p>Promotion means: this pattern is real enough to codify. Move it from the temp folder to <code>scripts/inspirations/</code>, give it tests, document it, make it a first-class repair actor.</p>
 <p>This is the repository learning. What started as a one-off fix, used four times, becomes part of the permanent infrastructure.</p>
@@ -341,7 +342,7 @@ mx:
 <p><strong>Day 20:</strong> You review the temporary inspiration, confirm it's a real pattern, move it to <code>scripts/inspirations/canonicaluri-backfill</code>. You add tests. You document it.</p>
 </li>
 <li>
-<p><strong>Day 21:</strong> The next time someone clones and encounters the issue, they run <code>npm run inspire -- canonicaluri-backfill</code>, it fixes all instances in one deterministic run, commits per-file, and the problem never emerges again.</p>
+<p><strong>Day 21:</strong> The next time someone clones and encounters the issue, they run the canonicaluri-backfill inspiration, and it fixes all instances in one deterministic run, commits per-file, and the problem never emerges again.</p>
 </li>
 <li>
 <p><strong>Day 22:</strong> The first session operator adds a memory entry to <code>project</code> type: &quot;canonicalUri on every doc - here's why and how the backfill works&quot;. New operators who clone the repo sync that memory on day one.</p>
@@ -377,7 +378,7 @@ mx:
           <h2 id="reader-notice-heading">About this page</h2>
           <ul>
             <li>Written by Tom Cranstoun.</li>
-            <li>Last changed on 2026-09-29.</li>
+            <li>Last changed on 2026-12-15.</li>
           </ul>
         </footer>
 
@@ -396,7 +397,7 @@ mx:
         </div>
         <div class="post-conclusion-cta">
           <p class="post-conclusion-eyebrow">Continue the conversation</p>
-          <p class="post-conclusion-prompt">Want to talk through where your organisation sits on the agent-readiness curve?</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
           <ul class="post-conclusion-links">
             <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
             <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>

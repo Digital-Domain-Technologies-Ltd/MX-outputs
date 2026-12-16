@@ -11,6 +11,7 @@ mx:
   canonicalUri: https://mx.allabout.network/specs/index.md
   servedAt: https://mx.allabout.network/specs/index.md
   audience: [humans, machines]
+  x-mx-canonicalSource: https://mx.allabout.network/specs/index.html
   stability: "evolving"
   x-mx-contentState: "published"
   contextProvides:

@@ -19,6 +19,7 @@ mx:
   canonicalUri: https://mx.allabout.network/a2a/index.cog.md
   servedAt: https://mx.allabout.network/a2a/index.cog.md
   audience: [humans, machines]
+  x-mx-canonicalSource: https://mx.allabout.network/a2a/index.html
   stability: "draft"
   x-mx-contentState: "published"
   refersTo:

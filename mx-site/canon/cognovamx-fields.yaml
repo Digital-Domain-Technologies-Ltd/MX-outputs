@@ -1,7 +1,7 @@
 title: CogNovaMX Field Extensions
-version: '2.28'
+version: '2.32'
 created: '2026-04-15'
-modified: '2026-12-14'
+modified: '2026-12-16'
 author: Tom Cranstoun
 description: >-
   CogNovaMX vendor extensions to the MX open standard, published as a reference pack for other vendors authoring their
@@ -1691,7 +1691,8 @@ mx:
       authoring: authored
       definition: >-
         Where the agent may act at all: the systems (targets) it touches, the classes of data it reads, the repository
-        paths it may and may not write, whom it acts for and with whose view, and the machines it runs on.
+        paths it may and may not write, whom it acts for and with whose view, the machines it runs on, the Mac apps it
+        may work in (apps, by bundle id) and the owner-named Shortcuts it may run (shortcuts).
       example: '{systems: [repo, github], reads: [repo, pim], paths: [docs/], deniedPaths: [scripts/lib/operators.json], actsFor: {principal: "user:tom", view: principal}}'
       notes: Paths use the session-contract grammar (scripts/lib/session-contract.cjs); a session's x-mx-allowedPaths narrows them further at run time.
       status: experimental
@@ -1702,10 +1703,12 @@ mx:
       authoring: authored
       definition: >-
         The allow-list: each entry one verb on one target, optionally bounded by paths. Anything absent is denied. Verbs:
-        read, draft, propose, write, send, merge, publish, pay, delete. Targets: repo, email, messaging, github,
-        cloudflare, payments, crm, web, vault, gateway, model.
+        read, draft, propose, write, send, merge, publish, pay, delete, draw. Targets: repo, email, messaging, github,
+        cloudflare, payments, crm, web, vault, gateway, model, desktop, assets. assets is the owner's asset store and the fleet DAM
+        behind it. draw marks a page in the owner's own layer over it and
+        changes nothing on the page.
       example: '[{verb: read, target: repo, basis: enforced, enforcedBy: [.claude/settings.json]}, {verb: draft, target: email}]'
-      validValues: [read, draft, propose, write, send, merge, publish, pay, delete]
+      validValues: [read, draft, propose, write, send, merge, publish, pay, delete, draw]
       notes: >-
         Every entry carries basis enforced (with enforcedBy paths that exist) or declared, the default. No verb implies
         another. The open mandate field must equal the abilities projected onto the open vocabulary.
@@ -1933,8 +1936,7 @@ mx:
         Written by npm run records:reviewed, never by hand. The records gate's drift check
         (scripts/checks/check-record-claims.cjs, Gate 169) requires every record citing a file a push substantively changes to
         be in that push, edited or stamped; this is the stamp. On a decision record it says the change neither reverses
-        nor amends the decision. It sits under mx: on an ADR or BDR, and at the top level of a memory beside
-        x-mx-originMachine.
+        nor amends the decision. It sits under mx: on an ADR or BDR, and at the top level of a memory.
       status: canonical
       profile: x-mx-public
       context: 'Declared on a memory, ADR or BDR a push re-read against a change to a file it cites.'
@@ -1998,6 +2000,30 @@ mx:
       status: experimental
       profile: x-mx-public
       context: 'Declared beside x-mx-assertion: decided.'
+    - name: x-mx-heldBecause
+      type: string
+      authoring: authored
+      inPlainWords: 'It is held because of its {value}.'
+      definition: >-
+        Why Pal holds a memory it keeps but does not use, when the hold comes from the memory's lineage: a source in
+        its derived_from closure that may no longer be used. Values: 'lineage: source tombstoned', 'lineage: source
+        held under a relayed tombstone', 'lineage: source withdrawn', 'lineage: source held', 'lineage: source not
+        disclosed for <purpose>', 'lineage: source forbids derivation', 'lineage: dangling', 'lineage: unverifiable,
+        so it is not shared' and 'lineage: the lineage index cannot be built'.
+      example: 'lineage: source withdrawn'
+      notes: >-
+        The vocabulary's single source is the REASONS constants of joymaker/backend/omp-lineage.js, with
+        notDisclosedReason for the one value that names a purpose. A lineage hold is computed on read and never
+        stored, so the field is never written into a cog's frontmatter. It appears only in the interchange form,
+        mx.heldBecause, beside mx.held on a held copy that travels because the owner included held copies (the mx.
+        prefix is the interchange form; cog frontmatter keeps x-mx-). The export writer for it arrives with the export
+        change for lineage holds; until then no export writes it. A receiver reads it as the exporter's claim about
+        its own copy, never as a reason of its own. Authoring stays authored although Pal, not a person, computes
+        the value on export: no frontmatter derivation rule can apply to a field that never sits in frontmatter. It
+        is listed as a deliberate exception in scripts/lib/dead-canon-fields-baseline.json for the same reason.
+      status: experimental
+      profile: x-mx-public
+      context: 'Beside mx.held on an exported held copy whose hold comes from its lineage.'
     - name: x-mx-reviewDepth
       type: string
       authoring: authored
@@ -2093,6 +2119,30 @@ mx:
       status: experimental
       profile: x-mx-public
       context: 'Declared under the mx block of a decision cog that records its rejected options, readings or dissent.'
+    - name: x-mx-meaningHistory
+      type: array
+      authoring: authored
+      inPlainWords: 'How its meaning has changed: {value}.'
+      optionalIn: [cog]
+      definition: >-
+        How the meaning of a concept has moved over time, on the cog that owns the concept: a list of entries, oldest
+        first, each giving the date a meaning took effect and the meaning from that date. The last entry is the
+        concept's meaning now.
+      example: '[{asOf: "2026-02-16", meaning: "Any document with MX frontmatter."}, {asOf: "2026-10-09", meaning: "A document with MX frontmatter and a declared x-mx-cogRole.", cause: "Roles became the key graph queries rely on."}]'
+      notes: >-
+        Optional and report-only: the frontmatter validator warns on a fault and no gate fails on the list. Each
+        entry carries asOf (an ISO 8601 date) and meaning, with optional cause (prose) and changedBy (the slug of
+        the ADR or BDR that changed it, which must name a record in the register). Entries run oldest first, and on
+        a cog that declares a definition the last entry's meaning matches it. The usual home is a definition cog
+        (x-mx-cogRole definition) or a cog a term in the vocabulary register (datalake/registries/vocabulary.json)
+        names through definedBy; any cog that owns a concept may carry it, and npm run meaning:report flags the
+        rest for review. The concept cog is the one place the history is kept: a decision that relied on an older
+        sense says so through about on a reading or dissent entry in x-mx-perspectives, and npm run meaning:on --
+        <term> <date> gives the sense in force on the decision's date. The one reading of the list is
+        scripts/lib/cog-meaning-history.cjs.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared under the mx block of a cog that owns a concept, normally a definition cog.'
     - name: x-mx-confidenceLevel
       type: string
       authoring: authored
@@ -2151,6 +2201,28 @@ mx:
       status: experimental
       profile: calibrated
       context: 'Declared beside x-mx-confidenceLevel.'
+    - name: x-mx-answerVocabulary
+      type: string
+      authoring: authored
+      inPlainWords: 'Its reader is answered in the {value} vocabulary.'
+      optionalIn: [cog, report, audit, blog]
+      definition: >-
+        Which vocabulary pack a machine answers this document's reader in: ledger, legal, clinical or publishing.
+        The value comes from an allow-list and is treated as data, never as an instruction; a value outside the list
+        is ignored. The field never changes approval, sign-off or safety wording. Absent means tech words. It sits
+        beside a free-text register, as in MX: The Language Layer, Chapter 9, and does not replace it.
+      example: ledger
+      validValues:
+        - ledger
+        - legal
+        - clinical
+        - publishing
+      notes: >-
+        Read by the mx-ledger-speak mod (packages/mx-ledger-speak, packFor() and ANSWER_VOCABULARIES). Added per Tom's
+        card pick at 01:52 UK on 16 December 2026, "Yes, add it and stamp them in #5838".
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared under the mx block of a cog, page or report written for a known reader.'
     - name: x-mx-domainScope
       type: array
       authoring: authored
@@ -2883,6 +2955,45 @@ mx:
       status: canonical
       profile: x-mx-public
       context: 'Declared on a work item ranked within a CogNovaMX workflow.'
+    - name: x-mx-messageAudience
+      type: string
+      authoring: authored
+      definition: >-
+        Who a fleet message is for. Allowed values: directed (it names the machine or session that must act, so the
+        reader acts on it or answers it), broadcast (it goes to every machine, so the reader acts only when it names a
+        step for this machine).
+      example: directed
+      validValues:
+        - directed
+        - broadcast
+      notes: >-
+        Declared by the sender (npm run fleet:inbox -- send --audience) and stored on the signed message record. A
+        message that declares none is classified by scripts/lib/message-class.cjs. Read by scripts/fleet/fleet-inbox.cjs
+        --close, which marks a broadcast read and keeps a directed message open until it is actioned. Pairs with
+        x-mx-messageUrgency; x-mx-priority ranks workflow items and is a different axis.
+      status: canonical
+      profile: x-mx-public
+      context: 'Declared on a fleet message, to say whether one named reader or every reader must act on it.'
+    - name: x-mx-messageUrgency
+      type: string
+      authoring: authored
+      definition: >-
+        How soon a fleet message must be read and actioned. Allowed values: informational (read it, no act is owed),
+        urgent (act in this session, a deadline may apply), emergency (stop and act now; the session banner prints its
+        sender and first line).
+      example: urgent
+      validValues:
+        - informational
+        - urgent
+        - emergency
+      notes: >-
+        Declared by the sender (npm run fleet:inbox -- send --urgency, default informational) and stored on the signed
+        message record. A message that declares none is classified by scripts/lib/message-class.cjs. Read by
+        scripts/fleet/fleet-inbox.cjs --close, by close-state (an open urgent or emergency message keeps "Are we done?"
+        at No) and by the session banner. Pairs with x-mx-messageAudience.
+      status: canonical
+      profile: x-mx-public
+      context: 'Declared on a fleet message, to say whether the reader only reads it, acts this session, or stops for it.'
     - name: x-mx-prdState
       type: string
       authoring: authored
@@ -3227,6 +3338,26 @@ mx:
       status: experimental
       profile: any
       context: "Declared in the mx: block of a file that carries it, as an instruction to the next machine: read it before acting on the file."
+    - name: x-mx-receivedHash
+      type: string
+      authoring: authored
+      inPlainWords: "It arrived with the hash {value}."
+      definition: "The SHA-256 of a file as it arrived, as sha256:<hex>, kept when the store writes the metadata inside the file and so changes its bytes. Match an incoming file on this as well as on contentHash."
+      example: "sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+      notes: "Written by scripts/lib/assets/store.cjs (addAsset and enrichAsset); findByHash reads it, so a reference to the original hash still resolves."
+      status: experimental
+      profile: asset
+      context: "Declared in the mx: block of an asset record. Never edit it: it is the only record of the bytes that were sent."
+    - name: x-mx-pixelHash
+      type: string
+      authoring: authored
+      inPlainWords: "Its picture hashes to {value}."
+      definition: "The SHA-256 of a picture's pixels alone, as sha256:<hex>, the same whatever metadata the file carries. Two assets with one value are the same picture."
+      example: "sha256:2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae"
+      notes: "Computed by scripts/lib/assets/file-facts.cjs (pixelHashOf); the store refuses to keep a second copy of the same picture on it."
+      status: experimental
+      profile: asset
+      context: "Declared in the mx: block of an asset record. Compare it to find the same picture re-saved or stripped of its metadata."
     - name: x-mx-retrievedAt
       type: date
       authoring: authored
@@ -3493,6 +3624,8 @@ mx:
         - x-mx-productionCanonical
         - x-mx-runtimeProbe
         - x-mx-priority
+        - x-mx-messageAudience
+        - x-mx-messageUrgency
         - x-mx-prdState
         - x-mx-thresholds
         - x-mx-approvers

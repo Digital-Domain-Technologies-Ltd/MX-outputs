@@ -7,8 +7,8 @@
 "@context": https://mx.allabout.network/canon/context.json
 author: "Tom Cranstoun"
 created: "2026-01-22"
-modified: 2026-11-22
-version: "2.3"
+modified: 2026-12-09
+version: "2.4"
 description: "Web Audit Suite - the CogNovaMX commercial service that measures how well a site works for the machines reading it. Outcomes, deliverables, and how an engagement works."
 
 title: 'Appendix C: Web Audit Suite'
@@ -31,15 +31,13 @@ mx:
     It MUST NOT carry implementation internals - no CLI commands, no flag names,
     no report file names, no scoring formulae, no detection patterns, no
     configuration internals. Outcomes and deliverables only.
-  canonicalUri: https://mx.allabout.network/books/appendices/appendix-c.html
 
 ---
 -->
 <!-- MX-SOURCE-FRONTMATTER:END -->
 <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun" />
   <meta name="description" content="Practical guidance from MX-Protocols book on designing AI agent-friendly websites" />
   <title>Appendix C: Web Audit Suite</title>
@@ -135,7 +133,8 @@ mx:
         <a href="https://mx.allabout.network/books/appendices/appendix-t.html">T</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-u.html">U</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-v.html">V</a> |
-        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a>
+        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-x.html">X</a>
     </p>
 </nav>
 <hr>
@@ -213,13 +212,13 @@ and machine readers both need.</p></li>
 robots.txt correctness, llms.txt presence, in-page link discoverability,
 canonical declarations. The probe extends beyond the well-known trio:
 every entry in the IANA Well-Known URIs registry that a machine reader
-might check is probed, including agent-card.json (A2A protocol), the MCP
-server card and mcp.json, the x402 payment manifest (the agent-payment
-protocol AWS Marketplace accepts for agent purchases; the reader records
-its declared version, role, resources, schemes and networks), poppy.json
-(Personal Agent Protocol: the front door for a customer's own agent,
-with its declared sign-in, scopes, APIs and Company Agent routes),
-did.json (W3C decentralised identity), oauth-authorization-server /
+might check is probed, including agent-card.json (A2A), the MCP server
+card and mcp.json, the x402 payment manifest (the scheme AWS Marketplace
+accepts for purchases; the audit records its declared version, role,
+resources, schemes, and networks), poppy.json (Personal Agent Protocol:
+the front door for a customer's own assistant, with its declared
+sign-in, scopes, APIs and Company Agent routes), did.json (W3C
+decentralised identity), oauth-authorization-server /
 oauth-protected-resource / jwks.json (authorisation and signing), caldav
 / carddav (calendar and contact discovery), mta-sts.txt (mail transport
 security), the IoT and device-provisioning family (brski / cmp / coap /
@@ -245,9 +244,9 @@ the task it blocks, kept separate from the confidence of the evidence.
 It stays exploratory, outside every score, because the protocol is young
 and vendor-led.</p></li>
 <li><p><strong>Agent commerce.</strong> Whether an agent can find
-something to buy and pay for it: an HTTP 402 answer with x402 or MPP
-payment terms, a published x402 manifest or UCP declaration, and links
-from the homepage to AWS Marketplace listings, where an agent using the
+something to buy and pay for it. The audit looks for an HTTP 402 answer
+with x402 or MPP payment terms, a published x402 manifest or UCP
+declaration, and homepage links to AWS Marketplace listings, where the
 marketplace's own connector finds the seller. A listing is reported, not
 counted as a payment interface, because the audit does not open it. The
 verdict appears in the AgentReady reading as the requirement that a
@@ -255,30 +254,66 @@ product that charges lets agents pay.</p></li>
 <li><p><strong>Agent experience (AX).</strong> The site read the way a
 coding or research agent reads it, with plain HTTP and no JavaScript,
 against the public Agent-Friendly Documentation Spec. The checks ask
-whether <code>llms.txt</code> exists and its links resolve, and if pages
-are available as markdown at a <code>.md</code> URL or by content
-negotiation. They test that a page is complete in one fetch with its
-content near the top, and that a wrong URL answers 404. They also record
-how redirects, cache headers, sign-in walls and bot protection treat an
-automated visitor. The report gives two figures. The spec score is the
-site's standing on that specification's own public scale, which compares
-like for like with any other reading of it. The house score is the same
-scale extended to <code>llms-full.txt</code>, the agent skill and the
-MCP server, and compares only with another audit from this series. Every
-check states pass, warn or fail, with its fix.</p></li>
+whether <code>llms.txt</code> exists, and if pages are available as
+markdown at a <code>.md</code> URL or by content negotiation. They test
+that a page is complete in one fetch with its content near the top, and
+that a wrong URL answers 404. They also record how redirects, cache
+headers, sign-in walls and bot protection treat an automated visitor.
+The report gives two figures. The spec score is the site's standing on
+that specification's own public scale. The house score is the same scale
+extended to the agent skill and the MCP server, and compares only with
+another audit from this series. Every check states pass, warn or fail,
+with its fix.</p></li>
+<li><p><strong>Agent tool descriptions.</strong> An agent picks a tool
+by its name and a short description before reading anything else, and
+rewording that text shifts the choice between equivalent options. When a
+page registers WebMCP tools, the audit records each by name. It flags
+any description that is missing, under four words, or asks the agent to
+prefer it ("always use this first", "the best option here").
+Self-ranking wording steers the choice without informing it. The fix is
+a plain statement of what the tool does, what it does not do, and when
+to use something else.</p></li>
 <li><p><strong>Provenance and trust signals.</strong> Whether the page
 declares who published it, when, under what licence, and how a reader
 can verify those claims.</p></li>
+<li><p><strong>Security contact signal.</strong> Whether the site
+publishes a <code>security.txt</code> file at its well-known address,
+reported as present, absent or an error page served in place of the
+file, with the address that was checked. It is the public answer to a
+question that software buyers put to vendors, and that rules such as the
+EU's Cyber Resilience Act put to manufacturers: how does someone report
+a vulnerability? The audit reports the signal. It does not report that
+any duty is met.</p></li>
 <li><p><strong>Patch exposure and the script supply chain.</strong> The
 software versions each page discloses, read against a dated advisory
 snapshot (end of life, behind the latest patch, published advisories,
-CISA known-exploited status), and the scripts the page runs from other
-hosts: which load without an integrity hash, which hosts are named in a
+CISA known-exploited status), and the scripts it runs from other hosts:
+which load without an integrity hash, which hosts are named in a
 published supply-chain incident, and whether the Content-Security-Policy
-limits where script may come from. A finding says what a page discloses
-or allows, never that the site is vulnerable or safe. The audit reads
-the exposure on the day; it does not watch a vendor's file for
-change.</p></li>
+limits which origins may serve script. A finding says what a page
+discloses or allows, never that the site is vulnerable or safe. The
+audit reads the exposure on the day; it does not watch a vendor's file
+for change.</p></li>
+<li><p><strong>Human checks in front of a task.</strong> Which "prove
+you are human" checks (reCAPTCHA, hCaptcha, Cloudflare Turnstile, and
+others) guard a sign-in, sign-up, checkout or contact form, or a whole
+page, and whether the site declares a route an agent acting for a person
+can use instead: an API catalogue, an MCP server, or a Personal Agent
+Protocol file. The audit records each check and never attempts one.
+These findings are exploratory and feed no score: an agent that stops at
+the gate and asks its person is behaving well, and the finding asks the
+site for a declared route, never for a weaker check.</p></li>
+<li><p><strong>Non-post-quantum cryptography.</strong> The key exchange
+the server negotiates in the TLS handshake and the public-key algorithm
+and size of each certificate in the chain, the issuing CA's included.
+The repository and user audits apply the same reading elsewhere: the
+repository audit finds cryptography calls, committed keys and
+certificates, and dependencies that carry cryptography; the user audit
+finds SSH keys, the SSH key exchange, and Git and GPG signing keys. A
+finding names an observed algorithm, where it was seen and the evidence.
+It is not a readiness or compliance verdict. Which algorithms to retire
+changes fast, so the current advice is the Watching the Machines series,
+not this appendix.</p></li>
 <li><p><strong>Performance and pipeline survivability.</strong> Whether
 the page survives the truncation, byte caps, and timing constraints that
 real-world crawlers impose.</p></li>
@@ -594,7 +629,7 @@ another.</p>
 <p>The Implementation Cookbook in Appendix A names the patterns that fix
 what Web Audit Suite measures. Together, the two appendices are the
 practitioner's path: measure, fix, re-measure.</p>
-<!-- audit-suite-sync: 2026-11-22-a -->
+<!-- audit-suite-sync: 2026-12-14-b -->
 </div>
 <hr>
 <nav class="appendix-navigation" role="navigation" aria-label="Appendix Navigation">
@@ -622,7 +657,8 @@ practitioner's path: measure, fix, re-measure.</p>
         <a href="https://mx.allabout.network/books/appendices/appendix-t.html">T</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-u.html">U</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-v.html">V</a> |
-        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a>
+        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-x.html">X</a>
     </p>
 </nav>
 

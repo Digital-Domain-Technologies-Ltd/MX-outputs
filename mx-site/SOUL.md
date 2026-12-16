@@ -3,7 +3,7 @@
 title: "MX Site - SOUL"
 version: '1.0'
 created: 2026-11-10
-modified: 2026-11-10
+modified: 2026-12-14
 author: Tom Cranstoun
 type: identity-documentation
 tags:
@@ -21,4 +21,4 @@ mx:
 
 This is the control document for `mx-site/`. What the folder holds is in [`.mx.yaml.md`](.mx.yaml.md); this file says how to work in it. It layers on the root SOUL (`SOUL.md` at the repository root).
 
-**Authority: derived.** Everything here is generated from the markdown sources in `datalake/draft-site/` by `npm run promote`. Edit the source and republish; a hand edit here is overwritten by the next promote.
+**Authority: derived.** Everything here is generated from the markdown sources in `datalake/draft-site/` by the promote step. Edit the source and republish; a hand edit here is overwritten by the next promote.

@@ -11,12 +11,14 @@ description: "The Machine Experience (MX) specifications: the core metadata voca
 author: "Tom Cranstoun"
 created: "2026-11-29"
 modified: "2026-11-29"
+version: "1.0"
 type: "landing-page"
 mx:
   mxSpecVersion: "0.9"
   canonicalUri: https://mx.allabout.network/specs/index.cog.md
   servedAt: https://mx.allabout.network/specs/index.cog.md
   audience: [humans, machines]
+  x-mx-canonicalSource: https://mx.allabout.network/specs/index.html
   stability: "evolving"
   x-mx-contentState: "published"
   contextProvides:
@@ -26,6 +28,10 @@ mx:
   status: "active"
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."
   purpose: "The COG version of https://mx.allabout.network/specs/index.html, built from its source: the same text as the page, without its navigation or footer, with its provenance and intended use in the frontmatter."
+cps:
+  record: urn:uuid:afdb53fe-f8b7-5f95-b366-a2aa7f04f555
+  signedDocument: https://mx.allabout.network/specs/
+  contentHash: sha256:6b65d9c39afc6c8feb34236b7f1e75aad72f3ed016619709a5a5b1f32ed0c1cd
 ---
 
 > This is the COG version of https://mx.allabout.network/specs/index.html. For the site index, see [llms.txt](https://mx.allabout.network/llms.txt).

@@ -4,13 +4,14 @@ title: "Designing Workflows for Humans and Machines"
 description: "How we used Claude to understand a complex multi-step workflow, then automated it so humans could repeat it without AI assistance"
 author: "Tom Cranstoun"
 created: "2026-04-02"
-modified: "2026-11-30"
+modified: "2026-12-15"
 type: "blog-post"
 mx:
   mxSpecVersion: "0.9"
   canonicalUri: https://mx.allabout.network/blog/designing-workflows-for-humans-and-machines.md
   servedAt: https://mx.allabout.network/blog/designing-workflows-for-humans-and-machines.md
   audience: [humans, machines]
+  x-mx-canonicalSource: https://mx.allabout.network/blog/designing-workflows-for-humans-and-machines.html
   stability: "stable"
   x-mx-contentState: "published"
   contextProvides:
@@ -59,7 +60,7 @@ Maxine investigated the codebase and found the following. Current state:
 
 - Repository mode: hub (multi-repository with 11 active submodules)
 - Existing submodules in packages/ with various naming patterns
-- MX onboarding system at `scripts/git-hooks/mx/onboard-repo.sh` (run via `npm run mx:onboard`)
+- MX onboarding system at `scripts/git-hooks/mx/onboard-repo.sh` (the onboarding script)
 - Documentation at `docs/guides/for-humans/mx-onboarding-guide.md`
 
 Maxine discovered we had a 7-step onboarding process that:
@@ -101,9 +102,9 @@ The plan had 8 steps:
 1. Verify clean working directory: no uncommitted changes
 2. Add git submodule: `git submodule add <url> packages/mx-audit`
 3. Initialize submodule: `git submodule update --init --recursive`
-4. Run MX onboarding: `npm run mx:onboard packages/mx-audit`
+4. Run MX onboarding: `bash scripts/git-hooks/mx/onboard-repo.sh packages/mx-audit`
 5. Review generated files: check .mx.yaml.md, hooks, documentation
-6. Validate setup: run `npm run mx:validate` inside submodule
+6. Validate setup: run the repository's validation step inside the submodule
 7. Commit to main repo: commit .gitmodules and submodule pointer
 8. Handle submodule commits: commit MX metadata inside it
 
@@ -116,7 +117,7 @@ git submodule add https://github.com/digital-domain-technologies/MX-Audit packag
 
 # Step 4: Run MX Onboarding
 
-npm run mx:onboard packages/mx-audit
+bash scripts/git-hooks/mx/onboard-repo.sh packages/mx-audit
 
 # Output: ✅ Generated 19 .mx.yaml.md files
 
@@ -160,7 +161,7 @@ A 450-line bash script that:
 - Handles errors gracefully
 - Provides clear progress feedback
 
-### 2. An NPM Command (`npm run repo:add`)
+### 2. A Short Command (`add-new-repo.sh`)
 
 ``` json
 "scripts": {
@@ -190,7 +191,7 @@ Now I can add a repository with or without AI. The first time, I use AI assistan
 Claude investigates, plans, executes, and teaches me the pattern. Every later time, I skip the AI:
 
 ``` bash
-npm run repo:add https://github.com/org/new-repo
+bash scripts/git-hooks/mx/add-new-repo.sh https://github.com/org/new-repo
 ```
 
 Answer 2 questions, confirm, done. No AI needed.
@@ -198,7 +199,7 @@ Answer 2 questions, confirm, done. No AI needed.
 ### The Script in Action
 
 ``` bash
-$ npm run repo:add https://github.com/digital-domain-technologies/new-repo
+$ bash scripts/git-hooks/mx/add-new-repo.sh https://github.com/digital-domain-technologies/new-repo
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 🚀 Add New Repository as Submodule
@@ -403,14 +404,14 @@ For machines (bash script): automated execution of all steps, error handling and
 Simple usage:
 
 ``` bash
-npm run repo:add <url>
+bash scripts/git-hooks/mx/add-new-repo.sh <url>
 ```
 
 With options:
 
 ``` bash
 # Custom location
-npm run repo:add <url>  # Then choose option 5 for custom path
+bash scripts/git-hooks/mx/add-new-repo.sh <url>  # Then choose option 5 for custom path
 
 # Skip submodule commit
 
@@ -422,7 +423,7 @@ Manual control:
 ``` bash
 # Individual steps if automation fails
 git submodule add <url> packages/name
-npm run mx:onboard packages/name
+bash scripts/git-hooks/mx/onboard-repo.sh packages/name
 # ... etc
 ```
 
@@ -549,7 +550,7 @@ An AI agent can now add repositories without asking me. A human can add reposito
 The script has been used zero times since creation (it's 10 minutes old). But the next time I need to add a repository, I won't need Claude, and I'll just run:
 
 ``` bash
-npm run repo:add <url>
+bash scripts/git-hooks/mx/add-new-repo.sh <url>
 ```
 
 And if Claude is helping me with something else, and needs to add a repository, it can now run the same command. We've gone from "Tom knows how to do this" to "the system knows how to do this".
@@ -607,7 +608,7 @@ User guide (`docs/guides/for-humans/add-new-repository.md`):
 - Troubleshooting section
 - Example sessions
 
-NPM command: `npm run repo:add <url>`
+Short command: `bash scripts/git-hooks/mx/add-new-repo.sh <url>`
 
 - Memorable
 - Self-documenting in package.json
@@ -844,7 +845,7 @@ For reference, here's what we built:
 ### Automation Phase (without Claude)
 
 ``` bash
-npm run repo:add https://github.com/org/repo-name
+bash scripts/git-hooks/mx/add-new-repo.sh https://github.com/org/repo-name
 ```
 
 ### The Script

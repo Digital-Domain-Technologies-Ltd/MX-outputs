@@ -8,7 +8,7 @@
 title: "Appendix W: Building the MX Operating System"
 description: "How MX documentation is created through human-machine collaboration - a meta-reflective look at the process"
 author: "Tom Cranstoun"
-modified: 2026-11-10
+modified: 2026-12-13
 created: 2026-02-03
 
 type: "process-documentation"
@@ -22,15 +22,13 @@ mx:
   purpose: "process-documentation"
   runbook: |
     audience: both
-  canonicalUri: https://mx.allabout.network/books/appendices/appendix-w.html
 
 ---
 -->
 <!-- MX-SOURCE-FRONTMATTER:END -->
 <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun" />
   <meta name="description" content="Practical guidance from MX-Protocols book on designing AI agent-friendly websites" />
   <title>Appendix W: Building the MX Operating System</title>
@@ -125,7 +123,8 @@ mx:
         <a href="https://mx.allabout.network/books/appendices/appendix-t.html">T</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-u.html">U</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-v.html">V</a> |
-        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a>
+        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-x.html">X</a>
     </p>
 </nav>
 <hr>
@@ -173,6 +172,9 @@ id="toc-the-mx-metadata-system">The MX Metadata System</a></li>
 <li><a href="#what-this-process-built-the-cog-system"
 id="toc-what-this-process-built-the-cog-system">What This Process Built:
 The Cog System</a></li>
+<li><a href="#evals-for-the-agents-that-run-mx-os"
+id="toc-evals-for-the-agents-that-run-mx-os">Evals for the agents that
+run MX OS</a></li>
 <li><a href="#conclusion" id="toc-conclusion">Conclusion</a></li>
 </ul></li>
 </ul>
@@ -234,6 +236,42 @@ turnkey package of the governed execution surface that another team
 installs on its own repository, and the full attestation layer around
 it. We run on this ourselves, and we are building it into something
 others can run.</p>
+<h3 id="authority-held-at-each-machine">Authority held at each
+machine</h3>
+<p>On a fleet, authority is held per machine, and two mechanisms keep it
+there. Both follow the same rule: what a machine may do is declared in
+files the machine cannot change by itself.</p>
+<p><strong>A secret held per machine is usable only by an armed
+step.</strong> Each machine keeps its own login. The helper that
+supplies it answers only when its output is not a terminal, its parent
+is the privilege tool running as root, and a live armed token names a
+launch a person approved (60 minutes, 10 uses, disarmed when the step
+ends). Each answer is logged without the value, and agent sessions are
+denied any read of the login, because an approved read would still put
+it in a transcript. This is shipped. Its limit is that processes of one
+user are not separated by the operating system, so the denials are a
+tripwire until a dedicated fleet account exists.</p>
+<p><strong>A keeper keeps each machine current under standing
+consent.</strong> A per-machine launch agent fast-forwards a clean trunk
+checkout and, in a quiet window, performs a closed list of upkeep acts
+on its own machine. It runs only under a typed consent from the
+machine's own operator, and its code, consent and agent table are
+authority paths that need the operator's approval to merge, so it cannot
+widen its own reach. This is decided and recorded; the keeper's script
+is not written, and nothing past its first two steps ships until its
+hardening items hold.</p>
+<p><strong>Writing can be stopped per machine and for the whole
+fleet.</strong> A write-mode setting puts the estate's agents into
+read-only mode with one change, read on every write rather than once at
+start-up, with dated freeze windows for each target system. Each machine
+carries its own enable or disable setting, and a fleet override turns
+every machine on or every machine off at once. Beside it sit daily write
+caps with idempotency keys, narrower agent permissions, approvals signed
+with the operator's hardware security key, and shadow mode with
+evaluations for the writes agents make. This is planned and marked as
+such: it is the build plan from grading the estate's own agents against
+the thirty controls in Appendix X, which also sets out how to grade any
+other agent that writes.</p>
 <hr />
 <h2 id="the-partnership-model">The Partnership Model</h2>
 <p>MX OS is built through human-machine collaboration:</p>
@@ -864,15 +902,13 @@ class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><
 submodule boundaries</p></li>
 </ol>
 <h3 id="the-onboarding-workflow">The Onboarding Workflow</h3>
-<p>MX repositories use a 7-step onboarding process
-(<code>npm run mx:onboard</code>):</p>
+<p>MX repositories use a 7-step onboarding process:</p>
 <ol type="1">
 <li><strong>Generate</strong> <code>.mx.yaml.md</code> files (folder
 classification)</li>
 <li><strong>Install</strong> pre-commit hooks (validation)</li>
-<li><strong>Add</strong> npm scripts (<code>mx:generate</code>,
-<code>mx:validate</code>, <code>mx:enhance</code>,
-<code>mx:effective</code>)</li>
+<li><strong>Add</strong> npm scripts for generating, validating,
+enhancing and computing effective values</li>
 <li><strong>Update</strong> documentation (README, CLAUDE.md)</li>
 <li><strong>Enrich</strong> metadata from README (extract description,
 keywords)</li>
@@ -924,12 +960,8 @@ values</li>
 directly</li>
 </ol>
 <p><strong>When to regenerate:</strong></p>
-<div class="sourceCode" id="cb14" data-role="code-container"><pre
-class="sourceCode bash"><code class="sourceCode bash" data-role="code-content"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># After editing .mx.yaml.md files</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run mx:effective</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Check what would change</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run mx:effective:dry-run</span></code></pre></div>
+<p>Regenerate the effective values after editing .mx.yaml.md files. A
+dry run checks what would change.</p>
 <h3 id="mx-os-in-practice">MX OS in Practice</h3>
 <p>The <code>.mx.yaml.md</code> and <code>.mx.effective.yaml</code>
 system is MX OS in action:</p>
@@ -976,10 +1008,10 @@ which may be a path or a URL (downstream provenance)</li>
 <code>.mx.yaml.md</code> or <code>.cog.md</code> file can declare
 <code>derivedFrom</code> and <code>publishedTo</code> in its
 <code>mx:</code> block:</p>
-<div class="sourceCode" id="cb15" data-role="code-container"><pre
-class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mx</span><span class="kw">:</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">derivedFrom</span><span class="kw">:</span><span class="at"> mx-canon/mx-maxine-lives/communications/blogs/md/</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">publishedTo</span><span class="kw">:</span><span class="at"> https://allabout.network/blogs/mx/</span></span></code></pre></div>
+<div class="sourceCode" id="cb14" data-role="code-container"><pre
+class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mx</span><span class="kw">:</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">derivedFrom</span><span class="kw">:</span><span class="at"> mx-canon/mx-maxine-lives/communications/blogs/md/</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">publishedTo</span><span class="kw">:</span><span class="at"> https://allabout.network/blogs/mx/</span></span></code></pre></div>
 <p>The graph resolves these into edges, enabling full lineage tracing
 from authoring source to published destination. An AI agent can ask
 "what is the source of this blog?" and follow the derivation chain back
@@ -1007,12 +1039,11 @@ layer.</li>
 within a threshold, surfacing content that may need review.</li>
 </ul>
 <p>The graph is exposed through three interfaces: a command-line tool
-(<code>mx graph query "status:active"</code>), npm scripts
-(<code>npm run mx:graph</code>), and an MCP server that makes it
-directly queryable from AI agent conversations. The MCP integration
-means an AI assistant working in a repository can query the graph
-without leaving the conversation, asking about dependencies, tracing
-lineage, or checking validation status in real time.</p>
+(<code>mx graph query "status:active"</code>), npm scripts, and an MCP
+server that makes it directly queryable from AI agent conversations. The
+MCP integration means an AI assistant working in a repository can query
+the graph without leaving the conversation, asking about dependencies,
+tracing lineage, or checking validation status in real time.</p>
 <p>The graph does not add new information. Every fact it contains
 already exists in the <code>.mx.yaml.md</code> and <code>.cog.md</code>
 files. What the graph adds is navigability: the ability to traverse
@@ -1043,19 +1074,19 @@ YAML frontmatter (<code>.cog.md</code>). An HTML page with Schema.org
 JSON-LD and <code>&lt;meta name="mx:*"&gt;</code> tags is also a cog.
 Machine-readable metadata in the native carrier format, human-readable
 content alongside. Any AI agent can parse it.</p>
-<div class="sourceCode" id="cb16" data-role="code-container"><pre
-class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> river-cruise-pricing</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;1.0&quot;</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Pricing for 2026 Rhine river cruises</span></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">category</span><span class="kw">:</span><span class="at"> commerce</span></span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="fu">tags</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">pricing</span><span class="kw">,</span><span class="at"> cruise</span><span class="kw">,</span><span class="at"> rhine</span><span class="kw">,</span><span class="at"> </span><span class="dv">2026</span><span class="kw">]</span></span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="fu">audience</span><span class="kw">:</span><span class="at"> ai-agents</span></span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Rhine River Cruise Pricing</span></span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a><span class="fu">Standard cabin</span><span class="kw">:</span><span class="at"> £2,030 per person.</span></span></code></pre></div>
+<div class="sourceCode" id="cb15" data-role="code-container"><pre
+class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> river-cruise-pricing</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;1.0&quot;</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Pricing for 2026 Rhine river cruises</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">category</span><span class="kw">:</span><span class="at"> commerce</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="fu">tags</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">pricing</span><span class="kw">,</span><span class="at"> cruise</span><span class="kw">,</span><span class="at"> rhine</span><span class="kw">,</span><span class="at"> </span><span class="dv">2026</span><span class="kw">]</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="fu">audience</span><span class="kw">:</span><span class="at"> ai-agents</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Rhine River Cruise Pricing</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="fu">Standard cabin</span><span class="kw">:</span><span class="at"> £2,030 per person.</span></span></code></pre></div>
 <p>The metadata tells the machine what the document is before it starts
 guessing. The format is deliberately simple: markdown and YAML. Every
 developer knows it. Every AI agent reads it.</p>
@@ -1084,10 +1115,10 @@ solves the web problem.</p>
 <p>Every web page has two readers: the human and the AI agent. The
 companion web adds structured metadata to HTML so both get what they
 need from the same URL:</p>
-<div class="sourceCode" id="cb17" data-role="code-container"><pre
-class="sourceCode html"><code class="sourceCode html" data-role="code-content"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> name</span><span class="op">=</span><span class="st">&quot;cog:name&quot;</span><span class="ot"> content</span><span class="op">=</span><span class="st">&quot;river-cruise-pricing&quot;</span><span class="dt">&gt;</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> name</span><span class="op">=</span><span class="st">&quot;cog:description&quot;</span><span class="ot"> content</span><span class="op">=</span><span class="st">&quot;Pricing for 2026 Rhine river cruises&quot;</span><span class="dt">&gt;</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span><span class="ot"> rel</span><span class="op">=</span><span class="st">&quot;cog&quot;</span><span class="ot"> href</span><span class="op">=</span><span class="st">&quot;/cogs/river-cruise-pricing.cog.md&quot;</span><span class="dt">&gt;</span></span></code></pre></div>
+<div class="sourceCode" id="cb16" data-role="code-container"><pre
+class="sourceCode html"><code class="sourceCode html" data-role="code-content"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> name</span><span class="op">=</span><span class="st">&quot;cog:name&quot;</span><span class="ot"> content</span><span class="op">=</span><span class="st">&quot;river-cruise-pricing&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> name</span><span class="op">=</span><span class="st">&quot;cog:description&quot;</span><span class="ot"> content</span><span class="op">=</span><span class="st">&quot;Pricing for 2026 Rhine river cruises&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span><span class="ot"> rel</span><span class="op">=</span><span class="st">&quot;cog&quot;</span><span class="ot"> href</span><span class="op">=</span><span class="st">&quot;/cogs/river-cruise-pricing.cog.md&quot;</span><span class="dt">&gt;</span></span></code></pre></div>
 <p>Metadata in the HTML head, like OpenGraph, but for AI agents. It
 needs no new infrastructure and no API, only HTML tags that any web
 server already supports.</p>
@@ -1175,6 +1206,38 @@ built.</p>
 href="https://mx.allabout.network/cog.html"
 class="uri">https://mx.allabout.network/cog.html</a></p>
 <hr />
+<h2 id="evals-for-the-agents-that-run-mx-os">Evals for the agents that
+run MX OS</h2>
+<p>Earlier in this appendix there is a recorded decision: each Maxine
+part declares the models it uses in its own <code>.mx.yaml.md</code>,
+and evals are cogs that must pass before a model upgrade is approved.
+The migration is still planned. This section explains what that decision
+means.</p>
+<p>An eval is a repeatable test of an agent's output against expected
+behaviour. An eval cog holds the task, the answer key or rubric fixed
+before the run, the way the answers are marked, the number of runs, and
+the results. That gives a baseline. When a model is replaced, the same
+cases run again and the two sets of results are compared. The upgrade is
+approved on that comparison rather than on an impression.</p>
+<p>The kinds that matter for MX OS start with task success against a key
+and a regression suite of past failures. Then there is rubric grading by
+a second model, with a human check on a sample, because the judge has
+habits of its own. Human review covers the cases that matter most.
+Safety and refusal checks include whether an agent asks before a
+consequential action.</p>
+<p>MX OS has some of this already. Gates, and the Reviewer's reading of
+the exact head of a change, are checks on what an agent changed.
+Appendix R describes registered tests of agent comprehension, with pass
+marks written down before the first call and every missed mark reported.
+What it lacks is a repeatable evaluation of the output of each bot over
+time, with a baseline kept for the next model change. The MX Agentic
+Operating Model product requirements document (PRD) in the MX-hub
+repository records that as an open requirement.</p>
+<p>The reason to write it down is the same as everywhere else in MX.
+Well-structured content makes the task testable. A declared fact has a
+key. An eval record in the MX <code>eval</code> profile (Appendix M,
+22.AP) has fields for the task, the grading and the runs. A cog can say
+what must pass before a model is changed.</p>
 <h2 id="conclusion">Conclusion</h2>
 <p><strong>MX OS is built through:</strong></p>
 <ul>
@@ -1235,7 +1298,8 @@ the companion web, and The Gathering.</em></p>
         <a href="https://mx.allabout.network/books/appendices/appendix-t.html">T</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-u.html">U</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-v.html">V</a> |
-        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a>
+        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-x.html">X</a>
     </p>
 </nav>
 

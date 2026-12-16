@@ -10,7 +10,7 @@ title: "The Repo Now Knows Who Is In The Room"
 description: "How per-session git worktrees solve the silent collision problem when multiple Claude Code sessions run against the same repository at the same time."
 author: Tom Cranstoun
 created: 2026-06-15
-modified: 2026-06-15
+modified: 2026-12-15
 version: "1.0"
 type: blog-post
 tags: [worktree, session-isolation, multi-agent, git, claude-code]
@@ -39,6 +39,8 @@ mx:
   <meta name="description" content="How per-session git worktrees solve the silent collision problem when multiple Claude Code sessions run against the same repository at the same time.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://mx.allabout.network/blog/drafts/dev/session-worktrees-parallel-agents.html">
+  <link rel="alternate" type="text/markdown" href="session-worktrees-parallel-agents.md">
+  <link rel="alternate" type="text/markdown" href="session-worktrees-parallel-agents.cog.md" title="COG">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
@@ -70,7 +72,7 @@ mx:
   <meta name="mx:status" content="draft">
   <meta name="mx:contentType" content="blog-post">
   <meta name="mx:audience" content="humans, machines">
-  <!-- MX carrier tags. Vendor-namespaced fields are internal (ADR 63) and are
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
        never emitted here; a served page says what the document is, not how this
        estate is organised. Stewardship lives in the markdown source. -->
   <meta name="mx:name" content="The Repo Now Knows Who Is In The Room">
@@ -110,7 +112,7 @@ mx:
         "machine-experience",
         "ai-agents"
       ],
-      "wordCount": 631,
+      "wordCount": 641,
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://mx.allabout.network/#website"
@@ -147,8 +149,7 @@ mx:
       },
       "sameAs": [
         "https://find-and-update.company-information.service.gov.uk/company/03651124"
-      ],
-      "alternateName": "CogNovaMX Ltd"
+      ]
     },
     {
       "@type": "WebSite",
@@ -194,7 +195,7 @@ mx:
 <body>
   <!-- Skip to Content Link (WCAG Accessibility) -->
   <a href="#main" class="skip-link">Skip to main content</a>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
 
   <!-- Site Header -->
   <header class="site-header">
@@ -248,7 +249,7 @@ mx:
       </details>
 
       <!-- Article -->
-      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="631">
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="641">
         <header class="article-header">
           <h1>The Repo Now Knows Who Is In The Room</h1>
           <div class="article-meta"
@@ -271,12 +272,12 @@ mx:
 <p>Git's worktree feature lets you check out multiple branches from the same repository simultaneously, each in its own directory. They share the git history and object store, but each has its own working files and its own branch. You can have five sessions open against five different branches, all in separate folders, all committing independently, and git will merge them correctly when you bring the branches back together.</p>
 <p>It is not a new feature - it has been in git for years. I just had not wired it into the repo's workflow.</p>
 <h2 id="session-start-session-close" tabindex="-1">Session start, session close</h2>
-<p>I added two scripts to the repo.</p>
-<p><code>npm run session:start</code> creates a worktree for you. It picks today's date and an auto-incrementing letter suffix (A, B, C...), creates a branch called <code>feature/session-20260615-A</code>, and puts the worktree at <code>.claude/worktrees/session-20260615-A</code>. It prints the path and the close command. Open that folder in Claude Code. Everything you do in that session stays in that directory and on that branch.</p>
-<p><code>npm run session:close -- session-20260615-A</code> does the reverse. It checks for uncommitted changes (blocks if there are any - commit first), merges the session branch back to <code>main</code> with <code>--no-ff</code> so the session history stays readable, then removes the worktree and the branch. It also offers to regenerate the estate indexes if the environment qualifies for that.</p>
-<p><code>npm run session:list</code> tells you what is currently open.</p>
+<p>I added a small set of session commands to the repo.</p>
+<p>The start command creates a worktree for you. It picks today's date and an auto-incrementing letter suffix (A, B, C...), creates a branch called <code>feature/session-20260615-A</code>, and puts the worktree at <code>.claude/worktrees/session-20260615-A</code>. It prints the path and the close command. Open that folder in Claude Code. Everything you do in that session stays in that directory and on that branch.</p>
+<p>The close command, given the session name (session-20260615-A here), does the reverse. It checks for uncommitted changes (blocks if there are any - commit first), merges the session branch back to <code>main</code> with <code>--no-ff</code> so the session history stays readable, then removes the worktree and the branch. It also offers to regenerate the estate indexes if the environment qualifies for that.</p>
+<p>The list command tells you what is currently open.</p>
 <h2 id="two-things-to-know-before-you-close" tabindex="-1">Two things to know before you close</h2>
-<p><strong>Republish what you edit.</strong> The repo has a check that looks at whether any published blog post source in <code>datalake/draft-site/blog/</code> was edited since the corresponding HTML was last generated. If you edit a published post in your session, you need to republish it (<code>npm run promote</code>) and commit the result before closing. Otherwise the check fires when you push.</p>
+<p><strong>Republish what you edit.</strong> The repo has a check that looks at whether any published blog post source in <code>datalake/draft-site/blog/</code> was edited since the corresponding HTML was last generated. If you edit a published post in your session, you need to republish it with the repo's promote step and commit the result before closing. Otherwise the check fires when you push.</p>
 <p><strong>Index regeneration stays on main.</strong> The generated indexes - the routing registry, the documentation map, the cog registry - can only be regenerated on a fat clone of <code>main</code> with all submodules present. A session branch refuses to run the regenerators, which is correct: a partial or off-branch index is worse than a stale one. After session:close merges your work to <code>main</code>, regenerate them there if you edited sources the indexes read from.</p>
 <h2 id="why-this-matters-beyond-just-not-losing-work" tabindex="-1">Why this matters beyond just not losing work</h2>
 <p>The worktree pattern makes the repo's concurrency explicit. Before this, the repo had no model of &quot;more than one operator at a time&quot; - it assumed a single writer and the Gates were designed accordingly. Now there is an actual mechanism: each session declares itself at start, commits to an isolated branch, and declares itself done at close. Merge conflicts become visible at the merge step, where git can describe them, rather than silent at the write step, where the last file save wins.</p>
@@ -287,7 +288,7 @@ mx:
           <h2 id="reader-notice-heading">About this page</h2>
           <ul>
             <li>Written by Tom Cranstoun.</li>
-            <li>Last changed on 2026-06-15.</li>
+            <li>Last changed on 2026-12-15.</li>
           </ul>
         </footer>
 
@@ -306,7 +307,7 @@ mx:
         </div>
         <div class="post-conclusion-cta">
           <p class="post-conclusion-eyebrow">Continue the conversation</p>
-          <p class="post-conclusion-prompt">Want to talk through where your organisation sits on the agent-readiness curve?</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
           <ul class="post-conclusion-links">
             <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
             <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>

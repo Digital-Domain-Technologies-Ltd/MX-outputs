@@ -7,7 +7,7 @@
 "@context": https://mx.allabout.network/canon/context.json
 author: "Tom Cranstoun"
 created: "2026-04-16"
-modified: 2026-11-10
+modified: 2026-12-02
 description: "A short companion appendix preview of Chapter 21 - the architecture of the proposed MX standards family, the principle of deferring to existing standards, the field mapping onto Google's Open Knowledge Format, and pointers to the public canon."
 title: "Appendix U: A Standard That Knows What It Isn't"
 tags: [mx, standards, the-gathering, architecture, preview, protocols, cog, canon]
@@ -23,15 +23,13 @@ mx:
     dates about the appendix itself, "we added", "new section", "this update", or any
     meta-commentary about the document's development. Write definitive present tense.
     Historical context about subject matter is allowed.
-  canonicalUri: https://mx.allabout.network/books/appendices/appendix-u.html
 
 ---
 -->
 <!-- MX-SOURCE-FRONTMATTER:END -->
 <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun" />
   <meta name="description" content="Practical guidance from MX-Protocols book on designing AI agent-friendly websites" />
   <title>Appendix U: A Standard That Knows What It Isn't</title>
@@ -126,7 +124,8 @@ mx:
         <a href="https://mx.allabout.network/books/appendices/appendix-t.html">T</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-u.html">U</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-v.html">V</a> |
-        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a>
+        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-x.html">X</a>
     </p>
 </nav>
 <hr>
@@ -144,13 +143,12 @@ Standard That Knows What It Isn't</a>
 <ul>
 <li><a href="#a-light-touch-on-cogs" id="toc-a-light-touch-on-cogs">A
 light touch on cogs</a></li>
-<li><a href="#the-problem-the-architecture-solves"
-id="toc-the-problem-the-architecture-solves">The problem the
+<li><a href="#what-problem-the-architecture-solves"
+id="toc-what-problem-the-architecture-solves">What problem the
 architecture solves</a></li>
-<li><a href="#the-draft-notes" id="toc-the-draft-notes">The draft
-notes</a></li>
-<li><a href="#the-three-file-canon" id="toc-the-three-file-canon">The
-three-file canon</a></li>
+<li><a href="#draft-notes" id="toc-draft-notes">Draft notes</a></li>
+<li><a href="#three-file-canon" id="toc-three-file-canon">Three-file
+canon</a></li>
 <li><a href="#what-mx-defers-to" id="toc-what-mx-defers-to">What MX
 defers to</a></li>
 <li><a href="#riding-on-the-open-knowledge-format"
@@ -180,8 +178,8 @@ define.</p>
 standard is small, what it defers to, how it extends, and where the
 governance lives. Chapter 21 of <em>MX: The Protocols</em> covers the
 same ground in depth, with the full field catalogue in Appendix M: Index
-of Metadata, the field dictionary in Appendix T, and the formal drafts
-at <a href="https://tg.community">tg.community</a>.</p>
+of Metadata, the dictionary of definitions in Appendix T, and the formal
+drafts at <a href="https://tg.community">tg.community</a>.</p>
 <h2 id="a-light-touch-on-cogs">A light touch on cogs</h2>
 <p>The architecture assumes one artefact as its basic unit: the
 <strong>cog</strong>. A cog is a self-describing document with two-zone
@@ -195,7 +193,7 @@ the reader behaviour, the block structure, how REGINALD registers them,
 how inheritance works, what the carrier formats look like. Read that
 chapter before implementing. Everything below assumes the cog shape is
 familiar.</p>
-<h2 id="the-problem-the-architecture-solves">The problem the
+<h2 id="what-problem-the-architecture-solves">What problem the
 architecture solves</h2>
 <p>A machine-readable metadata standard has a failure mode. It grows to
 describe everything, collides with existing standards, and forces
@@ -212,14 +210,13 @@ defines <code>ImageObject</code> with <code>width</code>,
 DCAT v3 defines <code>Dataset</code>, <code>Distribution</code>, and
 <code>accessURL</code>, MX invents no database profile of its own. When
 IETF defines the RFC format for standards-document authoring, MX uses it
-for its own standards proposals instead of building a parallel
-format.</p>
+for its own standards proposals instead of building a parallel one.</p>
 <p>MX is what is left after you subtract what the established standards
 already cover. What is left turns out to be a small, coherent vocabulary
 about governance: identity, provenance, machine-readable instructions,
-conformance, the rules for extending the standard without polluting it.
-That is the scope of the draft notes that went into public review.</p>
-<h2 id="the-draft-notes">The draft notes</h2>
+conformance, the rules for extending MX without polluting it. That is
+the scope of the draft notes that went into public review.</p>
+<h2 id="draft-notes">Draft notes</h2>
 <p>The Gathering, the independent, community-governed body that reviews
 proposals to MX in the open, has a set of draft notes authored by Tom
 Cranstoun and offered for community ratification via Stream. None is
@@ -252,24 +249,24 @@ equivalence rule when both are present.</p>
 Standard fields carry no prefix and belong to The Gathering. Vendor
 public extensions use <code>x-vendor-</code>. Vendor private extensions
 add a <code>-p-</code> marker. The prefix is the policy: every reader of
-a cog can tell at a glance whether a field belongs to the standard, to a
+a cog can tell at a glance whether a field belongs to MX itself, to a
 named vendor, or to a vendor's operational private layer. The convention
 follows HTTP custom-header practice.</p>
 <p><strong>The MX Provenance note.</strong> Attribution, trust,
 maintenance, and decision-record references. The fields that establish
 who created content, how it was derived, who maintains it, and what
 governance decisions shaped it. This is the layer that turns a cog from
-"some text claiming to be a guide" into "a guide with a traceable origin
-and a nominated maintainer."</p>
+"some text claiming to be a guide" into "a document with a traceable
+origin and a nominated maintainer."</p>
 <p><strong>The MX Carrier Formats note.</strong> Code. Source files in
 JavaScript, TypeScript, Python, Go, shell, and CSS carry metadata
-through their native mechanisms (JSDoc, CSS comments, shell comment
-blocks, SQL comment blocks). The Carrier Formats note specifies a tight
-code-only provenance vocabulary (<code>sourceRepo</code>,
-<code>derivedFromCommit</code>); function-level annotations, API
-surface, test metadata, and inline code annotations defer to each
-language's own documentation convention. Databases and media are
-explicitly not in scope.</p>
+through their native mechanisms. These include JSDoc and the comment
+blocks of CSS, shell scripts, and SQL. The Carrier Formats note
+specifies a tight code-only provenance vocabulary
+(<code>sourceRepo</code>, <code>derivedFromCommit</code>);
+function-level annotations, API surface, test metadata, and inline code
+annotations defer to each language's own documentation convention.
+Databases and media are explicitly not in scope.</p>
 <p><strong>The MX Contract Fingerprinting and Signing note.</strong>
 <strong>Signing is optional.</strong> Most cogs ship unsigned. When a
 cog is signed, this note specifies the canonical-JSON / SHA-256
@@ -281,16 +278,16 @@ specifies the mandatory-when-signed fields (<code>title</code>,
 <code>schema</code>). Compatible with W3C VC Data Integrity, JWS (RFC
 7515), COSE (RFC 9052), and C2PA. REGINALD (proprietary, owned by
 CogNovaMX, with its public service in productisation) is the
-machine-trustworthiness pillar that builds on this standard: the public
-registry where signed cogs are registered, discovered, and verified by
-any machine on earth.</p>
+machine-trustworthiness pillar that builds on this note: the registry
+where signed cogs are registered, discovered, and verified by any
+machine on earth.</p>
 <p>That is the active family. Two earlier drafts are deferred. An
 AI/Agent Policy note was shelved because adjacent efforts at W3C, NIST,
 and IEEE are still converging, and standardising an MX-specific AI
 vocabulary now would risk forking. A Profile Metadata note was withdrawn
 after the canon split because the profiles it was going to cover had
-either moved to the Carrier Formats note or to external standards.</p>
-<h2 id="the-three-file-canon">The three-file canon</h2>
+moved either into Carrier Formats or to external standards.</p>
+<h2 id="three-file-canon">Three-file canon</h2>
 <p>The proposed standards have a machine-readable form. Three sibling
 YAML files hold it, published at stable public URLs for any implementer
 to fetch.</p>
@@ -298,7 +295,7 @@ to fetch.</p>
 href="https://mx.allabout.network/canon/fields-data.yaml"><code>fields-data.yaml</code></a>
 is the core: the standard fields, each with a definitive one-sentence
 description. Identity, classification, relationships, lifecycle, folder
-metadata, Dublin Core and Schema.org pass-through fields, and the
+metadata, pass-through fields (Dublin Core, Schema.org), and the
 genuineness family (<code>proofOfAuthorship</code>,
 <code>integritySignature</code>, <code>provenancePedigree</code>) that
 anchors the trust lens. This is what the MX Core Metadata note
@@ -315,7 +312,7 @@ what the MX Carrier Formats note specifies.</p>
 href="https://mx.allabout.network/canon/cognovamx-fields.yaml"><code>cognovamx-fields.yaml</code></a>
 is a vendor extension example pack: fields carrying CogNovaMX-specific
 workflow vocabulary, each with a definitive description. It is not part
-of the standard. Other vendors author parallel files under the same
+of MX itself. Other vendors author parallel files under the same
 three-tier pattern using their own <code>x-vendor-</code> prefix.</p>
 <p>Tooling loads all three and merges them into a unified view. A
 document that uses a standard field does not know which file supplied
@@ -384,6 +381,15 @@ equivalents</td>
 <td>OpenSSF Model Signing (OMS), Sigstore</td>
 </tr>
 <tr>
+<td>Information security controls (access control, secret handling,
+incident response)</td>
+<td>ISO/IEC 27001</td>
+</tr>
+<tr>
+<td>Software supply-chain integrity</td>
+<td>SLSA, Sigstore</td>
+</tr>
+<tr>
 <td>What "open source AI" means</td>
 <td>Open Source Initiative (OSAID)</td>
 </tr>
@@ -416,6 +422,33 @@ part that fell between the categories: the readable, attested provenance
 record that says what the model is, what it was trained on, by whom, and
 under what policy. The signature and the definition belong to others;
 the record belongs to MX.</p>
+<p>Security belongs with those deferrals. An AI agent may commit a
+credential to a public repository; a poisoned package may steal cloud
+tokens from whoever installs it. Secret scanning, least-privilege
+access, pinned dependencies, signed releases, and incident response fix
+both, and ISO/IEC 27001 and the supply-chain frameworks already govern
+them. MX is not a security control and prevents none of those failures.
+What it supplies is input to the controls: a file that declares it holds
+a credential, a tool listing with the digest an agent should expect, a
+declaration of each resource's purpose. The scanner, the gate and the
+runtime do the enforcing. MX answers the question that comes afterwards,
+what the agent read and did, and leaves the protecting to the standards
+built for it.</p>
+<p>Advertising disclosure belongs with those deferrals too. Paid, gifted
+and affiliate content must be marked as advertising for the people
+reading it, and in the UK the Advertising Standards Authority and the
+Competition and Markets Authority set the rules for that marking. MX is
+not the label and certifies none of it. What it supplies is the
+declaration a machine can read: <code>commercialRelationship</code> says
+whether anyone paid, gave goods or earns a commission, and
+<code>sponsor</code>, which is Schema.org's own property, names who. An
+absent field never means that no one paid, and a declaration is the
+publisher's word, weighed with <code>claimBasis</code> and
+<code>corroboratedBy</code>, not proof. The visible label stays with the
+advertising rules, and the check that compares the two is for others to
+run (MX
+records the paid relationship behind content; sponsor defers to
+schema.org).</p>
 <p>The authorship row is the newest, and it was added by removing
 something rather than adding it. MX once carried its own
 <code>provenanceAuthor</code> and <code>provenancePublisher</code>
@@ -423,7 +456,7 @@ alongside the identity fields, on the reasoning that the original writer
 might differ from the person a document names. In practice they did not:
 files carrying both wrote the same value into each. Schema.org already
 names an author and a publisher, so the two MX fields were retired and
-the standard now defers.</p>
+MX now defers.</p>
 <p>That is the table working on its own author. A deferral list is easy
 to write and hard to keep, because the pressure is always to define one
 more field rather than go and read what somebody else already defined.
@@ -529,8 +562,8 @@ OKF producer can add outside the reserved set. The genuineness family
 (<code>proofOfAuthorship</code>, <code>integritySignature</code>,
 <code>provenancePedigree</code>) has no OKF counterpart under any name,
 because OKF chose not to reach into the trust question. OKF tells an
-agent what to read; the genuineness fields tell it whether to believe
-what it read. In practice, OKF-compatible means emitting the reserved
+agent what to read, and the genuineness fields tell it whether to trust
+that content. In practice, OKF-compatible means emitting the reserved
 fields and adding the rest. Authority divides along the same line:
 Google defines the reserved set, and The Gathering defines what the
 added fields mean.</p>
@@ -538,12 +571,13 @@ added fields mean.</p>
 <p>The discipline looks austere. A standard this small feels
 suspiciously incomplete. It is scoped, not incomplete.</p>
 <p>Three things follow from the scoping.</p>
-<p><strong>Ecosystem compatibility.</strong> A cog that carries
-Schema.org for its media, DCAT for its datasets, and OpenAPI for its API
-surface is simultaneously a valid MX document, a valid Schema.org
-document, a valid DCAT document, and a valid OpenAPI document. No
-translation layer is needed. No converter has to run. The existing tool
-chains for each external standard work directly on MX content.</p>
+<p><strong>Compatibility with existing standards.</strong> A cog that
+carries Schema.org for its media, DCAT for its datasets, and OpenAPI for
+its API surface is simultaneously a valid MX document, a valid
+Schema.org document, a valid DCAT document, and a valid OpenAPI
+document. No translation layer is needed. No converter has to run. The
+existing tool chains for each external standard work directly on MX
+content.</p>
 <p><strong>Clear extensibility.</strong> When a vendor needs fields MX
 does not define, the Extensions note provides the extension mechanism.
 The <code>x-vendor-</code> prefix is a visible, auditable marker. A cog
@@ -563,36 +597,35 @@ questions: who published this document, has it been modified since
 publication, when was the current version issued, and, where declared by
 the publisher, whether it was produced by a human, an AI, or an
 automated system. The attestation says one thing only: <em>this is the
-content the publisher signed; the cog genuinely came from that owner and
-has not been altered downstream</em>. It does not say the content is
-factually correct. MX deliberately confines the registry's job to a
-question it can answer: <em>is this what the owner published?</em> It
-uses the word <em>attest</em> rather than <em>verify</em> to make the
-smaller scope explicit. Chapter 21 of <em>MX: The Protocols</em> covers
-the contrast in detail.</p>
+content the publisher signed; the cog came from that owner and has not
+been altered downstream</em>. It does not say the content is factually
+correct. MX deliberately confines the registry's job to a question it
+can answer: <em>is this what the owner published?</em> It uses the word
+<em>attest</em> rather than <em>verify</em> to make the smaller scope
+explicit. Chapter 21 of <em>MX: The Protocols</em> covers the contrast
+in detail.</p>
 <h2 id="what-cognovamx-does-not-own">What CogNovaMX does not own</h2>
-<p>The standard is one layer. The operating rules on top of it are
-another. Both lines matter for a buyer trying to work out what they are
-committing to when they adopt MX.</p>
+<p>MX is one layer. The operating rules on top of it are another. Both
+lines matter for a buyer trying to work out what they are committing to
+when they adopt MX.</p>
 <p>The open standard covers the field shapes, the carrier conventions,
 the conformance levels, and the proposed patterns awaiting ratification.
-MX is a public protocol, created for the book MX: The Protocols.
-CogNovaMX stewards the common MX vocabulary today and dogfoods it first,
-on its own estate; ownership and governance pass to the Gathering after
-donation. Anyone may implement MX. No vendor can rescind the conformance
-rule against which a buyer's content was authored. No vendor can charge
-for the right to use the vocabulary. The boundary holds because anyone
-may implement the standard, and because The Gathering, to which
-ownership and governance pass after donation, is designed to be
-independent of every operator running on top of the standard.</p>
+MX is a public protocol, created for the book MX: The Protocols. Until
+donation, CogNovaMX stewards the common MX vocabulary and dogfoods it
+first, on its own estate; ownership and governance then pass to the
+Gathering. Anyone may implement MX. No vendor can rescind the
+conformance rule against which a buyer's content was authored. No vendor
+can charge for the right to use the vocabulary. The boundary holds
+because anyone may implement MX, and because The Gathering is designed
+to be independent of every operator running on top of it.</p>
 <p>CogNovaMX owns the rules around its own commercial offerings: the
-registry methodology, the accreditation programme, the audit
-methodology, the operator-network rulebook. The boundary between the
-standard and the operating rules is what stops the standard collapsing
-into a vendor product the day a vendor's commercial priorities shift.
-The signing primitive, the registry protocol, and the verification chain
-stay open. The methodology a particular operator runs against them is
-the operator's intellectual property.</p>
+registry and audit methodologies, the accreditation programme, and the
+operator-network rulebook. Keeping MX apart from those operating rules
+is what stops it collapsing into a vendor product the day a vendor's
+commercial priorities shift. The signing primitive, the registry
+protocol, and the verification chain stay open. The methodology a
+particular operator runs against them is the operator's intellectual
+property.</p>
 <p>CogNovaMX is not a services business and does not compete with the
 agencies and practitioners who use its tools. The commercial model
 follows from this: the accreditation programme licenses the people who
@@ -609,25 +642,24 @@ local businesses requiring data sovereignty, or buyers who prefer not
 to. For them, the tool runs on a CogNovaMX-hosted instance or on a NAS
 device on the buyer's own premises.</p>
 <p>The independence common to all four routes is itself the commercial
-argument. A platform vendor's diagnostics serve the platform. An
+argument. A platform vendor's diagnostics serve its own product. An
 independent assessment from a body that operates no platform has no
 algorithm to serve, which makes it useful as evidence when a buyer needs
 to demonstrate due diligence to a regulator, an auditor, or a
 procurement officer.</p>
 <p>Other operators can run on the same standard. Other registries can
 index the same signed cogs. Other audit methodologies can score against
-the same conformance levels. The standard's neutrality is preserved by
-its open licence and its open review, not by any one operator's good
-behaviour, and ownership and governance pass to the Gathering after
-donation. A reader walking from a cog to the rule it conforms to walks
-to the published specification, not to any operator's website. That
-separation is the boundary the rest of this appendix returns to from a
-different angle each time, and it is what makes the standard worth
-adopting before any one operator's commercial offer is on the table.</p>
+the same conformance levels. MX stays neutral through its open licence
+and public review, not through any one operator's good behaviour. A
+reader walking from a cog to the rule it conforms to walks to the
+published specification, not to any operator's website. That separation
+is the boundary the rest of this appendix returns to from a different
+angle each time, and it is what makes MX worth adopting before any one
+operator's commercial offer is on the table.</p>
 <blockquote>
 <p><strong>Note:</strong> This page describes regulatory frameworks in
 general terms only. Nothing here is legal advice. Requirements vary by
-jurisdiction, organisation type, and use case. Consult qualified legal
+jurisdiction, type of business, and use case. Consult qualified legal
 specialists for guidance specific to your situation.</p>
 </blockquote>
 <p>Two boundaries on the claim itself follow from the same discipline.
@@ -658,24 +690,31 @@ button is not.</p>
 a different shape, and together they let a reader pick up the standard
 in whichever form suits them.</p>
 <p><strong>The source drafts:</strong> <a
-href="https://github.com/ddttom/mx-shared-gathering">github.com/ddttom/mx-shared-gathering</a>.
-This is the reading copy: the <code>.cog.md</code> files that carry the
-draft notes in their authored form, with YAML frontmatter and prose.
-Each draft stands on its own, citing only published external standards.
-Open the repo in a browser and you can read the notes end-to-end. If you
-want to cite a specific clause, link here. If you want to file an
-editorial issue against the source text, this is the tracker.</p>
+href="https://github.com/ddttom/mx-shared-gathering/tree/pre-first-proposal-archive">github.com/ddttom/mx-shared-gathering,
+at the pre-first-proposal-archive tag</a>. This was the reading copy:
+the <code>.cog.md</code> files holding the notes in their authored form,
+with YAML frontmatter and prose. Each note stands on its own, citing
+only published external standards. The set was withdrawn from the main
+branch on 2026-11-30 and is kept unchanged at the tag, so a reader can
+still read it end-to-end and cite a specific clause there. Each new
+proposal is published from a repository of its own, made from <a
+href="https://github.com/TG-Community/stream-draft-template">the
+TG-Community template</a>, and an editorial issue is raised there. The
+first is <a
+href="https://github.com/ddttom/draft-cranstoun-mx-cms-provenance">the
+CMS provenance profile</a>.</p>
 <p><strong>The machine-readable canon:</strong>
 <code>mx.allabout.network/canon/</code>. Three YAML files that are the
 source of truth behind the drafts. <code>fields-data.yaml</code> defines
 the core vocabulary (Core Metadata + Extensions + Provenance).
 <code>fields-data-carriers.yaml</code> defines the code-carrier
 vocabulary (Carrier Formats). <code>cognovamx-fields.yaml</code> is the
-CogNovaMX vendor extension example pack. It is outside the standard, and
-useful as a reference for other vendors authoring their own
+CogNovaMX vendor extension example pack. It sits outside MX proper, and
+is useful as a reference for other vendors authoring their own
 <code>x-vendor-</code> files. Tooling that validates MX documents should
 fetch from here. When the YAML and the prose disagree, the YAML is
-authoritative by definition, and a drift checker verifies alignment.</p>
+authoritative by definition, and a drift checker verifies that the two
+match.</p>
 <p><strong>The Stream RFC drafts:</strong> one repo per standard under
 <a href="https://github.com/TG-Community">TG-Community</a>: <a
 href="https://github.com/TG-Community/draft-cranstoun-mx-core-metadata">draft-cranstoun-mx-core-metadata</a>,
@@ -690,20 +729,19 @@ Stream's review process, with the frontmatter keys (<code>title</code>,
 <code>abbrev</code>, <code>docname</code>, <code>normative</code>,
 <code>informative</code>) and body delimiters
 (<code>--- abstract</code>, <code>--- middle</code>,
-<code>--- back</code>) that Stream expects. These are the versions the
-community reviews and ratifies through <a
+<code>--- back</code>) that Stream expects. These are the versions The
+Gathering reviews and ratifies through <a
 href="https://stream.tg.community">stream.tg.community</a>. They carry
 the formal RFC 2119 language ("MUST", "SHOULD", "MAY") on which the
 conformance levels depend.</p>
-<p><strong>The book:</strong> Appendix M: Index of Metadata is the
-complete prose reference for every field the drafts cite: definitions,
-types, validation values, profile membership, usage examples,
-cross-references. Sections 22 through 27 cover the field dictionary,
-folder metadata, the book-manuscript template, the carrier format map,
-the HTML carrier writing guide, and the canon-layout explanation with
-the external-standards deferral table. Chapter 21, "The Fields and the
-Standards", is the full narrative counterpart to this architecture
-summary.</p>
+<p><strong>The book:</strong> Appendix M: Index of Metadata is the prose
+reference for every field the drafts cite: definitions, types,
+validation values, profile membership, usage examples, cross-references.
+Sections 22 through 27 cover the field dictionary, folder metadata, the
+book-manuscript template, the carrier format map and its HTML writing
+guide, and the canon-layout explanation with the external-standards
+deferral table. Chapter 21, "The Fields and the Standards", is the full
+narrative counterpart to this architecture summary.</p>
 <p>Four artefacts, one set of drafts. Source for reading, YAML for
 tooling, RFC for formal review, book for reference prose. Pick whichever
 entry point fits the task; they all lead to the same standard.</p>
@@ -750,7 +788,8 @@ now and then, and that can include you.</p>
         <a href="https://mx.allabout.network/books/appendices/appendix-t.html">T</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-u.html">U</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-v.html">V</a> |
-        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a>
+        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-x.html">X</a>
     </p>
 </nav>
 

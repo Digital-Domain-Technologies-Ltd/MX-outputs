@@ -6,7 +6,7 @@
 ---
 "@context": https://mx.allabout.network/canon/context.json
 author: "Tom Cranstoun"
-modified: 2026-11-10
+modified: 2026-12-13
 created: 2026-01-22
 description: "Detailed analysis of the £203,000 cruise pricing error demonstrating why agent creators must build validation layers and confidence scoring."
 
@@ -26,15 +26,13 @@ mx:
     "this update", or any meta-commentary about the book's development.
     Write definitive present tense. Historical context about subject matter
     (industry events, product launches) is allowed.
-  canonicalUri: https://mx.allabout.network/books/appendices/appendix-i.html
 
 ---
 -->
 <!-- MX-SOURCE-FRONTMATTER:END -->
 <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun" />
   <meta name="description" content="Practical guidance from MX-Protocols book on designing AI agent-friendly websites" />
   <title>Appendix I: Pipeline Failure Case Study</title>
@@ -130,7 +128,8 @@ mx:
         <a href="https://mx.allabout.network/books/appendices/appendix-t.html">T</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-u.html">U</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-v.html">V</a> |
-        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a>
+        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-x.html">X</a>
     </p>
 </nav>
 <hr>
@@ -175,6 +174,11 @@ id="toc-the-timetable-that-lies">The Timetable That Lies</a></li>
 <li><a href="#the-platform-that-stayed-out-of-the-way"
 id="toc-the-platform-that-stayed-out-of-the-way">The Platform That
 Stayed Out of the Way</a></li>
+<li><a href="#labels-that-were-complete"
+id="toc-labels-that-were-complete">Labels That Were Complete</a></li>
+<li><a href="#a-printer-that-said-nothing"
+id="toc-a-printer-that-said-nothing">A Printer That Said
+Nothing</a></li>
 </ul></li>
 </ul>
 </nav>
@@ -494,7 +498,7 @@ class="sourceCode javascript"><code class="sourceCode javascript" data-role="cod
 <span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 <p><strong>This would have caught the error</strong>: £203,000 &gt;
 £15,000 maximum → flagged for review</p>
-<h4 id="comparative-checks">2. Comparative Checks</h4>
+<h4 id="comparative-validation">2. Comparative Validation</h4>
 <div class="sourceCode" id="cb6" data-role="code-container"><pre
 class="sourceCode javascript"><code class="sourceCode javascript" data-role="code-content"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Compare against other operators</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">validateAgainstPeers</span>(price<span class="op">,</span> competitorPrices) {</span>
@@ -1083,6 +1087,146 @@ metadata treated as an afterthought, a template layer worked around.
 Where structured metadata already exists, the remaining work is to
 surface it, and one template fix reaches every page built from it.</p>
 <hr />
+<h2 id="labels-that-were-complete">Labels That Were Complete</h2>
+<p>A household prints its Christmas card labels from a Microsoft Access
+database. Saved queries select each list, and a Word mail merge puts
+each query onto label sheets. An AI agent working on the household's
+laptop through computer use was asked to check the print files, because
+the person who keeps the list believed they were short. The agent was
+capable and careful throughout. The data still misled it wherever a file
+or a field failed to say what it was.</p>
+<h3 id="symptom-4">Symptom</h3>
+<ul>
+<li>One list had 14 labels where the previous year's file had 55</li>
+<li>Seven labels showed a street and a postcode with no town</li>
+<li>Corrections made by hand in a print file were absent from the
+database</li>
+<li>The merge templates and the finished print files sat in one folder
+under similar names, and a template opened without its data showed rows
+of commas that read as a broken file</li>
+<li>Thirteen contacts marked for a card appeared on no list at all</li>
+<li>A label carried a name that the database's own notes said was out of
+date</li>
+</ul>
+<h3 id="root-cause-4">Root cause</h3>
+<p>Every label file matched its query, so the labels were complete. The
+drop from 55 to 14 was a year of people marked as retired or moved to
+another list, and the file showed the count without the reason.</p>
+<p>The real faults were in how the data described itself. The seven
+contacts had their town stored in the county field, and the merge
+printed what each field held. The hand corrections had been made to an
+output, which the next merge would have overwritten. Nothing marked a
+file as template or output. The queries matched exact codes, so a
+contact with an empty letter field matched neither "yes" nor "no" and
+dropped out of every list without an error. The out-of-date name was
+explained in a free-text note on a retired duplicate record, a field no
+query read and no merge printed, while the active record went
+uncorrected.</p>
+<p>The agent added faults of its own. It checked each file against its
+query and did not check the queries against the table until the owner
+insisted the labels were still wrong. It treated the thirteen empty
+fields as one case and moved them in bulk, and two were former tenants
+whose records should have been closed. Told to remove repeats, it merged
+two pairs of people who shared an address into single labels. They were
+four people with a card each, and the "repeats" were a remark in its own
+earlier note about the previous year's file. Its reports gave new counts
+and never named who had been added.</p>
+<h3 id="fix-4">Fix</h3>
+<ul>
+<li>Fall back to the county field on the label when the town is empty,
+in the print file and in the merge template</li>
+<li>Make each hand correction in the database, then rebuild the print
+file from it</li>
+<li>Move the templates into a folder of their own, leaving only files to
+print</li>
+<li>Filter the whole table for blanks and for codes no list uses, and
+put each one to the person who keeps the list</li>
+<li>Copy every print file before a re-run and compare afterwards, so the
+report names who was added, removed, or renamed, and why</li>
+<li>Leave the wording of a record to its owner, then rebuild the labels
+from the corrected record</li>
+</ul>
+<h3 id="lessons-4">Lessons</h3>
+<p>The agent worked without metadata, so every fact a declaration would
+have carried had to be inferred, and each inference was a place to be
+wrong. A status on each file, template or generated output, would have
+prevented the confusion over which to print and stopped a hand edit from
+being lost. A named source of truth would have sent every correction to
+the database first. A field that told "not yet decided" from "no longer
+applies" would have kept two former tenants off a card list. A count
+published with its reason would have answered the original complaint
+before any checking began.</p>
+<p>Two lessons belong to the agent whatever the data declares. Check the
+filter as well as its output, because a list built from exact matches
+hides everyone whose data does not match. Report the change and not only
+the total, because a number says that something moved, and the person
+acting on it needs to know what moved and why. Chapter 32 of <em>MX: The
+Protocols</em> treats the empty field in full. Chapter 13 covers the
+same session's other failure: an agent sharing a keyboard with a person
+who did not know it was there.</p>
+<hr />
+<h2 id="a-printer-that-said-nothing">A Printer That Said Nothing</h2>
+<p>Two printers on a home network stopped serving a household laptop. An
+AI agent worked on the laptop through computer use. It could see the
+screen, click in permitted applications, write scripts into one folder,
+and browse the web. It could not press a Windows administrator
+prompt.</p>
+<h3 id="symptom-5">Symptom</h3>
+<ul>
+<li>Print jobs stayed in the queue and nothing printed</li>
+<li>The inkjet, an HP OfficeJet Pro 7720, did not answer on the
+network</li>
+<li>Its wireless setup wizard and its network reset were both
+locked</li>
+<li>The router listed that printer twice, under two names at two
+addresses</li>
+<li>A second printer, an HP Color Laser 150nw, accepted a test page and
+printed nothing</li>
+<li>The Windows print log gave every job the title "Print Document"</li>
+</ul>
+<h3 id="root-cause-5">Root cause</h3>
+<p>The inkjet had dropped off the Wi-Fi. Clearing the queue removed the
+symptom and left the fault. The wizard that would have rejoined the
+network was locked by an administrator setting made years earlier, and
+the unlock lived on the printer's own web page, which is reached over
+the network the printer had left. The router still held the printer's
+old wireless name and address beside the live one.</p>
+<p>The laser does not support PCL6, the language of the general-purpose
+driver Windows offered. Its raw print port took the page and discarded
+it without an error. Its model was on a sticker and on a web page that
+loaded blank in the agent's browser.</p>
+<p>The agent made one fault of its own. Its script looked for an HP
+device that accepted print jobs, took the first match, and pointed the
+inkjet's Windows entry at it. The first match was the laser. The scan's
+own output settled the question, with a hardware address matching the
+inkjet's network name, and the agent did not check it before acting. It
+found the error when it read its log, reported it, and wrote an undo
+script.</p>
+<h3 id="fix-5">Fix</h3>
+<ul>
+<li>Connect the inkjet by Ethernet, which also makes its web page, and
+so the unlock, reachable again</li>
+<li>Reverse the mistaken change, leaving the inkjet at the address
+Windows had been using</li>
+<li>Add the laser over IPP with the Windows class driver; the printer
+then reported "Printing, PaperOut", paper went in, and the page
+printed</li>
+<li>Recover one lost job by matching the print log's times against the
+laptop's recently opened files; a second could not be identified from
+any record and needed the memory of the person who sent it</li>
+</ul>
+<h3 id="lessons-5">Lessons</h3>
+<p>Every step that went well involved something that described itself: a
+script that wrote a log, a router that named its devices, a printer that
+reported its status over IPP. Every step that stalled involved something
+silent, stale, or locked. Appendix N records two of them as
+anti-patterns, "Silent Channel" and "Log Without a Subject".</p>
+<p>The administrator prompt was a correct human gate. It appeared only
+on the laptop's own screen, and it timed out twice while the person who
+had asked for the work was at another machine. Chapter 13 of <em>MX: The
+Protocols</em> treats that gate under "A Yes Only a Person Can Give",
+and Chapter 26 covers the device that declares itself.</p>
+<hr />
 <p><strong>Case study sources</strong></p>
 <ul>
 <li>Cranstoun, T. (2026a). When the catch-all runs first. <a
@@ -1127,7 +1271,8 @@ patterns based on this case study.</p>
         <a href="https://mx.allabout.network/books/appendices/appendix-t.html">T</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-u.html">U</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-v.html">V</a> |
-        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a>
+        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-x.html">X</a>
     </p>
 </nav>
 

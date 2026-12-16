@@ -7,7 +7,7 @@
 "@context": https://mx.allabout.network/canon/context.json
 author: "Tom Cranstoun"
 created: "2026-05-16"
-modified: 2026-11-10
+modified: 2026-12-09
 description: "A reference for the record types the REGINALD registry handles beyond the content cog: decision, policy, attestation and provenance records, with AI management system records and the event log. Each section gives the required field set, a worked sample, and the reasoning that links the record back to the registry's separated-layer architecture."
 title: "Appendix V: REGINALD v-next Records Reference"
 tags: [mx, reginald, decision-cog, policy-cog, attestation, merkle-batch, appendix, reference]
@@ -24,15 +24,13 @@ mx:
     is the trust wrapper; the registry produces but does not verify). Write as if it has
     always existed. NEVER include: publication dates about the appendix itself, "we added",
     "new section", "this update". Write definitive present tense.
-  canonicalUri: https://mx.allabout.network/books/appendices/appendix-v.html
 
 ---
 -->
 <!-- MX-SOURCE-FRONTMATTER:END -->
 <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun" />
   <meta name="description" content="Practical guidance from MX-Protocols book on designing AI agent-friendly websites" />
   <title>Appendix V: REGINALD v-next Records Reference</title>
@@ -127,7 +125,8 @@ mx:
         <a href="https://mx.allabout.network/books/appendices/appendix-t.html">T</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-u.html">U</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-v.html">V</a> |
-        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a>
+        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-x.html">X</a>
     </p>
 </nav>
 <hr>
@@ -177,9 +176,9 @@ behaviour. <em>Decision records</em> describe AI decisions in the form
 regulators and auditors need to consume. <em>Policy records</em> carry
 regulatory codes as addressable, versioned, signed artefacts rather than
 moving PDFs. <em>Provenance records</em> carry the audit trail of how an
-artefact came to exist. A further record type wraps any of these:
-<em>attestation records</em>, the signed trust layer that lives outside
-the data record it covers.</p>
+artefact came to exist. A further type wraps any of these:
+<em>attestation records</em>, the signed trust layer kept outside the
+data it covers.</p>
 <p>This appendix is a field-level reference for the record types beyond
 the content cog, followed by the AI management system records and the
 event log. Each section gives the required fields, one worked sample,
@@ -187,21 +186,21 @@ and a short reasoning paragraph that ties the record back to the
 architectural rule it depends on: the cog is data; the attestation is
 the trust wrapper; the registry produces records and serves them;
 verification is a client-side operation against existing standards.</p>
-<p>The deep specification, including optional fields, error responses,
-query semantics, completeness mechanisms, and the build-sequence
-dependencies, lives in the v-next REGINALD PRD in canon. This appendix
-is the book's reference shape: enough to recognise each record, enough
-to verify a worked example, enough to reason about how the five record
+<p>The v-next REGINALD PRD in canon holds the deep specification,
+including optional fields, error responses, query semantics,
+completeness mechanisms, and the build-sequence dependencies. This
+appendix is the book's reference shape: enough to recognise each record,
+enough to verify a worked example, enough to reason about how the five
 types fit together.</p>
 <blockquote>
 <p><strong>Note:</strong> This page describes regulatory frameworks in
 general terms only. Nothing here is legal advice. Requirements vary by
-jurisdiction, organisation type, and use case. Consult qualified legal
+jurisdiction, type of business, and use case. Consult qualified legal
 specialists for guidance specific to your situation.</p>
 </blockquote>
 <h2 id="the-decision-record">1. The decision record</h2>
-<p>A decision record is what an operator publishes for each AI decision
-it makes. The record is the event; the input that led to the decision
+<p>A decision record is what an operator publishes for each choice its
+AI makes. The record is the event; the input that led to the decision
 stays with the operator. A regulator opening an inquiry walks from the
 decision record to the input via the operator, not via the registry.</p>
 <h3 id="required-fields">1.1 Required fields</h3>
@@ -279,8 +278,8 @@ reference</td>
 </tbody>
 </table>
 <p>Field names follow MX naming binding NDR-02 (camelCase). Signatures
-over the record live in an accompanying attestation record (§3 of this
-appendix), never in the decision record itself.</p>
+are held in an accompanying attestation record (§3 of this appendix),
+never in the decision cog itself.</p>
 <h3 id="worked-sample">1.2 Worked sample</h3>
 <div class="sourceCode" id="cb1" data-role="code-container"><pre
 class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
@@ -314,25 +313,24 @@ must carry. The <code>operator</code> field resolves to a DID document
 the publisher controls. The registry points at the operator identity and
 does not own it. The <code>policyRef</code> block locates exactly which
 clause of which version of which policy was in force at decision time,
-by naming the registry that holds the policy cog. The
-<code>inputHash</code> is the only thing about the input that ever
-reaches the registry; the raw input stays with the operator and is
-recoverable only on the operator's own systems, on demand. The
-<code>outputSummary</code> is the human-readable verdict, deliberately
-short so the body of the record can be reviewed in seconds. The record
-carries no signature: trust apparatus is a separate record (§3 of this
-appendix). The decision record and its attestation are bound only by the
-record's ID and content digest, never by an embedded signature
-field.</p>
+by naming the registry that holds that cog. The <code>inputHash</code>
+is the only thing about the input that ever reaches the registry. The
+original stays with the operator and is recoverable only on the
+operator's own systems, on demand. The <code>outputSummary</code> is the
+human-readable verdict, deliberately short so the body of the record can
+be reviewed in seconds. The decision cog holds no signature: the trust
+apparatus is a separate record (§3 of this appendix). The decision
+record and its attestation are bound only by the record's ID and content
+digest, never by an embedded signature field.</p>
 <h3 id="policy-evaluation-fields">1.4 Policy evaluation fields</h3>
 <p>The required fields say which policy was in force but not how it was
 applied. "Approved under policy v12" names a document; it does not say
 which rules evaluated to true for this action, under which role, against
 what state, or whether a person or an automatic condition produced the
 result. A record that answers those questions is a <em>policy
-fingerprint</em>: the policy engine's account of its own evaluation,
-written as the evaluation runs. Chapter 30 of <em>MX: The Protocols</em>
-sets out the argument.</p>
+fingerprint</em>: the engine's own account of its evaluation, written as
+it runs. Chapter 30 of <em>MX: The Protocols</em> sets out the
+argument.</p>
 <p>The fields below are a specified design rather than part of the 1.0
 decision-cog schema, and no engine in the reference implementation
 writes them yet. Where a meaning matches the decision block in §4.4,
@@ -416,16 +414,16 @@ the state it describes, so it does not qualify as a fingerprint. The
 record is written once: a changed policy produces new records for later
 actions and leaves earlier ones as they were. The fingerprint also stays
 separate from any content cog the action concerned; it names that cog by
-<code>cogUrn</code> and digest, and the content cog does not refer back.
-Because <code>stateHash</code> and <code>actionClass</code> carry the
-same meaning as in §4.4, a published decision record and the decision
-step travelling in an artefact's chain join on the same digest.</p>
+<code>cogUrn</code> and digest, and the cog does not refer back. Because
+<code>stateHash</code> and <code>actionClass</code> carry the same
+meaning as in §4.4, a published decision record and the matching step
+travelling in an artefact's chain join on the same digest.</p>
 <h2 id="the-policy-record">2. The policy record</h2>
 <p>A policy record is a regulatory code published as a cog: stable
 identity, semver versioning, addressable clauses, currency tracking
-through the same mechanism content cogs use. Decision records reference
-policy records by <code>policyRef</code>; that reference resolves to a
-fixed referent whatever happens to the regulator's website.</p>
+through the same mechanism content cogs use. Decision records point to
+policy records by <code>policyRef</code>, which resolves to a fixed
+referent whatever happens to the regulator's website.</p>
 <h3 id="required-fields-1">2.1 Required fields</h3>
 <table>
 <colgroup>
@@ -484,8 +482,8 @@ it</td>
 </tr>
 </tbody>
 </table>
-<p>A policy record may also record its own governance, which an AI
-management system keeps for every AI policy:</p>
+<p>A policy record may also document its own governance, which an AI
+management system keeps for every entry of this kind:</p>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -545,17 +543,17 @@ decision record's <code>policyRef</code> resolves. <code>policyId</code>
 plus <code>policyVersion</code> form an identity that does not move when
 the URL of the regulator's publication changes.
 <code>effectiveFrom</code> lets a verifier reason about which policy
-version was in force at a given decision time, which matters whenever a
-decision is reviewed long after it was made. The <code>clauses</code>
-array makes individual fragments addressable so a decision record can
+version was in force when a decision was taken, which matters whenever
+it is reviewed long after it was made. The <code>clauses</code> array
+makes individual fragments addressable so a decision record can
 reference "paragraph 1" by <code>clause: para-1</code> without
 ambiguity, and a regulator inquiry can ask "which decisions cited this
 specific clause" without parsing prose. <code>issuingBody</code> names
-the regulator's DID. Whether that DID has actually signed the policy
-record, or a registry has third-party-published it on the regulator's
-behalf, is recorded in the accompanying attestation record (§3 of this
-appendix), not in the policy record itself. The policy record is data;
-the trust wrapper is separate.</p>
+the regulator's DID. Whether that DID has signed the policy cog, or a
+registry has third-party-published it on the regulator's behalf, is
+noted in the accompanying attestation (§3 of this appendix), not in the
+cog itself. The policy record is data; the trust wrapper is
+separate.</p>
 <h2 id="the-attestation-record">3. The attestation record</h2>
 <p>An attestation record is produced by the trust layer (the registry)
 and wraps a cog with cryptographic apparatus. The cog itself is
@@ -646,22 +644,36 @@ class="sourceCode json"><code class="sourceCode json" data-role="code-content"><
 <span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
 <h3 id="reasoning---individual">3.3 Reasoning - individual</h3>
-<p>The record's own <code>cogUrn</code> lives in the registry's
-namespace because the registry produced it. The <code>attests</code>
-block is what binds the wrapper to its target: the target's
-<code>cogUrn</code> so the verifier can fetch the target, and the
-SHA-256 digest of the target's JCS-canonicalised bytes so the verifier
-can confirm the target has not changed since signing.
-<code>issuedBy</code> is the registry's DID;
+<p>The record's own <code>cogUrn</code> is in the registry's namespace
+because the registry produced it. The <code>attests</code> block is what
+binds the wrapper to its target: the target's <code>cogUrn</code> so a
+client can fetch the target, and the SHA-256 digest of the target's
+JCS-canonicalised bytes so the verifier can confirm the target has not
+changed since signing. <code>issuedBy</code> is the registry's DID;
 <code>signature.keyId</code> is the specific verification method inside
 that DID document holding the public key. To verify, the client resolves
 the DID, retrieves the key by <code>keyId</code>, and validates the
 Ed25519 signature over the digest using a standard library. The registry
-produced this record; the registry does not verify it. Verification is
-entirely client-side, against existing standards.</p>
+produced this record but does not verify it. Verification is entirely
+client-side, against existing standards.</p>
+<p>The <code>signature.algorithm</code> value names the scheme, and a
+verifier accepts only the schemes it expects. A new scheme, a
+post-quantum signature beside Ed25519 for instance, therefore arrives as
+a deliberate addition to the record and to the verifier, not as
+something slipped in unnoticed. In late 2026 that addition became work
+to plan calmly, because attacks found by AI are among the threats a
+long-lived attestation has to outlast. Chapter 20 ("A Signature Has a
+Lifespan") gives the reasoning.</p>
+<p>From 15 March 2027, Chrome intends to stop trusting Certification
+Authority (CA) keys that use ECDSA P-256, and Microsoft Edge and
+WebView2 plan to stop trusting those keys by the same date. Check those
+CA keys in the chain as well as the leaf, and swap the certificate when
+one of them uses ECDSA P-256. The PKI Consortium wrote: "No practical
+break of deployed cryptography has been publicly confirmed in connection
+with these findings."</p>
 <h3 id="worked-sample---merkle-batch-attestation">3.4 Worked sample -
 merkle-batch attestation</h3>
-<p>The per-cog record carries an inclusion proof against a shared batch
+<p>The per-cog record holds an inclusion proof against a shared batch
 root:</p>
 <div class="sourceCode" id="cb4" data-role="code-container"><pre
 class="sourceCode json"><code class="sourceCode json" data-role="code-content"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
@@ -707,24 +719,23 @@ class="sourceCode json"><code class="sourceCode json" data-role="code-content"><
 <span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
 <span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
 <h3 id="reasoning---batch">3.5 Reasoning - batch</h3>
-<p>The per-cog record carries no signature of its own. Its
+<p>The per-cog record holds no signature of its own. Its
 <code>batch.rootAttestation</code> field names a sibling record, the
-batch root, that carries the single signature covering the whole batch.
-The <code>proof</code> array is the sequence of sibling hashes a
-verifier needs to walk from this leaf up to the root. The batch-root
-record is what the registry actually signed: one Ed25519 operation
-across thousands of records rather than one per record. The economics
-matter at scale; the security does not change, because changing any leaf
-changes its hash, propagates up, and breaks the root signature.</p>
+batch root, which holds the one signature that covers them all. The
+<code>proof</code> array is the sequence of sibling hashes a verifier
+needs to walk from this leaf up to the root. The batch root is what the
+registry signed: one Ed25519 operation across thousands of records
+rather than one per cog. The economics matter at scale; the security
+does not change, because changing any leaf changes its hash, propagates
+up, and breaks the root signature.</p>
 <p>A verifier validating an individual decision cog fetches three
-records: the decision cog itself, the per-cog attestation, and the
-batch-root attestation. It then performs three checks: the cog's JCS
-digest matches <code>attests.digest</code>, the inclusion proof
-reconstructs the root in <code>batch.rootAttestation</code>, and the
-Ed25519 signature on the root verifies against the registry's public
-key. All three checks are standard-library operations on existing
-primitives. The registry produced these records; the registry does not
-run any of the verification steps.</p>
+records: that cog, its per-cog attestation, and the signed batch root.
+It then performs three checks: the cog's JCS digest matches
+<code>attests.digest</code>, the inclusion proof reconstructs the root
+in <code>batch.rootAttestation</code>, and the Ed25519 signature on it
+verifies against the registry's public key. All three checks are
+standard-library operations on existing primitives. The registry
+produced these records but runs none of the verification steps.</p>
 <h3 id="worked-sample---selective-disclosure-attestation">3.6 Worked
 sample - selective-disclosure attestation</h3>
 <p>The two mechanisms above sign a digest of a record's whole canonical
@@ -830,11 +841,11 @@ itself.</p>
 <h2 id="the-provenance-record">4. The provenance record</h2>
 <p>A provenance record is the chain of steps an audit, render, or
 pipeline went through to produce an artefact. The record is the event
-log; the artefact carries a pointer to its own provenance record in its
-metadata, so a reader holding the artefact alone can extract and walk
-the chain. The provenance record is structurally a sibling of decision,
-policy, and attestation records and uses the same canonicalisation,
-naming, and trust-layer separation.</p>
+log. The artefact holds a pointer to it in its own metadata, so a reader
+with nothing but that file can extract and walk the chain. The
+provenance record is structurally a sibling of decision, policy, and
+attestation records and uses the same canonicalisation, naming, and
+trust-layer separation.</p>
 <h3 id="required-fields-3">4.1 Required fields</h3>
 <table>
 <colgroup>
@@ -907,11 +918,11 @@ entry carries <code>id</code>, <code>title</code>, <code>version</code>,
 </tr>
 </tbody>
 </table>
-<p>Two flat surfaces sit alongside the structured fields so simple greps
+<p>Two flat surfaces accompany the structured fields so simple greps
 work: a single-block <code>responsiblePerson</code> at the top of the
 record mirrors the <code>auditOperator</code> entry from
-<code>parties[]</code>, and a <code>frameworksCited</code> array is a
-flat list of identifiers drawn from <code>frameworks[].id</code>.</p>
+<code>parties[]</code>, and a <code>frameworksCited</code> array lists
+the identifiers drawn from <code>frameworks[].id</code>.</p>
 <h3 id="worked-sample-2">4.2 Worked sample</h3>
 <div class="sourceCode" id="cb8" data-role="code-container"><pre
 class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">$schema</span><span class="kw">:</span><span class="at"> https://mx.allabout.network/schemas/provenance-ai/v2</span></span>
@@ -971,31 +982,31 @@ class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><
 <p>The chain is honest by construction. The first step in a freshly
 initialised chain is <code>no-upstream-provenance</code> with outcome
 <code>skipped</code>, naming the absence rather than inventing prior
-history. Every subsequent step records what the pipeline actually did.
+history. Every subsequent step records what the pipeline did.
 <code>inputs.sourceSha</code> is the git-content hash of the source
-bytes, so a verifier with access to the source can compute the same hash
-with <code>git hash-object</code> and confirm the chain points at one
+bytes, so a verifier holding those bytes can recompute it with
+<code>git hash-object</code> and confirm the chain points at one
 byte-exact version forever. The <code>parties[]</code> array names every
 accountable role the audit names. The <code>frameworks[]</code> array
 names every regulatory regime the chain claims as relevant evidence. The
 per-step <code>jurisdictionalEvidence</code> lets a regulator walk
-straight from clause to step.</p>
+straight between a clause and the step that evidences it.</p>
 <p>The two streams, AI and deterministic, carry the same
 <code>parties[]</code>, <code>frameworks[]</code>,
 <code>runRevision</code>, and <code>lastWriteAt</code> shapes; they
 differ in which steps land where. The AI stream records
 non-deterministic events (LLM calls, multi-agent collectors,
-human-committed actions) for AI-governance regimes; the deterministic
+human-committed actions) for AI-governance regimes. The deterministic
 stream records rule-driven events (canonicalisation, render, gate
 verdicts) and cites no regime by default. A render step lands in the
-deterministic stream; the AI stream mirrors the event so an inspector
-reading the artefact sees the same render under both audiences.</p>
-<p>The provenance record is the evidence vehicle documented in the MX
-canon position paper on provenance and regime compatibility. It is not a
+deterministic stream, and the AI side mirrors the event, so an inspector
+reading the artefact sees it under both audiences.</p>
+<p>This record is the evidence vehicle documented in the MX canon
+position paper on provenance and regime compatibility. It is not a
 compliance grant. Compliance with any specific regime remains a legal
-duty of the organisation; the record provides the queryable,
-tamper-evident audit trail every modern regulatory regime expects
-organisations to be able to produce on inspection.</p>
+duty of the organisation. The record provides the queryable,
+tamper-evident audit trail that modern regulators expect organisations
+to be able to produce on inspection.</p>
 <h3 id="decision-steps-inside-a-provenance-chain">4.4 Decision steps
 inside a provenance chain</h3>
 <p>A step in the AI stream may carry a <code>decision</code> block: the
@@ -1117,10 +1128,10 @@ evidence join without either holding it.</p>
 <p>An unmeasured record carries no numbers and never invents them; one
 that carries probabilities or a confidence contradicts itself. Its
 decider's method must be one that gives no probabilities. It may act
-without a person only on a read-only action whose bar is 0, since such
-an action changes nothing; any other unmeasured answer is
-<code>escalated-awaiting</code> until a person confirms it, and the
-confirmation, not a probability, is then its evidence.</p>
+unattended only on a read-only action whose bar is 0, since nothing
+changes. Any other unmeasured answer is <code>escalated-awaiting</code>
+until a person confirms it, and the confirmation, not a probability, is
+then its evidence.</p>
 <h3 id="obligation-steps-inside-a-provenance-chain">4.5 Obligation steps
 inside a provenance chain</h3>
 <p>A step in the AI stream may also carry an <code>obligation</code>
@@ -1199,17 +1210,16 @@ the record cannot show, and a one-sentence <code>summary</code></td>
 notified within the deadline and the notification has a reference that a
 reader can request. An integrity gate re-derives the verdict through the
 same shared logic the writer used and refuses a record whose stored
-verdict disagrees with its facts. It reports an overdue duty rather than
+value disagrees with its facts. It reports an overdue duty rather than
 refusing it: a check that blocks the recording of a late response
-teaches people to stop recording late responses.</p>
+teaches people to stop recording them.</p>
 <h2 id="how-the-five-record-types-compose">5. How the five record types
 compose</h2>
 <p>The five record types compose without any of them needing to know
 about the others' internals.</p>
-<p>A decision record references a policy record by
-<code>policyRef</code>. The reference is structural (registry URI, cog
-ID, version, optional clause) and resolves to whatever policy cog the
-registry holds under that identifier at that version. The decision
+<p>A decision record points at its policy by <code>policyRef</code>. The
+reference is structural (registry URI, cog ID, version, optional clause)
+and resolves to the exact policy cog those values name. The decision
 record does not embed the policy; it points at it.</p>
 <p>A policy record is self-contained: decision records reference it, and
 it references none of them.</p>
@@ -1217,23 +1227,22 @@ it references none of them.</p>
 discusses at length) is structurally a sibling of the decision and
 policy records. All three use the same canonicalisation rules, the same
 field naming convention, the same trust-layer separation. The first
-field of every cog declares its <code>contentType</code>; everything
-downstream of that field reads the record against the schema for that
-type.</p>
-<p>An attestation record references whichever cog it attests: content,
-decision, policy, or another attestation. The attestation is opaque to
-the type of cog underneath. It carries a cog ID, a digest, and a
+field of every cog declares its <code>contentType</code>, and everything
+downstream reads the record against the schema for that type.</p>
+<p>An attestation record references whichever cog it covers: content,
+decision, policy, or another of its own kind. The attestation is opaque
+to the type of cog underneath. It holds a cog ID, a digest, and a
 signature, and those three are enough to verify the binding regardless
-of what kind of cog sits on the other end of the reference.</p>
+of what kind of cog is on the other end of the reference.</p>
 <p>A provenance record is structurally a sibling of content, decision,
 and policy records. It does not reference policy records by
 <code>policyRef</code>; the provenance record is the audit trail of how
 an artefact came to exist, not the decision-event log. A decision
 record's <code>inputHash</code> and a provenance record's per-step
 <code>inputs</code> are the two ways an inquiring regulator walks back
-to source. The decision record names what the model saw at decision
-time; the provenance record names what the pipeline did at every step.
-Both shapes are first-class records in the registry; both can carry
+to source. The decision record names what the model saw when it chose.
+The provenance record names what the pipeline did at every step. Both
+shapes are first-class records in the registry; both can carry
 attestations of their own through §3 of this appendix.</p>
 <p>Together the records form a small graph: cogs of four kinds (content,
 decision, policy, provenance); attestation records wrapping any of them;
@@ -1244,47 +1253,46 @@ interpreting any of it. The trust property the system depends on is the
 standard cryptographic chain, applied by the verifier, not the registry:
 DID resolution, JCS canonicalisation, Ed25519 verification, and RFC 6962
 inclusion-proof reconstruction. The registry that produced the records
-is structurally interchangeable with any other registry that meets the
+is structurally interchangeable with any other that meets the
 conformance suite.</p>
 <p>A machine-to-machine procurement negotiation shows the composition
 under load. Software agrees a supply contract with other software, no
 human in the exchange. A human commands the mandate in advance and signs
 it: a policy record naming the issuer, the agent it commands, the spend
 ceiling, the terms that may never be conceded, and an expiry. The agent
-negotiates inside that mandate, and at the moment it agrees it emits a
+negotiates inside those limits, and at the moment it agrees it emits a
 decision record that references the mandate by <code>policyRef</code>
-and carries the agreed position, the inputs it weighed, and the path to
+and holds the agreed position, the inputs it weighed, and the path to
 the number. An attestation record signs each. A finance team or the
 counterparty's machine would later ask four questions: who approved the
 terms, who is accountable, whether the deal broke policy, and how the
 position was reached. Each resolves by reading the decision against the
-policy it points at: the agreed price sits under the ceiling, no
-forbidden clause appears, and the author is named and signed. The human
-did not stand in the loop, because a machine-speed exchange has no point
-at which anyone could stand. They stayed in command, and the signed
-records carry that command forward through every deal struck under
-it.</p>
+policy it points at: the agreed price is under the ceiling, no forbidden
+clause appears, and the author is named and signed. The human was not in
+the loop, because a machine-speed exchange has no point at which anyone
+could stand. They stayed in command, and the signed records carry that
+authority forward through every deal struck under it.</p>
 <h2 id="ai-management-system-records">6. AI management system
 records</h2>
-<p>An organisation running an AI management system keeps its system
-inventory, statement of applicability, risk register and impact
+<p>An organisation running an AI management system keeps its AI
+inventory, statement of applicability, risk register, and impact
 assessments as cogs, each with a <code>contentType</code> of
 <code>aims:systemInventoryEntry</code>,
 <code>aims:statementOfApplicability</code>,
 <code>aims:riskRegisterEntry</code> or
 <code>aims:impactAssessment</code>. An AI policy kept in the registry is
-a §2 policy record. The registry validates each record against its
-schema and stores it like any other cog; an attestation wraps it through
-§3 unchanged.</p>
-<p>Every AIMS record carries a <code>recordId</code> that stays stable
+a §2 record. The registry validates each record against its schema and
+stores it like any other cog; an attestation wraps it through §3
+unchanged.</p>
+<p>Every AIMS record has a <code>recordId</code> that stays stable
 across its versions, a <code>status</code>, and a <code>parties</code>
-list naming the accountable roles: a risk register entry names a
+list naming the accountable roles. A risk register entry names a
 <code>riskOwner</code>, an impact assessment an <code>assessor</code>, a
-statement of applicability an <code>approver</code>, an inventory entry
-a <code>systemOwner</code>. A record whose <code>status</code> is
-<code>disputed</code> or <code>withdrawn</code> carries a
-<code>statusNotice</code> saying why and whom to contact; a
-<code>superseded</code> record names its successor.</p>
+statement of applicability an <code>approver</code>, and an inventory
+item a <code>systemOwner</code>. A record whose <code>status</code> is
+<code>disputed</code> or <code>withdrawn</code> has a
+<code>statusNotice</code> saying why and whom to contact. A
+<code>superseded</code> one names its successor.</p>
 <div class="sourceCode" id="cb9" data-role="code-container"><pre
 class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">contentType</span><span class="kw">:</span><span class="at"> aims:riskRegisterEntry</span></span>
@@ -1321,14 +1329,14 @@ nothing about whether the assessment is sound; that judgement belongs to
 the organisation and its auditor.</p>
 <p>A fifth kind, <code>aims:decisionRight</code>, is experimental for
 internal dogfood and is not put to Gathering review until after January
-2027 (dogfood
-BDR). It records who owns a class of AI decision rather than a
-system or a risk: the <code>decisionScope</code>, exactly one
+2027 (BDR).
+It records who owns a class of AI decision rather than a system or a
+risk: the <code>decisionScope</code>, exactly one
 <code>decisionOwner</code> among its <code>parties</code>, the roles
 <code>consulted</code>, and an <code>escalation</code> naming the
-condition under which the decision goes up a level and where it goes.
-The schema refuses a record with two owners, so a decision two
-executives share cannot be filed as jointly owned.</p>
+condition under which the matter goes up a level and where it goes. The
+schema refuses a record with two owners, so a decision two executives
+share cannot be filed as jointly owned.</p>
 <div class="sourceCode" id="cb10" data-role="code-container"><pre
 class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">contentType</span><span class="kw">:</span><span class="at"> aims:decisionRight</span></span>
@@ -1365,10 +1373,10 @@ enterprise REGINALD inside the organisation, compares the person who
 signed with the recorded <code>decisionOwner</code>
 (<code>checkSignOffs</code> in the core package) and reports a match, a
 mismatch, or an unresolved case with its reason. A decision record's
-<code>humanInLoop.reviewer</code> is an opaque reference, so decision
-COGs are not compared. The comparison is deterministic. It reports a
-mismatch between two records; it does not judge whether the allocation
-was a good one.</p>
+<code>humanInLoop.reviewer</code> is an opaque reference, so those COGs
+are not compared. The comparison is deterministic. It reports a mismatch
+between two records; it does not judge whether the allocation was a good
+one.</p>
 <h2 id="the-event-log">7. The event log</h2>
 <p>An auditor reading an AI management system asks what happened to a
 record after it was written: when it changed, when its status changed,
@@ -1425,11 +1433,11 @@ registry's own DID</td>
 so no caller can log a change the store does not reflect. The events are
 the leaves of an RFC 6962 Merkle tree. The registry signs tree heads
 with the same Ed25519 key it uses for attestations, and serves inclusion
-proofs for single events and consistency proofs between two tree heads.
-A client that keeps each tree head it has seen detects a rewritten,
-reordered or deleted event the next time it asks for a consistency
-proof. Nothing deletes an event, so the log keeps identifiers, digests
-and statuses and never the content of a cog.</p>
+proofs for single events and consistency proofs between two signed
+heads. A client that keeps each tree head it has seen detects a
+rewritten, reordered or deleted event the next time it asks for a
+consistency proof. Nothing deletes an event, so the log keeps
+identifiers, digests and statuses and never the content of a cog.</p>
 <h2 id="file-attestations-and-run-receipts">8. File attestations and run
 receipts</h2>
 <p>A registry can also vouch for something that is not a cog: a script,
@@ -1484,7 +1492,7 @@ fetching.</p>
 <p>Each run of an attested action-cog leaves a <strong>run
 receipt</strong>. It says what ran, with what result, on which machine,
 and in what order. It holds hashes, never output: of the bytes that ran,
-the arguments, stdout and stderr. Beside them sit the exit code and the
+the arguments, stdout, and stderr. Beside them sit the exit code and the
 start and end times. Receipts for one cog on one machine form a chain.
 Each names its sequence and the digest of the receipt before it. The
 registry accepts only the next one, so a missing run is as visible as a
@@ -1539,17 +1547,19 @@ and its event log carries pointers and receipts like any other cog.</p>
 <code>POST /v1/attest</code> and <code>POST /v1/receipt</code> routes
 are implemented in the code but not yet deployed: the live database
 still needs the receipt-chain table before the next worker deploy. The
-public REGINALD, the public registry for hosted COGs, is in
-productisation, not live. Across an air gap, receipts and revocations
-are specified to return from the finisher to the clean side on the same
-medium that carried the batch; that reverse path is specified, not
-built. REGINALD handles revocation.</p>
+public REGINALD is live in beta. It is the public registry for hosted
+COGs. The aim is for anyone to be able to check a signed document
+against what its publisher published. It does not work that way yet.
+Across an air gap, receipts and revocations are specified to return from
+the finisher to the clean side on the medium used for the batch; that
+reverse path is specified, not built. The aim is for REGINALD to handle
+revocation.</p>
 <h2 id="where-to-read-further">9. Where to read further</h2>
 <p>The event log has its own specification in canon, which also states
 what the log evidences for an AI management system and what it does not.
 The deep specification is the v-next REGINALD PRD in canon: identifier
-semantics, schema versioning, supersession, the submission API, the
-query model, the security threat model, the governance of the standards
+semantics, schema versioning, supersession, the submission API, query
+semantics, the security threat model, the governance of the standards
 body, the bootstrap problem for first policy cogs, the cog levels mapped
 onto the new record types. The PRD is normative for the standard; this
 appendix is the book's reference shape and stays at the level of
@@ -1591,7 +1601,8 @@ specifically.</p>
         <a href="https://mx.allabout.network/books/appendices/appendix-t.html">T</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-u.html">U</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-v.html">V</a> |
-        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a>
+        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-x.html">X</a>
     </p>
 </nav>
 

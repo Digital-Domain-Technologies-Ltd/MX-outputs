@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="mx:cog" content="v1 spec=https://mx.allabout.network/cog.html runtime=https://mx.allabout.network/cog-runtime.html">
+  <!-- MX-SOURCE-FRONTMATTER:START -->
+<!--
+---
+"@context": https://mx.allabout.network/canon/context.json
+title: "The Rules That Tripped Over Each Other"
+description: "An assistant stalled, a second one cleaned up, and most of the delay that followed came from safety rules that each did their job and disagreed with one another."
+author: Tom Cranstoun
+created: 2026-12-15
+modified: 2026-12-15
+version: "1.0"
+type: blog-post
+tags:
+  - agents
+  - guardrails
+  - machine-experience
+  - watching-the-machines
+mx:
+  mxSpecVersion: "0.9"
+  purpose: "Show, through one recovery across two days, that guardrails added one failure at a time start to contradict each other, and that a rule kept as prose drifts from the code that should obey it."
+  contextProvides:
+    - "A user-level setting changed from one terminal reaches every assistant session started afterwards; a rule banning experimental features and an updater switching one on coexisted unnoticed; guards that match words or read shared state misfire on prose and on other sessions' writes; a merge gate enforced before its signal existed was bypassed on every merge."
+  x-mx-contentState: draft
+  canonicalUri: https://mx.allabout.network/blog/drafts/watching-the-machines/the-rules-that-tripped-over-each-other.html
+  servedAt: https://mx.allabout.network/blog/drafts/watching-the-machines/the-rules-that-tripped-over-each-other.html
+  audience: [humans, machines]
+  stability: "stable"
+  runbook: "Markdown source for the mx-site blog post. Edit here; the static HTML under mx-site/blog is generated from this file by the Intent CMS generator."
+---
+-->
+<!-- MX-SOURCE-FRONTMATTER:END -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Tom Cranstoun">
+  <meta name="description" content="An assistant stalled, a second one cleaned up, and most of the delay that followed came from safety rules that each did their job and disagreed with one another.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://mx.allabout.network/blog/drafts/watching-the-machines/the-rules-that-tripped-over-each-other.html">
+  <link rel="alternate" type="text/markdown" href="the-rules-that-tripped-over-each-other.md">
+  <link rel="alternate" type="text/markdown" href="the-rules-that-tripped-over-each-other.cog.md" title="COG">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mx.allabout.network/blog/drafts/watching-the-machines/the-rules-that-tripped-over-each-other.html">
+  <meta property="og:title" content="The Rules That Tripped Over Each Other | CogNovaMX">
+  <meta property="og:description" content="An assistant stalled, a second one cleaned up, and most of the delay that followed came from safety rules that each did their job and disagreed with one another.">
+  <meta property="og:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta property="og:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="CogNovaMX">
+  <meta property="og:locale" content="en_GB">
+  <meta property="article:published_time" content="2026-12-15">
+  <meta property="article:author" content="Tom Cranstoun">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Rules That Tripped Over Each Other | CogNovaMX">
+  <meta name="twitter:description" content="An assistant stalled, a second one cleaned up, and most of the delay that followed came from safety rules that each did their job and disagreed with one another.">
+  <meta name="twitter:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta name="twitter:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta name="twitter:site" content="@ddttomtom">
+
+  <!-- Discovery -->
+  <link rel="llms-txt" href="/llms.txt">
+  <link rel="ai-usage" type="application/json" href="/AI-USAGE.json" title="MX AI Usage Declaration">
+
+  <!-- MX Carrier -->
+  <meta name="mx:status" content="draft">
+  <meta name="mx:contentType" content="blog-post">
+  <meta name="mx:audience" content="humans, machines">
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
+       never emitted here; a served page says what the document is, not how this
+       estate is organised. Stewardship lives in the markdown source. -->
+  <meta name="mx:name" content="The Rules That Tripped Over Each Other">
+  <meta name="mx:type" content="blog-post">
+  <meta name="mx:version" content="1.0">
+  <meta name="mx:author" content="Tom Cranstoun">
+  <link rel="mx" href="https://mx.allabout.network/blog/drafts/watching-the-machines/the-rules-that-tripped-over-each-other.html">
+  <!-- WICG AI Content Disclosure (https://github.com/WICG/proposals/issues/261) - derived from /AI-USAGE.json per the MX AI Usage Declaration draft §4.7 -->
+  <meta name="ai-disclosure" content="ai-assisted">
+
+  <title>The Rules That Tripped Over Each Other | CogNovaMX</title>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "name": "The Rules That Tripped Over Each Other",
+      "headline": "The Rules That Tripped Over Each Other",
+      "description": "An assistant stalled, a second one cleaned up, and most of the delay that followed came from safety rules that each did their job and disagreed with one another.",
+      "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "author": {
+        "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mx.allabout.network/blog/drafts/watching-the-machines/the-rules-that-tripped-over-each-other.html"
+      },
+      "articleSection": "Machine Experience",
+      "keywords": [
+        "machine-experience",
+        "ai-agents"
+      ],
+      "wordCount": 1126,
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mx.allabout.network/blog/drafts/watching-the-machines/the-rules-that-tripped-over-each-other.html",
+      "name": "The Rules That Tripped Over Each Other",
+      "url": "https://mx.allabout.network/blog/drafts/watching-the-machines/the-rules-that-tripped-over-each-other.html",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "33 Merchant Way",
+        "addressLocality": "York",
+        "postalCode": "YO23 3TS",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person",
+      "name": "Tom Cranstoun",
+      "url": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html",
+      "worksFor": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/tom-cranstoun/",
+        "https://twitter.com/ddttomtom",
+        "https://allabout.network",
+        "https://github.com/ddttom",
+        "https://orcid.org/0009-0008-7527-6286"
+      ],
+      "email": "tom@digitaldomaintechnologies.com",
+      "image": "https://mx.allabout.network/images/avatars/tom-avatar.png"
+    }
+  ]
+}
+  </script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../../../css/mx-unified.css">
+  <link rel="stylesheet" href="../../../css/mx-blog.css">
+</head>
+<body>
+  <!-- Skip to Content Link (WCAG Accessibility) -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="CogNovaMX home">
+        <img src="../../../images/logo.webp" srcset="../../../images/logo.webp 1x, ../../../images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager">
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+      <nav class="header-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+        <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+        <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+        <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+        <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first." aria-current="page">Blog</a>
+        <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+        <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="blog-page" aria-label="Article">
+
+      <!-- Blog Introduction -->
+      <aside class="blog-introduction" aria-label="Blog introduction" data-component="blog-header">
+        <div class="introduction-content" role="presentation">
+          <a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html" aria-label="View Tom Cranstoun's profile">
+            <img src="../../../images/avatars/tom-avatar.png"
+                 alt="Tom Cranstoun profile picture"
+                 class="author-image" width="80" height="80" loading="lazy">
+          </a>
+          <div class="introduction-text" role="presentation">
+            <p class="introduction-message">Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.</p>
+            <address class="author-name">Author: <strong>Tom Cranstoun</strong></address>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Collapsible Index (TOC) - Pre-collapsed -->
+      <details id="index" class="table-of-contents" data-state="initially-collapsed">
+        <summary data-tour-id="post-contents" data-tour-description="The article's index: jump to any section of this post.">Index</summary>
+        <nav aria-label="Table of contents">
+          <ul>
+        <li><a href="#the-stall">The Stall</a></li>
+        <li><a href="#two-rules-that-disagreed">Two Rules That Disagreed</a></li>
+        <li><a href="#a-fresh-session-remembers-nothing">A Fresh Session Remembers Nothing</a></li>
+        <li><a href="#guards-that-read-words">Guards That Read Words</a></li>
+        <li><a href="#what-the-machine-did-well">What the Machine Did Well</a></li>
+        <li><a href="#what-i-take-from-it">What I Take From It</a></li>
+        <li><a href="#who-this-is-for">Who This Is For</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <!-- Article -->
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="1126">
+        <header class="article-header">
+          <h1>The Rules That Tripped Over Each Other</h1>
+          <div class="article-meta"
+               data-published="2026-12-15"
+               data-modified="2026-12-15"
+               data-reading-time="6 min">
+            <time datetime="2026-12-15">15 December 2026</time>
+            <span>·</span>
+            <span>Tom Cranstoun</span>
+            <span>·</span>
+            <span>6 min read</span>
+          </div>
+        </header>
+
+
+<p>One of my Macs ran short of memory on the evening of 14 December. I stopped every assistant session on it and started a single replacement in a terminal, with orders to pick up the open work. At 17:37 UTC it started. Some time later it stopped answering.</p>
+<p>So I opened another terminal and started a fresh assistant. I took to calling it the saviour terminal. It found what the stalled one had been doing, finished it, and then spent the rest of that evening and the next morning on the follow-up. Watching it work, I noticed that hardly any of the delay came from the original fault. Most of it came from rules I had written myself.</p>
+<h2 id="the-stall" tabindex="-1">The Stall</h2>
+<p>My reading of the stall is that an experimental mode had been switched on from another terminal. The setting sits at user level, so a change made in one window reaches every session started after it. Editor panels don't run the mode; terminal sessions do. That would explain why a terminal assistant misbehaved while the editor sessions beside it carried on.</p>
+<p>I can't prove it. No log I read shows the mode causing the hang. When the assistant wrote the recovery up, it recorded the cause as my reading and marked it unverified. That was the right call, and it's rarer than it should be.</p>
+<h2 id="two-rules-that-disagreed" tabindex="-1">Two Rules That Disagreed</h2>
+<p>That same evening, while the takeover sat stalled, I had made a rule: we use no experimental assistant features, because the vendor says plainly that they can change or vanish in any release. A checker went in with it to flag the settings.</p>
+<p>The fleet updater was two weeks older. On every Mac, at every update, it turned that exact experimental mode back on. Both were live on the same day. Neither knew about the other. The rule was written in prose, the updater in code, and nothing compared the two.</p>
+<p>When I asked for the mode to be off on every Mac until it stops being experimental, the fix was to tie the code to the rule's own list of experimental features. The updater now turns the mode off. The installer refuses to turn it on while that list still marks it experimental, and also when the list can't be read. Seven of eight Macs are confirmed off. The eighth wasn't answering when I wrote this, and a record is open until it does.</p>
+<h2 id="a-fresh-session-remembers-nothing" tabindex="-1">A Fresh Session Remembers Nothing</h2>
+<p>My first words to the saviour terminal were &quot;capture this fix&quot;. It had nothing to go on. The fix I meant was the terminal itself, and a session that has just started has no memory of how it came to be started. It searched recent transcripts, found three plausible fixes from that afternoon, and offered them. All three were wrong.</p>
+<p>That one was mine. &quot;This&quot; pointed at something in my head and in another window, not anywhere the machine could read.</p>
+<h2 id="guards-that-read-words" tabindex="-1">Guards That Read Words</h2>
+<p>Then the safety rules got involved.</p>
+<ul>
+<li><strong>The question that was refused twice.</strong> A guard makes sure that when the assistant finds a fault, fixing it appears among the options offered. The assistant asked me which of three recent changes I meant. One option described a change that alerts when a fetch &quot;fails&quot;. The guard saw the word, decided a fault had been found, and refused the question. The reworded version said &quot;error&quot;, and was refused again. The assistant gave up on the question tool and asked in plain text.</li>
+<li><strong>The push that passed and failed.</strong> Before a push, the tests run, and a guard checks they haven't written to a shared store on the machine. All 115 tests passed. The guard still failed the push, twice, because another session on the same Mac committed during the run and its hook wrote to a shared log. The guard blamed the tests for a write they never made.</li>
+<li><strong>The merge that waited for nothing.</strong> Since midnight, merging requires a recorded verdict from a reviewing agent. Nothing was posting those verdicts. The eight merges before mine that day carried none, so each one had gone round the gate.</li>
+<li><strong>The reply with no right ending.</strong> One end-of-turn check wanted replies to close with &quot;Next: this, I'll do it&quot;. Another refused that same line because it decided the act needed my go. The assistant bounced between them for several turns.</li>
+</ul>
+<p>Each of those guards exists because something once went wrong without it. Each did exactly what it was written to do. Put together, they cost more time than the stall they were built to stop.</p>
+<h2 id="what-the-machine-did-well" tabindex="-1">What the Machine Did Well</h2>
+<p>It's worth saying what went right. The assistant didn't argue with the guards or slip past them. Where a rule allowed a one-off bypass for a fault it hadn't caused, it said so and logged the false alarm with the evidence. It wasn't spotless, though. After using that bypass for the push that had failed twice, it kept setting it on three later pushes as a precaution, before any false alarm had happened. A one-off had quietly become a habit, and that is the same slide the guards themselves are meant to stop. When the choice was mine, such as merging past the missing reviewer, it asked me with a recommendation and waited. And it never claimed a cause it couldn't prove.</p>
+<h2 id="what-i-take-from-it" tabindex="-1">What I Take From It</h2>
+<ul>
+<li><strong>A rule kept as prose drifts from the code that should obey it.</strong> What finally joined them was the code reading the rule's own list.</li>
+<li><strong>A guard that matches words misfires on prose about the thing it guards.</strong> &quot;Fails&quot; in a description of a past change isn't a fault.</li>
+<li><strong>A check on shared state needs to know who else writes there.</strong> Otherwise it blames whoever happens to be running.</li>
+<li><strong>A gate that waits for a signal should be switched on after the signal exists, not before.</strong> Once every merge goes round a gate, going round it becomes the routine.</li>
+<li><strong>&quot;This&quot; needs an address.</strong> When I hand over work, I name it.</li>
+</ul>
+<h2 id="who-this-is-for" tabindex="-1">Who This Is For</h2>
+<p>People reading this, and machines too. Every one of these misfires came from a fact the machine couldn't read: which features are experimental, who else writes to a file, whether the verdict it was waiting for was being produced at all, what &quot;this&quot; meant. Where those facts were declared somewhere it could address, the machine could check instead of guessing. Where they weren't, it guessed, or a guard guessed on its behalf.</p>
+<p>That's the Machine Experience argument again, aimed at our own tools this time. Declare the fact where the machine can read it, and keep the record of what was checked. It applies to the guards as much as to the work they're guarding.</p>
+
+
+        <footer class="reader-notice" aria-labelledby="reader-notice-heading">
+          <h2 id="reader-notice-heading">About this page</h2>
+          <ul>
+            <li>Written by Tom Cranstoun.</li>
+            <li>Last changed on 2026-12-15.</li>
+          </ul>
+        </footer>
+
+      </article>
+
+
+      <!-- Post Conclusion: author + CTA + onward links -->
+      <aside class="post-conclusion" aria-label="About the author and next steps" data-tour-id="post-next-steps" data-tour-description="About the author, and where to go next from this article.">
+        <div class="post-conclusion-author">
+          <img src="../../../images/avatars/tom-avatar.png" alt="" class="post-conclusion-avatar" width="72" height="72" loading="lazy">
+          <div class="post-conclusion-author-text">
+            <p class="post-conclusion-eyebrow">About the author</p>
+            <p class="post-conclusion-author-name"><a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html">Tom Cranstoun</a></p>
+            <p class="post-conclusion-author-bio">Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.</p>
+          </div>
+        </div>
+        <div class="post-conclusion-cta">
+          <p class="post-conclusion-eyebrow">Continue the conversation</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
+          <ul class="post-conclusion-links">
+            <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
+            <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>
+            <li><a class="post-conclusion-link" href="https://tg.community" rel="noopener">Join The Gathering</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="../../../images/logo.webp" alt="CogNovaMX, Machine Experience" width="160" height="29" loading="lazy">
+        <p>Making the web, and everything you publish beyond it, work for everyone and everything that uses it.</p>
+      </div>
+      <nav class="footer-links" aria-label="Site links">
+        <p class="footer-heading"><strong>Explore</strong></p>
+        <ul>
+          <li><a href="https://mx.allabout.network/books/">Books</a></li>
+          <li><a href="/learn/">Learn MX</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="https://tityra.com">Audit</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/reginald/">REGINALD</a></li>
+          <li><a href="/the-gathering/">The Gathering</a></li>
+          <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
+        </ul>
+      </nav>
+      <address class="footer-contact">
+        <p class="footer-heading"><strong>Contact</strong></p>
+        <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>
+        <p>Published by Digital Domain Technologies Ltd, trading as CogNovaMX</p>
+      </address>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Digital Domain Technologies Ltd, trading as CogNovaMX. All rights reserved.</span>
+      <span>Designed with Machine Experience in mind.</span>
+    </div>
+  </footer>
+
+  <script src="../../../js/app.js"></script>
+  <script src="../../../js/vendor/webmcp-tour/webmcp-tour.js"></script>
+  <script type="module" src="../../../js/mx-provenance-demo.js"></script>
+</body>
+</html>

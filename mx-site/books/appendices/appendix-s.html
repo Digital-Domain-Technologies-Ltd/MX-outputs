@@ -9,8 +9,8 @@ title: "Appendix S: The Agent Reading Failure Modes"
 description: "Reference catalogue of the most common ways AI agent pipelines fail to read web content correctly, with detection methods and publisher-side fixes for each"
 author: "Tom Cranstoun"
 created: 2026-04-07
-modified: 2026-11-10
-version: "1.2"
+modified: 2026-12-13
+version: "1.3"
 
 type: reference
 tags: [appendix, agent-reading, failure-modes, pipeline, truncation, soft-404, spa-shell, content-negotiation, url-encoding, mx]
@@ -18,7 +18,6 @@ mx:
   mxSpecVersion: "0.9"
   status: active
   audience: [humans, machines]
-  canonicalUri: https://mx.allabout.network/books/appendices/appendix-s.html
   completeness:
     exhaustive: false
     asOf: 2026-10-16
@@ -28,9 +27,8 @@ mx:
 -->
 <!-- MX-SOURCE-FRONTMATTER:END -->
 <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun" />
   <meta name="description" content="Practical guidance from MX-Protocols book on designing AI agent-friendly websites" />
   <title>Appendix S: The Agent Reading Failure Modes</title>
@@ -125,7 +123,8 @@ mx:
         <a href="https://mx.allabout.network/books/appendices/appendix-t.html">T</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-u.html">U</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-v.html">V</a> |
-        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a>
+        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-x.html">X</a>
     </p>
 </nav>
 <hr>
@@ -237,12 +236,30 @@ page longer than the cap is silently truncated at the byte position the
 cap dictates, with no indication that anything was removed. The
 reasoning model sees a complete-looking partial page and assumes it has
 read the whole thing.</p>
+<p><strong>Summarisation in the fetch tool.</strong> Truncation is not
+the only loss inside a fetch tool. Claude Code's tools reference says of
+its WebFetch tool: "For most pages, Claude doesn't see the full text. It
+asks a question about the page, and a separate model call reads the page
+and returns an answer." It adds that "Claude's reply can leave out
+anything on the page that Claude didn't ask about" (Claude Code Docs,
+"Tools reference", <a
+href="https://code.claude.com/docs/en/tools-reference#webfetch-tool-behavior"
+class="uri">https://code.claude.com/docs/en/tools-reference#webfetch-tool-behavior</a>,
+read 9 December 2026). The model that answers the user has then read an
+answer about the page, not the page. MX users should always be aware of
+these failings, because the model won't necessarily tell you. The check
+is a raw fetch with a tool like <code>curl</code>, compared with what
+the agent reports. Claude Code's reference gives the same advice: "For
+the raw page, ask it to run <code>curl</code> on the URL through the
+Bash tool." A Markdown alternate that carries the page's metadata in its
+frontmatter gives that raw fetch the whole page and its metadata
+together.</p>
 <p><strong>How to detect from served HTML.</strong> Measure the size of
 the page and the byte offset of the main content. Pages over 75
 kilobytes are at risk; so are pages where the main content begins past
-the 50 kilobyte mark, even if the total size is smaller. The MX Web
-Audit Suite reports both numbers and flags any page that combines a
-large total size with a late content-start position.</p>
+the 50 kilobyte mark, even if the total size is smaller. The AX audit
+reports both numbers and flags any page that combines a large total size
+with a late content-start position.</p>
 <p><strong>Publisher-side fix.</strong> Move critical content earlier in
 the document. Reduce non-content bytes: collapse inline style blocks,
 move scripts to the end, and eliminate boilerplate. Where a long page is
@@ -301,8 +318,8 @@ HTML against the rendered HTML. If the served HTML contains a small
 frame with hydration markers (<code>__NEXT_DATA__</code>,
 <code>data-reactroot</code>, <code>ng-version</code>) and the rendered
 HTML contains substantially more text, headings, and links, the page is
-an SPA shell. The MX Web Audit Suite reports a served-versus-rendered
-gap score that quantifies the divergence.</p>
+an SPA shell. The AX audit reports a served-versus-rendered gap score
+that quantifies the divergence.</p>
 <p><strong>Publisher-side fix.</strong> Render content on the server.
 Server-side rendering, static-site generation, incremental static
 regeneration, and edge rendering all work; the mechanism does not
@@ -392,8 +409,8 @@ block. The agent then either reports the whole block as a code example
 <p><strong>How to detect from served HTML.</strong> Parse the page's
 <code>&lt;pre&gt;</code> and <code>&lt;code&gt;</code> blocks and
 confirm that every opening tag has a matching closing tag. Pages that
-fail this check are at risk. The MX Web Audit Suite includes a
-fence-balance check as part of its content quality scoring.</p>
+fail this check are at risk. The AX audit includes a fence-balance check
+as part of its content quality scoring.</p>
 <p><strong>Publisher-side fix.</strong> Validate the source markdown or
 HTML before publication. Use a linter that catches unbalanced
 <code>&lt;pre&gt;</code> blocks. For sites that author in markdown
@@ -423,9 +440,9 @@ requests with <code>Accept: text/html</code>,
 <code>Accept: application/json</code> and compare the bodies. If the
 bodies differ in ways that change the meaning, the site has a
 content-negotiation drift problem. Differing prices, feature lists, and
-version numbers are all signs of it. The MX Web Audit Suite issues
-parallel requests for any URL where it detects a
-<code>Vary: Accept</code> response header.</p>
+version numbers are all signs of it. The AX audit issues parallel
+requests for any URL where it detects a <code>Vary: Accept</code>
+response header.</p>
 <p><strong>Publisher-side fix.</strong> Generate all representations
 from a single source. Markdown and HTML versions should be derived from
 the same canonical document at build time, so that an edit to the source
@@ -453,8 +470,8 @@ source of the content, which causes attribution errors downstream.</p>
 <p><strong>How to detect from served HTML.</strong> Record the full
 redirect chain for every URL audited, including each intermediate hop
 and the host of each hop. Flag any chain that crosses a host boundary.
-The MX Web Audit Suite tracks redirect chains end to end rather than
-only the final destination.</p>
+The AX audit tracks redirect chains end to end rather than only the
+final destination.</p>
 <p><strong>Publisher-side fix.</strong> Avoid cross-host redirects where
 possible. Configure the canonical URL to be the same host that serves
 the content. Where a cross-host redirect is unavoidable, as when
@@ -514,9 +531,9 @@ offset and the DOM-element count from the start of the document to the
 first heading inside <code>&lt;main&gt;</code>, or to the opening
 paragraph of body text within <code>&lt;article&gt;</code>. Pages where
 the offset exceeds 50 per cent of the document, or where 200 DOM
-elements precede the first content element, are at risk. The MX Web
-Audit Suite reports both metrics and combines them into a
-content-position score.</p>
+elements precede the first content element, are at risk. The AX audit
+reports both metrics and combines them into a content-position
+score.</p>
 <p><strong>Publisher-side fix.</strong> Move navigation and chrome out
 of the first half of the DOM. Use semantic landmarks
 (<code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>) to mark the
@@ -924,10 +941,10 @@ that use them are not going to stop.</p>
 <h2 id="how-to-use-this-catalogue">How to use this catalogue</h2>
 <p>A publisher can use this appendix in three ways. The first is as an
 audit checklist: walk through every failure mode when evaluating a site,
-either manually or by running the MX Web Audit Suite, and address any
-that fire. The second is as a debugging reference: when an AI agent
-reports incorrect or missing content, find the failure mode that matches
-the symptom and apply the fix. The third is as a design rubric for new
+either manually or by running the AX audit, and address any that fire.
+The second is as a debugging reference: when an AI agent reports
+incorrect or missing content, find the failure mode that matches the
+symptom and apply the fix. The third is as a design rubric for new
 content: review the catalogue before publishing a new page, and
 structure it so that none of the failure modes apply.</p>
 <p>The catalogue is not exhaustive. Pipeline failures evolve as agent
@@ -959,19 +976,19 @@ class="uri">https://dacharycarey.com/2026/04/06/designing-agent-reading-test/</a
 which named the conditions and demonstrated each one against current
 agents using publisher-controlled test fixtures. The treatment here
 adapts Carey's catalogue into a publisher-side reference and connects
-each entry to a corresponding audit metric in the MX Web Audit Suite.
-The original observations of those ten modes are hers; the adaptation,
-the audit metrics, and the cross-references are mine.</p>
+each entry to a corresponding audit metric in the AX audit. The original
+observations of those ten modes are hers; the adaptation, the audit
+metrics, and the cross-references are mine.</p>
 <p>The eleventh failure mode, URL Encoding Mismatch, came from
-production observation. The MX Web Audit Suite gained real HEAD-based
-link and sitemap health checking and ran against a major brand's
-marketing site. It found twelve URLs in the brand's sitemap that no
-standards-compliant AI agent could fetch. The root cause was the same in
-every case: raw non-ASCII characters in the URL slug. The pattern was
-distinctive enough to warrant its own entry in the catalogue. The
-discovery confirmed something Carey's original article warns about
-explicitly: failure modes that are theoretically obvious can remain
-invisible until tooling stops defaulting to success.</p>
+production observation. The AX audit gained real HEAD-based link and
+sitemap health checking and ran against a major brand's marketing site.
+It found twelve URLs in the brand's sitemap that no standards-compliant
+AI agent could fetch. The root cause was the same in every case: raw
+non-ASCII characters in the URL slug. The pattern was distinctive enough
+to warrant its own entry in the catalogue. The discovery confirmed
+something Carey's original article warns about explicitly: failure modes
+that are theoretically obvious can remain invisible until tooling stops
+defaulting to success.</p>
 <p>Modes twelve through fourteen (Body Content Ratio, Inline Tag Bloat,
 and Head Weight) came from watching agents read mx.allabout.network
 itself. Body Content Ratio showed up on pages with rich Schema.org
@@ -1035,7 +1052,8 @@ class="uri">https://mx.allabout.network/blog/the-adjacent-operation.html</a></li
         <a href="https://mx.allabout.network/books/appendices/appendix-t.html">T</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-u.html">U</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-v.html">V</a> |
-        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a>
+        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-x.html">X</a>
     </p>
 </nav>
 

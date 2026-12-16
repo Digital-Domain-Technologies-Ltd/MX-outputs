@@ -6,7 +6,7 @@
 ---
 "@context": https://mx.allabout.network/canon/context.json
 author: "Tom Cranstoun"
-modified: 2026-11-14
+modified: 2026-12-14
 created: 2026-01-22
 description: "Real-world learnings from production implementations: mistakes to avoid and solutions that work."
 
@@ -26,15 +26,13 @@ mx:
     "this update", or any meta-commentary about the book's development.
     Write definitive present tense. Historical context about subject matter
     (industry events, product launches) is allowed.
-  canonicalUri: https://mx.allabout.network/books/appendices/appendix-b.html
 
 ---
 -->
 <!-- MX-SOURCE-FRONTMATTER:END -->
 <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun" />
   <meta name="description" content="Practical guidance from MX-Protocols book on designing AI agent-friendly websites" />
   <title>Appendix B: Proven Lessons</title>
@@ -130,7 +128,8 @@ mx:
         <a href="https://mx.allabout.network/books/appendices/appendix-t.html">T</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-u.html">U</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-v.html">V</a> |
-        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a>
+        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-x.html">X</a>
     </p>
 </nav>
 <hr>
@@ -224,6 +223,17 @@ Guessing</a></li>
 <li><a href="#plausible-fields-are-not-metadata"
 id="toc-plausible-fields-are-not-metadata">27. Plausible Fields Are Not
 Metadata</a></li>
+<li><a href="#a-count-needs-its-reason"
+id="toc-a-count-needs-its-reason">28. A Count Needs Its Reason</a></li>
+<li><a href="#first-match-wins-until-there-are-two"
+id="toc-first-match-wins-until-there-are-two">29. First Match Wins Until
+There Are Two</a></li>
+<li><a href="#an-estimate-needs-its-source"
+id="toc-an-estimate-needs-its-source">30. An Estimate Needs Its
+Source</a></li>
+<li><a href="#a-verified-account-is-not-the-sender"
+id="toc-a-verified-account-is-not-the-sender">31. A Verified Account Is
+Not the Sender</a></li>
 <li><a href="#key-takeaways" id="toc-key-takeaways">Key
 Takeaways</a></li>
 </ul></li>
@@ -235,8 +245,8 @@ Takeaways</a></li>
 in production. Mistakes to avoid and solutions that work.</p>
 <h2 id="progressive-enhancement-requires-discipline">1. Progressive
 Enhancement Requires Discipline</h2>
-<p><strong>The Problem:</strong> Developers added JavaScript
-enhancements that accidentally broke the served HTML baseline.</p>
+<p><strong>Problem:</strong> Developers added JavaScript enhancements
+that accidentally broke the served HTML baseline.</p>
 <p><strong>What Happened:</strong></p>
 <div class="sourceCode" id="cb1" data-role="code-container"><pre
 class="sourceCode javascript"><code class="sourceCode javascript" data-role="code-content"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Server renders initial price</span></span>
@@ -252,7 +262,7 @@ class="sourceCode javascript"><code class="sourceCode javascript" data-role="cod
 <p>Machines saw "Loading..." because JavaScript replaced the
 server-rendered content before fetching completed.</p>
 <p><strong>Solution:</strong> Never replace server-rendered content;
-only enhance it:</p>
+only build on it:</p>
 <div class="sourceCode" id="cb2" data-role="code-container"><pre
 class="sourceCode javascript"><code class="sourceCode javascript" data-role="code-content"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Server renders baseline</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>div id<span class="op">=</span><span class="st">&quot;price&quot;</span> data<span class="op">-</span><span class="kw">static</span><span class="op">=</span><span class="st">&quot;true&quot;</span><span class="op">&gt;</span>£149<span class="op">.</span><span class="dv">99</span><span class="op">&lt;/</span>div<span class="op">&gt;</span></span>
@@ -270,11 +280,12 @@ class="sourceCode javascript"><code class="sourceCode javascript" data-role="cod
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    }</span>
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;/</span>script<span class="op">&gt;</span></span></code></pre></div>
-<p><strong>Lesson:</strong> JavaScript should enhance, never replace. If
-server HTML works, JavaScript must preserve that baseline.</p>
+<p><strong>Lesson:</strong> JavaScript should add to the page, never
+replace it. If server HTML works, JavaScript must preserve that
+baseline.</p>
 <h2 id="toast-notifications-are-hard-to-kill">2. Toast Notifications are
 Hard to Kill</h2>
-<p><strong>The Problem:</strong> Design team loved toast notifications.
+<p><strong>Problem:</strong> Design team loved toast notifications.
 Developers kept reintroducing them despite knowing they break
 machines.</p>
 <p><strong>What Happened:</strong> After removing toasts, a new feature
@@ -306,7 +317,7 @@ class="sourceCode javascript"><code class="sourceCode javascript" data-role="cod
 Deprecate problematic functions and provide better alternatives.</p>
 <h2 id="pagination-removal-needs-backend-changes">3. Pagination Removal
 Needs Backend Changes</h2>
-<p><strong>The Problem:</strong> Removed pagination from frontend, but
+<p><strong>Problem:</strong> Removed pagination from frontend, but
 backend still limited results to 10 items per page.</p>
 <p><strong>Frontend change:</strong></p>
 <div class="sourceCode" id="cb5" data-role="code-container"><pre
@@ -345,11 +356,11 @@ class="sourceCode javascript"><code class="sourceCode javascript" data-role="cod
 <span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
 <span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
 <p><strong>Lesson:</strong> Frontend and backend changes must be
-coordinated. Removing pagination UI doesn't help if API still limits
+coordinated. Removing pagination UI does not help if API still limits
 results.</p>
 <h2 id="structured-data-gets-out-of-sync">4. Structured Data Gets Out of
 Sync</h2>
-<p><strong>The Problem:</strong> HTML pricing and JSON-LD pricing showed
+<p><strong>Problem:</strong> HTML pricing and JSON-LD pricing showed
 different values after a price update.</p>
 <p><strong>What Happened:</strong></p>
 <div class="sourceCode" id="cb8" data-role="code-container"><pre
@@ -382,19 +393,19 @@ class="sourceCode javascript"><code class="sourceCode javascript" data-role="cod
 <span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;/script&gt;</span></span>
 <span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="vs">  `</span><span class="op">;</span></span>
 <span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
-<p><strong>Lesson:</strong> Structured data and HTML must share the same
-data source. Don't maintain prices in two places.</p>
+<p><strong>Lesson:</strong> Structured data and HTML must share one
+source. Do not maintain prices in two places.</p>
 <h2 id="form-validation-state-attributes-forgotten">5. Form Validation
 State Attributes Forgotten</h2>
-<p><strong>The Problem:</strong> Added
-<code>data-validation-state</code> to some form fields but not others.
-Inconsistent implementation confused both developers and machines.</p>
+<p><strong>Problem:</strong> Added <code>data-validation-state</code> to
+some form fields but not others. Inconsistent implementation confused
+both developers and machines.</p>
 <p><strong>What Happened:</strong></p>
 <div class="sourceCode" id="cb10" data-role="code-container"><pre
 class="sourceCode html"><code class="sourceCode html" data-role="code-content"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> id</span><span class="op">=</span><span class="st">&quot;email&quot;</span><span class="ot"> data-validation-state</span><span class="op">=</span><span class="st">&quot;valid&quot;</span><span class="dt">&gt;</span> <span class="co">&lt;!-- Has state --&gt;</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> id</span><span class="op">=</span><span class="st">&quot;phone&quot;</span><span class="dt">&gt;</span> <span class="co">&lt;!-- Missing state --&gt;</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> id</span><span class="op">=</span><span class="st">&quot;postcode&quot;</span><span class="ot"> data-validation-state</span><span class="op">=</span><span class="st">&quot;invalid&quot;</span><span class="dt">&gt;</span> <span class="co">&lt;!-- Has state --&gt;</span></span></code></pre></div>
-<p>Machines couldn't determine phone field status.</p>
+<p>Machines could not determine phone field status.</p>
 <p><strong>Solution:</strong> A validation framework enforces consistent
 state:</p>
 <div class="sourceCode" id="cb11" data-role="code-container"><pre
@@ -419,8 +430,8 @@ consistent. If one field has state attributes, all fields should have
 them.</p>
 <h2 id="hidden-state-in-checkout-flow">6. Hidden State in Checkout
 Flow</h2>
-<p><strong>The Problem:</strong> Checkout steps tracked in JavaScript,
-not reflected in URL or DOM attributes.</p>
+<p><strong>Problem:</strong> Checkout steps tracked in JavaScript, not
+reflected in URL or DOM attributes.</p>
 <p><strong>What Happened:</strong></p>
 <div class="sourceCode" id="cb12" data-role="code-container"><pre
 class="sourceCode javascript"><code class="sourceCode javascript" data-role="code-content"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Step tracked only in JavaScript</span></span>
@@ -430,7 +441,7 @@ class="sourceCode javascript"><code class="sourceCode javascript" data-role="cod
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  currentStep<span class="op">++;</span></span>
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">updateUI</span>()<span class="op">;</span></span>
 <span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
-<p>Machines couldn't tell which checkout step was current. Refreshing
+<p>Machines could not tell which checkout step was current. Refreshing
 the page lost progress.</p>
 <p><strong>Solution:</strong> Explicit state in URL and DOM:</p>
 <div class="sourceCode" id="cb13" data-role="code-container"><pre
@@ -452,7 +463,7 @@ JavaScript state breaks machines and hurts users (no bookmark, no
 refresh).</p>
 <h2 id="error-messages-need-unique-ids">7. Error Messages Need Unique
 IDs</h2>
-<p><strong>The Problem:</strong> Multiple validation errors all had
+<p><strong>Problem:</strong> Multiple validation errors all had
 <code>id="error"</code>, breaking ARIA associations.</p>
 <p><strong>What Happened:</strong></p>
 <div class="sourceCode" id="cb14" data-role="code-container"><pre
@@ -461,7 +472,7 @@ class="sourceCode html"><code class="sourceCode html" data-role="code-content"><
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> id</span><span class="op">=</span><span class="st">&quot;phone&quot;</span><span class="ot"> aria-describedby</span><span class="op">=</span><span class="st">&quot;error&quot;</span><span class="dt">&gt;</span></span>
 <span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> id</span><span class="op">=</span><span class="st">&quot;error&quot;</span><span class="dt">&gt;</span>Invalid phone<span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span> <span class="co">&lt;!-- Duplicate ID! --&gt;</span></span></code></pre></div>
-<p>Screen readers and machines couldn't associate errors with
+<p>Screen readers and machines could not associate errors with
 fields.</p>
 <p><strong>Solution:</strong> Unique error IDs per field:</p>
 <div class="sourceCode" id="cb15" data-role="code-container"><pre
@@ -474,8 +485,8 @@ class="sourceCode html"><code class="sourceCode html" data-role="code-content"><
 pattern: <code>{fieldId}-error</code>.</p>
 <h2 id="loading-states-without-expected-duration">8. Loading States
 Without Expected Duration</h2>
-<p><strong>The Problem:</strong> Added <code>data-state="loading"</code>
-but machines still didn't know how long to wait.</p>
+<p><strong>Problem:</strong> Added <code>data-state="loading"</code> but
+machines still did not know how long to wait.</p>
 <p><strong>First attempt:</strong></p>
 <div class="sourceCode" id="cb16" data-role="code-container"><pre
 class="sourceCode html"><code class="sourceCode html" data-role="code-content"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> data-state</span><span class="op">=</span><span class="st">&quot;loading&quot;</span><span class="dt">&gt;</span>Loading...<span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span></code></pre></div>
@@ -493,10 +504,10 @@ class="sourceCode html"><code class="sourceCode html" data-role="code-content"><
 duration. "Loading..." is insufficient; specify how long.</p>
 <h2 id="inline-styles-bloat-html-for-machines">9. Inline Styles Bloat
 HTML for Machines</h2>
-<p><strong>The Problem:</strong> Used inline styles for convenience
-during development but never refactored to external CSS. Machines that
-parse HTML but don't execute CSS were downloading and processing
-hundreds of lines of unused styling code with every page request.</p>
+<p><strong>Problem:</strong> Used inline styles for convenience during
+development but never refactored to external CSS. Machines that parse
+HTML but do not execute CSS were downloading and processing hundreds of
+lines of unused styling code with every page request.</p>
 <p><strong>First attempt:</strong></p>
 <div class="sourceCode" id="cb18" data-role="code-container"><pre
 class="sourceCode html"><code class="sourceCode html" data-role="code-content"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> style</span><span class="op">=</span><span class="st">&quot;padding: 2rem; background: #f3f4f6; border-radius: 8px;&quot;</span><span class="dt">&gt;</span></span>
@@ -527,12 +538,13 @@ class="sourceCode html"><code class="sourceCode html" data-role="code-content"><
 <p>HTML file reduced to 23KB. Browsers cache the CSS file. Machines
 parse clean HTML without style noise.</p>
 <p><strong>Lesson:</strong> Separate presentation from content. Inline
-styles waste bandwidth for machines that don't render them and make HTML
-harder to parse. External CSS benefits everyone: machines get faster
-parsing, browsers get caching, developers get maintainability.</p>
+styles waste bandwidth for machines that do not render them and make
+HTML harder to parse. External CSS benefits everyone: machines get
+faster parsing, browsers get caching, developers get
+maintainability.</p>
 <h2 id="pre-converting-pages-to-markdown-stripped-metadata">10.
 Pre-Converting Pages to Markdown Stripped Metadata</h2>
-<p><strong>The Problem:</strong> Built a "chatbot-friendly" site by
+<p><strong>Problem:</strong> Built a "chatbot-friendly" site by
 converting all pages to markdown. In 2023, this seemed smart: simpler
 format, easier parsing, clean text. By 2025, machines struggled to cite
 us accurately. Prices were often wrong, publication dates got
@@ -547,14 +559,14 @@ URLs)</li>
 <li>Schema.org markup (explicit content type signals)</li>
 <li>Semantic attributes (data-price, data-currency, data-formats)</li>
 </ul>
-<p>We had optimised for the 2023 paradigm (chatbots that just answered
-questions) whilst the market moved on to machines that discover,
-evaluate, compare, and cite sources with accuracy.</p>
+<p>We had tuned the site for the 2023 paradigm (chatbots that just
+answered questions) whilst the market moved on to machines that
+discover, evaluate, compare, and cite sources with accuracy.</p>
 <p><strong>What we saw:</strong></p>
 <p>Machines reading our markdown would cite "approximately £30" when
-price was exactly £24.99. They'd say "published recently" when we had
-explicit dates. They'd mention the product but not link to our site
-because they had no canonical URL.</p>
+price was exactly £24.99. They would give a vague publication date when
+we had explicit dates. They would mention the product but not link to
+our site because they had no canonical URL.</p>
 <p>Competitors with rich HTML and structured data got cited accurately.
 We got vague references or got skipped entirely.</p>
 <p><strong>Solution:</strong> Serve rich HTML with full metadata
@@ -576,18 +588,18 @@ class="sourceCode html"><code class="sourceCode html" data-role="code-content"><
 <span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">article</span><span class="dt">&gt;</span></span></code></pre></div>
 <p>Citation accuracy improved dramatically. Machines now reference exact
 prices, correct dates, proper author attribution. If a platform needs
-markdown, it can extract it from our rich HTML. We don't pre-strip the
+markdown, it can extract it from our rich HTML. We do not pre-strip the
 signals it needs.</p>
-<p><strong>Lesson:</strong> Don't optimise for yesterday's paradigm.
+<p><strong>Lesson:</strong> Do not build for yesterday's paradigm.
 Machines that cite sources need structured metadata for accurate
 citation, not stripped markdown that loses context. Provide rich source
 material and let platforms convert to simpler formats if needed. You
-can't add structure back to stripped markdown, but you can always
-extract markdown from rich HTML.</p>
+cannot add structure back to stripped markdown, but you can always
+derive it from rich HTML.</p>
 <h2 id="robots.txt-missing-sitemap-declaration">11. robots.txt Missing
 Sitemap Declaration</h2>
-<p><strong>The Problem:</strong> Created robots.txt but forgot sitemap
-declaration. Machines couldn't discover content efficiently.</p>
+<p><strong>Problem:</strong> Created robots.txt but forgot sitemap
+declaration. Machines could not discover content efficiently.</p>
 <p><strong>First version:</strong></p>
 <pre class="text" data-role="code-block" data-language="text"><code>User-agent: *
 Disallow: /admin/</code></pre>
@@ -604,9 +616,8 @@ slowly.</p>
 Dramatically improves discoverability.</p>
 <h2 id="schema.org-types-wrong-for-content">12. Schema.org Types Wrong
 for Content</h2>
-<p><strong>The Problem:</strong> Used <code>Article</code> type for
-product pages. Machines expected article content, got confused by
-pricing.</p>
+<p><strong>Problem:</strong> Used <code>Article</code> type for product
+pages. Machines expected article content, got confused by pricing.</p>
 <p><strong>Wrong:</strong></p>
 <div class="sourceCode" id="cb23" data-role="code-container"><pre
 class="sourceCode json"><code class="sourceCode json" data-role="code-content"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
@@ -629,8 +640,8 @@ class="sourceCode json"><code class="sourceCode json" data-role="code-content"><
 products, Article for articles, LocalBusiness for businesses. Type
 mismatch confuses machines.</p>
 <h2 id="testing-only-in-chrome">13. Testing Only in Chrome</h2>
-<p><strong>The Problem:</strong> Tested machine compatibility only in
-Chrome DevTools with JavaScript disabled.</p>
+<p><strong>Problem:</strong> Tested machine compatibility only in Chrome
+DevTools with JavaScript disabled.</p>
 <p><strong>What we missed:</strong> Server-rendered HTML had
 Chrome-specific CSS that broke in other contexts:</p>
 <div class="sourceCode" id="cb25" data-role="code-container"><pre
@@ -652,8 +663,8 @@ class="sourceCode bash"><code class="sourceCode bash" data-role="code-content"><
 (curl/wget), not just browser DevTools.</p>
 <h2 id="incomplete-pricing-disclosure-persisted">14. Incomplete Pricing
 Disclosure Persisted</h2>
-<p><strong>The Problem:</strong> Changed "From £99" to "£149.99" on
-product pages, but forgot checkout summary, confirmation emails, and API
+<p><strong>Problem:</strong> Changed "From £99" to "£149.99" on product
+pages, but forgot checkout summary, confirmation emails, and API
 responses.</p>
 <p><strong>Inconsistency:</strong></p>
 <ul>
@@ -674,8 +685,8 @@ class="sourceCode bash"><code class="sourceCode bash" data-role="code-content"><
 <p><strong>Lesson:</strong> Pattern changes must be applied everywhere.
 Use grep to find all instances, update systematically.</p>
 <h2 id="api-and-web-ui-out-of-sync">15. API and Web UI Out of Sync</h2>
-<p><strong>The Problem:</strong> Fixed web UI for machines, but API
-still returned paginated results and incomplete data.</p>
+<p><strong>Problem:</strong> Fixed web UI for machines, but API still
+returned paginated results and incomplete data.</p>
 <p><strong>Web UI:</strong></p>
 <ul>
 <li>Shows all products on one page [YES]</li>
@@ -714,10 +725,10 @@ class="sourceCode javascript"><code class="sourceCode javascript" data-role="cod
 <span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1"></a>    }</span>
 <span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
 <span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
-<p><strong>Lesson:</strong> API must match or exceed web UI quality.
-Don't fix UI and leave API broken.</p>
+<p><strong>Lesson:</strong> API must match or exceed web UI quality. Do
+not fix UI and leave API broken.</p>
 <h2 id="forgetting-mobile-viewport">16. Forgetting Mobile Viewport</h2>
-<p><strong>The Problem:</strong> Fixed desktop patterns but mobile site
+<p><strong>Problem:</strong> Fixed desktop patterns but mobile site
 still paginated, hid content, showed incomplete prices.</p>
 <p><strong>Root cause:</strong> Separate mobile codebase or responsive
 breakpoints that reverted to problematic patterns.</p>
@@ -739,7 +750,7 @@ class="sourceCode javascript"><code class="sourceCode javascript" data-role="cod
 mobile too. Test all breakpoints.</p>
 <h2 id="authentication-required-for-public-data">17. Authentication
 Required for Public Data</h2>
-<p><strong>The Problem:</strong> Added authentication to API endpoints,
+<p><strong>Problem:</strong> Added authentication to API endpoints,
 breaking machine access to public product data.</p>
 <p><strong>Before (working):</strong></p>
 <div class="sourceCode" id="cb30" data-role="code-container"><pre
@@ -751,7 +762,7 @@ class="sourceCode javascript"><code class="sourceCode javascript" data-role="cod
 class="sourceCode javascript"><code class="sourceCode javascript" data-role="code-content"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>app<span class="op">.</span><span class="fu">get</span>(<span class="st">&#39;/api/products/:id&#39;</span><span class="op">,</span> requireAuth<span class="op">,</span> (req<span class="op">,</span> res) <span class="kw">=&gt;</span> {</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  res<span class="op">.</span><span class="fu">json</span>(<span class="fu">getProduct</span>(req<span class="op">.</span><span class="at">params</span><span class="op">.</span><span class="at">id</span>))<span class="op">;</span></span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
-<p>Public product data now requires authentication. Machines can't
+<p>Public product data now requires authentication. Machines cannot
 browse products.</p>
 <p><strong>Solution:</strong> Separate public and private data:</p>
 <div class="sourceCode" id="cb32" data-role="code-container"><pre
@@ -766,7 +777,7 @@ class="sourceCode javascript"><code class="sourceCode javascript" data-role="cod
 <span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> customerData <span class="op">=</span> <span class="fu">getCustomerProductData</span>(req<span class="op">.</span><span class="at">user</span><span class="op">.</span><span class="at">id</span><span class="op">,</span> product<span class="op">.</span><span class="at">id</span>)<span class="op">;</span></span>
 <span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>  res<span class="op">.</span><span class="fu">json</span>({ <span class="op">...</span>product<span class="op">,</span> customerData })<span class="op">;</span></span>
 <span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
-<p><strong>Lesson:</strong> Public data should remain public. Don't add
+<p><strong>Lesson:</strong> Public data should remain public. Do not add
 authentication to publicly-browsable content.</p>
 <h2 id="performance-optimisation-lessons">18. Performance Optimisation
 Lessons</h2>
@@ -826,7 +837,7 @@ content creator concerns about automated access.</p>
 <p><strong>Context:</strong> Many robots.txt files provide minimal
 guidance for machines.</p>
 <p><strong>Problem:</strong> Website owners want to control machine
-access but don't know what to include in robots.txt.</p>
+access but do not know what to include in robots.txt.</p>
 <p><strong>Solution:</strong> 100-point scoring system evaluates 6
 criteria (AI-specific user agents, sitemap references, sensitive path
 protection, llms.txt references, comments, completeness).</p>
@@ -840,32 +851,32 @@ robots.txt best practices for machines.</p>
 Participation</h2>
 <h3 id="standard-adoption-requires-self-interest-not-altruism">Standard
 adoption requires self-interest, not altruism</h3>
-<p><strong>Context:</strong> The MX standard and REGINALD registry need
+<p><strong>Context:</strong> The MX protocol and REGINALD registry need
 adoption to be valuable, but asking organisations to contribute to a
 standard for the common good rarely works in practice.</p>
 <p><strong>Problem:</strong> Compliance-driven adoption atrophies.
 Organisations adopt a standard under external pressure, maintain it
-minimally, and stop maintaining it when the pressure lifts. The standard
-stalls at whatever adoption level initial enthusiasm produced.</p>
+minimally, and stop when that demand lifts. The standard stalls at
+whatever adoption level initial enthusiasm produced.</p>
 <p><strong>Solution:</strong> Design the system so that using it and
 contributing to it are the same act. An organisation that writes a COG
 to make its own repository machine-readable for its own agents
-simultaneously creates a provenanced artefact every other organisation
-can use. An organisation that registers with REGINALD because it wants
-external discovery simultaneously compounds the registry's value for
-every other querying agent. The self-interest and the contribution are
-the same file, the same registration, the same act.</p>
+simultaneously creates a provenanced artefact everyone else can use. An
+organisation that registers with REGINALD because it wants external
+discovery simultaneously compounds the registry's value for every other
+querying agent. The self-interest and the contribution are the same
+file, the same registration, the same act.</p>
 <p><strong>Impact:</strong> Adoption grounded in self-interest is
-durable because the incentive is intrinsic. Organisations maintain COGs
-for the same reason they maintain code: the COGs run their own
+durable because the incentive is intrinsic. Organisations keep COGs
+current for the same reason they maintain code: the COGs run their own
 machines.</p>
 <p><strong>Key insight:</strong> Ask whether your system asks users to
-do extra work for the good of the commons, or whether using the system
-and improving it are the same act. The first model atrophies. The second
-compounds. Tim O'Reilly named this principle "the architecture of
-participation" in 2004. It is the structural reason the open web grew
-while closed platforms hit ceilings. Design for it from the start; it
-cannot be bolted on later.</p>
+do extra work for the good of the commons, or if using it and improving
+it are the same act. The first model atrophies. The second compounds.
+Tim O'Reilly named this principle "the architecture of participation" in
+2004. It is the structural reason the open web grew while closed
+platforms hit ceilings. Design for it from the start; it cannot be
+bolted on later.</p>
 <p><strong>Book reference:</strong> Protocols Chapters 20 and 21 explore
 this principle in the context of COGs, REGINALD, and The Gathering. Blog
 post: "The Architecture of Participation" (<a
@@ -902,8 +913,8 @@ helped build it.</p>
 <p><strong>Key insight:</strong> If the only place a rule exists is the
 AI's memory, the organisation does not own it, the vendor does.
 Determinism over inference and file-not-memory are the same discipline:
-a fact a file can carry, a file carries, so no machine has to remember
-it and no machine can quietly forget it.</p>
+a fact a file can carry, it carries, so no machine has to remember it
+and none can quietly forget it.</p>
 <p><strong>Book reference:</strong> Protocols Chapter 20 develops the
 file-not-memory rule. Blog posts: "Who Owns What Your AI Learned?" and
 "Which AI Are You Talking To?".</p>
@@ -923,21 +934,22 @@ fields no reader consumed. Nothing was visibly wrong at the moment of
 writing; the error would have surfaced only at push, or as a thread the
 cockpit could not render properly.</p>
 <p><strong>Solution:</strong> Replace the field list with a template for
-each kind of file, and a command that copies the template and stamps the
-new file's name, dates, and address. The procedure now says "copy the
-thread template" and lists nothing. A check runs every kind in the
-controlled vocabulary against the set of templates and fails when one is
+each kind of file, and a command that copies it and stamps the new
+file's name, dates, and address. The procedure now says "copy the thread
+template" and lists nothing. A check runs every kind in the controlled
+vocabulary against the set of templates and fails when one is
 missing.</p>
-<p><strong>Impact:</strong> One copy of each shape instead of one per
+<p><strong>Impact:</strong> One copy of each layout instead of one per
 procedure. New files are born with the field names their readers look
 up, and a kind added to the vocabulary without a template turns the
 build red rather than leaving the next author to improvise.</p>
 <p><strong>Key insight:</strong> Every procedure that restates a
 structure gives it one more place to go wrong. Point at the template;
 never transcribe it. This is the file-not-memory rule applied to the
-shape of a file rather than its contents.</p>
-<p><strong>Book reference:</strong> Protocols Chapter 20 ("The Kind
-Fixes the Shape"). Anti-pattern: Appendix N, "The Remembered Shape".</p>
+structure of a file rather than its contents.</p>
+<p><strong>Book reference:</strong> Protocols Chapter 20 ("A Kind Fixes
+the Structure"). Anti-pattern: Appendix N, on writing a cog's fields
+from memory.</p>
 <h2 id="a-proxy-for-a-fact-is-not-the-fact">23. A Proxy for a Fact Is
 Not the Fact</h2>
 <h3 id="every-drift-marks-a-sentence-nobody-wrote-down">Every drift
@@ -1144,6 +1156,127 @@ person's head fails the next reader, employee or agent (Cranstoun,
 2026e).</p>
 <p><strong>Book reference:</strong> Appendix N, "The Remembered Shape"
 and "The Prefixed Twin".</p>
+<h2 id="a-count-needs-its-reason">28. A Count Needs Its Reason</h2>
+<h3 id="a-number-says-that-something-changed-not-what">A number says
+that something changed, not what</h3>
+<p><strong>Context:</strong> An agent checked a household's Christmas
+card label files against the contacts database they were merged from,
+and printed a note for the person who keeps the list.</p>
+<p><strong>Problem:</strong> The note gave counts. One list had 14
+labels against 55 the year before, which read as a fault until it sat
+beside the reason: people retired or moved to another list during the
+year. Page counts taken by a script were doubted, because the
+application that prints the labels decides where a page breaks. A column
+describing the previous year's file as "5 (some repeated)" was read as a
+fault in the current labels, and produced an instruction to remove
+repeats that were never there. After a run of fixes the note reported
+new totals and did not name one person who had been added.</p>
+<p><strong>Solution:</strong> Each number went out with its method:
+counted by the printing application, from that day's data, at a stated
+time. The agent copied every print file before a re-run and compared
+afterwards, so the note could list who was added, removed, or renamed on
+each list, and why. The history column was cut back to a bare figure
+with no remark beside it.</p>
+<p><strong>Impact:</strong> The argument about page counts ended when
+the figure carried its method. The larger complaint ended only when the
+note named people instead of totals. The reader needed to know whose
+cards to write, not how many labels to load.</p>
+<p><strong>Key insight:</strong> A total invites a second question, and
+a report that cannot answer it restarts the check. Publish the number
+with how it was counted, what changed, and why. Keep a before, because
+the difference between two runs is the report.</p>
+<p><strong>Book reference:</strong> Appendix I, "Labels That Were
+Complete". Anti-patterns: Appendix N, "Edited Output" and "Filter That
+Hides the Blanks".</p>
+<h2 id="first-match-wins-until-there-are-two">29. First Match Wins Until
+There Are Two</h2>
+<h3 id="a-shortcut-needs-a-check-against-what-the-agent-already-holds">A
+shortcut needs a check against what the agent already holds</h3>
+<p><strong>Context:</strong> An agent repairing printers on a household
+laptop scanned the home network to find a printer that had stopped
+answering. Two HP printers replied on the printing port.</p>
+<p><strong>Problem:</strong> Its script looked for an HP device that
+accepted print jobs and took the first one found. That was the wrong
+printer, and the script pointed the Windows entry for one printer at the
+other. The same scan had already told them apart: one printer's hardware
+address matched its network name exactly. The agent held the answer and
+acted before reading it.</p>
+<p><strong>Solution:</strong> The agent caught the error when it read
+its own log, said so, and wrote a script that undid the change. The rule
+that followed is narrow. Before a change, confirm the target's identity
+against every identifier already in hand, and stop when a search returns
+more than one match.</p>
+<p><strong>Impact:</strong> One wrong change was found and reversed in
+the same session, because the script logged what it did and the change
+could be undone.</p>
+<p><strong>Key insight:</strong> "First match" is a decision made by the
+order of a list. It is safe only when the list can hold one answer. An
+agent that finds two candidates has a question, and the data to answer
+it is often already in its own output.</p>
+<p><strong>Book reference:</strong> Appendix I, "A Printer That Said
+Nothing". Protocols Chapter 13, "A Yes Only a Person Can Give".</p>
+<h2 id="an-estimate-needs-its-source">30. An Estimate Needs Its
+Source</h2>
+<h3 id="a-duration-is-a-claim-like-any-other">A duration is a claim like
+any other</h3>
+<p><strong>Context:</strong> An assistant working on a code repository
+was asked, many times a day, how long a job would take. It answered in
+minutes and hours.</p>
+<p><strong>Problem:</strong> The figures had no visible origin. They
+were fluent and often wrong, and when one was wrong nobody could tell
+whether the assistant had misjudged the job, the machine or the queue.
+Time the job spent waiting for a person to reply made the recorded
+duration longer, which made later estimates look worse than the work
+deserved.</p>
+<p><strong>Solution:</strong> Durations were measured per machine from
+the transcripts of earlier runs, with the time spent waiting for the
+operator taken out. A script estimates a chain of jobs from those
+figures and gives one deadline in UTC, with retries and the push queue
+counted. A late receipt gives its reason and a new time. Where nothing
+has been measured, the answer is "no measured data".</p>
+<p><strong>Impact:</strong> An estimate can be checked against what
+happened, and the gap feeds the next one. A reply that forecasts a
+duration with no run behind it is flagged for a source.</p>
+<p><strong>Key insight:</strong> A time is a claim, and a claim with no
+source is a guess in a confident voice. Measure the same job before you
+quote it, take out the waiting that was never work, and say "no measured
+data" when that is the truth.</p>
+<p><strong>Book reference:</strong> Protocols Chapter 25, "An estimate
+that is measured". Anti-pattern: Appendix N, "Estimate Without a
+Source".</p>
+<h2 id="a-verified-account-is-not-the-sender">31. A Verified Account Is
+Not the Sender</h2>
+<h3 id="a-badge-records-who-opened-the-account-not-who-is-typing">A
+badge records who opened the account, not who is typing</h3>
+<p><strong>Context:</strong> A known LinkedIn connection's account, with
+the platform's verification badge, offered one of the authors work. The
+messages then named a "contact" with a phone number and pressed for an
+email to that contact, because of "interest from many applicants".</p>
+<p><strong>Problem:</strong> Every usual check passed: the name, the
+message history and the badge were all real. The account had been taken
+over. The author wrote the email and did not send it, and the real owner
+later warned from the same account: "My account was hacked. Please don't
+interact with these people." An agent triaging the same messages for its
+owner would have had no uneasy feeling to stop it.</p>
+<p><strong>Solution:</strong> The author's own tools were given the
+rule. The personal assistant's mail check now flags any message that
+offers work and hands the reader to a third party, or presses with other
+applicants, and tells the owner to find the job on the organisation's
+own website first. The agents that work in the repository carry the same
+rule: they name the pattern before drafting or sending any reply to
+it.</p>
+<p><strong>Impact:</strong> Nothing was sent and no details were passed
+on. The next message of this shape is flagged by a check rather than
+caught by a feeling.</p>
+<p><strong>Key insight:</strong> A familiar name and a badge are
+assertions. Borrowed trust, a hand-off away from the platform and
+scarcity together are the tell. Corroborate through a channel the reader
+already holds before acting.</p>
+<p><strong>Book reference:</strong> Protocols Chapter 6, "When the
+Sender Really Is the Account". Lesson 23, "A Proxy for a Fact Is Not the
+Fact". Blog post: "A Verified Badge Is Not the Person Typing" (<a
+href="https://mx.allabout.network/blog/a-verified-badge-is-not-the-person-typing.html"
+class="uri">https://mx.allabout.network/blog/a-verified-badge-is-not-the-person-typing.html</a>).</p>
 <h3 id="sources-for-lessons-23-to-27">Sources for Lessons 23 to 27</h3>
 <ul>
 <li>Cloudflare. (n.d.). Git integration. Cloudflare Pages documentation.
@@ -1170,12 +1303,13 @@ class="uri">https://mx.allabout.network/blog/automating-the-boring-work.html</a>
 </ul>
 <h2 id="key-takeaways">Key Takeaways</h2>
 <ol type="1">
-<li><strong>Progressive enhancement requires discipline:</strong>
-JavaScript must enhance, never replace server-rendered content</li>
+<li><strong>Layering scripts on server HTML requires
+discipline:</strong> JavaScript must add to, never replace,
+server-rendered content</li>
 <li><strong>Consistency is critical:</strong> If one field has state
 attributes, all fields must have them</li>
-<li><strong>Frontend and backend must align:</strong> Removing
-pagination UI doesn't help if API limits results</li>
+<li><strong>Frontend and backend must agree:</strong> Removing
+pagination UI does not help if API limits results</li>
 <li><strong>Structured data must stay in sync:</strong> Generate JSON-LD
 from same source as HTML</li>
 <li><strong>State must be visible:</strong> Hidden JavaScript state
@@ -1184,15 +1318,17 @@ breaks machines and users</li>
 not just browser DevTools</li>
 <li><strong>Pattern changes are global:</strong> Use grep to find all
 instances, update systematically</li>
-<li><strong>API must be first-class:</strong> Don't fix UI and leave API
-broken</li>
+<li><strong>API must be first-class:</strong> Do not fix UI and leave
+API broken</li>
 <li><strong>Mobile matters:</strong> Machine patterns must work at all
 breakpoints</li>
-<li><strong>Public data stays public:</strong> Don't add authentication
+<li><strong>Public data stays public:</strong> Do not add authentication
 to browsable content</li>
 <li><strong>Checks beat reminders:</strong> What a script can enforce
 belongs in one; a rule held in prose, in memory, or in a reviewer's
 approval is the weaker instrument</li>
+<li><strong>A badge is not the sender:</strong> A message that hands the
+reader to a third party is unverified, whichever account sent it</li>
 </ol>
 </div>
 <hr>
@@ -1221,7 +1357,8 @@ approval is the weaker instrument</li>
         <a href="https://mx.allabout.network/books/appendices/appendix-t.html">T</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-u.html">U</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-v.html">V</a> |
-        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a>
+        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-x.html">X</a>
     </p>
 </nav>
 

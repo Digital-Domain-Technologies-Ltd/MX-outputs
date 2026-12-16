@@ -6,7 +6,7 @@
 ---
 "@context": https://mx.allabout.network/canon/context.json
 author: "Tom Cranstoun"
-modified: 2026-11-16
+modified: 2026-12-13
 created: 2026-04-10
 description: "Proposed MX field vocabulary - complete reference of standard fields, profiles, naming conventions, inheritance rules, and namespace policy offered to the MX community via tg.community."
 
@@ -24,15 +24,13 @@ mx:
     the appendix itself, "we added", "new section", "this update", or any
     meta-commentary about the document's development. Write definitive present
     tense. Historical context about subject matter is allowed.
-  canonicalUri: https://mx.allabout.network/books/appendices/appendix-t.html
 
 ---
 -->
 <!-- MX-SOURCE-FRONTMATTER:END -->
 <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <meta name="color-scheme" content="light dark">
   <meta name="author" content="Tom Cranstoun" />
   <meta name="description" content="Practical guidance from MX-Protocols book on designing AI agent-friendly websites" />
   <title>Appendix T: MX Field Dictionary</title>
@@ -127,7 +125,8 @@ mx:
         <a href="https://mx.allabout.network/books/appendices/appendix-t.html">T</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-u.html">U</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-v.html">V</a> |
-        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a>
+        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-x.html">X</a>
     </p>
 </nav>
 <hr>
@@ -194,8 +193,8 @@ Community</a></li>
 <h2 id="appendix-t-mx-field-dictionary">Appendix T: MX Field
 Dictionary</h2>
 <p><strong>Purpose:</strong> Complete reference of the proposed MX field
-vocabulary: the standard fields, profiles, naming conventions,
-inheritance model, and namespace policy offered to the MX community via
+vocabulary: its standard fields, profiles, naming conventions,
+inheritance model, and namespace policy offered to MX practitioners via
 <a href="https://tg.community">tg.community</a>. This appendix presents
 the vocabulary as a proposed standard for community review, adoption,
 and governance by The Gathering.</p>
@@ -224,16 +223,16 @@ warnings when missing.</li>
 when absent.</li>
 </ul>
 <p><strong>Profiles</strong> determine which fields apply to which
-document type. A field marked <code>core</code> applies everywhere. A
-field marked <code>cog</code> applies only to <code>.cog.md</code>
-files. A field marked <code>folder</code> applies only to
-<code>.mx.yaml.md</code> files. Some fields span multiple profiles.</p>
+document type. A field marked <code>core</code> applies everywhere;
+<code>cog</code> limits one to <code>.cog.md</code> files, and
+<code>folder</code> to <code>.mx.yaml.md</code> files. Some fields span
+multiple profiles.</p>
 <hr />
 <h2 id="naming-conventions">Naming Conventions</h2>
 <h3 id="camelcase-everywhere">camelCase Everywhere</h3>
-<p>All MX field names use camelCase in YAML frontmatter. This aligns
-with Schema.org and Dublin Core vocabulary conventions. MX metadata is a
-vocabulary (like Schema.org), not markup (like HTML attributes).
+<p>All MX field names use camelCase in YAML frontmatter. This matches
+Schema.org and Dublin Core vocabulary conventions. MX metadata is a
+vocabulary, as Schema.org is, not markup such as HTML attributes.
 Vocabularies use camelCase.</p>
 <p><strong>Correct:</strong> <code>readingLevel</code>,
 <code>buildsOn</code>, <code>blogState</code>, <code>contentType</code>,
@@ -253,8 +252,7 @@ conflict.</p>
 <p>MX is a global standard. Spelling-neutral names prevent regional
 debates.</p>
 <h3 id="context-specific-syntax">Context-Specific Syntax</h3>
-<p>The same field uses different syntax in different carrier
-formats:</p>
+<p>The same field's syntax changes with the carrier format:</p>
 <table>
 <colgroup>
 <col style="width: 34%" />
@@ -629,7 +627,8 @@ claimed.</td>
 <td><code>maintainer</code></td>
 <td>string</td>
 <td>optional</td>
-<td>Person or team responsible for ongoing updates. Distinct from
+<td>The content owner: a role, handle or email address naming the person
+or team responsible for ongoing updates. Distinct from
 <code>author</code> (immutable creator).</td>
 </tr>
 <tr>
@@ -654,7 +653,7 @@ claimed.</td>
 <h3 id="provenance-chain">Provenance Chain</h3>
 <p>The provenance sidecar schema declared at
 <code>https://mx.allabout.network/schemas/provenance-ai/v2</code>
-carries the structured fields a regulator walking from a finding to its
+defines the structured fields a regulator walking from a finding to its
 evidence expects to find. The fields below accompany the sidecar's
 single-block <code>responsiblePerson</code>, which mirrors the
 <code>auditOperator</code> entry in <code>parties</code>; both shapes
@@ -827,14 +826,13 @@ absolute.</td>
 </tr>
 </tbody>
 </table>
-<h3 id="the-mx-graph">The MX Graph</h3>
+<h3 id="mx-graph">MX Graph</h3>
 <p>The relationship fields, particularly <code>buildsOn</code>,
 <code>derivedFrom</code>, and <code>publishedTo</code>, form the edges
 of a queryable metadata graph. The MX graph builder scans all
 <code>.mx.yaml.md</code> and <code>.cog.md</code> files, resolves
-inheritance chains, and outputs a JSON graph enabling dependency
-queries, lineage tracing, and validation across every repository it
-scans.</p>
+inheritance chains, and outputs JSON that supports dependency queries,
+lineage tracing, and validation across every repository it scans.</p>
 <p><strong>Edge types in the graph:</strong></p>
 <table>
 <colgroup>
@@ -881,11 +879,11 @@ scans.</p>
 <h2 id="component-fields">Component Fields</h2>
 <p>A component is the unit in which an MX-described object reaches a
 reader: a card, a badge, a panel, an inspector view. The MX Component
-Standard defines the fields a rendered component carries so that its
-human reader and its machine reader receive the same metadata. A
-component carries the core and relationship fields above, and optionally
-the fields below. The component kind is a value of the OKF
-<code>type</code> field (<code>component:provenanceBadge</code>,
+Standard defines the fields a rendered component carries so that the
+person and the machine reading it receive the same metadata. A component
+uses the core and relationship fields above, and optionally the fields
+below. The component kind is a value of the OKF <code>type</code> field
+(<code>component:provenanceBadge</code>,
 <code>component:objectCard</code>,
 <code>component:relationshipLine</code>,
 <code>component:verificationPanel</code>,
@@ -1091,9 +1089,9 @@ on 2026-09-17.</p>
 <p>An organisation running an AI management system keeps records an
 auditor reads: an inventory of its AI systems, a statement of which
 controls apply and why, a risk register, impact assessments, and its AI
-policies. Each record kind is a value of the OKF <code>type</code>
-field, and each has its own profile, so a record declares the fields it
-cannot do without and nothing more:</p>
+policies. Each kind is a value of the OKF <code>type</code> field, and
+each has its own profile, so a record declares the fields it cannot do
+without and nothing more:</p>
 <table>
 <thead>
 <tr>
@@ -1135,7 +1133,7 @@ Risk Management Framework or the EU AI Act through
 <blockquote>
 <p><strong>Note:</strong> This page describes regulatory frameworks in
 general terms only. Nothing here is legal advice. Requirements vary by
-jurisdiction, organisation type, and use case. Consult qualified legal
+jurisdiction, type of business, and use case. Consult qualified legal
 specialists for guidance specific to your situation.</p>
 </blockquote>
 <h3 id="evidence-fields">Evidence Fields</h3>
@@ -1323,12 +1321,11 @@ and the role or record it goes <code>to</code>. Experimental.</td>
 </tbody>
 </table>
 <p>A decision-right record names exactly one <code>parties</code> entry
-with role <code>decisionOwner</code>, the single role accountable for
-the class of decision. Other executives appear with role
+with role <code>decisionOwner</code>, the one party accountable for the
+class of decision. Other executives appear with role
 <code>consulted</code>: their view is taken before the decision, and
 they do not share ownership of it. The record says who should decide;
-the sign-off on a particular decision stays on that decision's own
-record.</p>
+each sign-off belongs to the particular decision it approves.</p>
 <p><code>status</code> gains two values for these records:
 <code>disputed</code> and <code>withdrawn</code>, each explained by a
 <code>statusNotice</code>. The profiles define a record's structure and
@@ -1369,14 +1366,15 @@ signed.</p>
 <td>string</td>
 <td>required</td>
 <td>What the cog declares: <code>accessibility</code>,
-<code>consent</code>, <code>dietary</code>, <code>health</code>,
-<code>interests</code>, <code>persona</code>, <code>preferences</code>,
-<code>reception</code>, <code>role</code> or <code>skills</code>. A
-<code>role</code> cog is a setting that selects the active role on the
-sites it names; it is never matched and never travels. A
-<code>persona</code> cog is a setting too: the person's instructions to
-their reader app's assistant, never matched and never sent to a
-venue.</td>
+<code>consent</code>, <code>dietary</code>, <code>favourites</code>,
+<code>health</code>, <code>identities</code>, <code>interests</code>,
+<code>memberships</code>, <code>persona</code>,
+<code>preferences</code>, <code>reception</code>, <code>role</code> or
+<code>skills</code>. A <code>role</code> cog is a setting that selects
+the active role on the sites it names; it is never matched and never
+travels. A <code>persona</code> cog is a setting too: the person's
+instructions to their reader app's assistant, never matched and never
+sent to a venue.</td>
 </tr>
 <tr>
 <td><code>personalRole</code></td>
@@ -1460,11 +1458,11 @@ class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><
 <hr />
 <h2 id="agent-publishing-point-and-cms-cogs">Agent, Publishing-Point and
 CMS Cogs</h2>
-<p>An agent cog is the record an AI agent carries and presents when it
-acts on someone's behalf. It states which agent is acting, whom it acts
-for, and the mandate it holds. A publishing-point cog is the record a
-CMS, site, feed, API, newsletter or marketplace publishes to state its
-terms for the agents that act there. The record kinds are the OKF
+<p>An agent cog is the record an AI carries and presents when it acts on
+someone's behalf. It states which agent is acting, whom it acts for, and
+the mandate it holds. A publishing-point cog is the record a CMS, site,
+feed, API, newsletter or marketplace publishes to state its terms for
+the agents that act there. The record kinds are the OKF
 <code>type</code> values <code>agent-cog</code> and
 <code>publishing-point-cog</code>, and the <code>agent</code> and
 <code>publishing-point</code> profiles list their fields. Both share one
@@ -1682,7 +1680,7 @@ audit can check the list against what is served.</td>
 </tr>
 </tbody>
 </table>
-<p>The fields are experimental for internal dogfood and are not put to
+<p>The fields are experimental for internal use first and are not put to
 Gathering review until after January 2027 (dogfood
 BDR).</p>
 <hr />
@@ -2166,9 +2164,10 @@ class="sourceCode yaml"><code class="sourceCode yaml" data-role="code-content"><
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">publishedTo</span><span class="kw">:</span><span class="at"> https://allabout.network/blogs/mx/</span></span>
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
 <p>This declares a provenance chain: blog content is authored in a
-source folder, compiled into HTML in this folder, and published to the
-live website. The MX graph resolves these declarations into edges, so an
-AI agent can trace any piece of content from source to destination.</p>
+source folder, compiled into HTML here, and published to the live
+website. The MX graph resolves these declarations into edges, so an AI
+agent can trace where any piece of content started and where it ended
+up.</p>
 <hr />
 <h2 id="folder-metadata-inheritance">Folder Metadata Inheritance</h2>
 <p>Every directory in an MX repository can have a
@@ -2189,7 +2188,8 @@ timestamps</li>
 provenance</li>
 </ul>
 <h3 id="inheritable-fields">Inheritable Fields</h3>
-<p>These fields flow from parent to child when not overridden:</p>
+<p>A child inherits these fields from its parent unless it overrides
+them:</p>
 <ul>
 <li><code>author</code>, <code>audience</code>, <code>stability</code>,
 <code>status</code>, <code>lifecycle</code></li>
@@ -2336,7 +2336,7 @@ above</td>
 <h2 id="vendor-extensions">Vendor Extensions</h2>
 <p>Any MX implementation may define its own
 <code>x-&lt;vendor&gt;-</code> prefixed fields without polluting the
-standard namespace. Those fields are documented in the vendor's own
+shared namespace. Those fields are documented in the vendor's own
 extension pack, never here: the prefix is the honest declaration that
 the field is vendor-defined, and the vendor is who says what it
 means.</p>
@@ -2411,9 +2411,9 @@ tag</td>
 </tr>
 </tbody>
 </table>
-<p>The embrace-and-extend principle applies: MX metadata supplements
-existing format-native metadata (EXIF, ID3, XMP, JSDoc). It does not
-replace what already works.</p>
+<p>The embrace-and-extend principle applies: MX supplements existing
+format-native metadata (EXIF, ID3, XMP, JSDoc). It does not replace what
+already works.</p>
 <hr />
 <h2 id="code-media-and-database-metadata">Code, Media, and Database
 Metadata</h2>
@@ -2426,7 +2426,7 @@ and adds specificity.</p>
 <h3 id="media-metadata">Media Metadata</h3>
 <p>Sidecar files → Image/Video/Audio/Document profiles → Rights and
 licensing → Collections and galleries. The sidecar is authoritative
-where both embedded and sidecar metadata exist.</p>
+where embedded metadata also exists.</p>
 <h3 id="database-metadata">Database Metadata</h3>
 <p>Database/Schema → Table → Column → Relationship → View/Query → Stored
 procedure → Data classification → Data dictionary. SQL comment blocks or
@@ -2440,25 +2440,27 @@ class="uri">https://mx.allabout.network/canon/fields-data-carriers.yaml</a>.</p>
 <ul>
 <li><strong>Canonical source:</strong> <a
 href="https://mx.allabout.network/canon/fields-data.yaml"
-class="uri">https://mx.allabout.network/canon/fields-data.yaml</a>, the
-machine-readable source for all field definitions</li>
+class="uri">https://mx.allabout.network/canon/fields-data.yaml</a>,
+which holds every field definition in machine-readable form</li>
 <li><strong>Cog specification:</strong> <a
 href="https://mx.allabout.network/cog.html"
 class="uri">https://mx.allabout.network/cog.html</a></li>
 <li><strong>MX draft notes:</strong> Core Metadata, Extensions,
 Provenance, Carrier Formats, Contract Fingerprinting, Cog
-Identification; public at <a
-href="https://github.com/ddttom/mx-shared-gathering">ddttom/mx-shared-gathering</a></li>
+Identification; withdrawn on 2026-11-30 and kept at the <a
+href="https://github.com/ddttom/mx-shared-gathering/tree/pre-first-proposal-archive">pre-first-proposal-archive
+tag of ddttom/mx-shared-gathering</a>. A draft now under review is
+published from a public repository of its own.</li>
 <li><strong>MX OS manual:</strong> Appendix W: Building MX OS</li>
 <li><strong>Metadata index:</strong> Appendix M: Index of Metadata
 (external standards)</li>
-<li><strong>The Gathering community:</strong> <a
+<li><strong>The Gathering:</strong> <a
 href="https://tg.community">tg.community</a></li>
 </ul>
 <hr />
 <h2 id="for-the-community">For the Community</h2>
-<p>This vocabulary is offered to the MX community via <a
-href="https://tg.community">tg.community</a> as a proposed standard. The
+<p>This vocabulary is offered to MX practitioners via <a
+href="https://tg.community">tg.community</a> as a proposed standard. Its
 standard namespace (fields without prefix) is public, so anyone may
 implement it. CogNovaMX stewards the common MX vocabulary today and
 dogfoods it first; ownership and governance pass to the Gathering after
@@ -2508,7 +2510,8 @@ Gathering's governance process.</p>
         <a href="https://mx.allabout.network/books/appendices/appendix-t.html">T</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-u.html">U</a> |
         <a href="https://mx.allabout.network/books/appendices/appendix-v.html">V</a> |
-        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a>
+        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-x.html">X</a>
     </p>
 </nav>
 

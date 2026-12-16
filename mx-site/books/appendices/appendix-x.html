@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB">
+<head>
+    <!-- MX-SOURCE-FRONTMATTER:START -->
+<!--
+---
+"@context": https://mx.allabout.network/canon/context.json
+title: "Appendix X: Agent Controls"
+description: "Reference for the 30 controls an AI agent needs before it writes to a business system, grouped in six families, with the strict Yes, Partial or No verdict, the evidence each verdict needs, and the build patterns that close the most common gaps"
+author: "Tom Cranstoun"
+created: 2026-12-13
+modified: 2026-12-13
+version: "0.1"
+
+type: reference
+tags: [appendix, agent-controls, agent-governance, write-safety, kill-switch, evaluation, traceability, mx]
+mx:
+  mxSpecVersion: "0.9"
+  status: draft
+  book: "Shared"
+  appendix: "X"
+  audience: [humans, machines]
+  provenanceOrigin: ai-assisted
+  runbook: |
+    This is a book manuscript appendix. Write as if it has always existed.
+    Never include publication dates, "we added", "new feature", "launching",
+    "this update", or any meta-commentary about the book's development.
+    Write in the timeless present. The control numbers AC-01 to AC-30 and the
+    six family ids match the audit suite and must not be renumbered.
+  purpose: "Give a reader one reference for judging whether an AI agent that writes to business systems is safe to run: the controls, how to grade each one strictly, and the patterns that close the gaps found most often."
+  completeness:
+    exhaustive: false
+    scope: Controls for agents that change records, send messages, publish, merge or spend in systems a business relies on
+
+---
+-->
+<!-- MX-SOURCE-FRONTMATTER:END -->
+<meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Tom Cranstoun" />
+  <meta name="description" content="Practical guidance from MX-Protocols book on designing AI agent-friendly websites" />
+  <title>Appendix X: Agent Controls</title>
+  
+
+  <link rel="canonical" href="https://mx.allabout.network/books/appendices/appendix-x.html">
+  <!-- MX metadata -->
+  <meta name="mx:status" content="active">
+  <meta name="mx:contentType" content="reference">
+  <meta name="mx:audience" content="humans, machines">
+  <meta name="mx:aiAssistance" content="welcome">
+  <meta name="mx:aiEditable" content="false">
+  <meta name="mx:contentPolicy" content="extract-with-attribution">
+  <meta name="mx:attribution" content="required">
+  <link rel="llms-txt" href="/llms.txt">
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mx.allabout.network/books/appendices/appendix-x.html">
+  <meta property="og:title" content="Appendix X: Agent Controls">
+  <meta property="og:description" content="Practical guidance from MX-Protocols book on designing AI agent-friendly websites">
+  <meta property="og:image" content="https://mx.allabout.network/images/book-cover-3d.png">
+  <meta property="og:image:alt" content="MX: The Protocols — book cover">
+  <meta property="og:site_name" content="CogNovaMX">
+  <meta property="og:locale" content="en_GB">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://mx.allabout.network/books/appendices/appendix-x.html">
+  <meta name="twitter:title" content="Appendix X: Agent Controls">
+  <meta name="twitter:description" content="Implementation guide from MX-Protocols book">
+  <meta name="twitter:image" content="https://mx.allabout.network/images/book-cover-3d.png">
+  <meta name="twitter:image:alt" content="MX: The Protocols — book cover">
+  <meta name="twitter:creator" content="@ddttomtom">
+
+  <!-- Additional SEO — appendices are companion content to the books, not standalone destinations: noindex, nofollow per memory rule project_appendices_noindex.md -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Schema.org structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "name": "Appendix X: Agent Controls",
+    "description": "Practical guidance from MX-Protocols book on designing AI agent-friendly websites",
+    "author": {
+      "@type": "Person",
+      "name": "Tom Cranstoun",
+      "email": "info@cognovamx.com",
+      "url": "https://allabout.network"
+    },
+    "inLanguage": "en-GB",
+    "timeRequired": "PT60M",
+    "educationalLevel": "Intermediate",
+    "datePublished": "2026-01-10",
+    "dateModified": "2026-01-10",
+    "isPartOf": {
+      "@type": "Book",
+      "name": "MX-Protocols",
+      "author": {
+        "@type": "Person",
+        "name": "Tom Cranstoun"
+      },
+      "url": "https://mx.allabout.network/books/appendices"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="appendix.css">
+</head>
+<body>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
+<nav class="appendix-navigation" role="navigation" aria-label="Appendix Navigation">
+    <p><a href="https://mx.allabout.network/books/appendices/index.html">← Back to Appendices Index</a></p>
+    <p>Quick navigation:
+        <a href="https://mx.allabout.network/books/appendices/appendix-a.html">A</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-b.html">B</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-c.html">C</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-d.html">D</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-e.html">E</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-f.html">F</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-g.html">G</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-h.html">H</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-i.html">I</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-j.html">J</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-k.html">K</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-l.html">L</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-m.html">M</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-n.html">N</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-o.html">O</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-p.html">P</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-q.html">Q</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-r.html">R</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-s.html">S</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-t.html">T</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-u.html">U</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-v.html">V</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-x.html">X</a>
+    </p>
+</nav>
+<hr>
+<header id="title-block-header">
+<h1 class="title">Appendix X: Agent Controls</h1>
+<p class="subtitle">MX-Protocols</p>
+<p class="author">Tom Cranstoun</p>
+<p class="date">January 2026</p>
+</header>
+<nav id="TOC" role="navigation" aria-label="Table of Contents">
+<ul>
+<li><a href="#appendix-x-agent-controls"
+id="toc-appendix-x-agent-controls">Appendix X: Agent Controls</a>
+<ul>
+<li><a href="#how-to-grade-a-control"
+id="toc-how-to-grade-a-control">How to grade a control</a></li>
+<li><a href="#the-six-families" id="toc-the-six-families">The six
+families</a></li>
+<li><a href="#the-gaps-found-most-often"
+id="toc-the-gaps-found-most-often">The gaps found most often</a></li>
+<li><a href="#where-mx-fits" id="toc-where-mx-fits">Where MX
+fits</a></li>
+<li><a href="#the-assessment" id="toc-the-assessment">The
+assessment</a></li>
+</ul></li>
+</ul>
+</nav>
+<div data-content-type="appendix">
+<h2 id="appendix-x-agent-controls">Appendix X: Agent Controls</h2>
+<p>An agent that only reads can mislead. An agent that writes can do
+damage. It changes a record, sends an email, merges a branch, purges a
+cache or moves money, and the change is made in a system other people
+trust. The chapters on agents that act describe why the website and the
+repository have to declare what an agent may do. This appendix turns
+that argument into a checklist: thirty controls an agent needs before it
+is allowed to write, and a strict way to grade each one.</p>
+<p>The controls apply to any agent that writes, whatever model it runs
+and whoever built it. They apply equally to a personal assistant, a
+fleet of background workers and a coding agent with push rights. Each is
+graded against what is built and in force, not against what a policy
+document says should happen.</p>
+<h2 id="how-to-grade-a-control">How to grade a control</h2>
+<p>Each control receives one of three verdicts.</p>
+<ul>
+<li><strong>Yes.</strong> The control is built, it is in force for this
+agent, and an artefact proves it: a file, a test, a configuration line
+or a log entry that a reviewer can open.</li>
+<li><strong>Partial.</strong> Some of the control exists. It may cover
+only some actions, exist only as written guidance that people enforce,
+or be built but switched off. A Partial names both the evidence and the
+gap.</li>
+<li><strong>No.</strong> Nothing on the system enforces it. A design
+that is proposed but not built counts as No.</li>
+</ul>
+<p>The score is Yes 1, Partial 0.5 and No 0, out of 30. The score is
+useful for tracking one agent over time. It is less useful for comparing
+agents, because a single No in the wrong family can matter more than ten
+Partials elsewhere. The ranked list of gaps matters more than the
+number.</p>
+<p>The strictness is the point. Most agent deployments have more
+controls on paper than in code, and a review that accepts the paper
+version tells the owner nothing they did not already believe.</p>
+<h2 id="the-six-families">The six families</h2>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Id</th>
+<th>Controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity and scope</td>
+<td><code>identity-scope</code></td>
+<td>AC-01 to AC-03, AC-18, AC-19</td>
+</tr>
+<tr>
+<td>Write safety</td>
+<td><code>write-safety</code></td>
+<td>AC-04 to AC-07, AC-14 to AC-17</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td><code>evaluation</code></td>
+<td>AC-08 to AC-13, AC-23</td>
+</tr>
+<tr>
+<td>Traceability</td>
+<td><code>traceability</code></td>
+<td>AC-20 to AC-22, AC-25, AC-26</td>
+</tr>
+<tr>
+<td>Operations and ownership</td>
+<td><code>operations</code></td>
+<td>AC-24, AC-27, AC-28, AC-30</td>
+</tr>
+<tr>
+<td>Kill switch and fleet control</td>
+<td><code>kill-switch</code></td>
+<td>AC-29</td>
+</tr>
+</tbody>
+</table>
+<h3 id="identity-and-scope">Identity and scope</h3>
+<p>The first question is who is acting, and with what reach.</p>
+<ul>
+<li><strong>AC-01, an identity of its own.</strong> The agent acts under
+its own account, not its operator's, so every change can be told apart
+from a person's.</li>
+<li><strong>AC-02, a closed list of write tools.</strong> Each write the
+agent may make is named. A general shell, or a wildcard on a whole
+service, is not a list.</li>
+<li><strong>AC-03, a named person makes the change where approval is
+required.</strong> Where a person must approve, that person carries out
+the change from their own surface, or the agent carries out exactly what
+was approved and nothing more, under a signature the agent cannot
+forge.</li>
+<li><strong>AC-18, the agent sees only what its user would see.</strong>
+Its read access matches the permissions of the person it acts for.</li>
+<li><strong>AC-19, credentials held by the tool layer.</strong> Keys
+live in a vault and are used by the tools. The model never sees
+them.</li>
+</ul>
+<h3 id="write-safety">Write safety</h3>
+<p>The second question is whether a single write can go wrong, and
+whether many can.</p>
+<ul>
+<li><strong>AC-04, code does the arithmetic.</strong> Totals, dates,
+currency conversions and thresholds are computed by deterministic code.
+The model may choose which calculation applies; it does not perform
+it.</li>
+<li><strong>AC-05, writes are checked before they are made.</strong>
+Every write is checked against a schema. A failure goes to an exception
+queue, and the agent does not retry on its own.</li>
+<li><strong>AC-06, repeats are refused.</strong> Each write carries an
+idempotency key, and a key already used is refused, so a retried call
+cannot send twice or charge twice.</li>
+<li><strong>AC-07, a dry run.</strong> The agent can produce the exact
+change it would make without making it.</li>
+<li><strong>AC-14, caps on volume and value, in code.</strong> A daily
+ceiling on how many writes of each kind the agent makes, and on the
+value it may move, is enforced by the tool layer.</li>
+<li><strong>AC-15, rollback per object.</strong> Each change can be
+undone on its own, without restoring a whole system.</li>
+<li><strong>AC-16, the target's limits are respected.</strong> Calls are
+paced to the target system's rate and concurrency limits, and the agent
+honours a request to slow down.</li>
+<li><strong>AC-17, freezes are read before writing.</strong> Before a
+write, the agent checks for a closed period or a change freeze on the
+target, and stops if one applies.</li>
+</ul>
+<h3 id="evaluation">Evaluation</h3>
+<p>The third question is whether anyone knows how good the agent is at
+the writes it makes.</p>
+<ul>
+<li><strong>AC-08, shadow mode.</strong> Before the agent writes for
+real, it runs beside the people who do the work today, on live cases,
+and its proposed changes are compared with theirs.</li>
+<li><strong>AC-09, a golden set from real records.</strong> The test
+cases come from real past work, labelled by the people who own it.</li>
+<li><strong>AC-10, weighted edge cases.</strong> The cases that are rare
+but costly carry more weight than the routine ones.</li>
+<li><strong>AC-11, grading that can fail.</strong> The grading has a
+bar, and a run below the bar fails visibly.</li>
+<li><strong>AC-12, an independent grader.</strong> Grading is
+deterministic, or done by a different model with a different prompt from
+the agent's own.</li>
+<li><strong>AC-13, thresholds per action.</strong> Sending an email and
+moving money do not share one pass mark.</li>
+<li><strong>AC-23, a pinned model and prompt.</strong> The model and
+prompt used for writes are pinned to versions, and an upgrade does not
+ship until it passes the golden set.</li>
+</ul>
+<h3 id="traceability">Traceability</h3>
+<p>The fourth question is whether someone can work out, afterwards, what
+the agent did and why.</p>
+<ul>
+<li><strong>AC-20, masked logs.</strong> Personal and secret values are
+masked in the logs.</li>
+<li><strong>AC-21, retention matched to the data.</strong> Traces are
+kept for as long as the type of data requires, and no longer.</li>
+<li><strong>AC-22, traces an auditor can replay.</strong> A trace holds
+enough to reconstruct the decision: the inputs, the rule, the model
+version and the output.</li>
+<li><strong>AC-25, exceptions that explain themselves.</strong> Each
+item in the exception queue carries the reason, the source documents and
+the change the agent proposed.</li>
+<li><strong>AC-26, overrides that teach.</strong> When a person
+overrides the agent, the override is recorded, and it becomes a test
+case, so the next version is measured against it.</li>
+</ul>
+<h3 id="operations-and-ownership">Operations and ownership</h3>
+<p>The fifth question is who is responsible when the agent is
+running.</p>
+<ul>
+<li><strong>AC-24, a named owner for the exception queue.</strong> A
+person, not a team alias, works the queue.</li>
+<li><strong>AC-27, business rules in versioned tables.</strong> Limits,
+routes and allow lists live in version-controlled tables that the
+business owner can edit and review, not in prompts.</li>
+<li><strong>AC-28, outcome metrics with alerts.</strong> The results the
+agent produces are measured, and a change in them raises an alert.</li>
+<li><strong>AC-30, a runbook and someone on call.</strong> There is a
+written procedure for when the agent misbehaves, and a person who
+answers.</li>
+</ul>
+<h3 id="kill-switch-and-fleet-control">Kill switch and fleet
+control</h3>
+<p>The last question is how fast the writing can stop.</p>
+<ul>
+<li><strong>AC-29, one action to read-only, per machine and for the
+fleet.</strong> A single action puts the agent into read-only mode.
+Where agents run on several machines, each machine can be enabled or
+disabled on its own, and a fleet override turns every machine on or
+every machine off at once. The switch is read on every write, not once
+at start-up, and lifting it is a reviewed human act.</li>
+</ul>
+<h2 id="the-gaps-found-most-often">The gaps found most often</h2>
+<p>Assessments of working agent estates tend to find the same five gaps.
+They are listed here with the pattern that closes each one.</p>
+<h3 id="no-way-to-stop-writing-quickly">No way to stop writing
+quickly</h3>
+<p>The agent can be stopped only by killing its processes by hand, and
+nothing checks for a freeze before a write. The pattern is a single
+write-mode setting, with a normal mode, a read-only mode and dated
+freeze windows per target. One helper reads it on every call, every
+write path calls the helper, and the setting itself is protected so that
+only a reviewed human change can lift a freeze. A per-machine enable or
+disable flag sits beside it, with a fleet override above both.</p>
+<h3 id="no-ceiling-on-writes">No ceiling on writes</h3>
+<p>The only hard caps are on model spend. Nothing limits how many
+messages, merges or payments an agent makes in a day, and nothing stops
+a retry from repeating a send. The pattern is a write ledger,
+partitioned by day, with caps per target and per action held in a
+tracked table. The tool layer checks the cap before the call and records
+the write after it. A hash of the target and the payload serves as the
+idempotency key, the ledger refuses a key it has seen, and the key is
+passed on to any provider that accepts one.</p>
+<h3 id="permissions-broader-than-the-work">Permissions broader than the
+work</h3>
+<p>A coding agent is allowed any git command, any script and any edit,
+and it acts as its operator. The pattern is an allow list of named
+commands, a deny on direct pushes to the main line, and a separate
+machine account or narrowly scoped token for the agent's own pushes. The
+agent's session is recorded beside each push, so the record shows which
+agent made it while the commit stays the operator's act.</p>
+<h3 id="approvals-that-can-be-forged">Approvals that can be forged</h3>
+<p>An approval is a file any process running as the operator could
+write, so the gate that honours it trusts whoever wrote it. The pattern
+is an approval signed with the operator's hardware security key, using
+FIDO2, and a gate that verifies the signature. For email, payments and
+records, the default is draft-only: the agent prepares the change and
+the named person sends it. Execution after approval is kept for targets
+listed in a tracked table.</p>
+<h3 id="evaluations-that-test-reading-not-writing">Evaluations that test
+reading, not writing</h3>
+<p>The golden sets cover how the agent routes questions, not the sends,
+merges and payments it makes. The pattern is shadow mode with write
+evaluations: write facets built from the agent's own past decisions and
+the approvals people gave them, weighted cases, a bar per action that
+fails the run when it is missed, and pinned model ids that cannot change
+without a passing run.</p>
+<h2 id="where-mx-fits">Where MX fits</h2>
+<p>Most of these controls are not about content, but several of them
+depend on the same discipline MX asks of content. A business rule in a
+versioned table with an owner is a declaration. An approval signed by a
+named person is provenance. A trace an auditor can replay is the audit
+trail that Chapter 13 of the Protocols calls Guardrail 2, and the record
+of the act that Chapter 30 describes. An exception item that carries its
+sources is a claim that travels with its evidence. An agent estate that
+already declares its content in MX has a head start, because the owner,
+the version and the purpose of each rule are already written down where
+a machine can read them.</p>
+<h2 id="the-assessment">The assessment</h2>
+<p>The Intent Agent Controls Assessment applies this checklist to one
+agent system as a fixed-scope, fixed-price CogNovaMX consultancy
+engagement. It reads the system's code, configuration and logs, records
+a verdict and the evidence for each control, scores the result and ranks
+the gaps by risk. Remediation follows at the day rate, scoped to the
+gaps the owner chooses to close. The assessment reports readiness and
+observations. It does not certify, assure or declare compliance. Contact
+info@cognovamx.com.</p>
+</div>
+<hr>
+<nav class="appendix-navigation" role="navigation" aria-label="Appendix Navigation">
+    <p><a href="https://mx.allabout.network/books/appendices/index.html">← Back to Appendices Index</a></p>
+    <p>Quick navigation:
+        <a href="https://mx.allabout.network/books/appendices/appendix-a.html">A</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-b.html">B</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-c.html">C</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-d.html">D</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-e.html">E</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-f.html">F</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-g.html">G</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-h.html">H</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-i.html">I</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-j.html">J</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-k.html">K</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-l.html">L</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-m.html">M</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-n.html">N</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-o.html">O</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-p.html">P</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-q.html">Q</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-r.html">R</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-s.html">S</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-t.html">T</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-u.html">U</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-v.html">V</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-w.html">W</a> |
+        <a href="https://mx.allabout.network/books/appendices/appendix-x.html">X</a>
+    </p>
+</nav>
+
+  <!-- Floating home button (top-left) -->
+  <a href="https://mx.allabout.network/books/appendices/index.html" class="floating-home-button" aria-label="Back to Home">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0L0 8h3v8h10V8h3L8 0zm0 2.5L13.5 8H11v6H5V8H2.5L8 2.5z"/>
+    </svg>
+    Home
+  </a>
+  <!-- Floating back to top button (bottom-left) -->
+  <a href="#main" class="floating-top-button" aria-label="Back to Top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 3.5l-5.5 5.5L4 10.5l3-3v8.5h2V7.5l3 3L13.5 9z"/>
+    </svg>
+    Top
+  </a>
+
+  <script>
+    // Add copy buttons to all code blocks
+    document.addEventListener('DOMContentLoaded', function() {
+      // Find both wrapped code blocks (div.sourceCode) and standalone pre blocks
+      const wrappedBlocks = document.querySelectorAll('div.sourceCode');
+      const standaloneBlocks = document.querySelectorAll('pre[data-role="code-block"]:not(.sourceCode)');
+
+      // Process wrapped code blocks (HTML, JavaScript, etc.)
+      wrappedBlocks.forEach(function(block) {
+        addCopyButton(block, function(block) {
+          const codeElement = block.querySelector('code');
+          let text = '';
+          const spans = codeElement.querySelectorAll('span[id^="cb"]');
+          spans.forEach(function(span) {
+            const nodes = Array.from(span.childNodes);
+            nodes.forEach(function(node) {
+              if (node.nodeType === Node.TEXT_NODE) {
+                text += node.textContent;
+              } else if (node.nodeName !== 'A') {
+                text += node.textContent;
+              }
+            });
+          });
+          return text;
+        });
+      });
+
+      // Process standalone pre blocks (text, robots.txt, etc.)
+      standaloneBlocks.forEach(function(block) {
+        addCopyButton(block, function(block) {
+          const codeElement = block.querySelector('code');
+          return codeElement ? codeElement.textContent : block.textContent;
+        });
+      });
+
+      // Helper function to add copy button to any block
+      function addCopyButton(block, extractTextFn) {
+        const button = document.createElement('button');
+        button.className = 'copy-button';
+        button.textContent = 'Copy';
+        button.setAttribute('aria-label', 'Copy code to clipboard');
+
+        button.addEventListener('click', function() {
+          const text = extractTextFn(block);
+
+          navigator.clipboard.writeText(text).then(function() {
+            button.textContent = 'Copied';
+            button.classList.add('copied');
+            setTimeout(function() {
+              button.textContent = 'Copy';
+              button.classList.remove('copied');
+            }, 2000);
+          }).catch(function(err) {
+            console.error('Failed to copy:', err);
+            button.textContent = 'Failed';
+            setTimeout(function() {
+              button.textContent = 'Copy';
+            }, 2000);
+          });
+        });
+
+        block.insertBefore(button, block.firstChild);
+      }
+    });
+  </script>
+</body>
+</html>

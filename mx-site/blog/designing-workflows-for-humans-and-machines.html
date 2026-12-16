@@ -10,7 +10,7 @@ title: "Designing Workflows for Humans and Machines"
 description: "How we used Claude to understand a complex multi-step workflow, then automated it so humans could repeat it without AI assistance"
 author: "Tom Cranstoun"
 created: 2026-04-02
-modified: 2026-11-30
+modified: 2026-12-15
 version: "1.1"
 
 type: blog-post
@@ -112,7 +112,7 @@ mx:
         "machine-experience",
         "ai-agents"
       ],
-      "wordCount": 3842,
+      "wordCount": 3830,
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://mx.allabout.network/#website"
@@ -260,7 +260,7 @@ mx:
       </details>
 
       <!-- Article -->
-      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="3842">
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="3830">
         <header class="article-header">
           <h1>Designing Workflows for Humans and Machines</h1>
           <div class="article-meta"
@@ -304,7 +304,7 @@ https://github.com/digital-domain-technologies/MX-Audit
 <ul>
 <li>Repository mode: hub (multi-repository with 11 active submodules)</li>
 <li>Existing submodules in packages/ with various naming patterns</li>
-<li>MX onboarding system at <code>scripts/git-hooks/mx/onboard-repo.sh</code> (run via <code>npm run mx:onboard</code>)</li>
+<li>MX onboarding system at <code>scripts/git-hooks/mx/onboard-repo.sh</code> (the onboarding script)</li>
 <li>Documentation at <code>docs/guides/for-humans/mx-onboarding-guide.md</code></li>
 </ul>
 <p>Maxine discovered we had a 7-step onboarding process that:</p>
@@ -343,9 +343,9 @@ https://github.com/digital-domain-technologies/MX-Audit
 <li>Verify clean working directory: no uncommitted changes</li>
 <li>Add git submodule: <code>git submodule add &lt;url&gt; packages/mx-audit</code></li>
 <li>Initialize submodule: <code>git submodule update --init --recursive</code></li>
-<li>Run MX onboarding: <code>npm run mx:onboard packages/mx-audit</code></li>
+<li>Run MX onboarding: <code>bash scripts/git-hooks/mx/onboard-repo.sh packages/mx-audit</code></li>
 <li>Review generated files: check .mx.yaml.md, hooks, documentation</li>
-<li>Validate setup: run <code>npm run mx:validate</code> inside submodule</li>
+<li>Validate setup: run the repository's validation step inside the submodule</li>
 <li>Commit to main repo: commit .gitmodules and submodule pointer</li>
 <li>Handle submodule commits: commit MX metadata inside it</li>
 </ol>
@@ -356,7 +356,7 @@ git submodule add https://github.com/digital-domain-technologies/MX-Audit packag
 
 # Step 4: Run MX Onboarding
 
-npm run mx:onboard packages/mx-audit
+bash scripts/git-hooks/mx/onboard-repo.sh packages/mx-audit
 
 # Output: ✅ Generated 19 .mx.yaml.md files
 
@@ -393,7 +393,7 @@ npm run mx:onboard packages/mx-audit
 <li>Handles errors gracefully</li>
 <li>Provides clear progress feedback</li>
 </ul>
-<h3 id="section-2-an-npm-command-npm-run-repoadd" tabindex="-1">2. An NPM Command (<code>npm run repo:add</code>)</h3>
+<h3 id="section-2-a-short-command-add-new-reposh" tabindex="-1">2. A Short Command (<code>add-new-repo.sh</code>)</h3>
 <pre><code class="language-json">&quot;scripts&quot;: {
   &quot;repo:add&quot;: &quot;bash scripts/git-hooks/mx/add-new-repo.sh&quot;
 }
@@ -412,11 +412,11 @@ npm run mx:onboard packages/mx-audit
 <pre><code class="language-bash">/maxine i want to add a new repo to packages and onboard it &lt;url&gt;
 </code></pre>
 <p>Claude investigates, plans, executes, and teaches me the pattern. Every later time, I skip the AI:</p>
-<pre><code class="language-bash">npm run repo:add https://github.com/org/new-repo
+<pre><code class="language-bash">bash scripts/git-hooks/mx/add-new-repo.sh https://github.com/org/new-repo
 </code></pre>
 <p>Answer 2 questions, confirm, done. No AI needed.</p>
 <h3 id="the-script-in-action" tabindex="-1">The Script in Action</h3>
-<pre><code class="language-bash">$ npm run repo:add https://github.com/digital-domain-technologies/new-repo
+<pre><code class="language-bash">$ bash scripts/git-hooks/mx/add-new-repo.sh https://github.com/digital-domain-technologies/new-repo
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 🚀 Add New Repository as Submodule
@@ -586,11 +586,11 @@ npm run mx:onboard packages/mx-audit
 <p>For machines (bash script): automated execution of all steps, error handling and validation, idempotent operations where possible, and exit codes for scripting integration.</p>
 <h3 id="section-3-progressive-disclosure" tabindex="-1">3. Progressive Disclosure</h3>
 <p>Simple usage:</p>
-<pre><code class="language-bash">npm run repo:add &lt;url&gt;
+<pre><code class="language-bash">bash scripts/git-hooks/mx/add-new-repo.sh &lt;url&gt;
 </code></pre>
 <p>With options:</p>
 <pre><code class="language-bash"># Custom location
-npm run repo:add &lt;url&gt;  # Then choose option 5 for custom path
+bash scripts/git-hooks/mx/add-new-repo.sh &lt;url&gt;  # Then choose option 5 for custom path
 
 # Skip submodule commit
 
@@ -599,7 +599,7 @@ npm run repo:add &lt;url&gt;  # Then choose option 5 for custom path
 <p>Manual control:</p>
 <pre><code class="language-bash"># Individual steps if automation fails
 git submodule add &lt;url&gt; packages/name
-npm run mx:onboard packages/name
+bash scripts/git-hooks/mx/onboard-repo.sh packages/name
 # ... etc
 </code></pre>
 <h3 id="section-4-self-documenting" tabindex="-1">4. Self-Documenting</h3>
@@ -697,7 +697,7 @@ npm run mx:onboard packages/name
 <p>An AI agent can now add repositories without asking me. A human can add repositories without reading 5 documents.</p>
 <h3 id="reusability" tabindex="-1">Reusability</h3>
 <p>The script has been used zero times since creation (it's 10 minutes old). But the next time I need to add a repository, I won't need Claude, and I'll just run:</p>
-<pre><code class="language-bash">npm run repo:add &lt;url&gt;
+<pre><code class="language-bash">bash scripts/git-hooks/mx/add-new-repo.sh &lt;url&gt;
 </code></pre>
 <p>And if Claude is helping me with something else, and needs to add a repository, it can now run the same command. We've gone from &quot;Tom knows how to do this&quot; to &quot;the system knows how to do this&quot;.</p>
 <h2 id="the-broader-pattern" tabindex="-1">The Broader Pattern</h2>
@@ -747,7 +747,7 @@ npm run mx:onboard packages/name
 <li>Troubleshooting section</li>
 <li>Example sessions</li>
 </ul>
-<p>NPM command: <code>npm run repo:add &lt;url&gt;</code></p>
+<p>Short command: <code>bash scripts/git-hooks/mx/add-new-repo.sh &lt;url&gt;</code></p>
 <ul>
 <li>Memorable</li>
 <li>Self-documenting in package.json</li>
@@ -931,7 +931,7 @@ Training → Learning → Task → [Learning disappears]
 <pre><code class="language-bash">/maxine i want to add a new repo to packages and onboard it &lt;url&gt;
 </code></pre>
 <h3 id="automation-phase-without-claude" tabindex="-1">Automation Phase (without Claude)</h3>
-<pre><code class="language-bash">npm run repo:add https://github.com/org/repo-name
+<pre><code class="language-bash">bash scripts/git-hooks/mx/add-new-repo.sh https://github.com/org/repo-name
 </code></pre>
 <h3 id="the-script" tabindex="-1">The Script</h3>
 <pre><code class="language-bash">#!/bin/bash
@@ -967,7 +967,7 @@ Training → Learning → Task → [Learning disappears]
           <h2 id="reader-notice-heading">About this page</h2>
           <ul>
             <li>Written by Tom Cranstoun.</li>
-            <li>Last changed on 2026-11-30.</li>
+            <li>Last changed on 2026-12-15.</li>
           </ul>
         </footer>
 
