@@ -15,13 +15,10 @@
 // detect -> extract -> classify shape for raster, svg, html, markdown, shell,
 // and sidecar carriers.
 //
-// SINGLE SOURCE OF TRUTH — this module exists as two byte-identical copies:
-//   - mx-site/js/mx-inspector-core.js                             (canonical; edit here)
-//   - distributions/mx-inspector/v1.0.0/lib/mx-inspector-core.js  (shipped CLI copy)
-// The audit-site loads the first; the packaged CLI loads the second. Edit the
-// canonical file, then copy it across so both run identical code.
-// scripts/check_inspector_core_sync.py (SessionStart gate + CI) fails the build
-// if the two diverge.
+// SINGLE SOURCE OF TRUTH - this file is the only copy in the repository. The
+// MX reader (packages/mx-reader/src/read.js) imports it in place; the reader's
+// publish build copies it into the package, so a published reader runs the
+// same code the site and the CLI run.
 
 export const MX_NAMESPACE_PRIMARY = 'https://mx.allabout.network/ns/1.0';
 export const MX_NAMESPACE_LEGACY = 'https://schemas.cognovamx.com/mx/1.0/';
@@ -35,15 +32,15 @@ export const PIVOT_COPY = {
     cta: 'Commission an audit',
     href: '/services/',
   },
-  'eaa-tagged': {
-    headline: 'This file is accessible. It is not attested.',
-    body: 'A tagged structure tree is here — a screen reader can walk it, and the file qualifies for EAA Directive 2019/882 conformance review. What it lacks is the MX evidence chain: provenance, responsible-person identifier, machine-readable claims. Without that chain, a regulator or AI agent cannot verify who authored the file or what canon it cites. We rebuild documents into MX Compatible PDFs that carry the full chain.',
+  tagged: {
+    headline: 'This file declares PDF/UA. It is not attested.',
+    body: 'The file declares PDF/UA-1 (pdfuaid:Part), the sign that it carries a tagged structure tree a screen reader can walk. This inspector reads that declaration; it does not validate the file against PDF/UA, and it gives no conformance verdict under any law. What it lacks is the MX evidence chain: provenance, responsible-person identifier, machine-readable claims. Without that chain, a regulator or AI agent cannot verify who authored the file or what canon it cites. We rebuild documents into MX Compatible PDFs that carry the full chain.',
     cta: 'Add the MX chain',
     href: '/services/',
   },
   plain: {
     headline: 'This file is a picture of a document.',
-    body: 'There is no tagged structure tree, so a screen reader has to guess and an AI agent has to do vision-based reconstruction. There is no MX metadata, so machines cannot verify what the file claims. This is the bar EAA Directive 2019/882 raised on 28 June 2025. We rebuild documents from source into accessible, machine-readable PDFs that carry their own evidence.',
+    body: 'There is no tagged structure tree, so a screen reader has to guess and an AI agent has to do vision-based reconstruction. There is no MX metadata, so machines cannot verify what the file claims. Without that structure the file is hard to read with assistive technology. We rebuild documents from source into accessible, machine-readable PDFs that carry their own evidence.',
     cta: 'Rebuild this to MX',
     href: '/services/',
   },
@@ -123,24 +120,33 @@ export function readResponsiblePersonFromXmp(metadata) {
 }
 
 export async function readPdfMetadata(pdfDoc) {
+  let markInfo = null;
+  try {
+    // /MarkInfo /Marked true is the file's own statement that it is tagged.
+    if (typeof pdfDoc.getMarkInfo === 'function') markInfo = await pdfDoc.getMarkInfo();
+  } catch (_) { /* unreadable: left null, reported as not read */ }
   try {
     const meta = await pdfDoc.getMetadata();
-    return { info: meta.info || null, metadata: meta.metadata || null };
+    return { info: meta.info || null, metadata: meta.metadata || null, markInfo };
   } catch (e) {
-    return { info: null, metadata: null, error: e.message };
+    return { info: null, metadata: null, markInfo, error: e.message };
   }
 }
 
 export function detectTaggedTree(metadata) {
-  // pdf.js does NOT expose /MarkInfo directly in getMetadata, so we read
-  // the XMP claim of pdfuaid:Part=1 (PDF/UA-1 conformance declaration) as a
-  // strong proxy. Absence of pdfuaid:Part is not a definitive "no tagged
-  // tree" answer, but presence is a definitive yes.
-  const pdfuaPart = readXmpField(metadata.metadata, 'pdfuaid:Part') ||
-    readXmpField(metadata.metadata, 'Part');
+  // The tagged structure is read from the catalog's /MarkInfo, never inferred
+  // from the PDF/UA identification: that identification is written only when
+  // veraPDF passed the file, so a tagged file without it is the normal case,
+  // and an identification is not evidence of a structure tree. The
+  // identification (pdfuaid:part) is reported alongside, as declared, and is
+  // not validated here.
+  const pdfuaPart = readXmpField(metadata.metadata, 'pdfuaid:part') ||
+    readXmpField(metadata.metadata, 'pdfuaid:Part');
+  const marked = metadata.markInfo ? metadata.markInfo.Marked === true : null;
   return {
+    marked,
     pdfuaPart: pdfuaPart || null,
-    hasTaggedClaim: Boolean(pdfuaPart),
+    hasTaggedClaim: marked === true,
   };
 }
 
@@ -154,6 +160,54 @@ export function detectMxMetadata(metadata) {
     if (v) return { present: true, sampleField: c, sampleValue: v };
   }
   return { present: false };
+}
+
+// The items of an XMP rdf:Bag / rdf:Seq for one mx:* field, read from the RAW
+// XMP packet. pdf.js's metadata parser flattens a Bag's child text nodes into
+// one string with no separator ("humans, machines" arrives as
+// "humansmachines"), so a list-typed field must be re-read from the raw XML
+// to display truthfully. Pure, exported for the test.
+export function bagItemsFromRawXmp(rawXmp, fieldName) {
+  if (!rawXmp) return null;
+  const field = new RegExp(`<mx:${fieldName}[^>]*>([\\s\\S]*?)</mx:${fieldName}>`, 'i').exec(rawXmp);
+  if (!field) return null;
+  const items = [...field[1].matchAll(/<rdf:li[^>]*>([\s\S]*?)<\/rdf:li>/gi)]
+    .map((m) => m[1].trim())
+    .filter(Boolean);
+  return items.length ? items : null;
+}
+
+// Every mx:* field the XMP packet carries, as a name -> value map for the
+// field table, so the PDF path lists the full normal MX metadata the same
+// way every other carrier does. The provenance payload is excluded here:
+// it is a whole JSON document, and the evidence-chain explorer renders it.
+// List-typed fields (rdf:Bag) are re-read from the raw XMP so their items
+// stay separated - see bagItemsFromRawXmp.
+export function readMxFieldTable(metadata) {
+  const md = metadata && metadata.metadata;
+  const out = {};
+  if (!md || typeof md.getAll !== 'function') return out;
+  const all = md.getAll() || {};
+  let rawXmp = null;
+  try {
+    if (typeof md.getRaw === 'function') rawXmp = md.getRaw();
+  } catch { /* raw packet unavailable - fall back to the parsed values */ }
+  for (const key of Object.keys(all)) {
+    const m = key.match(/^mx:(.+)$/i);
+    if (!m) continue;
+    const name = m[1];
+    if (/^provenanceaipayload$/i.test(name)) continue;
+    const value = all[key];
+    if (value === null || value === undefined || value === '') continue;
+    const label = name.charAt(0).toUpperCase() + name.slice(1);
+    const bagItems = bagItemsFromRawXmp(rawXmp, name);
+    if (bagItems) {
+      out[label] = bagItems.join(', ');
+    } else {
+      out[label] = Array.isArray(value) ? value.join(', ') : String(value);
+    }
+  }
+  return out;
 }
 
 export function detectProvenanceAiPayload(metadata) {
@@ -196,23 +250,48 @@ export function detectProvenanceSchemaVersion(parsed) {
   return null;
 }
 
+// Detail-line builders for classify()'s evidence rows, extracted so the
+// row assembly stays a flat list rather than a nest of ternaries.
+function mxNamespaceDetail(findings) {
+  if (!findings.mxMeta.present) return 'No mx:* fields detected in the XMP packet.';
+  const count = findings.fields ? Object.keys(findings.fields).length : 0;
+  if (count) return `${count} mx:* field(s) in the packet - listed in the MX metadata table below.`;
+  return `${findings.mxMeta.sampleField} = ${String(findings.mxMeta.sampleValue).slice(0, 80)}`;
+}
+
+function provenanceDetail(findings) {
+  if (!findings.provenance.present) return 'mx:ProvenanceAiPayload field absent.';
+  if (!findings.provenance.parsed) return `Payload present but does not parse as JSON: ${findings.provenance.parseError}`;
+  const steps = Array.isArray(findings.provenance.parsed.steps) ? findings.provenance.parsed.steps : [];
+  const decisions = steps.filter((s) => s && s.decision && typeof s.decision === 'object').length;
+  const decided = decisions ? ` (${decisions} decider decision(s), listed in the Decisions table)` : '';
+  return `${steps.length} step(s) recorded${decided}; operator: ${findings.provenance.parsed.operator || 'unknown'}`;
+}
+
+function taggedTreeDetail(tagged) {
+  const marked = {
+    true: 'MarkInfo /Marked true (tagged structure tree).',
+    false: 'MarkInfo does not mark the file as tagged.',
+  }[String(tagged.marked)] || 'MarkInfo could not be read.';
+  const identification = tagged.pdfuaPart
+    ? ` PDF/UA-${tagged.pdfuaPart} identification declared (pdfuaid:part); not validated here.`
+    : ' No PDF/UA identification (an MX render writes one only when veraPDF passes the file).';
+  return marked + identification;
+}
+
 export function classify(findings) {
   const evidence = [
     {
       key: 'tagged-tree',
       label: 'Tagged structure (ISO 14289-1)',
       status: findings.tagged.hasTaggedClaim ? 'pass' : 'fail',
-      detail: findings.tagged.pdfuaPart
-        ? `pdfuaid:Part = ${findings.tagged.pdfuaPart}`
-        : 'pdfuaid:Part not declared in XMP packet.',
+      detail: taggedTreeDetail(findings.tagged),
     },
     {
       key: 'mx-namespace',
       label: 'MX XMP namespace present',
       status: findings.mxMeta.present ? 'pass' : 'fail',
-      detail: findings.mxMeta.present
-        ? `${findings.mxMeta.sampleField} = ${String(findings.mxMeta.sampleValue).slice(0, 80)}`
-        : 'No mx:* fields detected in the XMP packet.',
+      detail: mxNamespaceDetail(findings),
     },
     {
       key: 'provenance-ai',
@@ -220,11 +299,7 @@ export function classify(findings) {
       status: findings.provenance.present
         ? (findings.provenance.parsed ? 'pass' : 'fail')
         : 'fail',
-      detail: findings.provenance.present
-        ? (findings.provenance.parsed
-          ? `${findings.provenance.parsed.steps?.length || 0} step(s) recorded; operator: ${findings.provenance.parsed.operator || 'unknown'}`
-          : `Payload present but does not parse as JSON: ${findings.provenance.parseError}`)
-        : 'mx:ProvenanceAiPayload field absent.',
+      detail: provenanceDetail(findings),
     },
     {
       key: 'responsible-person',
@@ -272,7 +347,9 @@ export function classify(findings) {
   if (findings.tagged.hasTaggedClaim && findings.mxMeta.present) {
     tier = 'mx';
   } else if (findings.tagged.hasTaggedClaim) {
-    tier = 'eaa-tagged';
+    // Tagged only: tagged structure, no MX metadata. (Before 2026-10-09 this
+    // tier was called 'eaa-tagged'; readers of old reports should map it here.)
+    tier = 'tagged';
   } else {
     tier = 'plain';
   }
@@ -297,6 +374,16 @@ export function makeReportMarkdown(file, classification, findings) {
     lines.push(`| ${row.label} | ${row.status} | ${row.detail} |`);
   }
   lines.push('');
+  if (findings.fields && Object.keys(findings.fields).length) {
+    lines.push('## MX metadata');
+    lines.push('');
+    lines.push('| Field | Value |');
+    lines.push('|-------|-------|');
+    for (const [k, v] of Object.entries(findings.fields)) {
+      lines.push(`| ${k} | ${String(v).replace(/\|/g, '\\|').slice(0, 200)} |`);
+    }
+    lines.push('');
+  }
   if (findings.responsiblePerson) {
     lines.push('## Responsible Person');
     lines.push('');
@@ -327,6 +414,7 @@ export async function inspectPdfDoc(pdfDoc) {
   const meta = await readPdfMetadata(pdfDoc);
   const tagged = detectTaggedTree(meta);
   const mxMeta = detectMxMetadata(meta);
+  const fields = readMxFieldTable(meta);
   const provenance = detectProvenanceAiPayload(meta);
   const provenanceSchemaVersion = detectProvenanceSchemaVersion(provenance.parsed);
   const parties = readPartiesFromPayload(provenance.parsed);
@@ -335,7 +423,7 @@ export async function inspectPdfDoc(pdfDoc) {
     || provenance.parsed?.responsiblePerson
     || null;
 
-  const findings = { info: meta.info, tagged, mxMeta, provenance, provenanceSchemaVersion, parties, responsiblePerson, carrier: 'pdf' };
+  const findings = { info: meta.info, tagged, mxMeta, fields, provenance, provenanceSchemaVersion, parties, responsiblePerson, carrier: 'pdf' };
   const classification = classify(findings);
   return { findings, classification };
 }
@@ -476,6 +564,36 @@ export function extractSvgMx(text) {
   return parseYamlSubset(yamlFromCommentBlock(body) || body);
 }
 
+// Extract an embedded AI-governance provenance chain from a non-PDF carrier.
+// A decorated raster carries it in the XMP packet (mx:ProvenanceAiPayload); an
+// SVG in a <metadata id="mx-provenance"> CDATA element; an HTML page in a
+// <script type="application/json" id="mx-provenance"> block. Other carriers do
+// not embed one. Returns the same { present, parsed, parseError } shape the PDF
+// path (detectProvenanceAiPayload) produces, so the shell is carrier-agnostic.
+export function extractProvenanceFromCarrier({ carrier, bytes, text } = {}) {
+  const asText = () => (typeof text === 'string' ? text : bytesToLatin1(bytes));
+  let raw = null;
+  if (carrier === 'raster') {
+    const xmp = extractXmpPacket(bytesToLatin1(bytes != null ? bytes : text));
+    if (xmp) raw = parseXmpFields(xmp).provenanceAiPayload || null;
+  } else if (carrier === 'svg') {
+    const block = asText().match(/<metadata\b[^>]*id=["']mx-provenance["'][^>]*>([\s\S]*?)<\/metadata>/i);
+    if (block) {
+      const cdata = block[1].match(/<!\[CDATA\[([\s\S]*?)\]\]>/);
+      raw = (cdata ? cdata[1] : block[1]).trim();
+    }
+  } else if (carrier === 'html') {
+    const block = asText().match(/<script\b[^>]*id=["']mx-provenance["'][^>]*>([\s\S]*?)<\/script>/i);
+    if (block) raw = block[1].trim();
+  }
+  if (!raw) return { present: false };
+  try {
+    return { present: true, parsed: JSON.parse(raw), raw };
+  } catch (e) {
+    return { present: true, parsed: null, raw, parseError: e.message };
+  }
+}
+
 export function extractHtmlMx(text) {
   const fields = {};
   const blk = text.match(/MX-SOURCE-FRONTMATTER:START[\s\S]*?MX-SOURCE-FRONTMATTER:END/);
@@ -541,10 +659,137 @@ export function classifyGeneric(carrier, fields, extra = {}) {
   return { tier: present ? 'mx' : 'plain', evidence };
 }
 
+// ─── Profile check ─────────────────────────────────────────────────────────
+// A document's `type` routes it to a profile in the field dictionary; the
+// profile names the fields that kind of document must and should carry. The
+// table is mx-site/canon/profiles.json, generated from the dictionary by the
+// same code the repository validator uses, so the browser and the validator
+// judge a file against one list. parseYamlSubset drops block parents
+// (`parties:`, `inherentRisk:`), so presence is read from every key name in
+// the source YAML, at any depth.
+
+// Every key name in a YAML block, block parents and list-item keys included.
+export function frontmatterKeys(yaml) {
+  const keys = new Set();
+  for (const raw of String(yaml || '').split(/\r?\n/)) {
+    const m = raw.replace(/\t/g, '  ').match(/^\s*(?:-\s+)?([A-Za-z0-9_.-]+):(?:\s|$)/);
+    if (m && !/^\s*#/.test(raw)) keys.add(lcKey(m[1].split('.').pop()));
+  }
+  return keys;
+}
+
+// The regimes a document claims evidence for, from its jurisdictionalEvidence
+// block: [{ regime, refs }], refs being the clause/control/article/function
+// lines under that regime as plain text. Empty when the block is absent.
+export function readJurisdictionalEvidence(yaml) {
+  const lines = String(yaml || '').replace(/\t/g, '  ').split(/\r?\n/);
+  const start = lines.findIndex((l) => /^\s*jurisdictionalEvidence:\s*$/.test(l));
+  if (start < 0) return [];
+  const indent = (l) => l.match(/^\s*/)[0].length;
+  const base = indent(lines[start]);
+  const out = [];
+  let regimeIndent = null;
+  for (let i = start + 1; i < lines.length; i += 1) {
+    const l = lines[i];
+    if (!l.trim() || /^\s*#/.test(l)) continue;
+    if (indent(l) <= base) break;
+    if (regimeIndent === null) regimeIndent = indent(l);
+    const m = l.trim().match(/^([A-Za-z0-9][A-Za-z0-9-]*):\s*(.*)$/);
+    if (indent(l) === regimeIndent && m) {
+      out.push({ regime: m[1], refs: m[2] ? [m[2]] : [] });
+    } else if (out.length) {
+      out[out.length - 1].refs.push(l.trim());
+    }
+  }
+  return out.map((e) => ({ regime: e.regime, refs: e.refs.join(' ').replace(/\s+/g, ' ').trim() }));
+}
+
+// The source YAML block a text carrier holds, or null. The same wrappers the
+// field extractors read.
+export function sourceYamlFor(carrier, text) {
+  const t = String(text || '');
+  if (carrier === 'shell') {
+    const lines = t.split(/\r?\n/);
+    let s = -1; let e = -1;
+    for (let i = 0; i < Math.min(lines.length, 80); i += 1) {
+      if (/^#\s*---\s*$/.test(lines[i])) { if (s < 0) s = i; else { e = i; break; } }
+    }
+    return s >= 0 && e >= 0 ? lines.slice(s + 1, e).map((l) => l.replace(/^#\s?/, '')).join('\n') : null;
+  }
+  if (carrier === 'markdown') {
+    const m = t.match(/^﻿?---\r?\n([\s\S]*?)\r?\n---/);
+    return m ? m[1] : null;
+  }
+  if (carrier === 'sidecar') {
+    const m = t.match(/^﻿?---\r?\n([\s\S]*?)\r?\n---/);
+    return m ? m[1] : t;
+  }
+  if (carrier === 'html') {
+    const blk = t.match(/MX-SOURCE-FRONTMATTER:START[\s\S]*?MX-SOURCE-FRONTMATTER:END/);
+    return blk ? yamlFromCommentBlock(blk[0]) : null;
+  }
+  if (carrier === 'svg') {
+    const block = t.match(/<metadata\b[^>]*id=["']mx-metadata["'][^>]*>([\s\S]*?)<\/metadata>/i);
+    if (!block) return null;
+    const cdata = block[1].match(/<!\[CDATA\[([\s\S]*?)\]\]>/);
+    const body = cdata ? cdata[1] : block[1];
+    return yamlFromCommentBlock(body) || body;
+  }
+  return null;
+}
+
+// Evidence rows for a document's profile. profileData is the served
+// profiles.json object, or null when it could not be loaded. Never a
+// compliance verdict: a profile says which fields a kind of document carries,
+// and regime evidence is the publisher's claim of relevance.
+export function checkProfile({ fields = {}, yaml = null, profileData = null } = {}) {
+  if (yaml == null) return { rows: [], profile: null };
+  if (!profileData || !profileData.profiles) {
+    return {
+      profile: null,
+      rows: [{ key: 'profile-required', label: 'Profile fields', status: 'na', detail: 'Profile data unavailable (canon/profiles.json could not be loaded), so the profile was not checked.' }],
+    };
+  }
+  const keys = frontmatterKeys(yaml);
+  const has = (f) => keys.has(f) || fields[f] !== undefined;
+  const type = fields.type || fields.contentType || null;
+  const routed = (type && profileData.contentTypeToProfile && profileData.contentTypeToProfile[type]) || 'core';
+  const def = profileData.profiles[routed] || profileData.profiles.core || { required: [], recommended: [] };
+  const missing = (def.required || []).filter((f) => !has(f));
+  const absent = (def.recommended || []).filter((f) => !has(f) && !(def.required || []).includes(f));
+  const via = type ? `type ${type} -> profile ${routed}` : `no type declared -> profile ${routed}`;
+  const rows = [
+    {
+      key: 'profile-required',
+      label: `Profile ${routed}: required fields`,
+      status: missing.length ? 'fail' : 'pass',
+      detail: missing.length
+        ? `${via}. Missing: ${missing.join(', ')}.`
+        : `${via}. All ${(def.required || []).length} required field(s) present.`,
+    },
+    {
+      key: 'profile-recommended',
+      label: `Profile ${routed}: recommended fields`,
+      status: absent.length ? 'na' : 'pass',
+      detail: absent.length ? `Recommended, not required: ${absent.join(', ')}.` : 'All recommended fields present.',
+    },
+  ];
+  const claims = readJurisdictionalEvidence(yaml);
+  if (claims.length) {
+    rows.push({
+      key: 'regime-evidence',
+      label: 'Regime evidence claimed',
+      status: 'na',
+      detail: `${claims.map((c) => (c.refs ? `${c.regime} (${c.refs})` : c.regime)).join('; ')}. The publisher's claim of relevance, not a compliance verdict.`,
+    });
+  }
+  return { profile: { type, profile: routed, missing, recommendedAbsent: absent, regimeEvidence: claims }, rows };
+}
+
 // Top-level carrier-agnostic entry for every carrier except PDF (PDFs go through
 // inspectPdfDoc, since the caller already holds a pdf.js document). Returns the
 // same { findings, classification } shape as the PDF path.
-export function inspectCarrier({ carrier, filename, bytes, text } = {}) {
+export function inspectCarrier({ carrier, filename, bytes, text, profileData = null } = {}) {
   const c = carrier || detectCarrierFromName(filename);
   const asText = () => (typeof text === 'string' ? text : bytesToLatin1(bytes));
   let fields = {};
@@ -552,6 +797,9 @@ export function inspectCarrier({ carrier, filename, bytes, text } = {}) {
 
   if (c === 'raster') {
     fields = extractRasterMx(bytes != null ? bytes : text);
+    // An image's embedded description is its alt-text-equivalent - the accessibility
+    // signal a carrier-level check can honestly report for a raster file.
+    if (fields.description) accessibility = 'Carries a description (alt-text) in metadata.';
   } else if (c === 'svg') {
     const t = asText();
     fields = extractSvgMx(t);
@@ -571,6 +819,11 @@ export function inspectCarrier({ carrier, filename, bytes, text } = {}) {
     };
   }
 
+  const provenance = extractProvenanceFromCarrier({ carrier: c, bytes, text });
   const classification = classifyGeneric(c, fields, { accessibility });
-  return { findings: { carrier: c, fields, accessibility }, classification };
+  // The profile rows add to the evidence; they never change the tier.
+  const yaml = c === 'raster' ? null : sourceYamlFor(c, asText());
+  const { rows, profile } = checkProfile({ fields, yaml, profileData });
+  classification.evidence.push(...rows);
+  return { findings: { carrier: c, fields, accessibility, provenance, profile }, classification };
 }
