@@ -1,0 +1,33 @@
+/* Link peek (intent-cms/lib/peek.cjs): the small preview picture shown when a link to a page or
+   document on this site is pointed at or focused. One popover for the page, drawn by js/mx-peek.js.
+   The picture has a fixed shape, so nothing on the page shifts; it takes the page's colour scheme
+   from system colours; and it fades in only when the reader has not asked for less motion. */
+.mx-peek {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0.25rem;
+  border: 1px solid color-mix(in srgb, CanvasText 40%, Canvas);
+  border-radius: 0.5rem;
+  background: Canvas;
+  color: CanvasText;
+  inline-size: min(30rem, calc(100vw - 1rem));
+  overflow: hidden;
+}
+
+.mx-peek img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 8 / 5;
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, CanvasText 8%, Canvas);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mx-peek:popover-open { animation: mx-peek-in 0.14s ease-out; }
+}
+
+@keyframes mx-peek-in { from { opacity: 0; } }
+
+@media print { .mx-peek { display: none; } }

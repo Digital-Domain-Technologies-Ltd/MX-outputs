@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="mx:cog" content="v1 spec=https://mx.allabout.network/cog.html runtime=https://mx.allabout.network/cog-runtime.html">
+  <!-- MX-SOURCE-FRONTMATTER:START -->
+<!--
+---
+"@context": https://mx.allabout.network/canon/context.json
+title: "What HubSpot's Agent Grader Measures, and What It Misses"
+description: "HubSpot's free Agent Grader sends a browsing agent through a site like a buyer and scores it out of 100. We ran mx.allabout.network through it on 18 December 2026 and scored 78, with two useful catches. The 25 leaderboard sites score 91 to 97, and 45 of the 100 points go to chat, forms and booking, which says more about a sales funnel than about what a machine can read, trust and check."
+author: Tom Cranstoun
+created: "2026-12-19"
+modified: "2026-12-19"
+version: "0.1"
+category: mx-content
+type: blog-post
+tags: [watching-the-agents, agent-readiness, agent-grader, hubspot, leaderboard, machine-experience]
+mx:
+  mxSpecVersion: "0.9"
+  x-mx-contentState: draft
+  servedAt: https://mx.allabout.network/blog/drafts/watching-the-agents/what-hubspots-agent-grader-measures-and-what-it-misses.html
+  runbook: "Draft in the Watching the Agents section, dated 19 December 2026. Written after Tom's reply to Desk's Agent Grader assessment on 19 December 2026, asking for a blog post, the leaderboard read, the high earners and their scores listed, and a PIM to audit them and compare. The Agent Grader report for mx.allabout.network and the leaderboard were read on 18 and 19 December 2026, and every figure comes from them. The comparison audit of the leaderboard sites is proposed in the PIM hubspot-agent-grader-leaderboard comparison record and has not run; if it runs, update this post with the results rather than starting a new one. No prices. This post stays unpublished until Tom or Scott publishes it. Awaiting the Humanizer pass. Do not add it to a site index or a LinkedIn draft as part of the draft change."
+  audience:
+    - humans
+    - machines
+  aiAssistance: welcome
+  provenanceOrigin: ai-assisted
+  partOf: https://mx.allabout.network/blog/drafts/watching-the-agents/
+  canonicalUri: https://mx.allabout.network/blog/drafts/watching-the-agents/what-hubspots-agent-grader-measures-and-what-it-misses.html
+  corroboratedBy:
+    - https://agentgrader.org/agentgrader/r/TvCw3aWE
+    - https://agentgrader.org/leaderboard
+    - https://agentgrader.org/
+  contextProvides:
+    - "HubSpot's Agent Grader graded mx.allabout.network 78/100 on 18 December 2026: Findability 14/25, Legibility 28/30, Chatability 4/10, Convertability 32/35, ranked #1087 globally."
+    - "The report said /llms.txt on mx.allabout.network returned a web page rather than a text file; at 00:04 UTC on 19 December 2026 it served plain text."
+    - "Asked by name, Gemini described CogNovaMX as a Matrix homeserver, reasoning from the mx. subdomain."
+    - "The Agent Grader leaderboard on 19 December 2026 listed 25 sites from 24 companies scoring 91 to 97."
+    - "Agent Grader gives 10 points to Chatability and 35 to Convertability, 45 of 100 in total."
+  stability: stable
+  purpose: "Read HubSpot's Agent Grader and its leaderboard calmly, show what its score rewards and what it leaves out, and invite site owners gently to see how their own site reads to a machine."
+  refersTo:
+    - https://mx.allabout.network/blog/drafts/watching-the-agents/
+  quotes:
+    - "The 25 highest-scoring sites graded so far, by each site's latest grade."
+    - "/llms.txt answers with a web page (an app shell or a not-found page), not a text file."
+    - "Based on the URL structure and naming conventions, CogNovaMX (mx.allabout.network) is a Matrix homeserver."
+    - "Can an agent talk to your website's chatbot or agent endpoint?"
+    - "Can an agent fill out a form and pick a time to meet?"
+---
+-->
+<!-- MX-SOURCE-FRONTMATTER:END -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Tom Cranstoun">
+  <meta name="description" content="HubSpot's free Agent Grader sends a browsing agent through a site like a buyer and scores it out of 100. We ran mx.allabout.network through it on 18 December 2026 and scored 78, with two useful catches. The 25 leaderboard sites score 91 to 97, and 45 of the 100 points go to chat, forms and booking, which says more about a sales funnel than about what a machine can read, trust and check.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://mx.allabout.network/blog/drafts/watching-the-agents/what-hubspots-agent-grader-measures-and-what-it-misses.html">
+  <link rel="alternate" type="text/markdown" href="what-hubspots-agent-grader-measures-and-what-it-misses.md">
+  <link rel="alternate" type="text/markdown" href="what-hubspots-agent-grader-measures-and-what-it-misses.cog.md" title="COG">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mx.allabout.network/blog/drafts/watching-the-agents/what-hubspots-agent-grader-measures-and-what-it-misses.html">
+  <meta property="og:title" content="What HubSpot's Agent Grader Measures, and What It Misses | CogNovaMX">
+  <meta property="og:description" content="HubSpot's free Agent Grader sends a browsing agent through a site like a buyer and scores it out of 100. We ran mx.allabout.network through it on 18 December 2026 and scored 78, with two useful catches. The 25 leaderboard sites score 91 to 97, and 45 of the 100 points go to chat, forms and booking, which says more about a sales funnel than about what a machine can read, trust and check.">
+  <meta property="og:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta property="og:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="CogNovaMX">
+  <meta property="og:locale" content="en_GB">
+  <meta property="article:published_time" content="2026-12-19">
+  <meta property="article:author" content="Tom Cranstoun">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What HubSpot's Agent Grader Measures, and What It Misses | CogNovaMX">
+  <meta name="twitter:description" content="HubSpot's free Agent Grader sends a browsing agent through a site like a buyer and scores it out of 100. We ran mx.allabout.network through it on 18 December 2026 and scored 78, with two useful catches. The 25 leaderboard sites score 91 to 97, and 45 of the 100 points go to chat, forms and booking, which says more about a sales funnel than about what a machine can read, trust and check.">
+  <meta name="twitter:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta name="twitter:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta name="twitter:site" content="@ddttomtom">
+
+  <!-- Discovery -->
+  <link rel="llms-txt" href="/llms.txt">
+  <link rel="ai-usage" type="application/json" href="/AI-USAGE.json" title="MX AI Usage Declaration">
+
+  <!-- MX Carrier -->
+  <meta name="mx:status" content="draft">
+  <meta name="mx:contentType" content="blog-post">
+  <meta name="mx:audience" content="humans, machines">
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
+       never emitted here; a served page says what the document is, not how this
+       estate is organised. Stewardship lives in the markdown source. -->
+  <meta name="mx:name" content="What HubSpot's Agent Grader Measures, and What It Misses">
+  <meta name="mx:type" content="blog-post">
+  <meta name="mx:version" content="0.1">
+  <meta name="mx:author" content="Tom Cranstoun">
+  <link rel="mx" href="https://mx.allabout.network/blog/drafts/watching-the-agents/what-hubspots-agent-grader-measures-and-what-it-misses.html">
+  <!-- WICG AI Content Disclosure (https://github.com/WICG/proposals/issues/261) - derived from /AI-USAGE.json per the MX AI Usage Declaration draft §4.7 -->
+  <meta name="ai-disclosure" content="ai-assisted">
+
+  <title>What HubSpot's Agent Grader Measures, and What It Misses</title>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "name": "What HubSpot's Agent Grader Measures, and What It Misses",
+      "headline": "What HubSpot's Agent Grader Measures, and What It Misses",
+      "description": "HubSpot's free Agent Grader sends a browsing agent through a site like a buyer and scores it out of 100. We ran mx.allabout.network through it on 18 December 2026 and scored 78, with two useful catches. The 25 leaderboard sites score 91 to 97, and 45 of the 100 points go to chat, forms and booking, which says more about a sales funnel than about what a machine can read, trust and check.",
+      "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "author": {
+        "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mx.allabout.network/blog/drafts/watching-the-agents/what-hubspots-agent-grader-measures-and-what-it-misses.html"
+      },
+      "articleSection": "Machine Experience",
+      "keywords": [
+        "machine-experience",
+        "ai-agents"
+      ],
+      "wordCount": 1044,
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mx.allabout.network/blog/drafts/watching-the-agents/what-hubspots-agent-grader-measures-and-what-it-misses.html",
+      "name": "What HubSpot's Agent Grader Measures, and What It Misses",
+      "url": "https://mx.allabout.network/blog/drafts/watching-the-agents/what-hubspots-agent-grader-measures-and-what-it-misses.html",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "33 Merchant Way",
+        "addressLocality": "York",
+        "postalCode": "YO23 3TS",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person",
+      "name": "Tom Cranstoun",
+      "url": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html",
+      "worksFor": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/tom-cranstoun/",
+        "https://twitter.com/ddttomtom",
+        "https://allabout.network",
+        "https://github.com/ddttom",
+        "https://orcid.org/0009-0008-7527-6286"
+      ],
+      "email": "tom@digitaldomaintechnologies.com",
+      "image": "https://mx.allabout.network/images/avatars/tom-avatar.png"
+    }
+  ]
+}
+  </script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../../../css/mx-unified.css">
+  <link rel="stylesheet" href="../../../css/mx-blog.css">
+</head>
+<body>
+  <!-- Skip to Content Link (WCAG Accessibility) -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="CogNovaMX home">
+        <img src="../../../images/logo.webp" srcset="../../../images/logo.webp 1x, ../../../images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager">
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+      <nav class="header-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+        <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+        <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+        <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+        <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first." aria-current="page">Blog</a>
+        <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+        <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="blog-page" aria-label="Article">
+
+      <!-- Blog Introduction -->
+      <aside class="blog-introduction" aria-label="Blog introduction" data-component="blog-header">
+        <div class="introduction-content" role="presentation">
+          <a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html" aria-label="View Tom Cranstoun's profile">
+            <img src="../../../images/avatars/tom-avatar.png"
+                 alt="Tom Cranstoun profile picture"
+                 class="author-image" width="80" height="80" loading="lazy">
+          </a>
+          <div class="introduction-text" role="presentation">
+            <p class="introduction-message">Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.</p>
+            <address class="author-name">Author: <strong>Tom Cranstoun</strong></address>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Collapsible Index (TOC) - Pre-collapsed -->
+      <details id="index" class="table-of-contents" data-state="initially-collapsed">
+        <summary data-tour-id="post-contents" data-tour-description="The article's index: jump to any section of this post.">Index</summary>
+        <nav aria-label="Table of contents">
+          <ul>
+        <li><a href="#how-it-scores">How It Scores</a></li>
+        <li><a href="#our-own-result-78-out-of-100">Our Own Result: 78 out of 100</a></li>
+        <li><a href="#what-the-leaderboard-shows">What the Leaderboard Shows</a></li>
+        <li><a href="#what-it-rewards-and-what-it-leaves-out">What It Rewards, and What It Leaves Out</a></li>
+        <li><a href="#what-comes-next">What Comes Next</a></li>
+        <li><a href="#how-does-your-site-read-to-a-machine">How Does Your Site Read to a Machine?</a></li>
+        <li><a href="#sources">Sources</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <!-- Article -->
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="1044">
+        <header class="article-header">
+          <h1>What HubSpot's Agent Grader Measures, and What It Misses</h1>
+          <div class="article-meta"
+               data-published="2026-12-19"
+               data-modified="2026-12-19"
+               data-reading-time="6 min">
+            <time datetime="2026-12-19">19 December 2026</time>
+            <span>·</span>
+            <span>Tom Cranstoun</span>
+            <span>·</span>
+            <span>6 min read</span>
+          </div>
+        </header>
+
+
+<p>Part of <strong><a href="index.html">Watching the Agents</a></strong>, a record of how ready sites and businesses are for the agents that visit them.</p>
+<p>HubSpot has put out a free public tool called Agent Grader. You give it a domain, and a few minutes later it returns a score out of 100 and a list of fixes. That alone is worth noticing. When a large marketing company builds a grader for how agents use websites, mainstream marketing teams have started to treat machines as visitors to their sites, not just people.</p>
+<p>We ran our own site, mx.allabout.network, through it on 18 December 2026. Then we read its leaderboard.</p>
+<h2 id="how-it-scores" tabindex="-1">How It Scores</h2>
+<p>Agent Grader plays a buyer's agent. It asks ChatGPT and Gemini five buyer searches each, without naming the business, and counts how often they name it. Then it sends a browsing agent through the site to answer buyer questions, try any chat, and fill in an enquiry or booking form. It stops before pressing send.</p>
+<p>The 100 points are split four ways:</p>
+<ul>
+<li><strong>Findability (25):</strong> does the business show up in machine assistants, and can an agent find the booking page?</li>
+<li><strong>Legibility (30):</strong> can an agent answer five common buyer questions and cite a source?</li>
+<li><strong>Chatability (10):</strong> &quot;Can an agent talk to your website's chatbot or agent endpoint?&quot;</li>
+<li><strong>Convertability (35):</strong> &quot;Can an agent fill out a form and pick a time to meet?&quot;</li>
+</ul>
+<h2 id="our-own-result-78-out-of-100" tabindex="-1">Our Own Result: 78 out of 100</h2>
+<p>mx.allabout.network scored <strong>78</strong>, ranked #1087 globally.</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Findability</td>
+<td>14/25</td>
+</tr>
+<tr>
+<td>Legibility</td>
+<td>28/30</td>
+</tr>
+<tr>
+<td>Chatability</td>
+<td>4/10</td>
+</tr>
+<tr>
+<td>Convertability</td>
+<td>32/35</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Some of that is fair and useful. Legibility was strong: the agent answered all five buyer questions with a source. Convertability was strong too: the agent found the enquiry form, chose the right service and filled every required field, with no CAPTCHA in the way.</p>
+<p>Chatability was 4 out of 10, even though the site publishes an agent card at <code>/.well-known/agent-card.json</code>. The card earned the 4 points. The other 6 were lost because there is no chat widget. Findability was 14 out of 25, mostly because neither assistant named us in its buyer searches.</p>
+<p>It also caught two things worth knowing:</p>
+<ul>
+<li><strong><code>/llms.txt</code> returning a web page.</strong> The report said &quot;/llms.txt answers with a web page (an app shell or a not-found page), not a text file.&quot; When we checked again shortly after midnight on 19 December 2026, <code>/llms.txt</code> served plain text as it should. Whether the grader saw a short fault or misread the response, it is the kind of small, concrete check that is easy to miss.</li>
+<li><strong>Gemini mistaking us for something else.</strong> Asked by name what CogNovaMX is, ChatGPT answered accurately. Gemini said: &quot;Based on the URL structure and naming conventions, CogNovaMX (mx.allabout.network) is a Matrix homeserver.&quot; It guessed from the <code>mx.</code> subdomain. That answer wasn't counted in the score, but it shows how a machine assistant can fill a gap with a confident guess when it hasn't read the site.</li>
+</ul>
+<h2 id="what-the-leaderboard-shows" tabindex="-1">What the Leaderboard Shows</h2>
+<p>The leaderboard lists &quot;The 25 highest-scoring sites graded so far, by each site's latest grade.&quot; On 19 December 2026 those 25 sites, from 24 companies, scored between 91 and 97. The top five rows were <a href="http://neuronic.com">neuronic.com</a> (97), <a href="http://qase.io">qase.io</a> and <a href="http://airbyte.io">airbyte.io</a> (95), and <a href="http://airbyte.com">airbyte.com</a> and <a href="http://checklyhq.com">checklyhq.com</a> (94).</p>
+<p>Reading across the rows:</p>
+<ul>
+<li>Every leaderboard site scored 28 or 30 out of 30 on Legibility, and 32 or 35 out of 35 on Convertability.</li>
+<li>12 of the 25 rows scored 4 out of 10 on Chatability, the same as us, and still reached 91 to 93.</li>
+<li>Only one site, <a href="http://bryantworks.com">bryantworks.com</a>, scored full marks on Chatability, and it had the lowest Findability on the board, 17 out of 25.</li>
+</ul>
+<p>So a chat widget is not what puts a site at the top. What the top sites share is pages an agent can answer buyer questions from, and a form or booking route it can complete.</p>
+<h2 id="what-it-rewards-and-what-it-leaves-out" tabindex="-1">What It Rewards, and What It Leaves Out</h2>
+<p>Even so, 45 of the 100 points, Chatability and Convertability together, go to talking to a chat widget, filling in a lead form and picking a time to meet. That is a sales funnel. It is a reasonable thing for a marketing company to measure, and a buyer whose agent wants to book a demo will care about it.</p>
+<p>But it is only part of what it means for a site to be ready for machines. The score does not tell you:</p>
+<ul>
+<li>whether the page structure says what each part of the page is, beyond basic organisation data;</li>
+<li>whether the site is accessible, which helps machines as well as people;</li>
+<li>whether a machine can tell who published something, when, and whether it has been checked or changed;</li>
+<li>whether the site declares its terms, its actions and what an agent may do.</li>
+</ul>
+<p>A site can score in the nineties on a buyer journey and still leave a machine guessing about those things. A site without a chat widget can lose points while serving machines well through declared, readable pages. Machine Experience (MX) is a practice of making content and actions readable and checkable by machines, and from that point of view the missing half matters as much as the measured half.</p>
+<p>The grader's results also come from machine assistants and a browsing agent, so answers can vary from one run to the next. The report itself says: &quot;Answers vary over time and from one person to the next.&quot;</p>
+<h2 id="what-comes-next" tabindex="-1">What Comes Next</h2>
+<p>We plan to run a repeatable audit, using the same checks every time, across the 24 companies on the leaderboard, and compare those results with their Agent Grader scores. The question is simple: are the sites that score highest on a buyer journey also the ones a machine can read, trust and check? We'll share what we find here.</p>
+<h2 id="how-does-your-site-read-to-a-machine" tabindex="-1">How Does Your Site Read to a Machine?</h2>
+<p>If you're curious how your own site reads to the machines that visit it, beyond whether an agent can fill in a form, you're welcome to try it and see. No pressure, and no rush.</p>
+<h2 id="sources" tabindex="-1">Sources</h2>
+<p>HubSpot Agent Grader (2026, December 18). <em>Agent Grader: mx.allabout.network · 78/100</em>. <a href="https://agentgrader.org/agentgrader/r/TvCw3aWE">https://agentgrader.org/agentgrader/r/TvCw3aWE</a></p>
+<p>HubSpot Agent Grader (2026, December 19). <em>Leaderboard: the sites most ready for AI agents</em>. <a href="https://agentgrader.org/leaderboard">https://agentgrader.org/leaderboard</a></p>
+<p>HubSpot Agent Grader (2026). <em>Agent Grader by HubSpot: Is your website ready for AI agents?</em> <a href="https://agentgrader.org/">https://agentgrader.org/</a></p>
+<!-- awaiting Humanizer pass -->
+
+
+        <footer class="reader-notice" aria-labelledby="reader-notice-heading">
+          <h2 id="reader-notice-heading">About this page</h2>
+          <ul>
+            <li>Written by Tom Cranstoun.</li>
+            <li>Last changed on 2026-12-19.</li>
+            <li>Outside sources that make the same claims: <a href="https://agentgrader.org/agentgrader/r/TvCw3aWE" rel="noopener">agentgrader.org/agentgrader/r/TvCw3aWE</a>, <a href="https://agentgrader.org/leaderboard" rel="noopener">agentgrader.org/leaderboard</a> and <a href="https://agentgrader.org/" rel="noopener">agentgrader.org</a>.</li>
+          </ul>
+        </footer>
+
+      </article>
+
+
+      <!-- Post Conclusion: author + CTA + onward links -->
+      <aside class="post-conclusion" aria-label="About the author and next steps" data-tour-id="post-next-steps" data-tour-description="About the author, and where to go next from this article.">
+        <div class="post-conclusion-author">
+          <img src="../../../images/avatars/tom-avatar.png" alt="" class="post-conclusion-avatar" width="72" height="72" loading="lazy">
+          <div class="post-conclusion-author-text">
+            <p class="post-conclusion-eyebrow">About the author</p>
+            <p class="post-conclusion-author-name"><a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html">Tom Cranstoun</a></p>
+            <p class="post-conclusion-author-bio">Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.</p>
+          </div>
+        </div>
+        <div class="post-conclusion-cta">
+          <p class="post-conclusion-eyebrow">Continue the conversation</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
+          <ul class="post-conclusion-links">
+            <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
+            <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>
+            <li><a class="post-conclusion-link" href="https://tg.community" rel="noopener">Join The Gathering</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="../../../images/logo.webp" alt="CogNovaMX, Machine Experience" width="160" height="29" loading="lazy">
+        <p>Making the web, and everything you publish beyond it, work for everyone and everything that uses it.</p>
+      </div>
+      <nav class="footer-links" aria-label="Site links">
+        <p class="footer-heading"><strong>Explore</strong></p>
+        <ul>
+          <li><a href="https://mx.allabout.network/books/">Books</a></li>
+          <li><a href="/learn/">Learn MX</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="https://tityra.com">Audit</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/reginald/">REGINALD</a></li>
+          <li><a href="/the-gathering/">The Gathering</a></li>
+          <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
+        </ul>
+      </nav>
+      <address class="footer-contact">
+        <p class="footer-heading"><strong>Contact</strong></p>
+        <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>
+        <p>Published by Digital Domain Technologies Ltd, trading as CogNovaMX</p>
+      </address>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Digital Domain Technologies Ltd, trading as CogNovaMX. All rights reserved.</span>
+      <span>Designed with Machine Experience in mind.</span>
+    </div>
+  </footer>
+
+  <script src="../../../js/app.js"></script>
+  <script src="../../../js/vendor/webmcp-tour/webmcp-tour.js"></script>
+  <script type="module" src="../../../js/mx-provenance-demo.js"></script>
+</body>
+</html>

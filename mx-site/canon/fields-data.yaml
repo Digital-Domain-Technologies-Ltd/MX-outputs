@@ -1,7 +1,7 @@
 title: MX Field Dictionary — Open Standard (Core)
-version: '6.99'
+version: '7.01'
 created: 2026-02-13T00:00:00.000Z
-modified: '2026-12-16'
+modified: '2026-12-18'
 author: The Gathering
 description: >-
   Open standard canonical MX metadata fields. The Gathering-owned core dictionary covering identity, classification,
@@ -4412,18 +4412,26 @@ mx:
       optionalIn: [core]
       definition: >-
         The reading a term carries in this document, for each term a machine could read more than one way. Each entry
-        names the term, the reading it carries here, and optionally the registry or glossary that defines that reading.
+        names the term, the reading it carries here, optionally the registry or glossary that defines that reading,
+        and optionally the date the document was last checked against that definition.
       example:
         - term: dinner
           reading: the midday meal
           source: datalake/registries/period-terms.cog.md
+        - term: net revenue
+          reading: revenue under the finance team's approved definition, after refunds
+          source: https://example.com/semantic/net-revenue
+          checkedAt: '2026-11-28'
       notes: >-
         A word means different things in different contexts, and a model reading it alone guesses which. This field
         gives the term its address in the document's own context, so the reading travels with the file to every machine
         that reads it rather than living inside one system's runtime. Declare only terms whose reading is genuinely in
         doubt; a term with one reading needs no entry. source is a repo-root-relative path or an https URL and must
-        resolve; reading is plain words a person can check. Distinct from x-mx-aliases, which lists other names for the
-        document itself.
+        resolve; reading is plain words a person can check. For a governed business metric, source is the identifier
+        of the approved definition (an Apache Ossie or RDF term, or a schema:DefinedTerm), and checkedAt (ISO 8601
+        date) records when someone last confirmed this document still matches it; the definition carries its own owner
+        and approval, and who answers for this document stays in stewardship. Distinct from x-mx-aliases, which lists
+        other names for the document itself.
       status: experimental
       profile: core
     - name: aiAssistance
@@ -6023,6 +6031,8 @@ mx:
       definition: >-
         Where the content was made: locality, region, country and countryCode (ISO 3166-1 alpha-2) in words, and latitude
         and longitude in decimal degrees when known. Aligns with Schema.org contentLocation.
+      alignsWith:
+        - schema:contentLocation
       example:
         locality: Paris
         region: Ile-de-France
@@ -6272,6 +6282,21 @@ mx:
       authoring: authored
       definition: Content classification identifier. Context-dependent; prefer existing taxonomies over local values.
       status: canonical
+      profile: core
+    - name: classifications
+      type: array
+      authoring: authored
+      inPlainWords: 'It is classed as {value}.'
+      optionalIn: [core]
+      definition: Every class the described object belongs to, as a list of short camelCase values.
+      example: [family, team, business]
+      notes: >-
+        Where classification names one label for the content, classifications names every class the object itself
+        belongs to, so one record can sit in several groups at once and a machine can list a collection by class
+        without reading each body. First use is the CRM contact, where one person can be family, a team member and a
+        business contact at once (values in use there - family, friend, team, business, acquaintance). Values are
+        local to the collection; prefer an existing taxonomy where one fits.
+      status: experimental
       profile: core
     - name: containsCredential
       type: boolean
@@ -6665,6 +6690,7 @@ mx:
       validValues:
         - accessibility
         - consent
+        - contact
         - dietary
         - favourites
         - health
@@ -6697,7 +6723,10 @@ mx:
         their own reader app's assistant (voice, manner, working habits), standing in for the app's built-in
         personality; it is never matched and never goes to a venue, an identity-layer persona beats the base one, and
         it reaches a hosted model only when guarded and on a turn the person started. A persona holds instructions,
-        not facts about the person. A record that needs two kinds is two cogs, so each carries its own
+        not facts about the person. contact is one person the owner knows, one cog per person: the classes they
+        belong to (classifications), the address or number to use, the others kept on record, and where each
+        came from; it is private by default in practice, names someone other than the owner, and is never matched
+        or sent to a venue. A record that needs two kinds is two cogs, so each carries its own
         disclosureTier.
       status: canonical
       profile: personal
@@ -8344,6 +8373,7 @@ mx:
         - ld
         - readingLevel
         - conformsTo
+        - classifications
         - containsCredential
         - exchange
         - completeness

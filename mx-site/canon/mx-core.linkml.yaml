@@ -7,7 +7,7 @@ description: >-
   identity, provenance, context and intended use. Generated from the dictionary The Gathering governs
   (fields-data.yaml); MX defers to Dublin Core, Schema.org, PROV-O and FOAF wherever they already have a term, and each
   such field carries that term as its slot_uri.
-version: '6.99'
+version: '7.01'
 license: MIT
 see_also:
   - https://mx.allabout.network/canon/fields-data.yaml
@@ -801,6 +801,7 @@ classes:
       - claimBasis
       - claims
       - classification
+      - classifications
       - cmsArchitecture
       - cmsProduct
       - cmsVersion
@@ -1783,6 +1784,12 @@ slots:
     slot_uri: mx:classification
     range: string
     status: mx:canonical
+  classifications:
+    description: Every class the described object belongs to, as a list of short camelCase values.
+    slot_uri: mx:classifications
+    range: string
+    multivalued: true
+    status: mx:experimental
   cmsArchitecture:
     description: >-
       How the CMS delivers content: coupled (it renders the pages it serves), headless (it serves content through an API
@@ -1897,7 +1904,7 @@ slots:
     description: >-
       Where the content was made: locality, region, country and countryCode (ISO 3166-1 alpha-2) in words, and latitude
       and longitude in decimal degrees when known. Aligns with Schema.org contentLocation.
-    slot_uri: mx:contentLocation
+    slot_uri: schema:contentLocation
     range: Any
     status: mx:experimental
   contentPolicy:
@@ -3672,7 +3679,8 @@ slots:
   termReadings:
     description: >-
       The reading a term carries in this document, for each term a machine could read more than one way. Each entry
-      names the term, the reading it carries here, and optionally the registry or glossary that defines that reading.
+      names the term, the reading it carries here, optionally the registry or glossary that defines that reading, and
+      optionally the date the document was last checked against that definition.
     slot_uri: mx:termReadings
     range: string
     multivalued: true
@@ -4285,6 +4293,7 @@ enums:
     permissible_values:
       accessibility: {}
       consent: {}
+      contact: {}
       dietary: {}
       favourites: {}
       health: {}
