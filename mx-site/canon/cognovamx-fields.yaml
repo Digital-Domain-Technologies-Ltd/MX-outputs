@@ -1,7 +1,7 @@
 title: CogNovaMX Field Extensions
-version: '2.35'
+version: '2.38'
 created: '2026-04-15'
-modified: '2026-12-16'
+modified: '2026-12-19'
 author: Tom Cranstoun
 description: >-
   CogNovaMX vendor extensions to the MX open standard, published as a reference pack for other vendors authoring their
@@ -1768,6 +1768,48 @@ mx:
       status: experimental
       profile: x-mx-public
       context: 'Declared on an agent profile so an agent can be stopped, or run without effect, by one setting.'
+    - name: x-mx-autonomy
+      type: string-or-object
+      authoring: authored
+      inPlainWords: 'It says how much of this the agent does on its own and how much a human does: {value}.'
+      optionalIn: [cog]
+      definition: >-
+        The autonomy level of a step, from a closed list: assist (the human does the work and the agent helps), review
+        (the agent acts and a human reviews before it takes effect) or operated (the agent runs it and a human checks
+        in). On an agent profile it is an object whose ceiling is the highest level any step that agent runs may take.
+        On a conductor step it is the level of that step.
+      example: 'On a profile: {ceiling: review, basis: declared}. On a conductor step: review'
+      validValues: [assist, review, operated]
+      notes: >-
+        Set per step and calibrated to the stakes of that step, not once for the whole agent. A step may not exceed its
+        profile's ceiling; it runs at the ceiling when it asks for more. A step whose needs verbs or approval act touch
+        money (pay, spend), external messaging (send), deletion (delete) or publishing (publish) defaults to review, and
+        operated on such a step is reported. An unknown value is read as assist. The one reading is
+        scripts/lib/autonomy-levels.cjs; the warn-level autonomy-levels gate checks it; see
+        scripts/cogs/autonomy-levels.cog.md.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared on an agent profile as a ceiling, and on a conductor step as that step''s level.'
+    - name: x-mx-reversible
+      type: string
+      authoring: authored
+      inPlainWords: 'It says whether this act can be undone: {value}.'
+      optionalIn: [cog, action]
+      definition: >-
+        Whether an act can be undone, from a closed list: yes (it can be undone in full), partial (some of it can be
+        undone, or undoing it leaves a trace) or no (it cannot be undone). Each Pal action, desktop act, fix job and
+        approval record carries it, with an undo note and, where one exists, an undo action reference.
+      example: 'no'
+      validValues: ['yes', partial, 'no']
+      notes: >-
+        Pay, send, delete and publish are no; an unknown verb is partial. A declared value may lower the reading, never
+        raise it, and a value off the list reads as no. An act that is no waits for the owner (the review level) unless
+        a signed approval covers that one run. It maps onto security.reversibility: yes to reversible, partial to
+        correctable, no to irreversible. The one reading is joymaker/backend/reversibility.js; see
+        joymaker/docs/pal-reversible-actions.cog.md.
+      status: experimental
+      profile: x-mx-public
+      context: 'Carried on each action and approval record, and declared on an action cog that describes an act.'
     - name: x-mx-agentEvidence
       type: object
       authoring: authored
@@ -2005,25 +2047,29 @@ mx:
       authoring: authored
       inPlainWords: 'It is held because of its {value}.'
       definition: >-
-        Why Pal holds a memory it keeps but does not use, when the hold comes from the memory's lineage: a source in
-        its derived_from closure that may no longer be used. Values: 'lineage: source tombstoned', 'lineage: source
-        held under a relayed tombstone', 'lineage: source withdrawn', 'lineage: source held', 'lineage: source not
-        disclosed for <purpose>', 'lineage: source forbids derivation', 'lineage: dangling', 'lineage: unverifiable,
-        so it is not shared' and 'lineage: the lineage index cannot be built'.
+        Why Pal holds a memory it keeps but does not use, when the hold comes from the memory's lineage (a source in
+        its derived_from closure that may no longer be used) or from a later snapshot from its origin that left it
+        out. Lineage values: 'lineage: source tombstoned', 'lineage: source held under a relayed tombstone',
+        'lineage: source withdrawn', 'lineage: source held', 'lineage: source not disclosed for <purpose>',
+        'lineage: source forbids derivation', 'lineage: dangling', 'lineage: unverifiable, so it is not shared' and
+        'lineage: the lineage index cannot be built'. Snapshot value: 'snapshot: left out of the latest snapshot
+        from its origin'.
       example: 'lineage: source withdrawn'
       notes: >-
         The vocabulary's single source is the REASONS constants of joymaker/backend/omp-lineage.js, with
-        notDisclosedReason for the one value that names a purpose. A lineage hold is computed on read and never
-        stored, so the field is never written into a cog's frontmatter. It appears only in the interchange form,
-        mx.heldBecause, beside mx.held on a held copy that travels because the owner included held copies (the mx.
-        prefix is the interchange form; cog frontmatter keeps x-mx-). The export writer for it arrives with the export
-        change for lineage holds; until then no export writes it. A receiver reads it as the exporter's claim about
-        its own copy, never as a reason of its own. Authoring stays authored although Pal, not a person, computes
-        the value on export: no frontmatter derivation rule can apply to a field that never sits in frontmatter. It
-        is listed as a deliberate exception in scripts/lib/dead-canon-fields-baseline.json for the same reason.
+        notDisclosedReason for the one value that names a purpose, and one value more from
+        joymaker/backend/omp-memory.js SNAPSHOT_HOLD_REASON: 'snapshot: left out of the latest snapshot from its
+        origin', for a memory held because a later snapshot from its origin left it out. A hold is computed on read
+        or kept in the import ledger, never in a cog, so the field is never written into a cog's frontmatter. It
+        appears only in the interchange form, mx.heldBecause, beside mx.held on a held copy that travels because the
+        owner included held copies (the mx. prefix is the interchange form; cog frontmatter keeps x-mx-). Pal's
+        export writes it (joymaker/backend/omp-export-action.js); a hold a tombstone caused travels with mx.held
+        alone. A receiver reads it as the exporter's claim about its own copy, never as a reason of its own.
+        Authoring stays authored although Pal, not a person, computes the value on export: no frontmatter
+        derivation rule can apply to a field that never sits in frontmatter.
       status: experimental
       profile: x-mx-public
-      context: 'Beside mx.held on an exported held copy whose hold comes from its lineage.'
+      context: 'Beside mx.held on an exported held copy whose hold comes from its lineage or from a later snapshot.'
     - name: x-mx-reviewDepth
       type: string
       authoring: authored
@@ -2190,6 +2236,35 @@ mx:
       status: experimental
       profile: x-mx-public
       context: 'Declared under the mx block of a cog that describes a dataset, normally its schema or its how-to-read cog.'
+    - name: x-mx-rubric
+      type: object
+      authoring: authored
+      inPlainWords: 'Good work for it looks like this: {value}.'
+      optionalIn: [cog]
+      definition: >-
+        What good looks like for the work a cog describes, as the owner's standard that the Jev Model Ladder scores
+        each rung's output against: a pass mark, the tasks drawn from the cog, and weighted criteria, each checked
+        deterministically, against a reference answer, or by a named judge model. The rubric belongs to the owner and
+        the model is interchangeable, so a model can be swapped without losing the standard.
+      example: '{passMark: 0.75, tasks: [{id: deadline, prompt: "Say how long a customer has to ask for a refund."}], criteria: [{id: no-absolutes, statement: "The answer makes no absolute claim.", weight: 1, check: {type: deterministic, check: scripts/checks/check-calibrated-wording.cjs, args: [--stdin]}}, {id: states-the-window, statement: "The answer states the thirty day window.", weight: 2, check: {type: reference, reference: "Customers have thirty days to ask for a refund.", threshold: 0.4}}]}'
+      notes: >-
+        Members: passMark (required, above 0 and at most 1, the share of the weighted score a task's output must
+        reach), target (optional, the precision the ladder asks of a rung, overriding its default), tasks (required,
+        each with a kebab-case id and a prompt) and criteria (required, each with a kebab-case id, a statement of at
+        least four words, a weight above 0, and a check). A deterministic check uses the x-mx-acceptance vocabulary
+        (npm:<alias> or a tracked script under scripts/, tests/ or packages/, with optional args) and passes when the
+        command exits 0 with the output on stdin; manual is refused, because it cannot score an output. A reference
+        check carries the reference answer and a threshold (default 0.5) on word-overlap F1. A judged check names the
+        judge model and the prompt it is asked; its verdict is read from a recorded verdict file, and a criterion with
+        no verdict from that judge is unjudged, left out of the score and warned about, never scored zero. npm run
+        ladder:rubric scores recorded outputs and writes ladder-eval answers carrying the model id, the recorded and
+        scored dates and the rubric's hash; npm run ladder:rubric:run is the live run that asks each rung's model the
+        tasks and records its outputs in the format ladder:rubric reads. The frontmatter validator warns on a fault,
+        and the cog-rubric gate warns on a new or changed cog whose rubric is malformed, or whose judge is not an
+        approved model in scripts/lib/model-pins.json. The one reading of the block is scripts/lib/cog-rubric.cjs.
+      status: experimental
+      profile: x-mx-public
+      context: 'Declared under the mx block of a cog whose work a model does, normally its action or reference cog.'
     - name: x-mx-confidenceLevel
       type: string
       authoring: authored

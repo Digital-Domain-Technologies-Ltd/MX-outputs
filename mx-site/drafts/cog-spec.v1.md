@@ -1,7 +1,7 @@
 ---
 "@context": https://mx.allabout.network/canon/context.json
 author: Tom Cranstoun
-modified: 2026-12-14
+modified: 2026-12-15
 created: 2026-04-27
 title: "Cog Specification"
 description: "The cog file format, artefact model, and verification algorithm."
@@ -334,6 +334,8 @@ The relationship fields a cog uses to make these declarations are:
 - `buildsOn` - array of cog names. Cogs that provide context and that a reader is expected to have read first. SHOULD.
 - `dependencies` - array of dependency objects (each carrying `name`, `kind`, optional `version`, optional `reason`). The hard-dependency declaration; a runtime treats a missing or unresolvable entry as non-functional. MUST be declared as an array of objects when the cog has any such dependencies, or as `[]` when the cog is standalone. The empty array is the visible standalone marker. Omitting the field is the older form and is being retired.
 - `refersTo` - array of cog names. Informational cross-references. MAY.
+
+An optional field is written only when it carries a true value. A producer SHOULD omit an optional field it has nothing true to put in, rather than fill it with a placeholder such as an empty string, "none" or "to be decided", and a consumer MUST read an absent optional field as absent, not as an error.
 - `inherits` - string or array. Sibling or companion cogs the current cog extends. MAY (when present, see the umbrella rule).
 
 A **standalone cog** is one that names no other cog. It declares `dependencies: []` to make the absence explicit and carries no other relationship fields. The standalone case is the explicit converse of the MUST rule, not a separate category: every cog either lists what it depends on, or declares that it depends on nothing.
@@ -922,4 +924,4 @@ YAML 1.2 Specification, <https://yaml.org/spec/1.2.2/>.
 
 CommonMark Specification (for fenced code block syntax), <https://commonmark.org/>.
 
-<!-- cog-spec-sync: 2026-12-14-c -->
+<!-- cog-spec-sync: 2026-12-15-a -->
