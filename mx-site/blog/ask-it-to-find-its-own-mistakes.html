@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="mx:cog" content="v1 spec=https://mx.allabout.network/cog.html runtime=https://mx.allabout.network/cog-runtime.html">
+  <!-- MX-SOURCE-FRONTMATTER:START -->
+<!--
+---
+"@context": https://mx.allabout.network/canon/context.json
+title: "Ask It to Find Its Own Mistakes"
+description: "How to prompt a machine to check its own answer: ask where it looked, name the runner-up, read back what it changed, argue against itself and run a cheap check. Self-review alone tends to confirm, so the real fix is evidence from outside the model."
+author: Tom Cranstoun
+created: 2026-12-21
+modified: 2026-12-22
+version: "1.0"
+category: mx-content
+type: blog-post
+tags: [watching-the-machines, prompting, verification, self-review, latest, model-version, machine-experience]
+mx:
+  mxSpecVersion: "0.9"
+  x-mx-contentState: published
+  aiInvolvement: "Drafted by Claude Code, at Tom Cranstoun's request, from his message of 21 December 2026 and his earlier Watching the Machines posts; directed by Tom Cranstoun and awaiting his review."
+  servedAt: https://mx.allabout.network/blog/ask-it-to-find-its-own-mistakes.html
+  audience:
+    - humans
+    - machines
+  canonicalUri: https://mx.allabout.network/blog/ask-it-to-find-its-own-mistakes.html
+  runbook: "Markdown source for the mx-site blog post. Edit here; the static HTML under mx-site/blog is generated from this file by the Intent CMS generator."
+  claimBasis: mixed
+  claims:
+    - statement: "Asked for the latest email from a named person, an AI assistant returned the first search result and called it the latest, when newer mail from the same person existed at another address."
+      basis: observed
+      observedBy: "The author, in a working session on 7 December 2026"
+      recordedAt: '2026-12-07'
+    - statement: "A chat app's model menu offered four options, with the newest model (6.1) not the selected default, and the person could see which model ran in one click."
+      basis: observed
+      observedBy: "The author, from a screenshot of the model menu in a chat app, 21 December 2026"
+      recordedAt: '2026-12-21'
+    - statement: "An assistant has no view of the menu or interface a person is using to talk to it, so it cannot say which model is running unless the content it reads declares it."
+      basis: inferred
+      inferredFrom:
+        - "The observed model menu, which the person could read and the assistant could not"
+      recordedAt: '2026-12-21'
+    - statement: "A model asked to review its own answer, with no new evidence, tends to confirm the answer; a cheap external check (a script, a source) gives it something new to compare against."
+      basis: inferred
+      inferredFrom:
+        - "The observed email case, where the first answer was only corrected once more results were fetched"
+      recordedAt: '2026-12-21'
+  contextProvides:
+    - "Six practical prompts that make a machine show where it looked and what it did not check, and the limit of self-review: without new evidence from outside the model, it tends to confirm itself."
+  stability: stable
+  purpose: "Give builders and everyday users prompts that surface a machine's own mistakes, with the limit stated, using latest-versus-newest and model-version confusion as worked examples."
+---
+-->
+<!-- MX-SOURCE-FRONTMATTER:END -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Tom Cranstoun">
+  <meta name="description" content="How to prompt a machine to check its own answer: ask where it looked, name the runner-up, read back what it changed, argue against itself and run a cheap check. Self-review alone tends to confirm, so the real fix is evidence from outside the model.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://mx.allabout.network/blog/ask-it-to-find-its-own-mistakes.html">
+  <link rel="alternate" type="text/markdown" href="ask-it-to-find-its-own-mistakes.md">
+  <link rel="alternate" type="text/markdown" href="ask-it-to-find-its-own-mistakes.cog.md" title="COG">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mx.allabout.network/blog/ask-it-to-find-its-own-mistakes.html">
+  <meta property="og:title" content="Ask It to Find Its Own Mistakes | CogNovaMX">
+  <meta property="og:description" content="How to prompt a machine to check its own answer: ask where it looked, name the runner-up, read back what it changed, argue against itself and run a cheap check. Self-review alone tends to confirm, so the real fix is evidence from outside the model.">
+  <meta property="og:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta property="og:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="CogNovaMX">
+  <meta property="og:locale" content="en_GB">
+  <meta property="article:published_time" content="2026-12-21">
+  <meta property="article:author" content="Tom Cranstoun">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ask It to Find Its Own Mistakes | CogNovaMX">
+  <meta name="twitter:description" content="How to prompt a machine to check its own answer: ask where it looked, name the runner-up, read back what it changed, argue against itself and run a cheap check. Self-review alone tends to confirm, so the real fix is evidence from outside the model.">
+  <meta name="twitter:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta name="twitter:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta name="twitter:site" content="@ddttomtom">
+
+  <!-- Discovery -->
+  <link rel="llms-txt" href="/llms.txt">
+  <link rel="ai-usage" type="application/json" href="/AI-USAGE.json" title="MX AI Usage Declaration">
+
+  <!-- MX Carrier -->
+  <meta name="mx:status" content="published">
+  <meta name="mx:contentType" content="blog-post">
+  <meta name="mx:audience" content="humans, machines">
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
+       never emitted here; a served page says what the document is, not how this
+       estate is organised. Stewardship lives in the markdown source. -->
+  <meta name="mx:name" content="Ask It to Find Its Own Mistakes">
+  <meta name="mx:type" content="blog-post">
+  <meta name="mx:version" content="1.0">
+  <meta name="mx:author" content="Tom Cranstoun">
+  <link rel="mx" href="https://mx.allabout.network/blog/ask-it-to-find-its-own-mistakes.html">
+  <!-- WICG AI Content Disclosure (https://github.com/WICG/proposals/issues/261) - derived from /AI-USAGE.json per the MX AI Usage Declaration draft §4.7 -->
+  <meta name="ai-disclosure" content="ai-assisted">
+
+  <title>Ask It to Find Its Own Mistakes | CogNovaMX</title>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "name": "Ask It to Find Its Own Mistakes",
+      "headline": "Ask It to Find Its Own Mistakes",
+      "description": "How to prompt a machine to check its own answer: ask where it looked, name the runner-up, read back what it changed, argue against itself and run a cheap check. Self-review alone tends to confirm, so the real fix is evidence from outside the model.",
+      "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "author": {
+        "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mx.allabout.network/blog/ask-it-to-find-its-own-mistakes.html"
+      },
+      "articleSection": "Machine Experience",
+      "keywords": [
+        "machine-experience",
+        "ai-agents"
+      ],
+      "wordCount": 725,
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mx.allabout.network/blog/ask-it-to-find-its-own-mistakes.html",
+      "name": "Ask It to Find Its Own Mistakes",
+      "url": "https://mx.allabout.network/blog/ask-it-to-find-its-own-mistakes.html",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "33 Merchant Way",
+        "addressLocality": "York",
+        "postalCode": "YO23 3TS",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person",
+      "name": "Tom Cranstoun",
+      "url": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html",
+      "worksFor": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/tom-cranstoun/",
+        "https://twitter.com/ddttomtom",
+        "https://allabout.network",
+        "https://github.com/ddttom",
+        "https://orcid.org/0009-0008-7527-6286"
+      ],
+      "email": "tom@digitaldomaintechnologies.com",
+      "image": "https://mx.allabout.network/images/avatars/tom-avatar.png"
+    }
+  ]
+}
+  </script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/mx-unified.css">
+  <link rel="stylesheet" href="../css/mx-blog.css">
+</head>
+<body>
+  <!-- Skip to Content Link (WCAG Accessibility) -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="CogNovaMX home">
+        <img src="../images/logo.webp" srcset="../images/logo.webp 1x, ../images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager">
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+      <nav class="header-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+        <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+        <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+        <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+        <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first." aria-current="page">Blog</a>
+        <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+        <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="blog-page" aria-label="Article">
+
+      <!-- Blog Introduction -->
+      <aside class="blog-introduction" aria-label="Blog introduction" data-component="blog-header">
+        <div class="introduction-content" role="presentation">
+          <a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html" aria-label="View Tom Cranstoun's profile">
+            <img src="../images/avatars/tom-avatar.png"
+                 alt="Tom Cranstoun profile picture"
+                 class="author-image" width="80" height="80" loading="lazy">
+          </a>
+          <div class="introduction-text" role="presentation">
+            <p class="introduction-message">Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.</p>
+            <address class="author-name">Author: <strong>Tom Cranstoun</strong></address>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Collapsible Index (TOC) - Pre-collapsed -->
+      <details id="index" class="table-of-contents" data-state="initially-collapsed">
+        <summary data-tour-id="post-contents" data-tour-description="The article's index: jump to any section of this post.">Index</summary>
+        <nav aria-label="Table of contents">
+          <ul>
+        <li><a href="#ask-where-it-looked">Ask where it looked</a></li>
+        <li><a href="#ask-for-the-runner-up">Ask for the runner-up</a></li>
+        <li><a href="#ask-it-to-read-back-what-it-changed">Ask it to read back what it changed</a></li>
+        <li><a href="#ask-what-is-still-open">Ask what is still open</a></li>
+        <li><a href="#ask-for-the-case-against">Ask for the case against</a></li>
+        <li><a href="#give-it-a-cheap-check-to-run">Give it a cheap check to run</a></li>
+        <li><a href="#the-limit">The limit</a></li>
+        <li><a href="#where-mx-comes-in">Where MX comes in</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <!-- Article -->
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="725">
+        <header class="article-header">
+          <h1>Ask It to Find Its Own Mistakes</h1>
+          <div class="article-meta"
+               data-published="2026-12-21"
+               data-modified="2026-12-21"
+               data-reading-time="4 min">
+            <time datetime="2026-12-21">21 December 2026</time>
+            <span>·</span>
+            <span>Tom Cranstoun</span>
+            <span>·</span>
+            <span>4 min read</span>
+          </div>
+        </header>
+
+
+<p>A machine will often find its own mistake if you put the right question to it. &quot;Are you sure?&quot; isn't that question.</p>
+<p>&quot;Are you sure?&quot; invites a yes. The machine has just written the answer, and the easiest next sentence is to stand by it. So I've stopped asking that. These are the prompts I use instead.</p>
+<h2 id="ask-where-it-looked" tabindex="-1">Ask where it looked</h2>
+<p>&quot;Where did you look, and what did you not check?&quot;</p>
+<p>This turns a finished reply into its sources. If there are only one or two, you can see the gap yourself. In my <a href="https://mx.allabout.network/blog/the-latest-email-was-the-first-result.html">email case</a>, the assistant had searched one address and asked for one result. Put that way, the hole is obvious.</p>
+<h2 id="ask-for-the-runner-up" tabindex="-1">Ask for the runner-up</h2>
+<p>&quot;Before you say 'latest', name the runner-up and its date.&quot;</p>
+<p>That word, like newest, biggest, and only, is a claim about a whole set. If the machine can't name second place, it hasn't compared anything.</p>
+<p>Latest and newest aren't always the same word, either. Latest can be the most recent one made, or the one currently in use. Newest can be the highest version number. Context decides, and people mix them up as easily as machines do.</p>
+<p>I saw this in a chat app's model menu. It offered four choices. The newest model, version 6.1, was on the menu, but it wasn't the one selected. The selected one ran an older model with reasoning switched on. A person sees that in one click. Ask the assistant which model it is, and &quot;the latest&quot; is a plausible answer that may be wrong. So I ask it to say what it knows and how it knows it.</p>
+<h2 id="ask-it-to-read-back-what-it-changed" tabindex="-1">Ask it to read back what it changed</h2>
+<p>&quot;List every change you made, as before and after.&quot;</p>
+<p>Machines describe their work in general terms: &quot;I fixed the links.&quot; A read-back forces specifics. Compare that list with the files themselves, and the difference is where the mistakes sit.</p>
+<h2 id="ask-what-is-still-open" tabindex="-1">Ask what is still open</h2>
+<p>&quot;What is still open, for you or for me?&quot;</p>
+<p>Without this, a machine tends to report completion. With it, you get the open items, and &quot;nothing&quot; becomes a claim you can test.</p>
+<h2 id="ask-for-the-case-against" tabindex="-1">Ask for the case against</h2>
+<p>&quot;Argue the strongest case that your answer is wrong.&quot;</p>
+<p>This works better than &quot;are you sure?&quot;, because it gives the machine a job it can do well: build an argument. Then read the argument yourself. If it's thin, that tells you something. If it's strong, you've found your next check.</p>
+<h2 id="give-it-a-cheap-check-to-run" tabindex="-1">Give it a cheap check to run</h2>
+<p>&quot;Don't re-think it. Run this.&quot;</p>
+<p>This is the one I trust most. A script, a date sort, a second source or a file read costs far less than another round of reasoning, and it returns something the model didn't already have. Asking it to think harder spends inference on the same evidence. Asking it to run a check spends a little compute on new evidence.</p>
+<h2 id="the-limit" tabindex="-1">The limit</h2>
+<p>Here's where I have to be careful. A model reviewing its own answer, with nothing new in front of it, tends to confirm itself. The review comes from the same place as the mistake, so it inherits the same blind spot. I wrote about this in <a href="https://mx.allabout.network/blog/the-agent-that-could-not-report-itself.html">The Agent That Could Not Report Itself</a>: the evidence for an error sits outside the model.</p>
+<p>So most of my prompts ask for something from outside: the sources, a runner-up with a date, a script's output. The machine has to go and fetch it, instead of agreeing with itself.</p>
+<h2 id="where-mx-comes-in" tabindex="-1">Where MX comes in</h2>
+<p>The model menu shows the same limit from the other side. The assistant never knew which interface I was using, what version it was, or how to tell me to check. It guessed, and the guess sounded fine. A person could settle it in one click, and the assistant could have said so: &quot;check the model menu in the chat.&quot;</p>
+<p>Content that states its facts gives the machine less to guess. A page, a record or a tool description that declares what it is, which version it is and when it was checked leaves nothing to infer. That's the part of Machine Experience (MX) I care about most. Prompts help. Declared facts help more, because they're there before anyone has to ask.</p>
+<p>Next time a machine gives you a confident answer, don't ask whether it's sure. Ask where it looked.</p>
+
+
+        <footer class="reader-notice" aria-labelledby="reader-notice-heading">
+          <h2 id="reader-notice-heading">About this page</h2>
+          <ul>
+            <li>Written by Tom Cranstoun.</li>
+            <li>Last changed on 2026-12-22.</li>
+          </ul>
+        </footer>
+
+      </article>
+
+
+      <!-- Post Conclusion: author + CTA + onward links -->
+      <aside class="post-conclusion" aria-label="About the author and next steps" data-tour-id="post-next-steps" data-tour-description="About the author, and where to go next from this article.">
+        <div class="post-conclusion-author">
+          <img src="../images/avatars/tom-avatar.png" alt="" class="post-conclusion-avatar" width="72" height="72" loading="lazy">
+          <div class="post-conclusion-author-text">
+            <p class="post-conclusion-eyebrow">About the author</p>
+            <p class="post-conclusion-author-name"><a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html">Tom Cranstoun</a></p>
+            <p class="post-conclusion-author-bio">Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.</p>
+          </div>
+        </div>
+        <div class="post-conclusion-cta">
+          <p class="post-conclusion-eyebrow">Continue the conversation</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
+          <ul class="post-conclusion-links">
+            <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
+            <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>
+            <li><a class="post-conclusion-link" href="https://tg.community" rel="noopener">Join The Gathering</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="../images/logo.webp" alt="CogNovaMX, Machine Experience" width="160" height="29" loading="lazy">
+        <p>Making the web, and everything you publish beyond it, work for everyone and everything that uses it.</p>
+      </div>
+      <nav class="footer-links" aria-label="Site links">
+        <p class="footer-heading"><strong>Explore</strong></p>
+        <ul>
+          <li><a href="https://mx.allabout.network/books/">Books</a></li>
+          <li><a href="/learn/">Learn MX</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="https://tityra.com">Audit</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/reginald/">REGINALD</a></li>
+          <li><a href="/the-gathering/">The Gathering</a></li>
+          <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
+        </ul>
+      </nav>
+      <address class="footer-contact">
+        <p class="footer-heading"><strong>Contact</strong></p>
+        <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>
+        <p>Published by Digital Domain Technologies Ltd, trading as CogNovaMX</p>
+      </address>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Digital Domain Technologies Ltd, trading as CogNovaMX. All rights reserved.</span>
+      <span>Designed with Machine Experience in mind.</span>
+    </div>
+  </footer>
+
+  <script src="../js/app.js"></script>
+  <script src="../js/vendor/webmcp-tour/webmcp-tour.js"></script>
+  <script type="module" src="../js/mx-provenance-demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="mx:cog" content="v1 spec=https://mx.allabout.network/cog.html runtime=https://mx.allabout.network/cog-runtime.html">
+  <!-- MX-SOURCE-FRONTMATTER:START -->
+<!--
+---
+"@context": https://mx.allabout.network/canon/context.json
+title: "It Sounded Sure About Itself"
+description: "People trust machines that sound perfect, and a machine sounds exactly as sure when it is guessing. Asked which model it is, or which app you are using, an assistant answers smoothly but cannot see either. Trust what the machine shows, not how it sounds."
+author: Tom Cranstoun
+created: 2026-12-21
+modified: 2026-12-22
+version: "1.0"
+category: mx-content
+type: blog-post
+tags: [watching-the-machines, trust, fluency, model-version, latest, machine-experience]
+mx:
+  mxSpecVersion: "0.9"
+  x-mx-contentState: published
+  aiInvolvement: "Drafted by Claude Code, at Tom Cranstoun's request, from his message of 21 December 2026 and his earlier Watching the Machines posts; directed by Tom Cranstoun and awaiting his review."
+  servedAt: https://mx.allabout.network/blog/it-sounded-sure-about-itself.html
+  audience:
+    - humans
+    - machines
+  canonicalUri: https://mx.allabout.network/blog/it-sounded-sure-about-itself.html
+  runbook: "Markdown source for the mx-site blog post. Edit here; the static HTML under mx-site/blog is generated from this file by the Intent CMS generator."
+  claimBasis: mixed
+  claims:
+    - statement: "A chat app's model menu offered four options, with the newest model (6.1) not the selected default, and the person could see which model ran in one click."
+      basis: observed
+      observedBy: "The author, from a screenshot of the model menu in a chat app, 21 December 2026"
+      recordedAt: '2026-12-21'
+    - statement: "Asked for the latest email from a named person, an AI assistant returned the first search result and called it the latest, when newer mail from the same person existed at another address."
+      basis: observed
+      observedBy: "The author, in a working session on 7 December 2026"
+      recordedAt: '2026-12-07'
+    - statement: "An assistant cannot see the menu or interface a person uses to talk to it and was not told its own version, so its answer about which model it is comes from a guess."
+      basis: inferred
+      inferredFrom:
+        - "The observed model menu, which the person could read and the assistant could not"
+      recordedAt: '2026-12-21'
+    - statement: "An Ollama model tagged latest carries the default tag, which is not necessarily the newest build; a package registry's latest tag is a label a publisher sets."
+      basis: inferred
+      inferredFrom:
+        - "How the author understands tagging in the Ollama model library and package registries; not re-tested for this post"
+      recordedAt: '2026-12-21'
+  contextProvides:
+    - "Why fluent, polished machine answers read as competence to people, two worked cases (the model menu, and the word latest) where the machine had nothing to check, and the habit of trusting what it shows over how it sounds."
+  stability: stable
+  purpose: "Show that a machine's tone carries no information about whether it knows, using the model-version question and the word latest, and point to content that states its facts as the remedy."
+  refersTo:
+    - https://mx.allabout.network/blog/fluent-is-not-the-same-as-checked.html
+---
+-->
+<!-- MX-SOURCE-FRONTMATTER:END -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Tom Cranstoun">
+  <meta name="description" content="People trust machines that sound perfect, and a machine sounds exactly as sure when it is guessing. Asked which model it is, or which app you are using, an assistant answers smoothly but cannot see either. Trust what the machine shows, not how it sounds.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://mx.allabout.network/blog/it-sounded-sure-about-itself.html">
+  <link rel="alternate" type="text/markdown" href="it-sounded-sure-about-itself.md">
+  <link rel="alternate" type="text/markdown" href="it-sounded-sure-about-itself.cog.md" title="COG">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mx.allabout.network/blog/it-sounded-sure-about-itself.html">
+  <meta property="og:title" content="It Sounded Sure About Itself | CogNovaMX">
+  <meta property="og:description" content="People trust machines that sound perfect, and a machine sounds exactly as sure when it is guessing. Asked which model it is, or which app you are using, an assistant answers smoothly but cannot see either. Trust what the machine shows, not how it sounds.">
+  <meta property="og:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta property="og:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="CogNovaMX">
+  <meta property="og:locale" content="en_GB">
+  <meta property="article:published_time" content="2026-12-21">
+  <meta property="article:author" content="Tom Cranstoun">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="It Sounded Sure About Itself | CogNovaMX">
+  <meta name="twitter:description" content="People trust machines that sound perfect, and a machine sounds exactly as sure when it is guessing. Asked which model it is, or which app you are using, an assistant answers smoothly but cannot see either. Trust what the machine shows, not how it sounds.">
+  <meta name="twitter:image" content="https://mx.allabout.network/images/mx-social.jpg">
+  <meta name="twitter:image:alt" content="Machine Experience by CogNovaMX. Making the web, and everything you publish beyond it, work for everyone and everything that uses it.">
+  <meta name="twitter:site" content="@ddttomtom">
+
+  <!-- Discovery -->
+  <link rel="llms-txt" href="/llms.txt">
+  <link rel="ai-usage" type="application/json" href="/AI-USAGE.json" title="MX AI Usage Declaration">
+
+  <!-- MX Carrier -->
+  <meta name="mx:status" content="published">
+  <meta name="mx:contentType" content="blog-post">
+  <meta name="mx:audience" content="humans, machines">
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
+       never emitted here; a served page says what the document is, not how this
+       estate is organised. Stewardship lives in the markdown source. -->
+  <meta name="mx:name" content="It Sounded Sure About Itself">
+  <meta name="mx:type" content="blog-post">
+  <meta name="mx:version" content="1.0">
+  <meta name="mx:author" content="Tom Cranstoun">
+  <link rel="mx" href="https://mx.allabout.network/blog/it-sounded-sure-about-itself.html">
+  <!-- WICG AI Content Disclosure (https://github.com/WICG/proposals/issues/261) - derived from /AI-USAGE.json per the MX AI Usage Declaration draft §4.7 -->
+  <meta name="ai-disclosure" content="ai-assisted">
+
+  <title>It Sounded Sure About Itself | CogNovaMX</title>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "name": "It Sounded Sure About Itself",
+      "headline": "It Sounded Sure About Itself",
+      "description": "People trust machines that sound perfect, and a machine sounds exactly as sure when it is guessing. Asked which model it is, or which app you are using, an assistant answers smoothly but cannot see either. Trust what the machine shows, not how it sounds.",
+      "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "author": {
+        "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mx.allabout.network/blog/it-sounded-sure-about-itself.html"
+      },
+      "articleSection": "Machine Experience",
+      "keywords": [
+        "machine-experience",
+        "ai-agents"
+      ],
+      "wordCount": 625,
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mx.allabout.network/blog/it-sounded-sure-about-itself.html",
+      "name": "It Sounded Sure About Itself",
+      "url": "https://mx.allabout.network/blog/it-sounded-sure-about-itself.html",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://mx.allabout.network/#website"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mx.allabout.network/#organization",
+      "name": "CogNovaMX",
+      "legalName": "Digital Domain Technologies Ltd",
+      "url": "https://mx.allabout.network/",
+      "logo": "https://mx.allabout.network/images/logo.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "33 Merchant Way",
+        "addressLocality": "York",
+        "postalCode": "YO23 3TS",
+        "addressCountry": "GB"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GB Companies House company number",
+        "value": "03651124"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/03651124"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mx.allabout.network/#website",
+      "name": "CogNovaMX - Machine Experience",
+      "url": "https://mx.allabout.network/",
+      "inLanguage": "en-GB",
+      "image": "https://mx.allabout.network/images/logo.webp",
+      "datePublished": "2026-01-15",
+      "author": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "publisher": {
+        "@id": "https://mx.allabout.network/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html#person",
+      "name": "Tom Cranstoun",
+      "url": "https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html",
+      "worksFor": {
+        "@id": "https://mx.allabout.network/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/tom-cranstoun/",
+        "https://twitter.com/ddttomtom",
+        "https://allabout.network",
+        "https://github.com/ddttom",
+        "https://orcid.org/0009-0008-7527-6286"
+      ],
+      "email": "tom@digitaldomaintechnologies.com",
+      "image": "https://mx.allabout.network/images/avatars/tom-avatar.png"
+    }
+  ]
+}
+  </script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/mx-unified.css">
+  <link rel="stylesheet" href="../css/mx-blog.css">
+</head>
+<body>
+  <!-- Skip to Content Link (WCAG Accessibility) -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="CogNovaMX home">
+        <img src="../images/logo.webp" srcset="../images/logo.webp 1x, ../images/logo@2x.webp 2x" alt="CogNovaMX, Machine Experience" width="221" height="40" loading="eager">
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-tour-id="nav-menu" data-tour-description="Opens the site menu on a narrow screen; the section links are inside it.">&#9776;</button>
+      <nav class="header-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/" data-tour-id="nav-home" data-tour-description="The home page: what MX is and where to start.">Home</a>
+        <a href="/books/" data-tour-id="nav-books" data-tour-description="The MX books: the Handbook and the Protocols, with where to buy them.">Books</a>
+        <a href="/learn/" data-tour-id="nav-learn" data-tour-description="Lessons and explainers on Machine Experience, from first principles.">Learn</a>
+        <a href="/services/" data-tour-id="nav-services" data-tour-description="What CogNovaMX offers and how to get in touch about it.">Services</a>
+        <a href="https://tityra.com" data-tour-id="nav-audit" data-tour-description="Opens tityra.com, another site, where website audits are ordered.">Audit</a>
+        <a href="/blog/" data-tour-id="nav-blog" data-tour-description="Articles on MX, AI agents and the machine-readable web, newest first." aria-current="page">Blog</a>
+        <a href="/the-gathering/" data-tour-id="nav-gathering" data-tour-description="The Gathering: the independent body that stewards the MX standard.">The Gathering</a>
+        <a href="/about/" data-tour-id="nav-about" data-tour-description="Who is behind CogNovaMX and how to contact us.">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="blog-page" aria-label="Article">
+
+      <!-- Blog Introduction -->
+      <aside class="blog-introduction" aria-label="Blog introduction" data-component="blog-header">
+        <div class="introduction-content" role="presentation">
+          <a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html" aria-label="View Tom Cranstoun's profile">
+            <img src="../images/avatars/tom-avatar.png"
+                 alt="Tom Cranstoun profile picture"
+                 class="author-image" width="80" height="80" loading="lazy">
+          </a>
+          <div class="introduction-text" role="presentation">
+            <p class="introduction-message">Machine Experience (MX) is the practice of adding metadata and instructions to internet assets so AI agents don't have to guess.</p>
+            <address class="author-name">Author: <strong>Tom Cranstoun</strong></address>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Collapsible Index (TOC) - Pre-collapsed -->
+      <details id="index" class="table-of-contents" data-state="initially-collapsed">
+        <summary data-tour-id="post-contents" data-tour-description="The article's index: jump to any section of this post.">Index</summary>
+        <nav aria-label="Table of contents">
+          <ul>
+        <li><a href="#which-model-are-you">Which model are you?</a></li>
+        <li><a href="#what-does-latest-mean">What does latest mean?</a></li>
+        <li><a href="#why-the-sureness-misleads">Why the sureness misleads</a></li>
+        <li><a href="#what-helps">What helps</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <!-- Article -->
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="625">
+        <header class="article-header">
+          <h1>It Sounded Sure About Itself</h1>
+          <div class="article-meta"
+               data-published="2026-12-21"
+               data-modified="2026-12-21"
+               data-reading-time="4 min">
+            <time datetime="2026-12-21">21 December 2026</time>
+            <span>·</span>
+            <span>Tom Cranstoun</span>
+            <span>·</span>
+            <span>4 min read</span>
+          </div>
+        </header>
+
+
+<p>People trust a machine that sounds perfect. I do too, and I know better.</p>
+<p>A clean sentence, correct grammar, a calm tone, a tidy list. Those are the signs we use with other people to guess who knows their subject. A machine produces all of them every time, whether it knows or not. The polish tells you about the writing. It tells you nothing about the checking.</p>
+<p>I've written about <a href="https://mx.allabout.network/blog/fluent-is-not-the-same-as-checked.html">research on this</a>, so I won't go over it again. This post is about two ordinary cases from my own week.</p>
+<h2 id="which-model-are-you" tabindex="-1">Which model are you?</h2>
+<p>Ask an assistant which model it is, or which app you're using to talk to it. You'll get a smooth answer, often with a version number.</p>
+<p>But the assistant has no view of the app, or of the model menu in the chat. Nobody told it its own version, and it doesn't know how to tell you to look.</p>
+<p>I was looking at a chat app's model menu. It had four options: Basic, Standard, Advanced, and Expert. The newest model, 6.1, sat behind Advanced and Expert, and the selected option wasn't one of them. Standard, an older model with reasoning on, was ticked. The Advanced option noted it used five times the quota.</p>
+<p>You can see all that in one click. The assistant can't. Put the question to it and it may name the newest model it has heard of, because that's the likeliest thing to say, and it'll sound exactly as sure as a true reply would.</p>
+<p>What I want from it is simple: &quot;I can't see which model is running. Check the model menu in the chat.&quot; One sentence, and it's the only honest one available. Sounding less sure is the better answer here.</p>
+<h2 id="what-does-latest-mean" tabindex="-1">What does latest mean?</h2>
+<p>The second case is a word. Latest and newest don't always mean the same thing, and the difference depends on context.</p>
+<p>Here are three I've run into:</p>
+<ul>
+<li>The latest email was the first search result. In my <a href="https://mx.allabout.network/blog/the-latest-email-was-the-first-result.html">earlier post</a>, an assistant searched one address, asked for one result and called it the latest. Newer mail from the same person sat at another address. The answer was fluent, and it was wrong.</li>
+<li>An Ollama model tagged <code>latest</code> has whatever the publisher marked as the default, which needn't be the newest build.</li>
+<li>A package registry's <code>latest</code> tag is a label someone set. It can point at a version that isn't the highest number.</li>
+</ul>
+<p>In each case, &quot;latest&quot; is a label standing in for a fact. The label is there, so nobody looks behind it. People do this too. Machines do it without the hesitation we'd usually show.</p>
+<h2 id="why-the-sureness-misleads" tabindex="-1">Why the sureness misleads</h2>
+<p>When a person guesses, there's often a tell: a pause, &quot;I think&quot;, a shrug. A machine has no equivalent. Its guess and its checked answer come out in the same voice. So the signal we normally lean on, how sure someone sounds, isn't available.</p>
+<p>That leaves us with a habit to build. Don't ask how it sounds. Ask what it shows: a source, a date, a version it can point to, a statement of what it didn't check.</p>
+<h2 id="what-helps" tabindex="-1">What helps</h2>
+<p>Two things.</p>
+<p>First, on your side: when an answer matters, ask where it looked. I've <a href="https://mx.allabout.network/blog/ask-it-to-find-its-own-mistakes.html">put the prompts I use</a> in a separate post.</p>
+<p>Second, on the content side. A machine guesses when it has to. If a page, a record or a tool description states what it is, which version it is and when it was checked, the machine has something to read instead of something to infer. That's the idea behind Machine Experience (MX). The less a machine has to guess, the less its fluency can mislead you.</p>
+<p>So trust what the machine shows. How it sounds costs nothing.</p>
+
+
+        <footer class="reader-notice" aria-labelledby="reader-notice-heading">
+          <h2 id="reader-notice-heading">About this page</h2>
+          <ul>
+            <li>Written by Tom Cranstoun.</li>
+            <li>Last changed on 2026-12-22.</li>
+          </ul>
+        </footer>
+
+      </article>
+
+
+      <!-- Post Conclusion: author + CTA + onward links -->
+      <aside class="post-conclusion" aria-label="About the author and next steps" data-tour-id="post-next-steps" data-tour-description="About the author, and where to go next from this article.">
+        <div class="post-conclusion-author">
+          <img src="../images/avatars/tom-avatar.png" alt="" class="post-conclusion-avatar" width="72" height="72" loading="lazy">
+          <div class="post-conclusion-author-text">
+            <p class="post-conclusion-eyebrow">About the author</p>
+            <p class="post-conclusion-author-name"><a href="https://mx.allabout.network/blog/profiles/about.tom.cranstoun.html">Tom Cranstoun</a></p>
+            <p class="post-conclusion-author-bio">Founder of the Machine Experience (MX) community and author of the forthcoming MX book series. Building content systems since 1977. Specialises in Adobe Experience Manager, Edge Delivery Services, and MX strategic advisory through Digital Domain Technologies Ltd.</p>
+          </div>
+        </div>
+        <div class="post-conclusion-cta">
+          <p class="post-conclusion-eyebrow">Continue the conversation</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
+          <ul class="post-conclusion-links">
+            <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
+            <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>
+            <li><a class="post-conclusion-link" href="https://tg.community" rel="noopener">Join The Gathering</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="../images/logo.webp" alt="CogNovaMX, Machine Experience" width="160" height="29" loading="lazy">
+        <p>Making the web, and everything you publish beyond it, work for everyone and everything that uses it.</p>
+      </div>
+      <nav class="footer-links" aria-label="Site links">
+        <p class="footer-heading"><strong>Explore</strong></p>
+        <ul>
+          <li><a href="https://mx.allabout.network/books/">Books</a></li>
+          <li><a href="/learn/">Learn MX</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="https://tityra.com">Audit</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/reginald/">REGINALD</a></li>
+          <li><a href="/the-gathering/">The Gathering</a></li>
+          <li><a href="https://tg.community" rel="noopener">TG Community</a></li>
+        </ul>
+      </nav>
+      <address class="footer-contact">
+        <p class="footer-heading"><strong>Contact</strong></p>
+        <a href="mailto:info@cognovamx.com">info@cognovamx.com</a>
+        <p>Published by Digital Domain Technologies Ltd, trading as CogNovaMX</p>
+      </address>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Digital Domain Technologies Ltd, trading as CogNovaMX. All rights reserved.</span>
+      <span>Designed with Machine Experience in mind.</span>
+    </div>
+  </footer>
+
+  <script src="../js/app.js"></script>
+  <script src="../js/vendor/webmcp-tour/webmcp-tour.js"></script>
+  <script type="module" src="../js/mx-provenance-demo.js"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 title: CogNovaMX Field Extensions
-version: '2.38'
+version: '2.44'
 created: '2026-04-15'
-modified: '2026-12-19'
+modified: '2026-12-21'
 author: Tom Cranstoun
 description: >-
   CogNovaMX vendor extensions to the MX open standard, published as a reference pack for other vendors authoring their
@@ -1994,7 +1994,7 @@ mx:
         The vocabulary's single source is COG_ROLES in scripts/lib/cog-subtype.cjs, which the frontmatter validator
         enforces at write time; npm run cogrole:check (tests/test-cogrole-lockstep.js, in npm test) fails if this list, the
         graph cog mx-graph-system.cog.md, and COG_ROLES differ. Each role has a
-        template in mx-canon/ssot/templates/ (npm run cog:new -- --list). ubercog is reserved for UBERCOG.cog.md.
+        template in mx-canon/ssot/templates/ (npm run cog:new -- --list). ubercog is reserved for well-known-docs/UBERCOG.cog.md.
       status: canonical
       profile: x-mx-public
       context: 'Declared on a cog whose role a graph query or a checker relies on.'
@@ -2048,28 +2048,50 @@ mx:
       inPlainWords: 'It is held because of its {value}.'
       definition: >-
         Why Pal holds a memory it keeps but does not use, when the hold comes from the memory's lineage (a source in
-        its derived_from closure that may no longer be used) or from a later snapshot from its origin that left it
-        out. Lineage values: 'lineage: source tombstoned', 'lineage: source held under a relayed tombstone',
+        its derived_from closure that may no longer be used), from a later snapshot from its origin that left it
+        out, or from a tombstone from its origin that covers it. Lineage values: 'lineage: source tombstoned', 'lineage: source held under a relayed tombstone',
         'lineage: source withdrawn', 'lineage: source held', 'lineage: source not disclosed for <purpose>',
         'lineage: source forbids derivation', 'lineage: dangling', 'lineage: unverifiable, so it is not shared' and
         'lineage: the lineage index cannot be built'. Snapshot value: 'snapshot: left out of the latest snapshot
-        from its origin'.
+        from its origin'. Tombstone value: 'tombstone: covered by a tombstone from its origin'.
       example: 'lineage: source withdrawn'
       notes: >-
         The vocabulary's single source is the REASONS constants of joymaker/backend/omp-lineage.js, with
-        notDisclosedReason for the one value that names a purpose, and one value more from
-        joymaker/backend/omp-memory.js SNAPSHOT_HOLD_REASON: 'snapshot: left out of the latest snapshot from its
-        origin', for a memory held because a later snapshot from its origin left it out. A hold is computed on read
+        notDisclosedReason for the one value that names a purpose, and two values more from
+        joymaker/backend/omp-memory.js: SNAPSHOT_HOLD_REASON, 'snapshot: left out of the latest snapshot from its
+        origin', for a memory held because a later snapshot from its origin left it out, and TOMBSTONE_HOLD_VALUE,
+        'tombstone: covered by a tombstone from its origin', for a memory held because a tombstone from its origin
+        covers it. A hold is computed on read
         or kept in the import ledger, never in a cog, so the field is never written into a cog's frontmatter. It
         appears only in the interchange form, mx.heldBecause, beside mx.held on a held copy that travels because the
         owner included held copies (the mx. prefix is the interchange form; cog frontmatter keeps x-mx-). Pal's
-        export writes it (joymaker/backend/omp-export-action.js); a hold a tombstone caused travels with mx.held
-        alone. A receiver reads it as the exporter's claim about its own copy, never as a reason of its own.
+        export writes it (joymaker/backend/omp-export-action.js); a hold whose cause the import ledger does not
+        record travels with mx.held alone. A receiver reads it as the exporter's claim about its own copy, never as a reason of its own.
         Authoring stays authored although Pal, not a person, computes the value on export: no frontmatter
         derivation rule can apply to a field that never sits in frontmatter.
       status: experimental
       profile: x-mx-public
-      context: 'Beside mx.held on an exported held copy whose hold comes from its lineage or from a later snapshot.'
+      context: 'Beside mx.held on an exported held copy whose hold comes from its lineage, a later snapshot or a tombstone.'
+    - name: x-mx-writtenBy
+      type: object
+      authoring: authored
+      inPlainWords: 'Pal recorded who wrote it: {value}.'
+      definition: >-
+        Who wrote a personal cog that reached Pal through PUT /api/cogs rather than from Pal's own window, as Pal
+        recorded it from the request and never from the body. An agent with a memory token Pal signed for this
+        launch: agent, the name the token carries, and attested true. Anyone else: attested false, via (no-token, or
+        legacy-token for the shared token of another surface, which names no assistant), and claimedAuthor when the
+        body named an author, kept as a claim only.
+      example: '{agent: claude-code, attested: true}'
+      notes: >-
+        Written by joymaker/backend/memory-writer.js, which also sets mx.declaredBy to delegate; a cog that carries the
+        field is never read as the owner's own declaration (joymaker/backend/disclosure.js). An export carries it as
+        mx.writtenBy, names the agent as the authored provenance entry when attested is true, and names no author
+        when it is false (joymaker/backend/omp-memory.js). Authoring stays authored although Pal, not a person, sets
+        the value: no frontmatter derivation rule can read who sent a request.
+      status: experimental
+      profile: x-mx-public
+      context: 'In the mx block of a personal cog written through PUT /api/cogs by an agent or an unattested caller.'
     - name: x-mx-reviewDepth
       type: string
       authoring: authored
@@ -2244,17 +2266,23 @@ mx:
       definition: >-
         What good looks like for the work a cog describes, as the owner's standard that the Jev Model Ladder scores
         each rung's output against: a pass mark, the tasks drawn from the cog, and weighted criteria, each checked
-        deterministically, against a reference answer, or by a named judge model. The rubric belongs to the owner and
+        deterministically, against a reference answer, against the task's gold answer, or by a named judge model. The rubric belongs to the owner and
         the model is interchangeable, so a model can be swapped without losing the standard.
       example: '{passMark: 0.75, tasks: [{id: deadline, prompt: "Say how long a customer has to ask for a refund."}], criteria: [{id: no-absolutes, statement: "The answer makes no absolute claim.", weight: 1, check: {type: deterministic, check: scripts/checks/check-calibrated-wording.cjs, args: [--stdin]}}, {id: states-the-window, statement: "The answer states the thirty day window.", weight: 2, check: {type: reference, reference: "Customers have thirty days to ask for a refund.", threshold: 0.4}}]}'
       notes: >-
         Members: passMark (required, above 0 and at most 1, the share of the weighted score a task's output must
-        reach), target (optional, the precision the ladder asks of a rung, overriding its default), tasks (required,
-        each with a kebab-case id and a prompt) and criteria (required, each with a kebab-case id, a statement of at
+        reach), target (optional, the precision the ladder asks of a rung, overriding its default), instructions
+        (optional, shared instructions keyed by a kebab-case id, each with text, an optional closing and optional
+        labels; a task that names one is sent text, then its prompt, then closing), tasks (required, each with a
+        kebab-case id and a prompt, optionally an instruction and a gold answer, which must be one of its
+        instruction's labels) and criteria (required, each with a kebab-case id, a statement of at
         least four words, a weight above 0, and a check). A deterministic check uses the x-mx-acceptance vocabulary
         (npm:<alias> or a tracked script under scripts/, tests/ or packages/, with optional args) and passes when the
         command exits 0 with the output on stdin; manual is refused, because it cannot score an output. A reference
-        check carries the reference answer and a threshold (default 0.5) on word-overlap F1. A judged check names the
+        check carries the reference answer and a threshold (default 0.5) on word-overlap F1. A gold check passes when
+        the answer is the task's gold: the label read from the output against its instruction's labels, or the whole
+        trimmed output without labels; every task needs a gold when a criterion checks one. A bakeoff on a rubric
+        never recommends a switch on fewer than 20 answered tasks (RUBRIC_MIN_ANSWERED). A judged check names the
         judge model and the prompt it is asked; its verdict is read from a recorded verdict file, and a criterion with
         no verdict from that judge is unjudged, left out of the score and warned about, never scored zero. npm run
         ladder:rubric scores recorded outputs and writes ladder-eval answers carrying the model id, the recorded and
