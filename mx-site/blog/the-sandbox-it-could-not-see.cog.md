@@ -10,7 +10,8 @@ title: "The Sandbox It Could Not See"
 description: "Codex, running on a local model, explained its own refusal as a sandbox limit and handed the work back to me. It had no way to know that."
 author: "Tom Cranstoun"
 created: "2026-11-29"
-modified: "2026-11-29"
+modified: "2026-12-22"
+version: "1.0"
 type: "blog-post"
 tags: ["agents", "local-models", "machine-experience", "watching-the-machines"]
 mx:
@@ -18,10 +19,11 @@ mx:
   canonicalUri: https://mx.allabout.network/blog/the-sandbox-it-could-not-see.cog.md
   servedAt: https://mx.allabout.network/blog/the-sandbox-it-could-not-see.cog.md
   audience: [humans, machines]
+  x-mx-canonicalSource: https://mx.allabout.network/blog/the-sandbox-it-could-not-see.html
   stability: "stable"
   x-mx-contentState: "published"
   contextProvides:
-    - "A model that says it cannot help is describing a boundary it cannot inspect; check the boundary yourself before you accept the explanation or start copying logs into the chat."
+    - "A model that says it cannot help is describing a boundary it cannot inspect; one option is to check the boundary yourself before accepting the explanation or starting to copy logs into the chat."
   x-mx-twinOf: https://mx.allabout.network/blog/the-sandbox-it-could-not-see.html
   dependencies: []
   status: "active"
@@ -73,8 +75,8 @@ This is the Machine Experience argument in a small case. A machine has no stake 
 
 When a local agent says it can't help, I check before I accept the reason:
 
-- Confirm the model I'm running supports tool calls, and that Codex passes them through.
-- Read what the sandbox policy allows.
-- Ask if the request needed something the agent was never given.
+- I confirm the model I'm running supports tool calls, and that Codex passes them through.
+- I read what the sandbox policy allows.
+- I ask if the request needed something the agent was never given.
 
 Then I decide whether to fix the setup or do the relaying myself. The model was right about one thing: the real power is in the information I share. It just didn't have the information it needed to explain itself.

@@ -4,7 +4,7 @@ title: "The Structured Index Buys Precision, Not Reach"
 description: "A Google team ran the same agent against the open web and against a schema.org-gated corpus. Precision on machine-actionable results rose 65.7%. Relevance did not move at all, and coverage fell from 56 answered queries to 40. That trade is the part the GEO summaries leave out, and it makes structured markup a positioning decision rather than a technical fix."
 author: "Tom Cranstoun"
 created: "2026-09-03"
-modified: "2026-10-29"
+modified: "2026-12-22"
 type: "blog-post"
 tags: ["watching-the-machines", "seo-geo-aeo", "commentary", "schema-org", "structured-data", "agent-retrieval", "research", "google", "provenance"]
 mx:
@@ -12,6 +12,7 @@ mx:
   canonicalUri: https://mx.allabout.network/blog/structured-index-buys-precision-not-reach.md
   servedAt: https://mx.allabout.network/blog/structured-index-buys-precision-not-reach.md
   audience: [humans, machines]
+  x-mx-canonicalSource: https://mx.allabout.network/blog/structured-index-buys-precision-not-reach.html
   stability: "stable"
   x-mx-contentState: "published"
   partOf: https://mx.allabout.network/blog/watching-the-machines/
@@ -99,7 +100,7 @@ You're not making your page more citable. You're choosing to compete inside a sm
 
 Inside it, your odds improve. Outside it, you're not there at all. That's a positioning decision about which room you want to be judged in, and it deserves a conversation about who your data is for, not a ticket in a sprint labelled "add schema".
 
-Two questions settle it faster than any audit. Is there a machine-readable file at the end of it, or only a page describing one? And is the audience you care about reaching you through a curated vertical, or through open-web search? If the answer to the first is "only a page", the markup is a liability rather than an investment.
+Two questions might settle it faster than any audit. Is there a machine-readable file at the end of it, or only a page describing one? And is the audience you care about reaching you through a curated vertical, or through open-web search? If the answer to the first is "only a page", the markup is a liability rather than an investment.
 
 ## Where MX Fits
 

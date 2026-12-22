@@ -4,7 +4,7 @@ title: "A Benchmark Table Is Not an Eval"
 description: "Google launched Gemini 4 Argon with a table that put it ahead of Claude Opus 5.5 on 14 of 18 benchmarks, at half the price. A journalist ran three tests of her own and got a tie, a near-total failure and a run of invented answers. The gap between the two is the case for running your own evals, and for writing down how you ran them."
 author: "Tom Cranstoun"
 created: "2026-10-19"
-modified: "2026-10-19"
+modified: "2026-12-22"
 type: "blog-post"
 tags: ["watching-the-machines", "evals", "ai-models", "benchmarks", "verification", "mx"]
 mx:
@@ -12,6 +12,7 @@ mx:
   canonicalUri: https://mx.allabout.network/blog/a-benchmark-table-is-not-an-eval.md
   servedAt: https://mx.allabout.network/blog/a-benchmark-table-is-not-an-eval.md
   audience: [humans, machines]
+  x-mx-canonicalSource: https://mx.allabout.network/blog/a-benchmark-table-is-not-an-eval.html
   stability: "draft"
   x-mx-contentState: "published"
   partOf: https://mx.allabout.network/blog/watching-the-machines/
@@ -102,19 +103,19 @@ To check the profile against something real, I recorded her three tests as eval 
 
 The profile is a proposal to The Gathering, the community that looks after the MX standard, and it isn't ratified. The field definitions are in the published dictionary at <https://mx.allabout.network/canon/fields-data.yaml>.
 
-## What I'd Pass On
+## Options to Consider
 
-If you're weighing Argon's half-price window, or any model choice, six weeks is long enough to run your own evals.
+If you're weighing Argon's half-price window, or any model choice, six weeks may be long enough to run some evals of your own. These are a few approaches that might help:
 
-- **Take three to five tasks from your real work,** the ones where a wrong answer costs you something.
-- **Write and check the answer key before any model sees the task,** and date it.
-- **Let a script mark it where you can.** Where you can't, say who marked it.
-- **Run each task more than once.** If you only run it once, say so.
-- **Count wrong answers as well as right ones.**
-- **Compare cost per finished task, not per token.**
-- **Rerun when the model changes,** including when the name doesn't.
+- **Three to five tasks from your real work** could make a starting set, perhaps the ones where a wrong answer costs you something.
+- **An answer key written and checked before any model sees the task,** and dated, is one way to guard against drift.
+- **A script could do the marking where that's possible.** Where it isn't, noting who marked it may help whoever reads the results.
+- **Running each task more than once** shows how often a result holds. If it only ran once, saying so is an option.
+- **Counting wrong answers as well as right ones** may show failures a headline figure hides.
+- **Cost per finished task, rather than per token,** might be a fairer comparison.
+- **Rerunning when the model changes,** including when the name doesn't, deserves some thought.
 
-Then write down how you ran it, next to what you found. A score with no method is a rumour. A score with its method is evidence the next reader, person or machine, can check.
+Writing down how you ran it, next to what you found, is another option. A score with no method is a rumour. A score with its method is evidence the next reader, person or machine, can check.
 
 ---
 

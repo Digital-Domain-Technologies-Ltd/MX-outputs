@@ -4,7 +4,7 @@ title: "The Repair That Got Retold as a Breakthrough"
 description: "An AI edited 0.016% of a small model's parameters and its maths score went from 7.9% to 48.1%. The numbers are real. The edit stopped the model looping; it didn't teach it maths, and the researchers said so."
 author: "Tom Cranstoun"
 created: "2026-11-03"
-modified: "2026-11-03"
+modified: "2026-12-22"
 type: "blog-post"
 tags: ["watching-the-machines", "hype", "verification", "ai-research", "provenance", "claim-basis"]
 mx:
@@ -12,13 +12,14 @@ mx:
   canonicalUri: https://mx.allabout.network/blog/the-repair-retold-as-a-breakthrough.md
   servedAt: https://mx.allabout.network/blog/the-repair-retold-as-a-breakthrough.md
   audience: [humans, machines]
+  x-mx-canonicalSource: https://mx.allabout.network/blog/the-repair-retold-as-a-breakthrough.html
   stability: "draft"
   x-mx-contentState: "published"
   partOf: https://mx.allabout.network/blog/watching-the-machines/
   contextProvides:
     - "What the MIT CSAIL weight-space programming result actually showed: Astra removed a reasoning-loop direction from Qwen3.5-0.8B, and 93% of the model's MATH-500 answers had been running out of tokens before the edit."
     - "The authors' own control on Gemma 3 270M, a model that rarely loops, where Astra couldn't raise MATH-500 by more than about a point."
-    - "How the claim changed between the research blog, the author's thread, reposts, a forum, an aggregator and the press, and a short checklist for walking any AI claim back to its source."
+    - "How the claim changed between the research blog, the author's thread, reposts, a forum, an aggregator and the press, and the short checklist I use for walking an AI claim back to its source."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."
   purpose: "The markdown version of https://mx.allabout.network/blog/the-repair-retold-as-a-breakthrough.html, built from its source: the same text as the page, without its navigation or footer."
 ---
@@ -67,13 +68,13 @@ I want to be fair to the researchers here, because they did the thing I keep ask
 
 This is the same list I used on a viral security warning in July ([The Security Scare I Checked Before I Repeated It](https://mx.allabout.network/blog/the-security-scare-i-checked.html)) and on a vendor's benchmark table in October ([A Benchmark Table Is Not an Eval](https://mx.allabout.network/blog/a-benchmark-table-is-not-an-eval.html)).
 
-- **Open the primary source.** The paper, the lab's post, the vendor's own announcement. Not the article about it.
-- **Find the baseline.** What was the starting number, and under what conditions? A big jump from a broken starting point is a repair.
-- **Find what changed.** Look for the column or footnote the summaries dropped. Here it was the token-limit column.
-- **Read the authors' caveats and follow-ups.** They usually know the weak points best. Here they'd already run the test that answered the question.
-- **Count the runs.** One run shows something can happen, not how often.
-- **Check the review status.** Blog, preprint and peer-reviewed paper aren't the same thing, and the claim should say which it is.
-- **Ask who gains from each retelling.** Not to find a villain. Everyone in the chain has a reason to keep the big number, and that's your cue to put the condition back.
+- **I open the primary source.** The paper, the lab's post, the vendor's own announcement. Not the article about it.
+- **I find the baseline.** What was the starting number, and under what conditions? A big jump from a broken starting point is a repair.
+- **I find what changed.** I look for the column or footnote the summaries dropped. Here it was the token-limit column.
+- **I read the authors' caveats and follow-ups.** They usually know the weak points best. Here they'd already run the test that answered the question.
+- **I count the runs.** One run shows something can happen, not how often.
+- **I check the review status.** Blog, preprint and peer-reviewed paper aren't the same thing, and it helps when the claim says which it is.
+- **I ask who gains from each retelling.** Not to find a villain. Everyone in the chain has a reason to keep the big number, and that's my cue to put the condition back.
 
 ## Why This Is My Problem, Not Just Yours
 
@@ -81,11 +82,11 @@ Checking this by hand meant reading one blog post and two log files. Nobody shou
 
 MX is built to close that gap. A summary can say how each of its statements is known: this figure is corroborated by the logs, this explanation by the authors' own control, and this "step toward self-improving AI" is somebody's assertion. Repeating an assertion a thousand times doesn't change its basis. A machine reading a record like that can still repeat the hype. It just can't repeat it as if it had been checked.
 
-If you share research results, link the primary source and say what it doesn't show. It's one extra line, and it saves whoever comes after you, person or machine, the same reading.
+If you share research results, one option is to link the primary source and say what it doesn't show. It's one extra line, and it saves whoever comes after you, person or machine, the same reading.
 
 ---
 
-**A declared interest.** I write the books on MX and consult on it, so I have a stake in the practice this post recommends. I drafted it with help from an AI assistant. Every figure here comes from the researchers' post and logs below; I haven't rerun anything.
+**A declared interest.** I write the books on MX and consult on it, so I have a stake in the practice this post discusses. I drafted it with help from an AI assistant. Every figure here comes from the researchers' post and logs below; I haven't rerun anything.
 
 ## Sources
 

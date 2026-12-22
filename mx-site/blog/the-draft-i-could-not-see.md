@@ -4,7 +4,7 @@ title: "The Draft I Could Not See"
 description: "I asked a coding assistant to draft an email with a command-line Gmail client, then told it off for not using that client. The session record says it had. What I could see, the reason it offered and the route it might take next time are the real story, and each one is a declaration problem."
 author: "Tom Cranstoun"
 created: "2026-12-19"
-modified: "2026-12-19"
+modified: "2026-12-22"
 type: "blog-post"
 tags: ["agents", "declared-capability", "provenance", "machine-experience", "watching-the-machines"]
 mx:
@@ -14,7 +14,7 @@ mx:
   audience: [humans, machines]
   x-mx-canonicalSource: https://mx.allabout.network/blog/the-draft-i-could-not-see.html
   stability: "draft"
-  x-mx-contentState: "draft"
+  x-mx-contentState: "published"
   contextProvides:
     - "Post on a 19 December 2026 session in which the author believed his coding assistant had skipped the Gmail client he named and left an email waiting in the browser; the session record showed the client had saved the draft at 08:10 UTC. Argues that what a person can see of an agent's work, an unchecked reason offered as an explanation, and a route chosen afresh each time are all failures of declaration."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."
@@ -55,9 +55,9 @@ My diagnosis of this run was mistaken, but the pattern I suspected is real. The 
 
 A prompt is a request, made once. What makes a route repeatable is a declaration the machine reads every time: for this job, this tool, and the result lands here. That declaration didn't exist in my own setup. The machine searched for one, found nothing registered for drafting a message with an attachment, and improvised. This time the improvisation matched my instruction. That was luck, not design.
 
-## What would have prevented it
+## What might have helped
 
-Three declarations, none of them clever:
+Three declarations might have helped, none of them clever:
 
 1. A registered route for the job, so the same request goes the same way every time and anyone can see which way that is.
 2. A report that names where the result can be found and how to check it, in terms the person can use from their own screen.

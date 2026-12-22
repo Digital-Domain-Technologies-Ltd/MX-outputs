@@ -4,13 +4,14 @@ title: "Not All Agent-Readiness Scores Measure the Same Thing"
 description: "Two prominent tools gave the same site a score of 33 and 100 in the same week. Neither was wrong. Here is what is actually being measured, and what to do with that information."
 author: "Tom Cranstoun"
 created: "2026-04-23"
-modified: "2026-11-10"
+modified: 2026-12-22
 type: "blog-post"
 mx:
   mxSpecVersion: "0.9"
   canonicalUri: https://mx.allabout.network/blog/agent-readiness-scores-compared.md
   servedAt: https://mx.allabout.network/blog/agent-readiness-scores-compared.md
   audience: [humans, machines]
+  x-mx-canonicalSource: https://mx.allabout.network/blog/agent-readiness-scores-compared.html
   stability: "stable"
   x-mx-contentState: "published"
   contextProvides:
@@ -23,7 +24,7 @@ mx:
 
 # Not All Agent-Readiness Scores Measure the Same Thing
 
-A documentation site owner ran two agent-readiness checks in the same week. Cloudflare's [isitagentready.com](http://isitagentready.com) gave her site 33 out of 100. Fern's Agent Score, powered by the Agent-Friendly Documentation Spec, gave it 100 out of 100. Nothing had changed between the two tests.
+A documentation site owner tried two public agent-readiness scorers in the same week. Cloudflare's [isitagentready.com](http://isitagentready.com) gave her site 33 out of 100. Fern's Agent Score, powered by the Agent-Friendly Documentation Spec, gave it 100 out of 100. Nothing had changed between the two tests.
 
 She was not the victim of a fluke or a bug. Both scores were, in their own terms, accurate. What they measured were two different things, neither of which was "is your site actually useful to AI agents".
 

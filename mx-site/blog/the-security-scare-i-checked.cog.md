@@ -10,7 +10,8 @@ title: "The Security Scare I Checked Before I Repeated It"
 description: "A viral post landed in my feed: a massive Adobe extension hole, three hundred million people at risk right now. Before I passed it on I did the boring thing and read the primary record. Most of it was true. The urgency was not. The gap between those two is the whole reason I do this work."
 author: "Tom Cranstoun"
 created: "2026-07-26"
-modified: "2026-09-28"
+modified: "2026-12-22"
+version: "1.0"
 type: "blog-post"
 tags: ["watching-the-machines", "security", "provenance", "corroboration", "extensions", "verification", "machine-trust", "determinism"]
 mx:
@@ -18,6 +19,7 @@ mx:
   canonicalUri: https://mx.allabout.network/blog/the-security-scare-i-checked.cog.md
   servedAt: https://mx.allabout.network/blog/the-security-scare-i-checked.cog.md
   audience: [humans, machines]
+  x-mx-canonicalSource: https://mx.allabout.network/blog/the-security-scare-i-checked.html
   stability: "stable"
   x-mx-contentState: "published"
   partOf: https://mx.allabout.network/blog/watching-the-machines/
@@ -32,7 +34,7 @@ mx:
 
 > This is the COG version of https://mx.allabout.network/blog/the-security-scare-i-checked.html. For the site index, see [llms.txt](https://mx.allabout.network/llms.txt).
 
-In July 2026 a message landed in my feed, the kind built to be forwarded. A massive security hole in Adobe's Chrome extension. Three hundred million people at risk right now. A scary codename, HermeticReader, and a real-looking CVE number to make it stick. Then the mechanics: visit one bad page, no download, no password, no stolen cookies, and the extension quietly hands your entire WhatsApp Web conversation to an attacker. It ended on the one line that always ends these: the good news is there's a patch, so update.
+In July 2026 a message landed in my feed, the kind built to be forwarded. A massive security hole in Adobe's Chrome extension. Three hundred million people at risk right now. A scary codename, HermeticReader, and a real-looking Common Vulnerabilities and Exposures (CVE) number to make it stick. Then the mechanics: visit one bad page, no download, no password, no stolen cookies, and the extension quietly hands your entire WhatsApp Web conversation to an attacker. It ended on the one line that always ends these: the good news is there's a patch, so update.
 
 Someone asked me a simple question about it. Is this true?
 
@@ -48,7 +50,7 @@ Even the clever, boring mechanics the post described held up, and this was the p
 
 And the two "HTML quirks" the viral post name-checked were exactly right. First, an option element with no value attribute submits its own text content when the form is sent. The text content of a node is everything rendered beneath it, so moving the live page body into that option turns the submitted value into the entire rendered conversation. Second, WhatsApp Web's content security policy shipped no form-action directive, and the specification says that absence lets a top-level form submission navigate to any origin at all. Put together, WhatsApp itself carried its own rendered chats out to the attacker's endpoint. The extension never had to read a thing. It asked WhatsApp to post itself to a stranger, and WhatsApp did.
 
-So the alarming core of the message was accurate. A single visit to a bad page could pull your chat list, your contact names, your message previews, your profile name, and the visible text of whatever conversation you had open. OTP codes delivered over WhatsApp travel in that same rendered stream. I could not fault the mechanics. I checked them and they were real.
+So the alarming core of the message was accurate. A single visit to a bad page could pull your chat list, your contact names, your message previews, your profile name, and the visible text of whatever conversation you had open. One-time passcodes (OTP) delivered over WhatsApp travel in that same rendered stream. I could not fault the mechanics. I checked them and they were real.
 
 ## What did not
 
@@ -66,7 +68,7 @@ That split is not a quirk of this one story. It is how every claim moves now, an
 
 A claim moves faster than its evidence. The assertion is a sentence you can repeat in a second; the corroboration is a report you have to go and read. So the assertion arrives first, gets believed, and gets forwarded, and by the time the evidence catches up the belief has already set. It does not even take a liar. A well-meaning rewrite that keeps the drama and drops the "already patched, never exploited" is enough to leave a whole feed frightened of a thing that was fixed on a Saturday.
 
-The instinct is to say people should be more careful, read more, forward less. True, and useless, because it asks every reader to repeat the afternoon I just spent. The fix that scales is not more caution. It is to make the evidence travel with the claim, in a form a machine can check without a human doing the reading each time.
+The instinct is to say people should be more careful, read more, forward less. True, and useless, because it asks every reader to repeat the afternoon I just spent. One option that might scale is not more caution. It is making the evidence travel with the claim, in a form a machine can check without a human doing the reading each time.
 
 I build toward that pairing. Making content machine-readable is one half: a page states plainly what it is, so an agent does not have to guess. Making it machine-trustworthy is the other half, and this story turns on that second one. A trustworthy record answers three questions a machine can ask on its own. Who published this, signed, so a rewrite cannot borrow the researcher's authority the way the viral post borrowed the CVE's. Is this the current version, so a patched-months-ago finding cannot masquerade as a live emergency. And does the primary record actually corroborate the claim, so "at risk right now" gets checked against a source that says "reported, patched, never exploited" before it spreads, not after.
 

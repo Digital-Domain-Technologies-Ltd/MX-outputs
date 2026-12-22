@@ -1,10 +1,10 @@
 ---
 "@context": https://mx.allabout.network/canon/context.json
 title: "Two Agents, One Calendar Invite, and Neither Knew"
-description: "One agent imported a meeting invite and another read it, and each reported its own slice as the whole truth. How I found out, and what to ask of an agent."
+description: "One agent imported a meeting invite and another read it, and each reported its own slice as the whole truth. How I found out, and what a person might ask of an agent."
 author: "Tom Cranstoun"
 created: "2026-12-07"
-modified: "2026-12-07"
+modified: "2026-12-22"
 type: "blog-post"
 tags: ["agents", "calendar", "machine-experience", "transparency", "watching-the-machines"]
 mx:
@@ -12,10 +12,11 @@ mx:
   canonicalUri: https://mx.allabout.network/blog/two-agents-neither-knew-what-the-other-did.md
   servedAt: https://mx.allabout.network/blog/two-agents-neither-knew-what-the-other-did.md
   audience: [humans, machines]
+  x-mx-canonicalSource: https://mx.allabout.network/blog/two-agents-neither-knew-what-the-other-did.html
   stability: "stable"
-  x-mx-contentState: "draft"
+  x-mx-contentState: "published"
   contextProvides:
-    - "First-person account of two assistants acting on the same calendar invite without knowing what the other had done. An email agent imported the invite; a coding assistant answered a status question from the calendar alone, then predicted the effect of a change instead of reading it back. The lesson is to name the sources read and not read, and to read a change back."
+    - "First-person account of two assistants acting on the same calendar invite without knowing what the other had done. An email agent imported the invite; a coding assistant answered a status question from the calendar alone, then predicted the effect of a change instead of reading it back. What might help is an agent naming the sources read and not read, and reading a change back."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."
   purpose: "The markdown version of https://mx.allabout.network/blog/two-agents-neither-knew-what-the-other-did.html, built from its source: the same text as the page, without its navigation or footer."
 ---
@@ -65,13 +66,13 @@ I asked for two things, and I've set both up on my side:
 - Before an assistant answers a status question, it checks every source it can reach, not the first one that returns something.
 - After it changes something, it reads the result back and reports what it saw, rather than predicting the effect.
 
-## What to ask of an agent
+## What you might ask of an agent
 
-You can ask for the same, whatever tools you use:
+You could ask for the same, whatever tools you use. Some options to consider:
 
-- **Name the sources.** A status answer should say which systems it read and which it didn't. "From the calendar only" is an honest answer. A bare "they haven't responded" isn't.
-- **Separate seen from inferred.** If a conclusion comes from a line of description text, say so. Reading what a tool says it'll do is different from observing what it did.
-- **Read back changes.** After an accept, a move or a send, fetch the state again and report that, with the difference between what was asked and what's now true.
-- **Treat an importing agent's note as a claim.** It describes what that agent does. It doesn't bind anything else touching the same item.
+- **Naming the sources.** A status answer that says which systems it read and which it didn't is easier to trust. "From the calendar only" is an honest answer. A bare "they haven't responded" isn't.
+- **Separating seen from inferred.** When a conclusion comes from a line of description text, it helps if the agent says so. Reading what a tool says it'll do is different from observing what it did.
+- **Reading back changes.** After an accept, a move or a send, an agent could fetch the state again and report that, with the difference between what was asked and what's now true.
+- **Treating an importing agent's note as a claim.** It describes what that agent does. It doesn't bind anything else touching the same item.
 
-None of this needs a new standard. It needs agents to record what they didn't look at, and the source of each answer. That's the provenance Machine Experience asks of any asset, applied to an answer. A person can then judge how far to trust it, without finding the gap by accident two days later.
+None of this needs a new standard. What might help is agents recording what they didn't look at, and the source of each answer. That's the provenance Machine Experience asks of any asset, applied to an answer. A person can then judge how far to trust it, without finding the gap by accident two days later.

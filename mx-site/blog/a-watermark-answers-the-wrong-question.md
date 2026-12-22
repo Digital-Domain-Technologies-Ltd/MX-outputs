@@ -4,7 +4,7 @@ title: "A Watermark Answers the Wrong Question"
 description: "Anthropic explained how Claude marks its content: an imperceptible text watermark, and signed C2PA provenance metadata on files. The headlines said AI content can now be detected. The marks prove far less than that. A watermark you can strip with one rewrite, and a file manifest that certifies who touched the pixels rather than whether the claim inside is true, both answer what tool made this. The question a machine actually needs answered is what this is, who stands behind it, whether it is current, and whether anyone authoritative agrees. That is a different axis, and a more useful one."
 author: "Tom Cranstoun"
 created: "2026-08-11"
-modified: "2026-10-29"
+modified: "2026-12-22"
 type: "blog-post"
 tags: ["watching-the-machines", "ai-detection", "watermarking", "c2pa", "content-provenance", "machine-trust", "mx", "reginald", "attestation", "corroboration", "agent-web"]
 mx:
@@ -12,6 +12,7 @@ mx:
   canonicalUri: https://mx.allabout.network/blog/a-watermark-answers-the-wrong-question.md
   servedAt: https://mx.allabout.network/blog/a-watermark-answers-the-wrong-question.md
   audience: [humans, machines]
+  x-mx-canonicalSource: https://mx.allabout.network/blog/a-watermark-answers-the-wrong-question.html
   stability: "stable"
   x-mx-contentState: "published"
   partOf: https://mx.allabout.network/blog/watching-the-machines/
@@ -59,10 +60,12 @@ REGINALD then answers what the watermark leaves on the table. Who published this
 
 None of this catches a liar, and I'll say so plainly, because it'd be easy to read the whole argument as "so MX is the real detector". It isn't. MX won't unmask a dishonest publisher any more than a watermark will. What it does is make the honest one legible and accountable, and give a machine a reason to prefer the file that declared itself and staked a name on it over the one that turned up with nothing.
 
-That's the shift I want people to make. Stop asking whether a machine made the words. Start asking whether you can trust them. And ask if the next machine down the line can confirm that on its own. The watermark was never going to tell you that. It was answering a different question, and a smaller one.
+That's the shift I'd like people to consider.
+
+Rather than asking if software wrote the words, a more useful question might be whether you can trust them. Another is if the next machine down the line can confirm that on its own. The watermark was never going to tell you that. It was answering a different question, and a smaller one.
 
 ## See it on your own site
 
 If you want the same story from the machine's side, the companion post on how ChatGPT decides which page to cite walks the retrieval end of it: a mark tells a model what made the thing; MX shows it what the words mean and whether to trust them enough to quote.
 
-And to see what an agent actually gets when it reads your own site, [start with an AX (agent experience) audit](https://tityra.com). It fetches your pages the way these systems do, shows you the plain text they receive, and points at the spots where a machine is left guessing about you.
+And if you'd like to see what a machine actually gets when it reads your own site, [an AX (agent experience) audit](https://tityra.com) is one place to start. It fetches your pages the way these systems do, shows you the plain text they receive, and points at the spots where a machine is left guessing about you.

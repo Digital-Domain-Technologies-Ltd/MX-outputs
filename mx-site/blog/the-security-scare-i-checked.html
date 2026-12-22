@@ -10,7 +10,7 @@ title: "The Security Scare I Checked Before I Repeated It"
 description: "A viral post landed in my feed: a massive Adobe extension hole, three hundred million people at risk right now. Before I passed it on I did the boring thing and read the primary record. Most of it was true. The urgency was not. The gap between those two is the whole reason I do this work."
 author: Tom Cranstoun
 created: "2026-07-26"
-modified: 2026-09-28
+modified: 2026-12-22
 version: "1.0"
 type: blog-post
 tags:
@@ -119,7 +119,7 @@ mx:
         "machine-experience",
         "ai-agents"
       ],
-      "wordCount": 1577,
+      "wordCount": 1582,
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://mx.allabout.network/#website"
@@ -202,7 +202,7 @@ mx:
 <body>
   <!-- Skip to Content Link (WCAG Accessibility) -->
   <a href="#main" class="skip-link">Skip to main content</a>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
 
   <!-- Site Header -->
   <header class="site-header">
@@ -257,7 +257,7 @@ mx:
       </details>
 
       <!-- Article -->
-      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="1577">
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="1582">
         <header class="article-header">
           <h1>The Security Scare I Checked Before I Repeated It</h1>
           <div class="article-meta"
@@ -272,7 +272,7 @@ mx:
           </div>
         </header>
 
-<p>In July 2026 a message landed in my feed, the kind built to be forwarded. A massive security hole in Adobe's Chrome extension. Three hundred million people at risk right now. A scary codename, HermeticReader, and a real-looking CVE number to make it stick. Then the mechanics: visit one bad page, no download, no password, no stolen cookies, and the extension quietly hands your entire WhatsApp Web conversation to an attacker. It ended on the one line that always ends these: the good news is there's a patch, so update.</p>
+<p>In July 2026 a message landed in my feed, the kind built to be forwarded. A massive security hole in Adobe's Chrome extension. Three hundred million people at risk right now. A scary codename, HermeticReader, and a real-looking Common Vulnerabilities and Exposures (CVE) number to make it stick. Then the mechanics: visit one bad page, no download, no password, no stolen cookies, and the extension quietly hands your entire WhatsApp Web conversation to an attacker. It ended on the one line that always ends these: the good news is there's a patch, so update.</p>
 <p>Someone asked me a simple question about it. Is this true?</p>
 <p>The pull, when a thing like that lands, is to answer from how it feels. It sounds true. It has a codename and a number and a plausible villain, and forwarding it makes you look alert. That is exactly the moment I have trained myself not to trust, because how a claim sounds is not whether it holds, and I have watched confident nonsense travel further than careful fact more times than I can count. So I did the unglamorous thing. I went and read the record.</p>
 <h2 id="what-checked-out" tabindex="-1">What checked out</h2>
@@ -280,7 +280,7 @@ mx:
 <p>There is a real vulnerability. It is tracked as CVE-2026-48294, and the researchers who found it, at a firm called Guardio, really did name it HermeticReader. It affects the Adobe Acrobat Chrome extension. That extension is installed on somewhere around three hundred and twenty-nine million browsers, so the &quot;three hundred million&quot; in the post is rounding, not invention. The attack needed nothing more than luring you to a page the attacker controlled. No download, no password, no session-cookie theft. A single visit.</p>
 <p>Even the clever, boring mechanics the post described held up, and this was the part I most expected to be embellished, because a rewrite that gets the vibe right usually mangles the detail. It did not. I fetched Guardio's own writeup, the primary one, not a news article about it, and read the exploit chain in their words. The page could quietly write into the extension's own storage to switch on a WhatsApp integration engine, predict the tab number Chrome would hand a freshly opened WhatsApp Web tab, and send commands straight into it. Then it planted a hidden form in the WhatsApp page and made WhatsApp submit it to a server the attacker owned.</p>
 <p>And the two &quot;HTML quirks&quot; the viral post name-checked were exactly right. First, an option element with no value attribute submits its own text content when the form is sent. The text content of a node is everything rendered beneath it, so moving the live page body into that option turns the submitted value into the entire rendered conversation. Second, WhatsApp Web's content security policy shipped no form-action directive, and the specification says that absence lets a top-level form submission navigate to any origin at all. Put together, WhatsApp itself carried its own rendered chats out to the attacker's endpoint. The extension never had to read a thing. It asked WhatsApp to post itself to a stranger, and WhatsApp did.</p>
-<p>So the alarming core of the message was accurate. A single visit to a bad page could pull your chat list, your contact names, your message previews, your profile name, and the visible text of whatever conversation you had open. OTP codes delivered over WhatsApp travel in that same rendered stream. I could not fault the mechanics. I checked them and they were real.</p>
+<p>So the alarming core of the message was accurate. A single visit to a bad page could pull your chat list, your contact names, your message previews, your profile name, and the visible text of whatever conversation you had open. One-time passcodes (OTP) delivered over WhatsApp travel in that same rendered stream. I could not fault the mechanics. I checked them and they were real.</p>
 <h2 id="what-did-not" tabindex="-1">What did not</h2>
 <p>The urgency did not survive the same reading.</p>
 <p>&quot;Three hundred million people at risk right now&quot; describes a live emergency. What the record describes is the opposite of live. Guardio reported the chain privately to Adobe. Adobe acknowledged it, triaged it, and shipped a patched version over the same weekend, then pushed it to users automatically. By the time the scary post was circulating, the fix had already gone out to the install base without anyone lifting a finger. Neither the researchers nor Adobe had seen any sign the flaw was ever used in the wild. The severity was rated moderate-to-high, not the world-ending figure the tone implied.</p>
@@ -289,7 +289,7 @@ mx:
 <h2 id="the-gap-is-the-whole-job" tabindex="-1">The gap is the whole job</h2>
 <p>That split is not a quirk of this one story. It is how every claim moves now, and closing that gap is the work I spend my days doing.</p>
 <p>A claim moves faster than its evidence. The assertion is a sentence you can repeat in a second; the corroboration is a report you have to go and read. So the assertion arrives first, gets believed, and gets forwarded, and by the time the evidence catches up the belief has already set. It does not even take a liar. A well-meaning rewrite that keeps the drama and drops the &quot;already patched, never exploited&quot; is enough to leave a whole feed frightened of a thing that was fixed on a Saturday.</p>
-<p>The instinct is to say people should be more careful, read more, forward less. True, and useless, because it asks every reader to repeat the afternoon I just spent. The fix that scales is not more caution. It is to make the evidence travel with the claim, in a form a machine can check without a human doing the reading each time.</p>
+<p>The instinct is to say people should be more careful, read more, forward less. True, and useless, because it asks every reader to repeat the afternoon I just spent. One option that might scale is not more caution. It is making the evidence travel with the claim, in a form a machine can check without a human doing the reading each time.</p>
 <p>I build toward that pairing. Making content machine-readable is one half: a page states plainly what it is, so an agent does not have to guess. Making it machine-trustworthy is the other half, and this story turns on that second one. A trustworthy record answers three questions a machine can ask on its own. Who published this, signed, so a rewrite cannot borrow the researcher's authority the way the viral post borrowed the CVE's. Is this the current version, so a patched-months-ago finding cannot masquerade as a live emergency. And does the primary record actually corroborate the claim, so &quot;at risk right now&quot; gets checked against a source that says &quot;reported, patched, never exploited&quot; before it spreads, not after.</p>
 <p>That last question is what this whole exercise tested. A bare claim is only an assertion, and the share button carries assertions all day. Corroboration is the claim pointing at the authoritative source that independently states it, so anyone, human or machine, can walk from the scary sentence to the primary record in one step instead of an afternoon. The news rewrites were assertion. Guardio's writeup, the CVE entry, and Adobe's own bulletin were the corroborating chain. I had to assemble that chain by hand. The reader after me should not have to.</p>
 <h2 id="the-smaller-lesson-underneath-it" tabindex="-1">The smaller lesson underneath it</h2>
@@ -308,7 +308,7 @@ mx:
           <h2 id="reader-notice-heading">About this page</h2>
           <ul>
             <li>Written by Tom Cranstoun.</li>
-            <li>Last changed on 2026-09-28.</li>
+            <li>Last changed on 2026-12-22.</li>
           </ul>
         </footer>
 
@@ -327,7 +327,7 @@ mx:
         </div>
         <div class="post-conclusion-cta">
           <p class="post-conclusion-eyebrow">Continue the conversation</p>
-          <p class="post-conclusion-prompt">Want to talk through where your organisation sits on the agent-readiness curve?</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
           <ul class="post-conclusion-links">
             <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
             <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>

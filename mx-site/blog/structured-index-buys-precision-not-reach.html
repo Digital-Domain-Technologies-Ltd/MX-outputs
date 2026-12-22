@@ -10,7 +10,7 @@ title: "The Structured Index Buys Precision, Not Reach"
 description: "A Google team ran the same agent against the open web and against a schema.org-gated corpus. Precision on machine-actionable results rose 65.7%. Relevance did not move at all, and coverage fell from 56 answered queries to 40. That trade is the part the GEO summaries leave out, and it makes structured markup a positioning decision rather than a technical fix."
 author: "Tom Cranstoun"
 created: 2026-09-03
-modified: 2026-10-29
+modified: 2026-12-22
 version: "0.1"
 
 type: blog-post
@@ -21,7 +21,7 @@ mx:
   audience: [humans, machines]
   purpose: "Report what Chen, Alrashed, Halevy and Noy actually measured when they ran one agent architecture against Google Search and against Google Dataset Search, separate the paper's findings from the extrapolations circulating about them, and show that the precision gain comes paired with a coverage loss the summaries omit."
   partOf: https://mx.allabout.network/blog/watching-the-machines/
-  runbook: "Markdown source for the mx-site blog post. Edit here; the static HTML under mx-site/blog is generated from this file by the Intent CMS generator (npm run promote)."
+  runbook: "Markdown source for the mx-site blog post. Edit here; the static HTML under mx-site/blog is generated from this file by the Intent CMS generator."
   canonicalUri: https://mx.allabout.network/blog/structured-index-buys-precision-not-reach.html
   contextProvides:
     - "A Google study compared one agent architecture across the open-web index and a schema.org-gated corpus of 90 million dataset records. Precision on fully machine-actionable results rose from 28.0% to 46.4%. Semantic relevance was flat at 60.4% against 60.7%. Coverage fell from 56 of 58 queries answered to 40. The paper's own recommendation is a hybrid architecture, not blanket markup adoption."
@@ -111,7 +111,7 @@ mx:
         "machine-experience",
         "ai-agents"
       ],
-      "wordCount": 1673,
+      "wordCount": 1674,
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://mx.allabout.network/#website"
@@ -194,7 +194,7 @@ mx:
 <body>
   <!-- Skip to Content Link (WCAG Accessibility) -->
   <a href="#main" class="skip-link">Skip to main content</a>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
 
   <!-- Site Header -->
   <header class="site-header">
@@ -254,7 +254,7 @@ mx:
       </details>
 
       <!-- Article -->
-      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="1673">
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="1674">
         <header class="article-header">
           <h1>The Structured Index Buys Precision, Not Reach</h1>
           <div class="article-meta"
@@ -278,6 +278,7 @@ mx:
 <p>The query set is 58 English keyword questions from the Information Retrieval subtask of the NTCIR-16 Data Search 2 benchmark. Real crowdsourced phrasings, short and underspecified, of the &quot;air quality baltimore&quot; kind.</p>
 <p>The controls are tight. Same framework, same model, temperature zero. Three results per query, the same JSON shape out, and a fixed &quot;no relevant datasets found&quot; string both agents had to return rather than improvise when they came up empty. An LLM-as-a-judge pipeline then scored every returned URL on relevance, accessibility and page type, with &quot;fully FAIR-compliant&quot; reserved for a result that scored top marks on all three at once.</p>
 <h2 id="what-the-paper-proves" tabindex="-1">What the Paper Proves</h2>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0">
 <table>
 <thead>
 <tr>
@@ -320,6 +321,7 @@ mx:
 </tr>
 </tbody>
 </table>
+</div>
 <p>That's a real effect, and the precision figure carries statistical significance. The structured agent was much better at coming back with something you could actually open.</p>
 <p>The mechanism the authors give for those open-web failures is worth reading closely, because it isn't about ranking. It's about what happens after retrieval: page markup causes token bloat, dense prose degrades the context window, and portal pages trap an agent in redundant search loops instead of handing it a payload. They call it a last-mile utility failure. The open-web agent found relevant pages perfectly well. It just couldn't get the data out of them.</p>
 <h2 id="the-two-numbers-the-summaries-drop" tabindex="-1">The Two Numbers the Summaries Drop</h2>
@@ -345,7 +347,7 @@ mx:
 <h2 id="what-it-means-if-you-publish-data" tabindex="-1">What It Means If You Publish Data</h2>
 <p>You're not making your page more citable. You're choosing to compete inside a smaller, cleaner index instead of a larger, noisier one.</p>
 <p>Inside it, your odds improve. Outside it, you're not there at all. That's a positioning decision about which room you want to be judged in, and it deserves a conversation about who your data is for, not a ticket in a sprint labelled &quot;add schema&quot;.</p>
-<p>Two questions settle it faster than any audit. Is there a machine-readable file at the end of it, or only a page describing one? And is the audience you care about reaching you through a curated vertical, or through open-web search? If the answer to the first is &quot;only a page&quot;, the markup is a liability rather than an investment.</p>
+<p>Two questions might settle it faster than any audit. Is there a machine-readable file at the end of it, or only a page describing one? And is the audience you care about reaching you through a curated vertical, or through open-web search? If the answer to the first is &quot;only a page&quot;, the markup is a liability rather than an investment.</p>
 <h2 id="where-mx-fits" tabindex="-1">Where MX Fits</h2>
 <p>The result I keep coming back to is the flat one. Relevance didn't move. Structured markup didn't make the data a better answer to the question. It made the data openable. Findability was never the bottleneck. The last mile was.</p>
 <p>That's the MX argument arriving from an unexpected direction. Making a page machine-readable isn't a ranking tactic, and the paper's numbers say so plainly. It's what stops a machine having to guess at the moment it tries to act on what it found. The agents in this study didn't fail because they couldn't find the right page. They failed because, having found it, they couldn't get anything out of it.</p>
@@ -360,7 +362,7 @@ mx:
           <h2 id="reader-notice-heading">About this page</h2>
           <ul>
             <li>Written by Tom Cranstoun.</li>
-            <li>Last changed on 2026-10-29.</li>
+            <li>Last changed on 2026-12-22.</li>
           </ul>
         </footer>
 
@@ -379,7 +381,7 @@ mx:
         </div>
         <div class="post-conclusion-cta">
           <p class="post-conclusion-eyebrow">Continue the conversation</p>
-          <p class="post-conclusion-prompt">Want to talk through where your organisation sits on the agent-readiness curve?</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
           <ul class="post-conclusion-links">
             <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
             <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>

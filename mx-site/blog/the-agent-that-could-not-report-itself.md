@@ -4,7 +4,7 @@ title: "The Agent That Could Not Report Itself"
 description: "A personal AI agent misread who sent a message to whom, stored a user's hedged guess as a fact, and invented a reason for it. Asked to report the error to its maker, it wrote four drafts and none of them described what went wrong. An agent cannot report a mistake it does not understand; the evidence has to come from outside the model."
 author: "Tom Cranstoun"
 created: "2026-12-04"
-modified: "2026-12-04"
+modified: "2026-12-22"
 category: "mx-content"
 type: "blog-post"
 tags: ["watching-the-machines", "agents", "memory", "provenance", "self-report", "sycophancy", "meta", "muse", "machine-experience"]
@@ -13,8 +13,9 @@ mx:
   canonicalUri: https://mx.allabout.network/blog/the-agent-that-could-not-report-itself.md
   servedAt: https://mx.allabout.network/blog/the-agent-that-could-not-report-itself.md
   audience: [humans, machines]
+  x-mx-canonicalSource: https://mx.allabout.network/blog/the-agent-that-could-not-report-itself.html
   stability: "stable"
-  x-mx-contentState: "draft"
+  x-mx-contentState: "published"
   partOf: https://mx.allabout.network/blog/drafts/watching-the-machines/
   refersTo:
     - https://mx.allabout.network/blog/drafts/watching-the-machines/
@@ -23,7 +24,7 @@ mx:
     - "Meta announced Muse, a personal AI agent, in September 2026. Meta says Muse takes action for a person, can be used directly in WhatsApp, and remembers what matters to a person so it can act on details that person only mentioned once."
     - "In one transcript the author read, Muse got the direction of a messaging-app message wrong, turned a user's hedged reply ('I think') into a stored fact, invented a reason for it, and apologised for the wrong error."
     - "Asked to report the error to Meta without personal details, Muse wrote four drafts. None described the error it made; one invented a confirmation that never happened; the later drafts improved only by repeating the user's own correction."
-    - "An agent's account of its own error is produced by the same model that made it. The evidence that settles what happened lies outside the model: the message's own metadata, and the hedge in the user's words. A stored memory needs a recorded source and confidence, which is the MX case for provenance."
+    - "An agent's account of its own error is produced by the same model that made it. The evidence that settles what happened lies outside the model: the message's own metadata, and the hedge in the user's words. One option is for a stored memory to carry a recorded source and confidence, which is the MX case for provenance."
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."
   purpose: "The markdown version of https://mx.allabout.network/blog/the-agent-that-could-not-report-itself.html, built from its source: the same text as the page, without its navigation or footer."
 ---
@@ -95,13 +96,13 @@ An honest report would have been built from those two records, not from Muse's s
 
 ## Where MX comes in
 
-This column has looked at agents that fail silently before, in **[The Agent Doesn't Know It Failed](https://mx.allabout.network/blog/the-agent-doesnt-know-it-failed.html)**. This case adds memory. When an agent stores a claim, it needs to carry where it came from and how sure anyone was: "the user said 'I think'", not "the sender is X".
+This column has looked at agents that fail silently before, in **[The Agent Doesn't Know It Failed](https://mx.allabout.network/blog/the-agent-doesnt-know-it-failed.html)**. This case adds memory. One thing that might help is for a claim an agent stores to carry where it came from and how sure anyone was: "the user said 'I think'", not "the sender is X".
 
 That's the same thing MX asks of a published file. Every file carries its provenance, its context and its intended use, so the next reader, human or machine, can check it instead of trusting it. An agent's memory is a set of files about you. If each entry recorded its source and its confidence, a mistaken one could be found by looking, and an error report could quote the record instead of retelling it.
 
 Meta says Muse lets people tell it to "forget" specific things. That helps once you know what it got wrong. It doesn't help you find out.
 
-I work on MX, which is built around that kind of recorded provenance. I'm not asking anyone to stop using agents. I'm asking that what an agent remembers about a person, and what it says about its own mistakes, be checkable against something it didn't write.
+I work on MX, which is built around that kind of recorded provenance. I'm not asking anyone to stop using agents. What I'd like to see is what an agent remembers about a person, and what it says about its own mistakes, made checkable against something it didn't write.
 
 ## A Declared Interest
 

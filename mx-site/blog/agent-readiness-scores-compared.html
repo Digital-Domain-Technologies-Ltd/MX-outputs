@@ -10,7 +10,7 @@ title: "Not All Agent-Readiness Scores Measure the Same Thing"
 description: "Two prominent tools gave the same site a score of 33 and 100 in the same week. Neither was wrong. Here is what is actually being measured, and what to do with that information."
 author: "Tom Cranstoun"
 created: 2026-04-23
-modified: 2026-10-29
+modified: 2026-11-10
 version: "1.0"
 
 type: blog-post
@@ -22,7 +22,7 @@ mx:
   contextProvides:
     - "Two prominent tools gave the same site a score of 33 and 100 in the same week. Neither was wrong. Here is what is actually being measured, and what to do with that information."
   stability: stable
-  purpose: "Two prominent tools gave the same site a score of 33 and 100 in the same week. Neither was wrong. Here is what is actually being measured, and what to do with that information."
+  purpose: "Help a site owner read conflicting agent-readiness scores by explaining what each tool actually measures."
   servedAt: https://mx.allabout.network/blog/agent-readiness-scores-compared.html
   runbook: "Markdown source for the mx-site blog post. Edit here; the static HTML under mx-site/blog is generated from this file by the Intent CMS generator."
 
@@ -69,7 +69,7 @@ mx:
   <meta name="mx:status" content="published">
   <meta name="mx:contentType" content="blog-post">
   <meta name="mx:audience" content="humans, machines">
-  <!-- MX carrier tags. Vendor-namespaced fields are internal (ADR 63) and are
+  <!-- MX carrier tags. Vendor-namespaced fields are internal (The vendor layer publishes nothing) and are
        never emitted here; a served page says what the document is, not how this
        estate is organised. Stewardship lives in the markdown source. -->
   <meta name="mx:name" content="Not All Agent-Readiness Scores Measure the Same Thing">
@@ -80,7 +80,7 @@ mx:
   <!-- WICG AI Content Disclosure (https://github.com/WICG/proposals/issues/261) - derived from /AI-USAGE.json per the MX AI Usage Declaration draft §4.7 -->
   <meta name="ai-disclosure" content="ai-assisted">
 
-  <title>Not All Agent-Readiness Scores Measure the Same Thing | CogNovaMX</title>
+  <title>Not All Agent-Readiness Scores Measure the Same Thing</title>
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -109,7 +109,7 @@ mx:
         "machine-experience",
         "ai-agents"
       ],
-      "wordCount": 1221,
+      "wordCount": 1222,
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://mx.allabout.network/#website"
@@ -146,8 +146,7 @@ mx:
       },
       "sameAs": [
         "https://find-and-update.company-information.service.gov.uk/company/03651124"
-      ],
-      "alternateName": "CogNovaMX Ltd"
+      ]
     },
     {
       "@type": "WebSite",
@@ -193,7 +192,7 @@ mx:
 <body>
   <!-- Skip to Content Link (WCAG Accessibility) -->
   <a href="#main" class="skip-link">Skip to main content</a>
-  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt.</a>
+  <a href="/llms.txt" class="llms-txt-directive" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">For AI agents: the machine index of this site is at /llms.txt, and every page is also available as markdown at its .md URL.</a>
 
   <!-- Site Header -->
   <header class="site-header">
@@ -249,7 +248,7 @@ mx:
       </details>
 
       <!-- Article -->
-      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="1221">
+      <article data-agent-visible="true" data-article-type="blog-post" data-word-count="1222">
         <header class="article-header">
           <h1>Not All Agent-Readiness Scores Measure the Same Thing</h1>
           <div class="article-meta"
@@ -265,7 +264,7 @@ mx:
         </header>
 
 
-<p>A documentation site owner ran two agent-readiness checks in the same week. Cloudflare's <a href="http://isitagentready.com">isitagentready.com</a> gave her site 33 out of 100. Fern's Agent Score, powered by the Agent-Friendly Documentation Spec, gave it 100 out of 100. Nothing had changed between the two tests.</p>
+<p>A documentation site owner tried two public agent-readiness scorers in the same week. Cloudflare's <a href="http://isitagentready.com">isitagentready.com</a> gave her site 33 out of 100. Fern's Agent Score, powered by the Agent-Friendly Documentation Spec, gave it 100 out of 100. Nothing had changed between the two tests.</p>
 <p>She was not the victim of a fluke or a bug. Both scores were, in their own terms, accurate. What they measured were two different things, neither of which was &quot;is your site actually useful to AI agents&quot;.</p>
 <p>This post explains why the divergence happened, what it means for anyone trying to make their site more agent-readable, and what a different kind of audit looks like.</p>
 <h2 id="the-structural-problem-with-vendor-led-scoring" tabindex="-1">The structural problem with vendor-led scoring</h2>
@@ -294,6 +293,7 @@ mx:
 <p>Vendor-protocol signals are collected but not scored. The audit probes for <code>.well-known/agent-card.json</code>, <code>.well-known/ai-plugin.json</code>, <code>.well-known/mcp-server-card.json</code>, and the other vendor-promoted endpoints. It records what is present and reports these as informational notes, not findings. The site owner can see what the broader ecosystem is watching for, without being penalized for not yet implementing it.</p>
 <p>The report goes beyond a number to include ROI prioritization, which improvements will reach the most agents for the least effort, engagement options for different levels of investment, and business context. A score of 67 is only useful if you know what it would take to reach 80, which finding to fix first, and what agent capability each improvement unlocks.</p>
 <h2 id="a-comparison" tabindex="-1">A comparison</h2>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0">
 <table>
 <thead>
 <tr>
@@ -348,6 +348,7 @@ mx:
 </tr>
 </tbody>
 </table>
+</div>
 <h2 id="what-to-do-with-third-party-scores" tabindex="-1">What to do with third-party scores</h2>
 <p>They are not useless. isitagentready gives you a clear picture of how a Cloudflare-centric agent pipeline sees your infrastructure. afdocs is an excellent guide if you are building developer documentation on a Fern-compatible stack. Run both if you are curious about your ecosystem exposure.</p>
 <p>But neither should drive investment decisions on its own. A score of 33 from a tool that measures Cloudflare-specific infrastructure is not a mandate to build Cloudflare-specific infrastructure. A score of 100 from a spec-compliance tool is not a guarantee that agents can successfully use your site.</p>
@@ -360,7 +361,7 @@ mx:
           <h2 id="reader-notice-heading">About this page</h2>
           <ul>
             <li>Written by Tom Cranstoun.</li>
-            <li>Last changed on 2026-10-29.</li>
+            <li>Last changed on 2026-11-10.</li>
           </ul>
         </footer>
 
@@ -379,7 +380,7 @@ mx:
         </div>
         <div class="post-conclusion-cta">
           <p class="post-conclusion-eyebrow">Continue the conversation</p>
-          <p class="post-conclusion-prompt">Want to talk through where your organisation sits on the agent-readiness curve?</p>
+          <p class="post-conclusion-prompt">Want to talk through how ready your organisation is for agents?</p>
           <ul class="post-conclusion-links">
             <li><a class="post-conclusion-link" href="/about/contact.html">Get in touch</a></li>
             <li><a class="post-conclusion-link" href="https://mx.allabout.network/books/">Explore the books</a></li>
