@@ -29,7 +29,7 @@ mx:
     - "What CogNovaMX never claims about MX, COGs and REGINALD"
   x-mx-twinOf: https://mx.allabout.network/about/vision.html
   dependencies: []
-  status: "draft"
+  status: "active"
   runbook: "Generated from the page's draft-site source; never edit this file. Change the source and regenerate the page, and this twin is rebuilt beside it."
   purpose: "The COG version of https://mx.allabout.network/about/vision.html, built from its source: the same text as the page, without its navigation or footer, with its provenance and intended use in the frontmatter."
 cps:
