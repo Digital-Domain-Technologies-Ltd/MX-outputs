@@ -4,7 +4,7 @@ title: "It Sounded Sure About Itself"
 description: "People trust machines that sound perfect, and a machine sounds exactly as sure when it is guessing. Asked which model it is, or which app you are using, an assistant answers smoothly but cannot see either. Trust what the machine shows, not how it sounds."
 author: "Tom Cranstoun"
 created: "2026-12-21"
-modified: "2026-12-22"
+modified: 2026-12-24
 category: "mx-content"
 type: "blog-post"
 tags: ["watching-the-machines", "trust", "fluency", "model-version", "latest", "machine-experience"]
@@ -32,7 +32,7 @@ People trust a machine that sounds perfect. I do too, and I know better.
 
 A clean sentence, correct grammar, a calm tone, a tidy list. Those are the signs we use with other people to guess who knows their subject. A machine produces all of them every time, whether it knows or not. The polish tells you about the writing. It tells you nothing about the checking.
 
-I've written about [research on this](https://mx.allabout.network/blog/fluent-is-not-the-same-as-checked.html), so I won't go over it again. This post is about two ordinary cases from my own week.
+I've written about research on this, so I won't go over it again. This post is about two ordinary cases from my own week.
 
 ## Which model are you?
 
@@ -52,7 +52,7 @@ The second case is a word. Latest and newest don't always mean the same thing, a
 
 Here are three I've run into:
 
-- The latest email was the first search result. In my [earlier post](https://mx.allabout.network/blog/the-latest-email-was-the-first-result.html), an assistant searched one address, asked for one result and called it the latest. Newer mail from the same person sat at another address. The answer was fluent, and it was wrong.
+- The latest email was the first search result. In my earlier post, an assistant searched one address, asked for one result and called it the latest. Newer mail from the same person sat at another address. The answer was fluent, and it was wrong.
 - An Ollama model tagged `latest` has whatever the publisher marked as the default, which needn't be the newest build.
 - A package registry's `latest` tag is a label someone set. It can point at a version that isn't the highest number.
 

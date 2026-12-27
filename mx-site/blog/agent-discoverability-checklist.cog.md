@@ -10,7 +10,7 @@ title: "Agent Discoverability: What Your Site Is Missing"
 description: "Diagnostic guide for website owners, the structured signals AI agents look for, what each gap costs, and what fixing it involves."
 author: "Tom Cranstoun"
 created: "2026-04-23"
-modified: "2026-11-10"
+modified: 2026-12-25
 type: "blog-post"
 mx:
   mxSpecVersion: "0.9"
@@ -56,7 +56,7 @@ The catastrophic failure principle applies: fail one task and the agent cannot f
 
 Before any content is read, an agent checks whether it is permitted to read it. This is the first task, Discovery, and it starts with `robots.txt`.
 
-Audits show 60% of professional sites block major AI agents. Sites routinely block GPTBot, ClaudeBot, Amazonbot, and other AI crawlers through robots.txt directives or services like Cloudflare. The irony is stark: organisations want AI-mediated recommendations but actively prevent agents from accessing the content they need to make those recommendations.
+Some professional sites block major AI agents. Sites routinely block GPTBot, ClaudeBot, Amazonbot, and other AI crawlers through robots.txt directives or services like Cloudflare. The irony is stark: organisations want AI-mediated recommendations but actively prevent agents from accessing the content they need to make those recommendations.
 
 Many sites block AI crawlers without intending to, typically because they added broad disallow rules to block scrapers and those rules catch legitimate AI user-agent strings too. The result is a site that has actively told AI systems to stay away. If your robots.txt blocks AI crawlers, you are opting out of AI indexing entirely. Zero recommendations. Zero citations. Complete invisibility.
 
@@ -66,7 +66,7 @@ The inverse problem also exists: no `robots.txt` at all, which leaves AI systems
 
 ## The site description layer
 
-An agent that is permitted to crawl your site still has no structured description of what it will find. `llms.txt` fills this gap, and 85% of sites have not implemented it.
+An agent that is permitted to crawl your site still has no structured description of what it will find. `llms.txt` fills this gap, yet the [2025 Web Almanac](https://almanac.httparchive.org/en/2025/seo) found it on only about 2% of sites.
 
 A site without `llms.txt` forces AI systems to infer its purpose, structure, and permissions from page content alone. That inference is imprecise. The model may mischaracterise the site's subject matter, miss important content areas, or apply default permissions that do not match your intent.
 
@@ -106,7 +106,7 @@ Audit a sample of your pages. Check whether the HTML uses semantic elements corr
 
 Most sites audited have missing or partial [Schema.org](https://schema.org) coverage. Structured data exists on some pages but not others. Product pages have pricing [Schema.org](https://schema.org), but comparison tables lack it. Event pages have dates but not registration URLs. The inconsistent implementation forces agents to guess which pages contain authoritative data.
 
-A page with proper structured pricing metadata answers the question of what something costs in milliseconds at near-zero compute cost. A page without it forces every visiting machine to spend tokens figuring out the price, the currency, and the availability, and to risk getting it wrong. The Danube cruise error, where £2,030 became £203,000 because European decimal formatting was misinterpreted, is not a theoretical risk. It happened.
+A page with proper structured pricing metadata answers the question of what something costs in milliseconds at near-zero compute cost. A page without it forces every visiting machine to spend tokens figuring out the price, the currency, and the availability, and to risk getting it wrong. [The Danube cruise error](https://mx.allabout.network/books/appendices/appendix-i.html), where £2,030 became £203,000 because European decimal formatting was misinterpreted, is not a theoretical risk. It happened.
 
 The six [Schema.org](https://schema.org) types that cover about 90% of what most sites need: Organization/LocalBusiness, Article/BlogPosting, Product/Offer, FAQPage, HowTo, and WebPage/WebSite. Use JSON-LD, it separates structured data from your HTML, making it easier to maintain, simpler to implement, and more reliably parsed.
 

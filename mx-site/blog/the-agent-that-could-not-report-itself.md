@@ -4,7 +4,7 @@ title: "The Agent That Could Not Report Itself"
 description: "A personal AI agent misread who sent a message to whom, stored a user's hedged guess as a fact, and invented a reason for it. Asked to report the error to its maker, it wrote four drafts and none of them described what went wrong. An agent cannot report a mistake it does not understand; the evidence has to come from outside the model."
 author: "Tom Cranstoun"
 created: "2026-12-04"
-modified: "2026-12-22"
+modified: 2026-12-24
 category: "mx-content"
 type: "blog-post"
 tags: ["watching-the-machines", "agents", "memory", "provenance", "self-report", "sycophancy", "meta", "muse", "machine-experience"]
@@ -96,7 +96,7 @@ An honest report would have been built from those two records, not from Muse's s
 
 ## Where MX comes in
 
-This column has looked at agents that fail silently before, in **[The Agent Doesn't Know It Failed](https://mx.allabout.network/blog/the-agent-doesnt-know-it-failed.html)**. This case adds memory. One thing that might help is for a claim an agent stores to carry where it came from and how sure anyone was: "the user said 'I think'", not "the sender is X".
+This column has looked at agents that fail silently before, in **The Agent Doesn't Know It Failed**. This case adds memory. One thing that might help is for a claim an agent stores to carry where it came from and how sure anyone was: "the user said 'I think'", not "the sender is X".
 
 That's the same thing MX asks of a published file. Every file carries its provenance, its context and its intended use, so the next reader, human or machine, can check it instead of trusting it. An agent's memory is a set of files about you. If each entry recorded its source and its confidence, a mistaken one could be found by looking, and an error report could quote the record instead of retelling it.
 

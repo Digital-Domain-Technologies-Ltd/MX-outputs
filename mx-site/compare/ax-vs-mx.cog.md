@@ -10,7 +10,7 @@ title: "AX vs MX - Agent Experience, Audience Experience, and Machine Experience
 description: "How MX compares with Agent Experience and Audience Experience, cell by cell, with every claim sourced and the best fit for each kind of buyer calculated from the evidence."
 author: "Tom Cranstoun"
 created: "2026-10-14"
-modified: "2026-12-03"
+modified: 2026-12-24
 type: "web-page"
 mx:
   mxSpecVersion: "0.9"
@@ -203,7 +203,7 @@ Each role names the rows that decide it and the kinds of offering that compete f
 
 ### Sources
 
-1. MX Canon - Public Mirror. https://mx.allabout.network/canon/ (retrieved 2026-10-14).
+1. MX Canon - Public Mirror. https://mx.allabout.network/canon/README.md (retrieved 2026-10-14).
 2. mx.allabout.network llms-understanding.txt. https://mx.allabout.network/llms-understanding.txt (retrieved 2026-10-14).
 3. Andrew Blenkinsop: What is AX - Audience Experience. https://www.linkedin.com/pulse/what-ax-audience-experience-andrew-blenkinsop (retrieved 2026-10-14).
 4. aeStranger: Audience engagement and audience experience. https://aestranger.com/audience-engagement-audience-experience/ (retrieved 2026-10-14).

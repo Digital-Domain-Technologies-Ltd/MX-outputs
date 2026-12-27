@@ -4,7 +4,7 @@ title: "FAQ | MX: The Protocols"
 description: "Frequently asked questions about MX: The Protocols book, AI agents, web design, implementation guidance, and identity delegation"
 author: "Tom Cranstoun"
 created: "2026-01-11"
-modified: "2026-01-12"
+modified: 2026-12-24
 type: "document"
 mx:
   mxSpecVersion: "0.9"
@@ -54,7 +54,7 @@ The book targets four primary audiences:
 
 <div>
 
-The book is published in Kindle format (6"×9" paperback dimensions) with a planned publication in Q1 2026. All appendices are freely available online at [the appendices index](https://mx.allabout.network/books/appendices/).
+The book is expected in January 2027, as a PDF. All appendices are freely available online at [the appendices index](https://mx.allabout.network/books/appendices/).
 
 </div>
 

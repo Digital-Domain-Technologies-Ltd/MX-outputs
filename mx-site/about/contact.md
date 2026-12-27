@@ -4,7 +4,7 @@ title: "Contact Us | Start free on Tityra, or talk to us"
 description: "Three ways to start with CogNovaMX: check 10 pages free on Tityra, talk to us about an expert-reviewed audit, training or a white-label partnership, or email info@cognovamx.com."
 author: "Tom Cranstoun"
 created: "2026-01-15"
-modified: "2026-11-30"
+modified: 2026-12-24
 type: "article"
 mx:
   mxSpecVersion: "0.9"
@@ -150,7 +150,7 @@ Yes. We are happy to work under a confidentiality agreement.
 ## Not ready to get in touch?
 
 - [What is Machine Experience?](/learn/what-is-mx.html)
-- [Why use MX](/learn/why-use-mx.html)
+- [Why use MX](/blog/why-use-mx.html)
 - [Everything we offer](/services/)
 - [The AX Audit](https://tityra.com)
 - [The free book](/books/introduction.html)
@@ -161,7 +161,7 @@ Yes. We are happy to work under a confidentiality agreement.
 
 <div class="cross-links-grid">
 
-[About](/about/) [How we work](/about/how-we-work.html) [Services](/services/)
+[About](/about/) [How we work](/about/#how-we-work) [Services](/services/)
 
 </div>
 

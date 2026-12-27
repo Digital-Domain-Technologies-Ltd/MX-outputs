@@ -4,7 +4,7 @@ title: "Why Machine Experience Matters Now"
 description: "Machine Experience matters because machines mediate an increasing share of commerce and decisions. Without MX, organizations become invisible to the machine layer deciding for millions."
 author: "Tom Cranstoun"
 created: "2026-05-31"
-modified: "2026-10-31"
+modified: 2026-12-24
 type: "article"
 mx:
   mxSpecVersion: "0.9"
@@ -31,7 +31,7 @@ mx:
 
 **The web has changed, and most businesses haven't noticed yet.**
 
-In January 2026, every major commerce platform launched AI shopping agents. By February, 40% of online purchases in early-adopter segments were being mediated by agents, not made by humans directly.
+AI shopping agents are starting to research and complete purchases for shoppers, and more purchases are being researched or made through agents rather than by people directly.
 
 By the time you finish reading this page, thousands of AI agents will have visited websites across the internet, attempted to extract information, and either succeeded or failed based on how those sites were built. **The sites that succeed have Machine Experience. The sites that fail don't.**
 
@@ -178,7 +178,6 @@ When AI agents get information wrong, they confidently pass the mistake on to us
 
 Early adopters of Machine Experience are already seeing:
 
-- 40-60% increase in agent-mediated traffic
 - Higher rankings in AI-generated recommendation lists
 - Reduced support costs as agents answer correctly
 - Better SEO performance across traditional and AI search
@@ -198,18 +197,15 @@ Businesses waiting to implement MX face:
 
 ## The Urgency Calculation
 
-Here's the math that should worry you:
+Here is what is happening:
 
-**As of February 2026:**
+**Now:**
 
-- 40% of purchases in early-adopter segments are agent-mediated
-- That number grows 5-10% per month
 - Agents can accurately present sites they can parse reliably
 - Users trust agent recommendations (they delegated the research)
 
-**Six months later:**
+**Over time:**
 
-- 70-80% of purchases could be agent-mediated in many categories
 - Agents will have strong preference patterns for structured sites
 - Late adopters will be retrofitting while competitors optimize
 - The agent-recommendation gap will be difficult to close

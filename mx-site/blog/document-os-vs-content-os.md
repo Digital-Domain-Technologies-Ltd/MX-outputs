@@ -4,7 +4,7 @@ title: "Document OS vs Content OS: Why the Distinction Matters More Than You Thi
 description: "Sanity made a smart move when they stopped calling themselves a headless CMS and started calling themselves a Content Operating System. They're right that the language needed to change. They're wrong about what the operating system actually is."
 author: "Tom Cranstoun"
 created: "2026-06-15"
-modified: "2026-11-10"
+modified: 2026-12-24
 type: "blog-post"
 tags: ["sanity", "content-os", "document-os", "cog", "agent-runtime", "competitive-positioning"]
 mx:
@@ -82,4 +82,4 @@ Those are different things. In ten years, the infrastructure wins.
 
 ---
 
-*Tom Cranstoun leads Digital Domain Technologies Ltd, trading as CogNovaMX, and founded the Machine Experience (MX) practice. MX: The Handbook is available now. MX: The Protocols follows in 2026.*
+*Tom Cranstoun leads Digital Domain Technologies Ltd, trading as CogNovaMX, and founded the Machine Experience (MX) practice. MX: The Handbook is available now. MX: The Protocols is expected in January 2027, as a PDF.*

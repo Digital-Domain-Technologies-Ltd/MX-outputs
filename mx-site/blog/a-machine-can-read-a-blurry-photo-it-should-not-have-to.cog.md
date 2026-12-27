@@ -10,7 +10,7 @@ title: "A Machine Can Read a Blurry Photo. It Should Not Have To."
 description: "Modern AI can pull opening hours off a smudged shop window and name the trainer under a chair. It does it by spending inference: pattern matching, context, world knowledge and a guess. If the photo carried its own location and an MX block, the machine could read the answer instead of working it out. Across a whole website, that difference adds up, and our audits now put a modelled figure on it."
 author: "Tom Cranstoun"
 created: "2026-12-14"
-modified: "2026-12-14"
+modified: 2026-12-24
 version: "1.0"
 category: "mx-content"
 type: "blog-post"
@@ -59,7 +59,7 @@ Each of those steps is inference. Pattern matching, scene reading and checking i
 
 Now suppose the photo had answered for itself.
 
-A photo can carry its own location in its Exchangeable Image File Format (EXIF) GPS fields; most phone cameras write them unless told not to, and a tool such as [ExifTool](https://exiftool.org/) reads them in a moment. It can carry a title, a description, a creator and a reuse policy in its Extensible Metadata Platform packet, the metadata carrier [Adobe designed](https://developer.adobe.com/xmp/docs/) and later made an ISO standard. It can carry a Machine Experience (MX) block in that same packet: what the image shows, who made it, what it may be used for, and where the canonical copy lives. We showed how to read all of that from a file in [Ask the Image What It Knows](https://mx.allabout.network/blog/ask-the-image-what-it-knows.html).
+A photo can carry its own location in its Exchangeable Image File Format (EXIF) GPS fields; most phone cameras write them unless told not to, and a tool such as [ExifTool](https://exiftool.org/) reads them in a moment. It can carry a title, a description, a creator and a reuse policy in its Extensible Metadata Platform packet, the metadata carrier [Adobe designed](https://developer.adobe.com/xmp/docs/) and later made an ISO standard. It can carry a Machine Experience (MX) block in that same packet: what the image shows, who made it, what it may be used for, and where the canonical copy lives. We showed how to read all of that from a file in Ask the Image What It Knows.
 
 With that metadata in place, "where was this taken?" becomes a lookup. "What does this show?" becomes a lookup. The model reads a few hundred bytes of declared fact instead of reasoning across a few megabytes of pixels. Nothing is guessed, so nothing is hallucinated, and the answer is checkable: the file says it, and it can be signed.
 

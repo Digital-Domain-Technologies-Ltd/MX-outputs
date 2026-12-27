@@ -10,7 +10,7 @@ title: "Services | Everything CogNovaMX offers, grouped by what you need"
 description: "Every CogNovaMX offer in one place: the AX Audit, starting with a Free AX Audit, evidence services, PDF accessibility, owned systems, training, books and free tools. We build tools and teach the practice; we are not an agency."
 author: "Tom Cranstoun"
 created: "2026-05-31"
-modified: "2026-11-23"
+modified: 2026-12-25
 type: "landing-page"
 mx:
   mxSpecVersion: "0.9"
@@ -86,27 +86,35 @@ The upsell to the AX Audit, done by people: a person reviews every finding befor
 
 Offer the audit under your own name. You keep the client relationship.
 
-<a href="/services/audit-evidence-pack.html" class="proposition-card"></a>
+<a href="/about/contact.html" class="proposition-card"></a>
 
 ### Audit Evidence Pack
 
+<a href="/about/contact.html">Ask us about this</a>
+
 Your audit, with every page it read, signed in one folder. An auditor checks it offline without relying on us.
 
-<a href="/services/regulated-sector-audit.html" class="proposition-card"></a>
+<a href="/about/contact.html" class="proposition-card"></a>
 
 ### Regulated-Sector Audit
 
+<a href="/about/contact.html">Ask us about this</a>
+
 The full audit on a local model inside your network, for content you could never send anywhere.
 
-<a href="/services/repository-audit.html" class="proposition-card"></a>
+<a href="/about/contact.html" class="proposition-card"></a>
 
 ### Repository Audit
 
+<a href="/about/contact.html">Ask us about this</a>
+
 What an agent sees when it reads your codebase. The adoption that follows makes the repository describe and check itself.
 
-<a href="/services/ai-recommendation-monitor.html" class="proposition-card"></a>
+<a href="/about/contact.html" class="proposition-card"></a>
 
 ### Recommendation Monitor
+
+<a href="/about/contact.html">Ask us about this</a>
 
 It tracks, across runs, whether the main answer engines name you. Results are reported per engine and per query.
 
@@ -134,19 +142,19 @@ MX makes content machine-readable. REGINALD makes it machine-trustworthy. Your e
 
 <div class="proposition-grid">
 
-<a href="/evidence/" class="proposition-card"></a>
+<a class="proposition-card"></a>
 
 ### Evidence services
 
 The records you can show a regulator, an auditor or an acquirer, and how each one is checked.
 
-<a href="/evidence/provenance-of-record.html" class="proposition-card"></a>
+<a class="proposition-card"></a>
 
 ### Provenance of record
 
 An account of how each model-assisted file was made. It traces back to the prompt that produced it and the person who committed it.
 
-<a href="/evidence/boundary-conformance.html" class="proposition-card"></a>
+<a class="proposition-card"></a>
 
 ### Boundary-conformance evidence
 
@@ -260,13 +268,13 @@ MX: The Intro is free. MX: The Handbook sets out the patterns to apply, and MX: 
 
 <div class="proposition-grid">
 
-<a href="/tools/" class="proposition-card"></a>
+<a class="proposition-card"></a>
 
 ### All tools
 
 Free tools for your pages and your PDFs, with no account needed.
 
-<a href="/tools/site-check.html" class="proposition-card"></a>
+<a class="proposition-card"></a>
 
 ### Site check
 
@@ -278,7 +286,7 @@ See what a machine reads on a page, where it guesses, and the fix for each findi
 
 Read the MX metadata, provenance record and accessibility declaration inside any PDF. Nothing uploads.
 
-<a href="/tools/head-snippet.html" class="proposition-card"></a>
+<a class="proposition-card"></a>
 
 ### Head snippet
 

@@ -10,7 +10,7 @@ title: "€15 Million. Does Your CMS Know What It Published?"
 description: "EU AI Act Article 50 transparency obligations are now in force. Most enterprise CMS platforms struggle to prove where content came from. See how REGINALD helps."
 author: "Tom Cranstoun"
 created: "2026-06-15"
-modified: "2026-11-26"
+modified: 2026-12-24
 type: "blog-post"
 tags: ["eu-ai-act", "article-50", "reginald", "provenance", "compliance", "cms", "c2pa"]
 mx:
@@ -85,4 +85,4 @@ If you're a CMS vendor, a digital agency, or a publisher with AI-generated conte
 
 ---
 
-*Tom Cranstoun leads Digital Domain Technologies Ltd, trading as CogNovaMX, and founded the Machine Experience (MX) practice. MX: The Handbook is available now. MX: The Protocols follows soon.*
+*Tom Cranstoun leads Digital Domain Technologies Ltd, trading as CogNovaMX, and founded the Machine Experience (MX) practice. MX: The Handbook is available now. MX: The Protocols is expected in January 2027, as a PDF.*

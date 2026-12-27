@@ -10,7 +10,7 @@ title: "Build It Once, Own the Whole Thing | Owned-AI System"
 description: "A system of agents your organisation owns outright: a brain, a dispatcher and a team of specialists held in files you control, running on a model you can replace, inside your own walls if you choose."
 author: "Tom Cranstoun"
 created: "2026-08-10"
-modified: "2026-11-23"
+modified: 2026-12-24
 type: "article"
 mx:
   mxSpecVersion: "0.9"
@@ -96,7 +96,7 @@ Book a short call. We look at the assistant work you have done or are about to s
 
 <div class="cross-links-grid">
 
-[All services](/services/) [What is MX](/learn/what-is-mx.html) [Provenance of record](/evidence/provenance-of-record.html) [Regulated-sector audit](/services/regulated-sector-audit.html)
+[All services](/services/) [What is MX](/learn/what-is-mx.html) Provenance of record Regulated-sector audit
 
 </div>
 

@@ -4,7 +4,7 @@ title: "The Security Scare I Checked Before I Repeated It"
 description: "A viral post landed in my feed: a massive Adobe extension hole, three hundred million people at risk right now. Before I passed it on I did the boring thing and read the primary record. Most of it was true. The urgency was not. The gap between those two is the whole reason I do this work."
 author: "Tom Cranstoun"
 created: "2026-07-26"
-modified: "2026-12-22"
+modified: 2026-12-24
 type: "blog-post"
 tags: ["watching-the-machines", "security", "provenance", "corroboration", "extensions", "verification", "machine-trust", "determinism"]
 mx:
@@ -66,7 +66,7 @@ That last question is what this whole exercise tested. A bare claim is only an a
 
 ## The smaller lesson underneath it
 
-There is a quieter point in Guardio's own conclusion, and it rhymes with something I wrote here not long ago about the [editor extensions I had installed and never read](https://mx.allabout.network/blog/the-extensions-i-didnt-read.html). Their finding was not one dramatic bug. It was a dozen mundane shortcuts in the plumbing, message passing, storage, feature flags, host matching, each defensible on its own, that composed into a full takeover. Composition is the threat. The boring parts nobody audits are where the building actually collapses, and the bigger the install base the longer it stands before anyone checks the joints.
+There is a quieter point in Guardio's own conclusion, and it rhymes with something I wrote here not long ago about the editor extensions I had installed and never read. Their finding was not one dramatic bug. It was a dozen mundane shortcuts in the plumbing, message passing, storage, feature flags, host matching, each defensible on its own, that composed into a full takeover. Composition is the threat. The boring parts nobody audits are where the building actually collapses, and the bigger the install base the longer it stands before anyone checks the joints.
 
 That is the same argument from the other side. An extension sitting on hundreds of millions of machines could rely, for years, on nobody reading its plumbing closely. What broke that was somebody finally reading it quickly and then telling the truth about what they found. The defence and the story are the same act: read the primary thing, and make what you found checkable by the next reader instead of asking them to trust your summary of it.
 

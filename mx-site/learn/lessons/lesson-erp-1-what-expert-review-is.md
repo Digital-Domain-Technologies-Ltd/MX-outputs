@@ -4,7 +4,7 @@ title: "Lesson ERP-1: What Expert Review is"
 description: "Expert Review Practice module 1: packages, app boundary, lifecycle stage names. Checklist section B."
 author: "Tom Cranstoun"
 created: "2026-11-05"
-modified: "2026-12-06"
+modified: "2026-12-24"
 category: "learning"
 type: "lesson"
 tags: ["Expert Review", "AX Audit", "Tityra", "Human-in-Command", "accredited", "interactive lesson"]
@@ -36,7 +36,7 @@ Product place, packages, and stage names. No prices on this page. Full text rema
 
 ## Packages
 
-Expert Review is the people-led upsell above the Free agent experience (AX) Audit and the paid AX Audit. Package identifier: `human`. Sold as a service, never as "compliance". Product place on the public site: [Services](https://mx.allabout.network/services/) and [How we work](https://mx.allabout.network/about/how-we-work.html).
+Expert Review is the people-led upsell above the Free agent experience (AX) Audit and the paid AX Audit. Package identifier: `human`. Sold as a service, never as "compliance". Product place on the public site: [Services](https://mx.allabout.network/services/) and [How we work](https://mx.allabout.network/about/#how-we-work).
 
 Audit Suite assesses, then the work goes to Tityra (simple review or Expert Review before release).
 

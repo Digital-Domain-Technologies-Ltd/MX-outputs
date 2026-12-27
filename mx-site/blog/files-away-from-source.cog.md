@@ -10,7 +10,7 @@ title: "Files Away From Their Source, and What Universal Cart Reveals About MX"
 description: "Google's Universal Cart is for the web. MX is for files: anything an organisation publishes that needs to remain readable, attributable, and trustworthy once it has travelled away from its source."
 author: "Tom Cranstoun"
 created: "2026-05-25"
-modified: "2026-11-23"
+modified: 2026-12-24
 type: "blog-post"
 mx:
   mxSpecVersion: "0.9"
@@ -36,7 +36,7 @@ Google used I/O 2026 to introduce Universal Cart, a cross-merchant shopping bask
 
 That's the retail question, and it's worth answering. It's also the smaller question the announcement raises. The bigger one is about files: what a publisher puts out, where those files travel, and what they carry with them when they get there. Universal Cart is a useful object to think with because it makes that problem visible in one familiar domain. The same problem repeats everywhere else.
 
-A note on timing. The Machine Experience community has been developing MX as an open standard for roughly two years, predating UCP's public emergence. It's a parallel and earlier line of work that the cart now usefully illustrates, not a reaction to Universal Cart. *MX: The Handbook* launched in April 2026 and *MX: The Protocols* follows in July. Both predate any of the announcements discussed here.
+A note on timing. The Machine Experience community has been developing MX as an open standard for roughly two years, predating UCP's public emergence. It's a parallel and earlier line of work that the cart now usefully illustrates, not a reaction to Universal Cart. *MX: The Handbook* launched in April 2026 and *MX: The Protocols* is expected in January 2027, as a PDF. Both predate any of the announcements discussed here.
 
 This post uses retail as the worked example because that's the announcement in front of us. The argument reaches beyond commerce and the web.
 

@@ -10,7 +10,7 @@ title: "Learn Machine Experience"
 description: "Learn Machine Experience (MX): the practice of making anything you publish, a video, a podcast, a PDF, an image, a web page, readable by every machine that consumes it, so no machine has to guess."
 author: "Tom Cranstoun"
 created: "2026-05-31"
-modified: "2026-10-31"
+modified: 2026-12-24
 type: "landing-page"
 mx:
   mxSpecVersion: "0.9"
@@ -100,7 +100,7 @@ The MX principles, the rules we build by, not guidelines or suggestions. The thi
 
 Two different ways machines access your website, and why both demand the same solution.
 
-<a href="/learn/training-vs-inference.html" class="btn btn-primary">Read More</a>
+<a href="/books/training-vs-inference.html" class="btn btn-primary">Read More</a>
 
 ### Accessibility & AI convergence
 

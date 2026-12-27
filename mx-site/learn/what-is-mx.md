@@ -4,7 +4,7 @@ title: "What is Machine Experience (MX)?"
 description: "Machine Experience (MX) is the governance envelope above the discovery layer of the web. It defers to Schema.org, JSON-LD, microdata, and WCAG 2.1 AA, and adds the layer they leave open: provenance, lifecycle, locale, and the signed record an agent verifies before acting on a file."
 author: "Tom Cranstoun"
 created: "2026-05-31"
-modified: "2026-10-31"
+modified: 2026-12-24
 type: "article"
 mx:
   mxSpecVersion: "0.9"
@@ -166,7 +166,7 @@ Any organisation that wants its content found, understood, and acted upon by mac
 
 How do I get started with MX?
 
-Start at the discovery layer and work up. (1) Add Schema.org markup to your most important pages so machines can find and understand what the entities are. (2) Bring the page to WCAG 2.1 AA so the semantic structure is sound. (3) Then layer on the MX governance envelope: declare provenance, lifecycle, locale conventions, and canonical URI on each record so an agent knows whether the version it parsed is current and trustworthy. (4) Where it matters (commerce, regulated content, contracts), publish the signed record to a registry so the agent verifies what the page claims. The discovery work without the governance envelope is the £203,000 cruise misread waiting to happen.
+Start at the discovery layer and work up. (1) Add Schema.org markup to your most important pages so machines can find and understand what the entities are. (2) Bring the page to WCAG 2.1 AA so the semantic structure is sound. (3) Then layer on the MX governance envelope: declare provenance, lifecycle, locale conventions, and canonical URI on each record so an agent knows whether the version it parsed is current and trustworthy. (4) Where it matters (commerce, regulated content, contracts), publish the signed record to a registry so the agent verifies what the page claims. The discovery work without the governance envelope is the [£203,000 cruise misread](https://mx.allabout.network/books/appendices/appendix-i.html) waiting to happen.
 
 ## The Business Case
 
@@ -182,7 +182,7 @@ Organizations implementing MX see:
 
 ### Industry Applications
 
-**E-commerce sites** - AI shopping agents are already mediating 40%+ of purchases in early-adopter segments.
+**E-commerce sites** - AI shopping agents are starting to research and complete purchases for shoppers.
 
 **Service businesses**. When potential customers ask AI "Find me a plumber in Seattle", structured contact data determines who gets recommended.
 
@@ -236,7 +236,7 @@ You don't need to rebuild your website from scratch. MX is adoptable incremental
 
 **The goal is progress, not perfection.**
 
-Every layer adds value, but the discovery layer without the governance envelope is the £203,000 cruise misread waiting to happen. Schema.org names the field; MX names the version, the signer, the date, the locale, and the carrier the same record survives.
+Every layer adds value, but the discovery layer without the governance envelope is the [£203,000 cruise misread](https://mx.allabout.network/books/appendices/appendix-i.html) waiting to happen. Schema.org names the field; MX names the version, the signer, the date, the locale, and the carrier the same record survives.
 
 ------------------------------------------------------------------------
 

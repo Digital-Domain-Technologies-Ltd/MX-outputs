@@ -10,7 +10,7 @@ title: "Why AI cites Reddit more than your site"
 description: "Across multiple large studies, Reddit is the single most-cited source in AI answers. Not because it is authoritative, but because it is structured, parseable, and abundant. That distinction is the whole opportunity, and the whole warning."
 author: "Tom Cranstoun"
 created: "2026-06-25"
-modified: "2026-11-10"
+modified: 2026-12-24
 type: "blog-post"
 mx:
   mxSpecVersion: "0.9"
@@ -67,7 +67,7 @@ There are two problems on the table, then, and each has a separate fix:
 
 ## Making your content citable on purpose
 
-MX was built for the first problem. [Machine Experience](https://mx.allabout.network/learn/mx.html) is the practice of making a page legible to a machine the way UX makes it usable for a human. Where Reddit gets structure for free from its template, MX lets any publisher declare the same things explicitly: this is the question, this is the answer, this is who wrote it, this is when, this is the authority behind it, this is what a machine is allowed to do with it.
+MX was built for the first problem. [Machine Experience](https://mx.allabout.network/learn/what-is-mx.html) is the practice of making a page legible to a machine the way UX makes it usable for a human. Where Reddit gets structure for free from its template, MX lets any publisher declare the same things explicitly: this is the question, this is the answer, this is who wrote it, this is when, this is the authority behind it, this is what a machine is allowed to do with it.
 
 What it declares is the page's own meaning, in a form a machine can verify rather than infer, and not surface markup pasted over a thin body. A page that carries it stops being a guess. The answer engine reads who wrote it, when, on what basis, and whether the publisher stands behind the claim inside, without scraping prose and hoping.
 

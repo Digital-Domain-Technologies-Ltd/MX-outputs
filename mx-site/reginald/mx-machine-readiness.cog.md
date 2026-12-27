@@ -53,7 +53,7 @@ originator: "Tom Cranstoun"
 author: "Tom Cranstoun"
 
 created: 2026-05-07
-modified: 2026-10-11
+modified: 2026-12-24
 version: "2.5"
 
 # Mandatory when signed (Note 8 §4.3). Names the schema this cog
@@ -547,7 +547,7 @@ The industry consensus prepares an organisation to *use AI well* inside its wall
 
 **Author:** Tom Cranstoun. Founder and principal sponsor, The Gathering. Principal Consultant, Digital Domain Technologies Ltd.
 
-**Books:** *MX: The Handbook* is now published. *The Protocols* follow on 1 July 2026.
+**Books:** *MX: The Handbook* is now published. *The Protocols* are expected in January 2027, as a PDF.
 
 **Sponsorship:** The Gathering welcomes founding sponsors at <https://tg.community>.
 

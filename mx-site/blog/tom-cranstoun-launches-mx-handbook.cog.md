@@ -10,7 +10,7 @@ title: "Tom Cranstoun Launches MX: The Handbook"
 description: "Tom Cranstoun's MX: The Handbook turns a 2024 CMS Critic insight into a practical self-check guide for the AI agent era: what AI agents need from a website, and how to check for yourself whether yours provides it."
 author: "Tom Cranstoun"
 created: "2026-04-22"
-modified: "2026-11-16"
+modified: 2026-12-24
 type: "blog-post"
 mx:
   mxSpecVersion: "0.9"
@@ -98,13 +98,13 @@ The Handbook treats each task as a testable checkpoint, with the checks that sho
 
 *The Handbook* is the second entry point into a three-book series. The free *MX: The Introduction* (53 pages, no sign-up required) makes the business and technical case and provides a five-step action framework. It is available at [mx.allabout.network/books/introduction.html](https://mx.allabout.network/books/introduction.html).
 
-*MX: The Protocols*, coming soon, is the definitive architectural reference: 800 pages covering the full MX discipline including the Session Inheritance Problem, Identity Delegation for agent-mediated commerce, and the Entity Asset Layer for sovereign digital assets.
+*MX: The Protocols*, expected in January 2027, as a PDF, is the definitive architectural reference: 800 pages covering the full MX discipline including the Session Inheritance Problem, Identity Delegation for agent-mediated commerce, and the Entity Asset Layer for sovereign digital assets.
 
 | Book                 | Format      | Price         | Published  |
 |----------------------|-------------|---------------|------------|
 | MX: The Introduction | PDF         | Free          | April 2026 |
 | MX: The Handbook     | PDF / Print | £25 / £35-£40 | April 2026 |
-| MX: The Protocols    | PDF         | £99           | Coming soon   |
+| MX: The Protocols    | PDF         | £99           | Expected January 2027 |
 
 The MX book series
 

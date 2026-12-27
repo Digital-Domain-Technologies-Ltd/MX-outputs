@@ -10,7 +10,7 @@ title: "Humans Take Journeys, Agents Take One Fetch"
 description: "Google's September 2026 spam update prompted a common reading in the SEO community: the update rewards the usefulness of a page and stops chasing links. Whether or not that is Google's intent, it describes how an AI agent reads. A person follows a journey because a journey limits what they must hold in mind at once. Most agents read one file in isolation and decide, without following a link: humans want a drip feed, machines want it all at once. MX supplies the layers that let one page serve both readers."
 author: "Tom Cranstoun"
 created: "2026-09-28"
-modified: "2026-10-29"
+modified: 2026-12-24
 type: "blog-post"
 tags: ["google", "spam-update", "agentic-web", "single-fetch", "user-journeys", "cognitive-load", "jevons-paradox", "mx"]
 mx:
@@ -98,7 +98,7 @@ The community reading of the spam update points the same way, whatever Google's 
 - [A Decider Is Only as Good as Its State](https://mx.allabout.network/blog/agent-web/a-decider-is-only-as-good-as-its-state.html): what a decision model is, and why its calibration stops at the state it's handed.
 - [I Built a Decider and Measured It](https://mx.allabout.network/blog/agent-web/i-built-a-decider-and-measured-it.html): the local rebuild, and what embedded MX metadata did to its accuracy.
 - [Reduce Inference, Save Energy](https://mx.allabout.network/blog/reduce-inference-save-energy.html): the Jevons paradox applied to the energy AI inference uses.
-- [Load the Answer, Not the Estate](https://mx.allabout.network/blog/agent-web/load-the-answer-not-the-estate.html): why an agent should read a stated conclusion rather than crawl to infer one.
+- Load the Answer, Not the Estate: why an agent should read a stated conclusion rather than crawl to infer one.
 - [Why Use MX](https://mx.allabout.network/blog/why-use-mx.html): why a file needs metadata that travels with it, so the machine that meets it next doesn't have to guess.
 
 ## Where Your Own Content Stands

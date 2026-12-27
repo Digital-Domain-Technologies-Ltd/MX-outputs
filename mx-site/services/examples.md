@@ -4,7 +4,7 @@ title: "Audit Examples | What a Machine Misreads, and the Fix"
 description: "Four common page patterns a machine misreads, shown before and after the fix an AX Audit recommends: a product card, a contact form, a navigation menu and a loading state."
 author: "Tom Cranstoun"
 created: "2026-05-31"
-modified: "2026-10-30"
+modified: 2026-12-24
 type: "article"
 mx:
   mxSpecVersion: "0.9"
@@ -231,7 +231,7 @@ Further reading: [Common mistakes to avoid](/learn/common-mistakes.html), [The b
 
 <div class="cross-links-grid">
 
-[AX Audit](https://tityra.com) [All services](/services/) [How we work](/about/how-we-work.html) [What is MX?](/learn/what-is-mx.html)
+[AX Audit](https://tityra.com) [All services](/services/) [How we work](/about/#how-we-work) [What is MX?](/learn/what-is-mx.html)
 
 </div>
 

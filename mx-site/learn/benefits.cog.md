@@ -10,7 +10,7 @@ title: "Benefits of Machine Experience | Why MX Matters"
 description: "MX delivers measurable value: higher SEO rankings, better accessibility, increased AI agent recommendations, and durable, machine-readable digital presence."
 author: "Tom Cranstoun"
 created: "2026-05-31"
-modified: "2026-11-02"
+modified: 2026-12-24
 type: "article"
 mx:
   mxSpecVersion: "0.9"
@@ -126,7 +126,7 @@ MX benefits accelerate over time:
 
 **The earlier you start, the bigger your advantage.**
 
-→ [Learn Our Approach](https://mx.allabout.network/about/how-we-work.html) → [Explore Our Services](https://mx.allabout.network/services/) → [Get Started](https://mx.allabout.network/about/contact.html)
+→ [Learn Our Approach](https://mx.allabout.network/about/#how-we-work) → [Explore Our Services](https://mx.allabout.network/services/) → [Get Started](https://mx.allabout.network/about/contact.html)
 
 ## Related
 

@@ -4,7 +4,7 @@ title: "When the timetable lies"
 description: "Daniel Serrano applied the AI-and-transport argument to university admissions. The second half of the answer is in MX: The Protocols."
 author: "Tom Cranstoun"
 created: "2026-06-29"
-modified: "2026-09-29"
+modified: 2026-12-24
 category: "mx-content"
 type: "blog-post"
 tags: ["content-lifecycle", "machine-experience", "ai-agents", "cms", "protocols"]
@@ -51,7 +51,7 @@ The chapter works through what it means to design a publishing environment so th
 
 When those constraints are declared, the agent's job changes. It reads what the institution published, checks whether that declaration is still current, and reasons from there. It moves from stitching together plausible fragments to reading a record that says what it means.
 
-*MX: The Protocols* is out soon. It covers the field-level specifications, the content lifecycle layer, and the governance patterns that make this work in practice, including how transport networks and AI agents operate on the same logic.
+*MX: The Protocols* is expected in January 2027, as a PDF. It covers the field-level specifications, the content lifecycle layer, and the governance patterns that make this work in practice, including how transport networks and AI agents operate on the same logic.
 
 ## Daniel's post, translated
 

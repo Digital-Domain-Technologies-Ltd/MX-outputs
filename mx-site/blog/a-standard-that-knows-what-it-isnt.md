@@ -4,7 +4,7 @@ title: "A Standard That Knows What It Isn't"
 description: "A preview of Chapter 21 of MX: The Protocols, why the MX standard stays small, defers to DCAT, Schema.org, EXIF, and IETF, and why that restraint is the architecture, not a limitation."
 author: "Tom Cranstoun"
 created: "2026-04-19"
-modified: "2026-11-30"
+modified: 2026-12-24
 type: "blog-post"
 mx:
   mxSpecVersion: "0.9"
@@ -111,7 +111,7 @@ Four artefacts, one set of drafts. Source for reading, YAML for tooling, RFC for
 
 This preview hits the architecture and the rationale. Chapter 21 of *MX: The Protocols* goes further. It traces the full three-pass reading model a machine uses to comprehend a cog, walks through the economics of shared vocabulary, and covers author-facing guidance (what to include at each conformance level). It also explains how participation through The Gathering's Stream process works. The chapter reads as reference material, the authoritative place to send a reader who has understood the cog format from Chapter 20 and now needs to know what governs it.
 
-The book publishes on **1 July 2026**. The standards described in Chapter 21 will, by then, have been through several weeks of Stream review. Where a field has changed, the chapter will track it. Where a standard has been ratified, it'll say so.
+The book is expected in January 2027, as a PDF. The standards described in Chapter 21 will, by then, have been through several weeks of Stream review. Where a field has changed, the chapter will track it. Where a standard has been ratified, it'll say so.
 
 If you're building content for machine consumption, Chapter 21 describes the architecture behind your work. You don't need to wait for the book. The archived drafts are fixed at their tag. The deferrals are real. The extensibility mechanism is published. The standard stays small because the discipline is tight.
 

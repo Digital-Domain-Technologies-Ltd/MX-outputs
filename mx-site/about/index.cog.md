@@ -10,7 +10,7 @@ title: "About CogNovaMX | Tools, training and books for MX"
 description: "CogNovaMX, the trading name of Digital Domain Technologies Ltd, builds the AX Audit, tools, training and books for MX. Read who we are and contact us."
 author: "Tom Cranstoun"
 created: "2026-05-31"
-modified: "2026-12-05"
+modified: 2026-12-25
 type: "landing-page"
 mx:
   mxSpecVersion: "0.9"
@@ -65,7 +65,7 @@ We are not an agency. We build the things that let you run MX yourself, and we t
 
 The automated AX Audit. A Free AX Audit covers your first 10 pages and reports where an agent can and can't find, read, and act on your content. For a person reviewing every finding, add [Expert Review](https://tityra.com). Pricing is on [tityra.com](https://tityra.com).
 
-<a href="/tools/" class="proposition-card"></a>
+<a class="proposition-card"></a>
 
 ### Tools
 

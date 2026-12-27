@@ -4,7 +4,7 @@ title: "MX: A New Role for Content in the Age of AI"
 description: "Machine Experience (MX) is the missing discipline in web development-ensuring AI agents get complete context from HTML structure, not just visual interfaces."
 author: "Tom Cranstoun"
 created: "2026-04-02"
-modified: "2026-11-10"
+modified: 2026-12-25
 type: "blog-post"
 mx:
   mxSpecVersion: "0.9"
@@ -270,7 +270,7 @@ The tool operates through a four-phase architecture: Phase 0 (robots.txt complia
 
 The LLM Suitability component is what makes this tool unique. Traditional SEO audits check for ranking signals. Accessibility audits check for WCAG compliance. This tool checks whether AI agents can actually extract information, understand context, and complete desired actions on your site.
 
-The tool is available as a service launching soon after the MX: The Protocols book publication (April 2026). Complete site analysis provides executive reports with actionable recommendations, priority-based implementation guidance, and ongoing monitoring to detect regressions over time.
+The tool is available as a service launching soon after the MX: The Protocols book publication (expected in January 2027, as a PDF). Complete site analysis provides executive reports with actionable recommendations, priority-based implementation guidance, and ongoing monitoring to detect regressions over time.
 
 ## The Convergence Principle
 
@@ -338,7 +338,7 @@ Sites that work early become trusted sources that agents return to repeatedly. T
 
 Sites that fail early disappear from recommendations with no recovery opportunity. Unlike humans who persist through bad UX and can be won back with improvements, agents provide no analytics visibility and offer no second chance.
 
-**MX: The Protocols** (launching April 2026) documents this convergence, provides implementation patterns across 13 chapters and 14 appendices, and establishes MX as the strategic discipline for agent-compatible web development. The book isn't speculation about future possibilities, it's documentation of patterns needed right now for platforms launching this quarter.
+**MX: The Protocols** (expected in January 2027, as a PDF) documents this convergence, provides implementation patterns across 13 chapters and 14 appendices, and establishes MX as the strategic discipline for agent-compatible web development. The book isn't speculation about future possibilities, it's documentation of patterns needed right now for platforms launching this quarter.
 
 The timeline is compressed. Within two years (by January 2028), human browsing will likely be the exception rather than the norm. Organisations that build agent-compatible structure now will dominate agent-mediated interactions. Those that remain dependent on visual-only interfaces will face insurmountable catch-up costs.
 
@@ -414,11 +414,11 @@ Without MX, fewer AI agent activities complete those actions, regardless of what
 - Track LLM suitability scores over time
 - Monitor for regressions after deployments
 
-These aren't hypothetical future requirements. These are patterns needed right now for platforms launching this quarter. The Web Audit Suite (launching soon after book publication in April 2026) provides complete analysis across all six dimensions, priority-based recommendations, and ongoing monitoring to keep MX patterns intact through deployments and content updates.
+These aren't hypothetical future requirements. These are patterns needed right now for platforms launching this quarter. The Web Audit Suite (launching soon after book publication, expected in January 2027 as a PDF) provides complete analysis across all six dimensions, priority-based recommendations, and ongoing monitoring to keep MX patterns intact through deployments and content updates.
 
 ## What's Next
 
-The Web Audit Suite service follows the launch of MX: The Protocols in April 2026. Each audit includes the analysis, reports and tracking below.
+The Web Audit Suite service follows the launch of MX: The Protocols, expected in January 2027, as a PDF. Each audit includes the analysis, reports and tracking below.
 
 - **Complete site analysis** across six dimensions (SEO, performance, WCAG 2.1 accessibility, security headers, content quality, LLM suitability)
 - **Executive reports** with high-level status, key findings, and actionable recommendations
@@ -427,7 +427,7 @@ The Web Audit Suite service follows the launch of MX: The Protocols in April 202
 - **Interactive dashboards** with visual analytics and trend visualisation
 - **Configurable thresholds** for pass/fail criteria customised to your requirements
 
-Across 13 chapters, MX: The Protocols (launching April 2026) provides complete MX patterns and implementation guidance. The chapters cover:
+Across 13 chapters, MX: The Protocols (expected in January 2027, as a PDF) provides complete MX patterns and implementation guidance. The chapters cover:
 
 - What AI agents actually are (technical capabilities and limitations)
 - The five agent tasks (Discovery, Citation, Compare, Pricing, Confidence)

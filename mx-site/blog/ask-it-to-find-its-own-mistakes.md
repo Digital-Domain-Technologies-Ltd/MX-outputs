@@ -4,7 +4,7 @@ title: "Ask It to Find Its Own Mistakes"
 description: "How to prompt a machine to check its own answer: ask where it looked, name the runner-up, read back what it changed, argue against itself and run a cheap check. Self-review alone tends to confirm, so the real fix is evidence from outside the model."
 author: "Tom Cranstoun"
 created: "2026-12-21"
-modified: "2026-12-22"
+modified: 2026-12-24
 category: "mx-content"
 type: "blog-post"
 tags: ["watching-the-machines", "prompting", "verification", "self-review", "latest", "model-version", "machine-experience"]
@@ -34,7 +34,7 @@ A machine will often find its own mistake if you put the right question to it. "
 
 "Where did you look, and what did you not check?"
 
-This turns a finished reply into its sources. If there are only one or two, you can see the gap yourself. In my [email case](https://mx.allabout.network/blog/the-latest-email-was-the-first-result.html), the assistant had searched one address and asked for one result. Put that way, the hole is obvious.
+This turns a finished reply into its sources. If there are only one or two, you can see the gap yourself. In my email case, the assistant had searched one address and asked for one result. Put that way, the hole is obvious.
 
 ## Ask for the runner-up
 

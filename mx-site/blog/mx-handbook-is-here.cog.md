@@ -10,7 +10,7 @@ title: "MX: The Handbook Is Here"
 description: "The practical self-check guide to Machine Experience: what AI agents, screen readers and everything in between need from your website, and how to check for yourself whether it provides it. Available now as PDF and print."
 author: "Tom Cranstoun"
 created: "2026-04-10"
-modified: "2026-11-16"
+modified: 2026-12-24
 type: "blog-post"
 mx:
   mxSpecVersion: "0.9"
@@ -96,4 +96,4 @@ A well-built MX page is a well-built SEO page and a well-built accessible page, 
 
 ISBN 978-1-0676384-0-5. Published by Digital Domain Technologies Ltd, trading as CogNovaMX.
 
-New to MX? Start with the free [Introduction](https://mx.allabout.network/books/introduction.html). Want the full strategic picture and the implementation detail? [MX: The Protocols](https://mx.allabout.network/books/protocols.html) is coming soon.
+New to MX? Start with the free [Introduction](https://mx.allabout.network/books/introduction.html). Want the full strategic picture and the implementation detail? [MX: The Protocols](https://mx.allabout.network/books/protocols.html) is expected in January 2027, as a PDF.

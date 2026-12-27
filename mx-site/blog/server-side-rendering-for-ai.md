@@ -4,7 +4,7 @@ title: "What AI Crawlers See When They Can't Run Your JavaScript"
 description: "Googlebot renders JavaScript. Almost no AI crawler does. For GPTBot, ClaudeBot, CCBot and the rest, your raw HTML response is the whole page, so anything injected by JavaScript after load is invisible to them. Part three of the series: how to see your site the way a crawler does, where content goes missing, and why server-side rendering is the precondition for everything machine-readable."
 author: "Tom Cranstoun"
 created: "2026-06-10"
-modified: "2026-11-10"
+modified: 2026-12-24
 type: "blog-post"
 tags: ["server-side-rendering", "javascript", "ai-crawlers", "seo-geo-aeo", "machine-experience", "agent-readiness", "accessibility"]
 mx:
@@ -133,4 +133,4 @@ This is also one of the first things [an AX (agent experience) audit](https://ti
 
 If you want to know what AI actually reads when it visits your site, [start with an audit](https://tityra.com) and I will show you the difference between what you publish and what a machine receives.
 
-Once a crawler can read you, the next question is the citation itself: how an assistant chooses one page, and one paragraph, to quote. That's the subject of [How ChatGPT Decides Which Page to Cite](https://mx.allabout.network/blog/how-ai-decides-which-page-to-cite.html).
+Once a crawler can read you, the next question is the citation itself: how an assistant chooses one page, and one paragraph, to quote. That's the subject of How ChatGPT Decides Which Page to Cite.

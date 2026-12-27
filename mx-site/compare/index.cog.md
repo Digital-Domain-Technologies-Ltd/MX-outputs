@@ -10,7 +10,7 @@ title: "MX Comparisons: MX vs Schema.org, llms.txt, GEO, and More"
 description: "Side-by-side explanations of the terms this space keeps confusing: MX vs Schema.org, MX vs llms.txt, GEO vs MX, structured data vs machine-readable content, and llms.txt vs sitemap.xml."
 author: "Tom Cranstoun"
 created: "2026-06-26"
-modified: "2026-12-02"
+modified: 2026-12-24
 type: "article"
 mx:
   mxSpecVersion: "0.9"
@@ -46,6 +46,6 @@ This space confuses people, and reasonably so. MX, Schema.org, llms.txt, GEO, AE
 
 ## One-line map
 
-SEO got you found. GEO and AEO chase the citation. Structured data and llms.txt are plumbing that helps machines parse and navigate. [MX](https://mx.allabout.network/glossary/machine-experience.html) is the layer above all of them, where an agent decides whether to act on what it read.
+SEO got you found. GEO and AEO chase the citation. Structured data and llms.txt are plumbing that helps machines parse and navigate. [MX](https://mx.allabout.network/learn/what-is-mx.html) is the layer above all of them, where an agent decides whether to act on what it read.
 
 **Want this drawn against your own site?** [Run an AX Audit](https://tityra.com).
